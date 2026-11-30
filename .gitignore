@@ -1,0 +1,19 @@
+.gradle/
+build/
+/local.properties
+.idea/
+*.iml
+.DS_Store
+captures/
+.externalNativeBuild
+.cxx
+# secrets and private data — never commit
+*.jks
+*.keystore
+secrets.properties
+signing.properties
+personal/
+*.myoza-backup
+mcp/node_modules/
+mcp/dist/
+qa/screens/
