@@ -81,13 +81,11 @@ object Demos {
             c.line(hand + Offset(-0.03f, -0.07f), hand + Offset(0.03f, 0.07f), 0.035f, c.pal.machineDetail)
         },
         Demo("shoulder_press_machine", SEATED_BOUNDS, setOf(DELTS, TRICEPS)) { c, t ->
-            val base = seatedBase(183f)
-            val sh = shoulderOf(base)
-            val hand = lerp(sh + Offset(0.07f, -0.02f), sh + Offset(0.06f, -0.53f), t)
-            val p = base.withArmTo(hand)
+            val p = seatedBase(183f).copy(upperArm = lerp(28f, 172f, t), forearm = lerp(176f, 178f, t))
+            val hand = Joints(p).wrist
             c.weightStack(Offset(-0.62f, 0.6f), 1.3f, t)
             c.seatAndBack(p)
-            c.line(Offset(-0.2f, -1.2f), hand, 0.03f, c.pal.machine)
+            c.line(Offset(-0.25f, -1.25f), hand, 0.03f, c.pal.machine)
             FigureRenderer.drawSide(c, p, c0(DELTS, TRICEPS))
             c.line(hand + Offset(-0.06f, 0f), hand + Offset(0.06f, 0f), 0.035f, c.pal.machineDetail)
         },
@@ -207,7 +205,7 @@ object Demos {
         Demo("leg_press", Rect(-0.95f, -1.15f, 1.15f, 0.6f), setOf(QUADS, GLUTES)) { c, t ->
             val u = dir(130f)
             val ankle = u * lerp(0.42f, 0.82f, t)
-            val p = SidePose(Offset.Zero, 228f, 0f, 0f, 0f, 0f).withLegsTo(ankle, 212f).copy(upperArm = 300f, forearm = 330f)
+            val p = SidePose(Offset.Zero, 228f, 0f, 0f, 0f, 0f).withLegsTo(ankle, 212f).copy(upperArm = 228f - 172f, forearm = 228f - 150f)
             val j = Joints(p)
             // seat + back pad
             val torsoD = dir(p.torso)
@@ -250,7 +248,7 @@ object Demos {
             val hip = lerp(Offset(-0.02f, 0.24f), Offset(0.0f, -0.08f), t)
             val torso = angleOf(shoulder - hip)
             val p = SidePose(hip, torso, 0f, 0f, 0f, 0f).withLegsTo(Offset(0.41f, 0.43f), 95f)
-            val pf = p.copy(upperArm = torso + 120f, forearm = torso + 160f)
+            val pf = p.copy(upperArm = torso - 168f, forearm = torso - 150f)
             c.line(Offset(-0.75f, 0.05f), Offset(-0.38f, 0.05f), 0.09f, c.pal.machineDetail)
             c.line(Offset(-0.6f, 0.1f), Offset(-0.6f, 0.47f), 0.05f, c.pal.machine)
             c.floor(0.5f, -1.0f, 0.95f)
@@ -275,7 +273,7 @@ object Demos {
         // ------------------------------------------------------------ core
         Demo("ab_crunch_machine", SEATED_BOUNDS, setOf(ABS)) { c, t ->
             val torso = lerp(186f, 148f, t)
-            val p = seatedBase(torso, thigh = 86f, shin = 10f).copy(upperArm = torso - 30f, forearm = torso + 30f)
+            val p = seatedBase(torso, thigh = 86f, shin = 10f).copy(upperArm = torso - 150f, forearm = torso - 8f)
             val j = Joints(p)
             c.seatAndBack(seatedBase(186f), backrest = true)
             c.circle(j.ankle + Offset(-0.06f, 0.0f), 0.05f, c.pal.machineDetail)

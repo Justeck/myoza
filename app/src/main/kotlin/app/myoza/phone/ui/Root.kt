@@ -96,7 +96,7 @@ fun MyozaRoot(settings: AppSettings, openReportId: String?, onReportOpened: () -
         Box(Modifier.fillMaxSize().background(rm.background).padding(bottom = pad.calculateBottomPadding())) {
             AppNav(nav, start, importText, onImportHandled)
             // A live workout always takes priority: one tap brings you back.
-            if (active != null && route != Routes.WORKOUT && route != null && !route.startsWith("prework")) {
+            if (active != null && route in tabs.map { it.route } && route != Routes.TODAY) {
                 ResumeWorkoutBar(onClick = { nav.navigate(Routes.WORKOUT) { launchSingleTop = true } }, modifier = Modifier.align(androidx.compose.ui.Alignment.BottomCenter).padding(12.dp))
             }
         }
@@ -135,6 +135,7 @@ private fun AppNav(nav: NavHostController, start: String, importText: String?, o
         composable(Routes.REMINDERS) { RemindersScreen(nav) }
         composable(Routes.ABOUT) { AboutScreen(nav) }
         composable(Routes.DEV) { DeveloperScreen(nav) }
+        composable("dev/demos") { DemoGalleryScreen(nav) }
         composable(Routes.GYM) { app.myoza.phone.ui.library.GymScreen(nav) }
     }
 }

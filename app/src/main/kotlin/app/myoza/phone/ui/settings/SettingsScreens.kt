@@ -398,6 +398,7 @@ fun DeveloperScreen(nav: NavHostController) {
             item { SettingRow("Simulate watch rep estimate (SIMULATED)", "Attaches sensorReps=10 to the latest set", onClick = {
                 scope.launch { val s = c.workout.state(); val set = s?.sets?.lastOrNull(); if (s != null && set != null) { c.workout.dispatch { it.observe(s.sessionId, set.setId, 10, 0.8, 128, 141) }; msg = "Observed" } }
             }) }
+            item { SettingRow("Demo gallery", "All exercise demonstrations at start / mid / finish", onClick = { nav.navigate("dev/demos") }) }
             item { SettingRow("Re-apply personal seed", null, onClick = { scope.launch { msg = "seed=" + c.today.applyPersonalSeed() } }) }
             item { SettingRow("Publish today to watch", null, onClick = { scope.launch { c.today.publishToday(); msg = "nodes=" + c.wearSync.connectedNodes() } }) }
             item { SettingRow("Reconcile with watch", null, onClick = { scope.launch { c.workout.reconcile(); msg = "reconciled" } }) }
@@ -405,6 +406,28 @@ fun DeveloperScreen(nav: NavHostController) {
             item { SettingRow("Generate Friday report now", null, onClick = { scope.launch { c.reportService.weekly(app.myoza.phone.ai.ReportService.TYPE_FRIDAY, java.time.LocalDate.now().with(java.time.DayOfWeek.MONDAY)); msg = "done" } }) }
             item { SettingRow("Generate Monday report now", null, onClick = { scope.launch { c.reportService.weekly(app.myoza.phone.ai.ReportService.TYPE_MONDAY, java.time.LocalDate.now().with(java.time.DayOfWeek.MONDAY)); msg = "done" } }) }
             msg?.let { item { Text(it, color = rm.accent) } }
+        }
+    }
+}
+
+/** Debug gallery: every demonstration at start / mid / finish, for visual accuracy review. */
+@Composable
+fun DemoGalleryScreen(nav: NavHostController) {
+    val keys = remember { app.myoza.designsystem.demo.Demos.keys.sorted() }
+    Scaffold(containerColor = rm.background, topBar = { RmTopBar("Demo gallery", onBack = { nav.popBackStack() }) }) { pad ->
+        LazyColumn(Modifier.padding(pad), contentPadding = PaddingValues(12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            items(keys, key = { it }) { k ->
+                Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(rm.surfaceRaised).padding(8.dp)) {
+                    Text(k, style = MaterialTheme.typography.labelLarge, color = rm.textPrimary)
+                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        listOf(0f, 0.5f, 1f).forEach { t ->
+                            Box(Modifier.weight(1f).height(170.dp).clip(RoundedCornerShape(10.dp)).background(rm.surface)) {
+                                app.myoza.designsystem.demo.ExerciseDemo(k, Modifier.fillMaxSize(), staticProgress = t)
+                            }
+                        }
+                    }
+                }
+            }
         }
     }
 }

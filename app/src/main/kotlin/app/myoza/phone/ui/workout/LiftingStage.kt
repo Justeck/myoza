@@ -76,11 +76,12 @@ fun LiftingStage(s: SessionState, now: Long, onOpenExercise: (String) -> Unit, o
         }
         Spacer(Modifier.height(12.dp))
         // ---- Demo + always-visible common mistake
-        Box(Modifier.fillMaxWidth().height(210.dp).clip(RoundedCornerShape(24.dp)).background(rm.surface).border(1.dp, rm.outline, RoundedCornerShape(24.dp)).clickable { onOpenExercise(ex.exerciseId) }) {
+        val compact = pending != null
+        if (!compact) Box(Modifier.fillMaxWidth().height(if (inSet != null) 150.dp else 210.dp).clip(RoundedCornerShape(24.dp)).background(rm.surface).border(1.dp, rm.outline, RoundedCornerShape(24.dp)).clickable { onOpenExercise(ex.exerciseId) }) {
             ExerciseDemo(ex.exerciseId, Modifier.fillMaxSize().padding(10.dp), description = text?.name ?: "")
             Row(Modifier.align(Alignment.TopEnd).padding(10.dp)) { Pill(stringResource(R.string.how_to), icon = Icons.Rounded.PlayCircle, background = rm.surfaceHigh.copy(alpha = 0.9f)) }
         }
-        if (!text?.commonMistake.isNullOrBlank()) {
+        if (!compact && !text?.commonMistake.isNullOrBlank()) {
             Spacer(Modifier.height(10.dp))
             Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(rm.warning.copy(alpha = 0.10f)).padding(12.dp), verticalAlignment = Alignment.Top) {
                 Icon(Icons.Rounded.WarningAmber, null, tint = rm.warning, modifier = Modifier.size(20.dp))

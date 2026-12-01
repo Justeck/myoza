@@ -48,7 +48,9 @@ fun rememberNow(): Long {
 fun WorkoutScreen(nav: NavHostController) {
     val c = LocalContainer.current
     val scope = rememberCoroutineScope()
-    val stateOrNull by c.workout.active.collectAsState(initial = null)
+    // (loaded, state): only treat "no session" as final once the first value has arrived.
+    val loaded by produceState<Pair<Boolean, SessionState?>>(false to null) { c.workout.active.collect { value = true to it } }
+    val stateOrNull = loaded.second
     val settings by c.settings.settings.collectAsState(initial = null)
     var lastSessionId by remember { mutableStateOf<String?>(null) }
     var showList by remember { mutableStateOf(false) }
@@ -59,6 +61,10 @@ fun WorkoutScreen(nav: NavHostController) {
 
     val s = stateOrNull
     LaunchedEffect(s?.sessionId) { if (s != null) lastSessionId = s.sessionId }
+    if (!loaded.first) {
+        Box(Modifier.fillMaxSize().background(rm.background), contentAlignment = Alignment.Center) { CircularProgressIndicator(color = rm.accent) }
+        return
+    }
     if (s == null) {
         // Session finished (here or on the watch): go to its report.
         LaunchedEffect(Unit) {
@@ -96,9 +102,31 @@ fun WorkoutScreen(nav: NavHostController) {
                 }
             }
             if (s.isPaused) PausedOverlay(onResume = { scope.launch { c.workout.act { cmd, sid -> cmd.resume(sid) } } })
-            // Discreet Set Mode: pure black, one grey button. Phone only; brightness untouched.
-            if (settings?.discreetMode == true && s.activeSetId != null) DiscreetOverlay(onEnd = { scope.launch { c.workout.endSet() } })
         }
+    }
+    // Discreet Set Mode: the whole screen goes pure black with one grey button (phone only; brightness untouched).
+    val discreet = settings?.discreetMode == true && s.activeSetId != null
+    val activity = androidx.compose.ui.platform.LocalContext.current as? android.app.Activity
+    DisposableEffect(discreet) {
+        val w = activity?.window
+        val ctl = w?.let { androidx.core.view.WindowCompat.getInsetsController(it, it.decorView) }
+        if (discreet) { ctl?.systemBarsBehavior = androidx.core.view.WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE; ctl?.hide(androidx.core.view.WindowInsetsCompat.Type.systemBars()) }
+        else ctl?.show(androidx.core.view.WindowInsetsCompat.Type.systemBars())
+        onDispose { ctl?.show(androidx.core.view.WindowInsetsCompat.Type.systemBars()) }
+    }
+    if (discreet) androidx.compose.ui.window.Dialog(
+        onDismissRequest = {},
+        properties = androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false, dismissOnBackPress = false, dismissOnClickOutside = false),
+    ) {
+        (androidx.compose.ui.platform.LocalView.current.parent as? androidx.compose.ui.window.DialogWindowProvider)?.window?.let { dw ->
+            SideEffect {
+                dw.setDimAmount(0f)
+                val c2 = androidx.core.view.WindowCompat.getInsetsController(dw, dw.decorView)
+                c2.systemBarsBehavior = androidx.core.view.WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+                c2.hide(androidx.core.view.WindowInsetsCompat.Type.systemBars())
+            }
+        }
+        DiscreetOverlay(onEnd = { scope.launch { c.workout.endSet() } })
     }
 
     if (showList) ExerciseListSheet(s, onDismiss = { showList = false })
