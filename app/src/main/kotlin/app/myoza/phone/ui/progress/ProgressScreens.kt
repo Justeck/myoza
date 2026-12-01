@@ -8,6 +8,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.*
+import androidx.compose.material.icons.automirrored.rounded.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -262,7 +263,7 @@ fun SessionDetailScreen(nav: NavHostController, sessionId: String) {
     var deleting by remember { mutableStateOf<LoggedSet?>(null) }
     val s = state
     Scaffold(containerColor = rm.background, topBar = { RmTopBar(s?.plan?.workoutName ?: "", onBack = { nav.popBackStack() }, actions = {
-        IconButton(onClick = { scope.launch { c.reports.find("WORKOUT", sessionId)?.let { nav.navigate(Routes.report(it.id)) } } }) { Icon(Icons.Rounded.Assignment, stringResource(R.string.report_workout)) }
+        IconButton(onClick = { scope.launch { c.reports.find("WORKOUT", sessionId)?.let { nav.navigate(Routes.report(it.id)) } } }) { Icon(Icons.AutoMirrored.Rounded.Assignment, stringResource(R.string.report_workout)) }
     }) }) { pad ->
         if (s == null) return@Scaffold
         LazyColumn(Modifier.padding(pad), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {

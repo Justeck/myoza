@@ -1,0 +1,36 @@
+# Blocker register
+
+Format: problem · cause · attempts · alternatives · needed from owner · affected functionality.
+
+## B1 — Real API key cannot be entered into release builds by the agent
+- **Problem:** Release APKs ship without any API key (by design). Security rules prevent the development agent from typing a live API key into an app field.
+- **Cause:** Secret-handling policy; release builds deliberately exclude `~/.myoza/secrets.properties`.
+- **Attempts:** AI fully tested in debug builds using the developer key loaded from `~/.myoza/secrets.properties`.
+- **Alternatives:** None needed — this is the intended production flow.
+- **Needed from owner:** After installing the release APK, open Settings › AI coach → paste your key → Save & test (≈1 minute). Then delete/rotate the test key you shared in chat once you no longer need it.
+- **Affected:** AI reports/chat/programme design on release builds until a key is entered (all local features work).
+
+## B2 — Physical-device sensor behaviour unverified
+- **Problem:** Heart rate, accelerometer rep counting, Samsung Health → Health Connect data and haptics were verified only with emulator/synthetic data.
+- **Cause:** Physical Galaxy S24 Ultra / Watch Ultra intentionally not used in this phase.
+- **Attempts:** Health Services synthetic HR on the watch emulator (HR 120 shown and attached to sets); rep counter validated with synthetic signals in unit tests; Health Connect read path verified with simulated records written through Health Connect.
+- **Needed from owner:** Run the physical-device checklist in `docs/TESTING.md` and report results.
+- **Affected:** Accuracy of rep estimates, HR quality, Samsung Health data availability (HRV/sleep stages vary by device and settings).
+
+## B3 — Samsung Health Data SDK not integrated
+- **Problem:** Some Samsung-only metrics (e.g. body composition from Galaxy Watch BIA, antioxidant index) are not exposed via Health Connect.
+- **Cause:** Samsung Health Data SDK requires Samsung partner approval for distribution.
+- **Alternatives:** Health Connect (implemented) covers sleep, HRV, resting HR, steps, SpO₂, weight, body fat. Manual scale profiles cover body composition.
+- **Needed from owner:** Only if you want Samsung-exclusive metrics: apply for Samsung Health partner access.
+- **Affected:** Samsung-exclusive metrics only.
+
+## B4 — One-time Android "Viewing full screen" hint in Discreet Set Mode
+- **Problem:** The first time Myoza hides the system bars, Android shows a light-coloured hint once.
+- **Cause:** System UI behaviour; cannot be suppressed by apps.
+- **Alternative:** Trigger it once at home (start any set with Discreet mode on) so it never appears in the gym.
+- **Affected:** First discreet set only.
+
+## Resolved
+- Translation script 400 error (Responses API requires the word "json" in the input for `json_object`) — fixed.
+- Monday report stuck "writing" when leaving the screen — AI work now runs on the app scope; pending reports auto-retry; manual retry button after 25 s.
+- Lost publish of an event when the app was killed mid-publish — 10 s timeout per write, retry every 30 s, reconcile on start.

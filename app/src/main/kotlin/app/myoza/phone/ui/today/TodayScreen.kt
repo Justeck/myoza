@@ -9,6 +9,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.*
+import androidx.compose.material.icons.automirrored.rounded.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -90,7 +91,7 @@ fun TodayScreen(nav: NavHostController) {
             if (i.programme == null) {
                 RmCard { EmptyState(stringResource(R.string.no_programme_title), stringResource(R.string.no_programme_body), action = stringResource(R.string.set_up_now), onAction = { nav.navigate(Routes.ONBOARDING) }) }
             } else if (i.workout != null) {
-                HeroWorkoutCard(i, lang, active != null, onStart = {
+                HeroWorkoutCard(i, lang, active != null, onOther = { w -> nav.navigate(Routes.preWorkout(today.toString(), w)) }, onStart = {
                     if (active != null) nav.navigate(Routes.WORKOUT) else nav.navigate(Routes.preWorkout(today.toString(), i.workout.id))
                 }, onReport = { completed.firstOrNull { it.date == today.toString() }?.let { s -> reports.firstOrNull { r -> r.refId == s.sessionId }?.let { nav.navigate(Routes.report(it.id)) } ?: nav.navigate(Routes.session(s.sessionId)) } })
             } else {
@@ -171,7 +172,7 @@ private fun WeekStrip(today: LocalDate, info: TodayInfo?, done: Set<String>) {
 }
 
 @Composable
-private fun HeroWorkoutCard(i: TodayInfo, lang: String, activeSession: Boolean, onStart: () -> Unit, onReport: () -> Unit) {
+private fun HeroWorkoutCard(i: TodayInfo, lang: String, activeSession: Boolean, onOther: (String) -> Unit, onStart: () -> Unit, onReport: () -> Unit) {
     val c = LocalContainer.current
     val w = i.workout ?: return
     val settings by c.settings.settings.collectAsState(initial = null)
@@ -180,6 +181,15 @@ private fun HeroWorkoutCard(i: TodayInfo, lang: String, activeSession: Boolean, 
         Row(verticalAlignment = Alignment.CenterVertically) {
             Overline(stringResource(R.string.todays_session), color = rm.accent, modifier = Modifier.weight(1f))
             if (i.inAdaptation) Pill(stringResource(R.string.adaptation_n_of, i.completedSessions + 1, i.adaptationTotal ?: 8), color = rm.accentBright, background = rm.accentDim)
+            if (!activeSession) {
+                var menu by remember { mutableStateOf(false) }
+                Box {
+                    IconButton(onClick = { menu = true }) { Icon(Icons.Rounded.MoreHoriz, stringResource(R.string.more), tint = rm.textTertiary) }
+                    DropdownMenu(menu, { menu = false }) {
+                        i.programme?.workouts?.forEach { ow -> DropdownMenuItem(text = { Text(stringResource(R.string.train_anyway_x, ow.name)) }, onClick = { menu = false; onOther(ow.id) }) }
+                    }
+                }
+            }
         }
         Spacer(Modifier.height(8.dp))
         Text(w.name, style = MaterialTheme.typography.displaySmall, color = rm.textPrimary)
@@ -189,7 +199,7 @@ private fun HeroWorkoutCard(i: TodayInfo, lang: String, activeSession: Boolean, 
             val sets = w.exercises.sumOf { if (maxSets != null) minOf(maxSets, it.sets) else it.sets }
             Pill(pluralStringResource(R.plurals.n_sets, sets, sets), icon = Icons.Rounded.Layers)
             Pill(stringResource(R.string.about_minutes, i.estimatedMinutes ?: SessionEstimator.totalMinutes(w, false)), icon = Icons.Rounded.Schedule)
-            w.cardio?.let { Pill(stringResource(R.string.cycling_minutes, it.totalMinutes), icon = Icons.Rounded.DirectionsBike) }
+            w.cardio?.let { Pill(stringResource(R.string.cycling_minutes, it.totalMinutes), icon = Icons.AutoMirrored.Rounded.DirectionsBike) }
         }
         Spacer(Modifier.height(16.dp))
         w.exercises.forEachIndexed { idx, e ->
@@ -283,7 +293,7 @@ private fun WeighCard(latest: MeasurementEntity?, karting: app.myoza.domain.mode
                     if (karting.equipmentKg <= 0) stringResource(R.string.karting_set_gear) else stringResource(R.string.karting_margin, fmtKg(r.marginKg)),
                     color = if (r.withinTarget) rm.success else rm.warning, background = rm.surfaceHigh, icon = Icons.Rounded.SportsMotorsports,
                 )
-            } else if (!weighedToday) Icon(Icons.Rounded.ChevronRight, null, tint = rm.textTertiary)
+            } else if (!weighedToday) Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, null, tint = rm.textTertiary)
         }
     }
 }
@@ -341,7 +351,7 @@ fun ReportRow(r: ReportEntity, onClick: () -> Unit) {
     }
     RmCard(onClick = onClick, padding = 16.dp) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Icon(if (r.type == ReportService.TYPE_WORKOUT) Icons.Rounded.Assignment else Icons.Rounded.CalendarMonth, null, tint = rm.accent)
+            Icon(if (r.type == ReportService.TYPE_WORKOUT) Icons.AutoMirrored.Rounded.Assignment else Icons.Rounded.CalendarMonth, null, tint = rm.accent)
             Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {
                 Text(title, style = MaterialTheme.typography.titleMedium, color = rm.textPrimary)

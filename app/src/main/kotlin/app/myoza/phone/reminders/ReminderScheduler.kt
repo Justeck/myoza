@@ -67,27 +67,36 @@ object ReminderScheduler {
     }
 }
 
+object DailyReminders {
+    /** Posts the morning/departure reminder if today is a training day (or [force] for testing). Returns true if posted. */
+    suspend fun post(applicationContext: Context, kind: ReminderScheduler.Kind, force: Boolean = false): Boolean {
+        val c = (applicationContext as MyozaApp).container
+        val info = c.today.info(LocalDate.now())
+        val active = c.sessions.activeSession()
+        val workout = info.workout ?: info.nextWorkout.takeIf { force } ?: return false
+        if (!force && (info.doneToday || active != null)) return false
+        val s = c.settings.current()
+        val (title, body) = when (kind) {
+            ReminderScheduler.Kind.PREP -> applicationContext.getString(R.string.notif_prep_title, workout.name) to
+                applicationContext.getString(R.string.notif_prep_body, s.reminders.bagChecklist.take(4).joinToString(" · "))
+            ReminderScheduler.Kind.DEPART -> applicationContext.getString(R.string.notif_depart_title) to
+                applicationContext.getString(if (s.weighInBeforeWorkout) R.string.notif_depart_body_weigh else R.string.notif_depart_body)
+        }
+        val pi = PendingIntent.getActivity(applicationContext, kind.ordinal, Intent(applicationContext, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE)
+        val n = NotificationCompat.Builder(applicationContext, Notifications.CHANNEL_DAILY)
+            .setSmallIcon(R.drawable.ic_stat_myoza).setContentTitle(title).setContentText(body)
+            .setStyle(NotificationCompat.BigTextStyle().bigText(body)).setAutoCancel(true).setContentIntent(pi).build()
+        applicationContext.getSystemService(NotificationManager::class.java).notify(Notifications.DAILY_ID + kind.ordinal, n)
+        return true
+    }
+}
+
 class DailyWorker(ctx: Context, params: WorkerParameters) : CoroutineWorker(ctx, params) {
     override suspend fun doWork(): Result {
         val c = (applicationContext as MyozaApp).container
         val kind = inputData.getString("kind")?.let { ReminderScheduler.Kind.valueOf(it) } ?: return Result.success()
         try {
-            val info = c.today.info(LocalDate.now())
-            val active = c.sessions.activeSession()
-            if (info.workout != null && !info.doneToday && active == null) {
-                val s = c.settings.current()
-                val (title, body) = when (kind) {
-                    ReminderScheduler.Kind.PREP -> applicationContext.getString(R.string.notif_prep_title, info.workout.name) to
-                        applicationContext.getString(R.string.notif_prep_body, s.reminders.bagChecklist.take(4).joinToString(" · "))
-                    ReminderScheduler.Kind.DEPART -> applicationContext.getString(R.string.notif_depart_title) to
-                        applicationContext.getString(if (s.weighInBeforeWorkout) R.string.notif_depart_body_weigh else R.string.notif_depart_body)
-                }
-                val pi = PendingIntent.getActivity(applicationContext, kind.ordinal, Intent(applicationContext, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE)
-                val n = NotificationCompat.Builder(applicationContext, Notifications.CHANNEL_DAILY)
-                    .setSmallIcon(R.drawable.ic_stat_myoza).setContentTitle(title).setContentText(body)
-                    .setStyle(NotificationCompat.BigTextStyle().bigText(body)).setAutoCancel(true).setContentIntent(pi).build()
-                applicationContext.getSystemService(NotificationManager::class.java).notify(Notifications.DAILY_ID + kind.ordinal, n)
-            }
+            DailyReminders.post(applicationContext, kind)
             if (kind == ReminderScheduler.Kind.PREP) {
                 runCatching { c.healthManager.sync(3) }
                 runCatching { c.reportService.ensureMondayReport() }

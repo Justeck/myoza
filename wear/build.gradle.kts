@@ -77,6 +77,7 @@ dependencies {
     implementation(libs.kotlinx.coroutines.play)
     implementation("com.google.guava:guava:33.5.0-android")
     implementation("androidx.concurrent:concurrent-futures-ktx:1.3.0")
+    implementation("androidx.fragment:fragment-ktx:1.9.1")
     testImplementation(libs.junit)
     testImplementation(libs.truth)
 }

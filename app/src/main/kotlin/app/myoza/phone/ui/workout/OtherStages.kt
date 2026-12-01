@@ -7,6 +7,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.*
+import androidx.compose.material.icons.automirrored.rounded.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -44,7 +45,7 @@ fun PrepareStage(s: SessionState, onWeighIn: () -> Unit) {
                         Text(if (s.weighInKg != null) stringResource(R.string.weighed_x, fmtKg(s.weighInKg)) else stringResource(R.string.step_weigh_in), style = MaterialTheme.typography.titleMedium, color = rm.textPrimary)
                         Text(stringResource(R.string.step_weigh_in_body), style = MaterialTheme.typography.bodySmall, color = rm.textSecondary)
                     }
-                    Icon(Icons.Rounded.ChevronRight, null, tint = rm.textTertiary)
+                    Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, null, tint = rm.textTertiary)
                 }
             }
         }

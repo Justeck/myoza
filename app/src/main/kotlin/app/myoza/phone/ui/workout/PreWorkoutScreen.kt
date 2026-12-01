@@ -9,6 +9,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.*
+import androidx.compose.material.icons.automirrored.rounded.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -115,7 +116,7 @@ fun PreWorkoutScreen(nav: NavHostController, date: String, workoutId: String) {
                 p.cardio?.let { cardio ->
                     RmCard(padding = 16.dp) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            Icon(Icons.Rounded.DirectionsBike, null, tint = rm.accent)
+                            Icon(Icons.AutoMirrored.Rounded.DirectionsBike, null, tint = rm.accent)
                             Spacer(Modifier.width(12.dp))
                             Column {
                                 Text(stringResource(R.string.cycling_minutes, cardio.totalMinutes), style = MaterialTheme.typography.titleMedium, color = rm.textPrimary)
@@ -142,9 +143,9 @@ fun RecommendationLine(r: Recommendation?) {
     r ?: return
     val (icon, color, text) = when (r.action) {
         ProgressionAction.CALIBRATE -> Triple(Icons.Rounded.Tune, rm.info, stringResource(if (r.weightKg != null) R.string.rec_calibrate_machine else R.string.rec_calibrate))
-        ProgressionAction.INCREASE -> Triple(Icons.Rounded.TrendingUp, rm.success, stringResource(R.string.rec_increase, fmtKg(r.weightKg), fmtKg(r.previousWeightKg)))
+        ProgressionAction.INCREASE -> Triple(Icons.AutoMirrored.Rounded.TrendingUp, rm.success, stringResource(R.string.rec_increase, fmtKg(r.weightKg), fmtKg(r.previousWeightKg)))
         ProgressionAction.HOLD -> Triple(Icons.Rounded.Remove, rm.textSecondary, stringResource(R.string.rec_hold, r.repTarget ?: 0))
-        ProgressionAction.DECREASE -> Triple(Icons.Rounded.TrendingDown, rm.warning, stringResource(R.string.rec_decrease, fmtKg(r.weightKg)))
+        ProgressionAction.DECREASE -> Triple(Icons.AutoMirrored.Rounded.TrendingDown, rm.warning, stringResource(R.string.rec_decrease, fmtKg(r.weightKg)))
         ProgressionAction.DELOAD -> Triple(Icons.Rounded.BatteryChargingFull, rm.warning, stringResource(R.string.rec_deload, fmtKg(r.weightKg)))
         ProgressionAction.TECHNIQUE -> Triple(Icons.Rounded.HealthAndSafety, rm.warning, stringResource(R.string.rec_technique))
     }

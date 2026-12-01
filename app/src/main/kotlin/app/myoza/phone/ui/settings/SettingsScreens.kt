@@ -226,7 +226,7 @@ fun AiSettingsScreen(nav: NavHostController) {
 /** Monthly estimate from measured token usage per task (fallback to typical sizes before any data). */
 private fun monthlyEstimate(provider: AiProvider, tier: AiTier, usage: List<app.myoza.data.db.AiUsageEntity>): Double {
     val perMonth = mapOf(AiTask.WORKOUT_REPORT to 17, AiTask.WEEKLY_REPORT to 9, AiTask.COACH_CHAT to 30, AiTask.PROGRAMME_ADAPTATION to 1)
-    val typical = mapOf(AiTask.WORKOUT_REPORT to (3200 to 900), AiTask.WEEKLY_REPORT to (5200 to 1500), AiTask.COACH_CHAT to (2800 to 350), AiTask.PROGRAMME_ADAPTATION to (5000 to 2500))
+    val typical = mapOf(AiTask.WORKOUT_REPORT to (2000 to 880), AiTask.WEEKLY_REPORT to (2340 to 900), AiTask.COACH_CHAT to (1690 to 310), AiTask.PROGRAMME_ADAPTATION to (5000 to 2500)) // measured 2026-12-01
     return perMonth.entries.sumOf { (task, n) ->
         val measured = usage.filter { it.purpose == task.name && it.success && it.inputTokens > 0 }
         val (inTok, outTok) = if (measured.size >= 2) measured.map { it.inputTokens }.average().toInt() to measured.map { it.outputTokens }.average().toInt() else typical[task]!!
@@ -400,6 +400,9 @@ fun DeveloperScreen(nav: NavHostController) {
             }) }
             item { SettingRow("Insert SIMULATED Health Connect data", "7 days of sleep, HRV, resting HR, steps", onClick = {
                 scope.launch { msg = runCatching { "inserted " + c.healthManager.insertSimulatedData() + ", synced " + c.healthManager.sync(14) }.getOrElse { "failed: ${it.message}" } }
+            }) }
+            item { SettingRow("Post morning reminders now", "Prep + departure notifications (forced)", onClick = {
+                c.scope.launch { val ctx = c.appContext; msg = "posted=" + app.myoza.phone.reminders.DailyReminders.post(ctx, app.myoza.phone.reminders.ReminderScheduler.Kind.PREP, true) + "/" + app.myoza.phone.reminders.DailyReminders.post(ctx, app.myoza.phone.reminders.ReminderScheduler.Kind.DEPART, true) }
             }) }
             item { SettingRow("Demo gallery", "All exercise demonstrations at start / mid / finish", onClick = { nav.navigate("dev/demos") }) }
             item { SettingRow("Re-apply personal seed", null, onClick = { scope.launch { msg = "seed=" + c.today.applyPersonalSeed() } }) }

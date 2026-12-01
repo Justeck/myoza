@@ -1,0 +1,896 @@
+{
+ "incline_chest_press_machine": {
+  "name": "Supino Inclinado na Máquina",
+  "shortName": "Supino Inclinado",
+  "machineName": "Máquina de supino inclinado",
+  "setup": [
+   "Ajuste o assento para que as manoplas fiquem na altura da parte superior do peito, logo abaixo das clavículas.",
+   "Sente-se com as costas e a cabeça apoiadas no encosto e os pés firmes no chão.",
+   "Segure as manoplas com os punhos retos, alinhados sobre os cotovelos."
+  ],
+  "execution": [
+   "Empurre para cima e para a frente até quase estender os braços, sem travar os cotovelos.",
+   "Faça uma breve pausa e volte devagar, em cerca de dois segundos.",
+   "Desça até sentir um alongamento confortável no peito, mantendo os ombros para baixo e para trás."
+  ],
+  "commonMistake": "Deixar os ombros avançarem e perderem o apoio no final da subida. Mantenha as escápulas para trás, apoiadas no encosto.",
+  "cues": [
+   "Peito alto",
+   "Cotovelos a cerca de 45° do tronco",
+   "Desça devagar"
+  ],
+  "tutorial": "O supino inclinado enfatiza a porção clavicular do peitoral, dando mais volume à região próxima às clavículas. A altura do assento faz diferença: baixo demais, o movimento fica parecido com um desenvolvimento de ombros; alto demais, fica parecido com um supino reto. Mantenha uma leve curvatura na parte superior das costas e as escápulas para trás, apoiadas no encosto. Na descida, deixe os cotovelos passarem ligeiramente da linha do tronco, dentro de uma amplitude confortável. Solte o ar ao empurrar. Se sentir mais a parte da frente dos ombros do que o peito, confira se as manoplas estão logo abaixo das clavículas e mantenha o peito alto."
+ },
+ "chest_press_machine": {
+  "name": "Supino Reto na Máquina",
+  "shortName": "Supino Máquina",
+  "machineName": "Máquina de supino reto",
+  "setup": [
+   "Ajuste o assento para que as manoplas fiquem na altura do meio do peito.",
+   "Sente-se com as costas apoiadas e os pés inteiros no chão.",
+   "Use uma pegada neutra ou horizontal, com os punhos retos."
+  ],
+  "execution": [
+   "Empurre as manoplas para a frente até quase estender os braços.",
+   "Volte devagar até as mãos ficarem ao lado do peito e você sentir um leve alongamento.",
+   "Mantenha as escápulas para trás e para baixo durante todo o movimento."
+  ],
+  "commonMistake": "Abrir demais os cotovelos para os lados. Mantenha-os a cerca de 45° do tronco para não sobrecarregar os ombros.",
+  "cues": [
+   "Empurre as costas contra o encosto",
+   "Não trave os cotovelos",
+   "Controle a volta"
+  ],
+  "tutorial": "O supino horizontal trabalha todo o peitoral. O apoio para as costas dá estabilidade para treinar perto da falha. Ajuste o assento para que as manoplas comecem na altura do meio do peito. Ao empurrar, pense em aproximar os braços um do outro, não apenas em levá-los para a frente. Para manter a tensão, não deixe a pilha de pesos encostar no batente entre as repetições."
+ },
+ "pec_deck": {
+  "name": "Crucifixo na Máquina",
+  "shortName": "Peck Deck",
+  "machineName": "Peck deck / voador",
+  "setup": [
+   "Ajuste o assento para que os cotovelos fiquem logo abaixo da altura dos ombros.",
+   "Apoie os antebraços nas almofadas ou segure as manoplas com os cotovelos levemente flexionados.",
+   "Sente-se com o tronco ereto e as costas apoiadas no encosto."
+  ],
+  "execution": [
+   "Aproxime os braços em arco à frente do peito.",
+   "Contraia o peitoral por um instante e abra os braços devagar até sentir um alongamento.",
+   "Mantenha o mesmo ângulo dos cotovelos durante todo o movimento."
+  ],
+  "commonMistake": "Abrir os braços demais atrás do tronco. Pare ao sentir um alongamento confortável para não sobrecarregar os ombros.",
+  "cues": [
+   "Abrace uma árvore",
+   "Peito alto",
+   "Abra devagar"
+  ],
+  "tutorial": "O peck deck isola o peitoral pela adução horizontal dos braços. Faça o movimento em arco, sem transformá-lo em um supino. Escolha uma carga que consiga controlar mesmo no ponto de maior alongamento."
+ },
+ "cable_fly": {
+  "name": "Crucifixo na Polia",
+  "shortName": "Crucifixo na Polia",
+  "machineName": "Crossover",
+  "setup": [
+   "Regule as duas polias aproximadamente na altura dos ombros.",
+   "Segure uma manopla em cada mão e dê um passo à frente, deixando um pé à frente do outro.",
+   "Incline levemente o tronco para a frente e mantenha os cotovelos ligeiramente flexionados."
+  ],
+  "execution": [
+   "Aproxime as mãos à frente do peito em um arco amplo.",
+   "Volte devagar até sentir um alongamento no peitoral."
+  ],
+  "commonMistake": "Dobrar mais os cotovelos ao fechar os braços, transformando o crucifixo em um supino.",
+  "cues": [
+   "Mantenha o ângulo dos cotovelos",
+   "Arco amplo",
+   "Contraia o peito ao juntar as mãos"
+  ],
+  "tutorial": "Os cabos mantêm a tensão em toda a amplitude. Mantenha os ombros baixos e mova os braços a partir dos ombros, sem alterar o ângulo dos cotovelos."
+ },
+ "incline_dumbbell_press": {
+  "name": "Supino Inclinado com Halteres",
+  "shortName": "Inclinado com Halteres",
+  "machineName": "Supino inclinado com halteres",
+  "setup": [
+   "Ajuste o banco para cerca de 30°.",
+   "Sente-se com os halteres apoiados nas coxas. Ao se deitar, leve-os à altura do peito.",
+   "Mantenha as escápulas para trás e os pés firmes no chão."
+  ],
+  "execution": [
+   "Empurre os halteres para cima, sobre a parte superior do peito.",
+   "Desça devagar até os cotovelos ficarem ligeiramente abaixo da linha do banco, se for confortável."
+  ],
+  "commonMistake": "Inclinar demais o banco, fazendo o movimento ficar parecido com um desenvolvimento de ombros.",
+  "cues": [
+   "Banco a 30°",
+   "Punhos sobre os cotovelos",
+   "Descida controlada"
+  ],
+  "tutorial": "Os halteres permitem uma trajetória natural e um alongamento maior. Desça os halteres em direção ao peito apenas até onde for confortável."
+ },
+ "dumbbell_bench_press": {
+  "name": "Supino Reto com Halteres",
+  "shortName": "Reto com Halteres",
+  "machineName": "Supino reto com halteres",
+  "setup": [
+   "Deite-se em um banco reto com os halteres na altura do peito.",
+   "Apoie os pés inteiros no chão e aproxime as escápulas."
+  ],
+  "execution": [
+   "Empurre os halteres para cima até quase estender os braços.",
+   "Desça devagar até a altura do peito."
+  ],
+  "commonMistake": "Dar um tranco para inverter o movimento no fim da descida.",
+  "cues": [
+   "Mantenha a parte alta das costas firme",
+   "Cotovelos a 45° do tronco",
+   "Pause no fim da descida"
+  ],
+  "tutorial": "Uma alternativa ao supino na máquina com pesos livres. Comece com uma carga leve para aprender a equilibrar os halteres."
+ },
+ "smith_incline_press": {
+  "name": "Supino Inclinado no Smith",
+  "shortName": "Inclinado no Smith",
+  "machineName": "Supino inclinado no Smith",
+  "setup": [
+   "Posicione um banco inclinado a cerca de 30° sob a barra, de modo que ela desça até a parte superior do peito.",
+   "Ajuste as travas de segurança logo abaixo do ponto mais baixo da repetição, de modo que a barra não possa prender você contra o banco."
+  ],
+  "execution": [
+   "Destrave a barra, desça até a parte superior do peito e empurre-a de volta para cima."
+  ],
+  "commonMistake": "Posicionar mal o banco, fazendo a barra descer na direção do pescoço ou do meio do peito.",
+  "cues": [
+   "Barra na parte superior do peito",
+   "Travas ajustadas",
+   "Pegada simétrica"
+  ],
+  "tutorial": "O Smith oferece estabilidade para usar cargas mais altas no supino inclinado. Sempre ajuste as travas de segurança."
+ },
+ "lat_pulldown": {
+  "name": "Puxada Alta",
+  "shortName": "Puxada Alta",
+  "machineName": "Pulley alto / puxada na frente",
+  "setup": [
+   "Ajuste o apoio de modo que as coxas fiquem firmes sob a almofada.",
+   "Segure a barra com as mãos um pouco mais afastadas que a largura dos ombros.",
+   "Sente-se com o tronco ereto e incline-se cerca de 10° para trás."
+  ],
+  "execution": [
+   "Puxe a barra até a parte superior do peito, levando os cotovelos para baixo e para trás.",
+   "Contraia as costas por um instante no fim da puxada.",
+   "Deixe a barra subir devagar até estender os braços e sentir os dorsais alongarem."
+  ],
+  "commonMistake": "Inclinar-se demais para trás e puxar no embalo. Mantenha o tronco quase ereto e conduza a puxada com os cotovelos.",
+  "cues": [
+   "Cotovelos na direção dos bolsos de trás",
+   "Peito alto em direção à barra",
+   "Alongue bem no topo"
+  ],
+  "tutorial": "A puxada trabalha os dorsais, que dão ao tronco o formato de V. Imagine que suas mãos são ganchos e conduza a puxada com os cotovelos. Mantenha o peito alto em vez de curvar o tronco para a frente. Evite puxar a barra atrás da nuca. Se os bíceps cansarem primeiro, experimente uma pegada um pouco mais aberta e leve os cotovelos em direção aos quadris."
+ },
+ "machine_pulldown": {
+  "name": "Puxada na Máquina",
+  "shortName": "Puxada na Máquina",
+  "machineName": "Máquina de puxada alta",
+  "setup": [
+   "Ajuste o assento e o apoio das coxas para ficar firme no lugar.",
+   "Segure as alças com os braços totalmente estendidos."
+  ],
+  "execution": [
+   "Puxe as alças até a altura dos ombros, levando os cotovelos em direção ao quadril.",
+   "Volte devagar até alongar bem os dorsais."
+  ],
+  "commonMistake": "Elevar os ombros no topo do movimento e perder a tensão nos dorsais.",
+  "cues": [
+   "Abaixe os ombros primeiro",
+   "Cotovelos em direção ao quadril"
+  ],
+  "tutorial": "A máquina de alavanca tem uma trajetória fixa, o que facilita o aprendizado do movimento."
+ },
+ "assisted_pull_up": {
+  "name": "Barra Fixa Assistida",
+  "shortName": "Barra Assistida",
+  "machineName": "Graviton",
+  "setup": [
+   "Selecione a carga de assistência: quanto maior a carga, mais fácil o exercício.",
+   "Apoie os joelhos ou os pés na plataforma, conforme o modelo, e segure as alças."
+  ],
+  "execution": [
+   "Leve o peito em direção à barra, puxando os cotovelos para baixo.",
+   "Desça devagar até estender completamente os braços."
+  ],
+  "commonMistake": "Chutar ou balançar o corpo para subir. Faça o movimento com controle.",
+  "cues": [
+   "Peito em direção à barra",
+   "Desça devagar"
+  ],
+  "tutorial": "A assistência reduz o peso corporal que você precisa levantar. Para progredir, diminua a assistência."
+ },
+ "single_arm_cable_pulldown": {
+  "name": "Puxada Unilateral na Polia",
+  "shortName": "Puxada Unilateral",
+  "machineName": "Polia alta com puxador individual",
+  "setup": [
+   "Coloque a polia na posição mais alta e prenda um puxador individual.",
+   "Ajoelhe-se ou sente-se de frente para a polia."
+  ],
+  "execution": [
+   "Puxe o cotovelo para baixo até junto do tronco.",
+   "Volte devagar até alongar bem o dorsal."
+  ],
+  "commonMistake": "Girar o tronco para terminar a repetição.",
+  "cues": [
+   "Cotovelo em direção ao quadril",
+   "Tronco de frente"
+  ],
+  "tutorial": "Trabalhar um lado de cada vez ajuda a corrigir desequilíbrios entre os lados."
+ },
+ "seated_cable_row": {
+  "name": "Remada Sentada na Polia",
+  "shortName": "Remada Baixa",
+  "machineName": "Remada baixa na polia",
+  "setup": [
+   "Sente-se com os pés na plataforma e os joelhos levemente flexionados.",
+   "Segure o puxador e mantenha o tronco ereto, com os braços estendidos."
+  ],
+  "execution": [
+   "Puxe o pegador em direção à parte inferior das costelas, levando os cotovelos para trás.",
+   "Aproxime as escápulas por um instante.",
+   "Estenda os braços devagar, deixando os ombros avançarem um pouco."
+  ],
+  "commonMistake": "Balançar o tronco para mover a carga. Mantenha-o quase imóvel.",
+  "cues": [
+   "Peito aberto",
+   "Cotovelos para trás",
+   "Pause e aproxime as escápulas"
+  ],
+  "tutorial": "A remada desenvolve a musculatura do meio das costas e pode ajudar na postura. Conduza a puxada com os cotovelos e mantenha o pescoço neutro. Deixe os ombros avançarem um pouco no fim do retorno, sem balançar o tronco."
+ },
+ "seated_row_machine": {
+  "name": "Remada Sentada na Máquina",
+  "shortName": "Remada na Máquina",
+  "machineName": "Máquina de remada sentada",
+  "setup": [
+   "Ajuste o apoio do peito para conseguir segurar as alças com os braços totalmente estendidos.",
+   "Sente-se com o tronco ereto e o peito encostado no apoio."
+  ],
+  "execution": [
+   "Puxe as alças, levando os cotovelos para trás.",
+   "Volte devagar até estender completamente os braços."
+  ],
+  "commonMistake": "Tirar o peito do apoio para completar as últimas repetições.",
+  "cues": [
+   "Peito no apoio",
+   "Cotovelos para trás",
+   "Aproxime as escápulas"
+  ],
+  "tutorial": "O apoio do peito reduz a exigência sobre a lombar e ajuda a focar na parte superior das costas."
+ },
+ "chest_supported_row_machine": {
+  "name": "Remada com Apoio no Peito",
+  "shortName": "Remada com Apoio",
+  "machineName": "Remada cavalinho com apoio no peito",
+  "setup": [
+   "Apoie o peito na almofada e segure as alças."
+  ],
+  "execution": [
+   "Puxe as alças para cima, em direção às costelas, e depois baixe-as devagar."
+  ],
+  "commonMistake": "Encolher os ombros para levantar a carga em vez de conduzir a remada com os cotovelos.",
+  "cues": [
+   "Peito no apoio",
+   "Cotovelos para trás"
+  ],
+  "tutorial": "Essa remada com anilhas permite usar cargas altas com menos fadiga na lombar."
+ },
+ "lateral_raise_machine": {
+  "name": "Elevação Lateral na Máquina",
+  "shortName": "Elevação Lateral",
+  "machineName": "Máquina de elevação lateral",
+  "setup": [
+   "Ajuste o assento para alinhar os ombros aos eixos de rotação da máquina.",
+   "Posicione as almofadas na parte externa dos braços, logo acima dos cotovelos.",
+   "Sente-se com o tronco ereto e encoste o peito no apoio, se houver."
+  ],
+  "execution": [
+   "Eleve os braços para os lados até ficarem aproximadamente na altura dos ombros.",
+   "Faça uma breve pausa no topo.",
+   "Desça devagar, em cerca de dois segundos."
+  ],
+  "commonMistake": "Encolher os ombros em direção às orelhas. Evite elevá-los para manter o foco nos deltoides laterais.",
+  "cues": [
+   "Conduza com os cotovelos",
+   "Ombros baixos",
+   "Pare na altura dos ombros"
+  ],
+  "tutorial": "Os deltoides laterais dão largura aos ombros. Alinhe os eixos da máquina às articulações dos ombros para evitar que as almofadas deslizem pelos braços. Use carga moderada e mais repetições, sem balanço. Pare na altura dos ombros para manter o foco nos deltoides laterais."
+ },
+ "cable_lateral_raise": {
+  "name": "Elevação Lateral na Polia",
+  "shortName": "Lateral na Polia",
+  "machineName": "Polia baixa",
+  "setup": [
+   "Coloque a polia na posição mais baixa.",
+   "Fique de lado para a polia e segure o puxador com a mão mais distante dela."
+  ],
+  "execution": [
+   "Eleve o braço para o lado até a altura do ombro.",
+   "Desça devagar."
+  ],
+  "commonMistake": "Inclinar o tronco para longe da polia e usar o balanço do corpo para levantar a carga.",
+  "cues": [
+   "Conduza com o cotovelo",
+   "Desça devagar"
+  ],
+  "tutorial": "A polia mantém a tensão no deltoide lateral na parte baixa do movimento, onde os halteres oferecem pouca resistência."
+ },
+ "dumbbell_lateral_raise": {
+  "name": "Elevação lateral com halteres",
+  "shortName": "Elevação lateral",
+  "machineName": "Elevação lateral com halteres",
+  "setup": [
+   "Fique em pé, com o tronco ereto e um halter leve em cada mão, ao lado do corpo."
+  ],
+  "execution": [
+   "Eleve os braços para os lados até a altura dos ombros, mantendo os cotovelos ligeiramente flexionados.",
+   "Baixe os braços devagar."
+  ],
+  "commonMistake": "Usar o impulso das pernas e do tronco para levantar os halteres.",
+  "cues": [
+   "Incline levemente os halteres como se fosse servir água",
+   "Mantenha os ombros baixos"
+  ],
+  "tutorial": "Comece com pouco peso. A porção lateral do deltoide responde bem a séries com mais repetições e sem impulso."
+ },
+ "shoulder_press_machine": {
+  "name": "Desenvolvimento na máquina",
+  "shortName": "Desenvolvimento",
+  "machineName": "Máquina de desenvolvimento",
+  "setup": [
+   "Ajuste o banco para que as manoplas fiquem na altura dos ombros na posição inicial.",
+   "Sente-se com as costas apoiadas no encosto."
+  ],
+  "execution": [
+   "Empurre as manoplas acima da cabeça até os braços ficarem quase estendidos.",
+   "Baixe devagar até a altura dos ombros."
+  ],
+  "commonMistake": "Arquear a lombar e tirá-la do encosto para levantar mais peso.",
+  "cues": [
+   "Mantenha as costelas baixas",
+   "Empurre para cima e ligeiramente para trás"
+  ],
+  "tutorial": "Trabalha a porção anterior do deltoide e os tríceps. Mantenha o abdômen firme."
+ },
+ "dumbbell_shoulder_press": {
+  "name": "Desenvolvimento com halteres",
+  "shortName": "Desenv. com halteres",
+  "machineName": "Desenvolvimento sentado com halteres",
+  "setup": [
+   "Sente-se em um banco com o encosto na vertical.",
+   "Posicione os halteres na altura dos ombros."
+  ],
+  "execution": [
+   "Empurre os halteres acima da cabeça e depois baixe-os até a altura dos ombros."
+  ],
+  "commonMistake": "Deixar os halteres avançarem e saírem do alinhamento com os ombros.",
+  "cues": [
+   "Punhos acima dos cotovelos",
+   "Costas apoiadas no encosto"
+  ],
+  "tutorial": "Alternativa com pesos livres ao desenvolvimento na máquina."
+ },
+ "reverse_pec_deck": {
+  "name": "Crucifixo inverso na máquina",
+  "shortName": "Crucifixo inverso",
+  "machineName": "Peck deck inverso",
+  "setup": [
+   "Sente-se de frente para a máquina, com o peito apoiado na almofada.",
+   "Ajuste as manoplas para começar com os braços à frente, na altura dos ombros.",
+   "Use uma pegada neutra e mantenha os cotovelos ligeiramente flexionados."
+  ],
+  "execution": [
+   "Abra os braços para os lados e para trás em um arco amplo, até ficarem alinhados com o tronco.",
+   "Faça uma breve pausa.",
+   "Volte devagar à posição inicial sem deixar as placas de peso se encostarem."
+  ],
+  "commonMistake": "Juntar demais as escápulas e transformar o exercício em uma remada. Mova os braços a partir dos ombros para dar ênfase à porção posterior dos deltoides.",
+  "cues": [
+   "Empurre as manoplas para os lados",
+   "Faça um arco amplo",
+   "Pare quando os braços se alinharem com o tronco"
+  ],
+  "tutorial": "A porção posterior dos deltoides dá volume aos ombros e complementa os exercícios de empurrar. Imagine empurrar as manoplas em direção às paredes laterais, em vez de puxá-las para trás. Use pouca carga e controle todo o movimento. Mantenha o peito apoiado e o pescoço em posição neutra."
+ },
+ "face_pull": {
+  "name": "Face pull",
+  "shortName": "Face pull",
+  "machineName": "Face pull na polia com corda",
+  "setup": [
+   "Prenda a corda com a polia entre a altura da parte superior do peito e a do rosto.",
+   "Segure a corda com os polegares apontando para trás."
+  ],
+  "execution": [
+   "Puxe a corda em direção ao rosto, afastando as mãos uma da outra.",
+   "Volte devagar à posição inicial."
+  ],
+  "commonMistake": "Puxar a corda para baixo, em direção ao peito.",
+  "cues": [
+   "Mãos na direção das orelhas",
+   "Cotovelos altos"
+  ],
+  "tutorial": "Fortalece a porção posterior dos deltoides e ajuda a manter os ombros saudáveis."
+ },
+ "cable_rear_delt_fly": {
+  "name": "Crucifixo inverso na polia",
+  "shortName": "Crucifixo inverso na polia",
+  "machineName": "Crucifixo inverso no crossover",
+  "setup": [
+   "Ajuste duas polias na altura dos ombros e cruze os cabos."
+  ],
+  "execution": [
+   "Abra bem os braços para os lados e depois volte devagar à posição inicial."
+  ],
+  "commonMistake": "Flexionar mais os cotovelos à medida que abre os braços.",
+  "cues": [
+   "Mantenha o ângulo dos cotovelos",
+   "Faça um arco amplo"
+  ],
+  "tutorial": "Versão do crucifixo inverso na máquina com tensão contínua dos cabos."
+ },
+ "preacher_curl_machine": {
+  "name": "Rosca Scott na máquina",
+  "shortName": "Rosca Scott",
+  "machineName": "Máquina de rosca Scott",
+  "setup": [
+   "Ajuste o banco para que as axilas fiquem apoiadas na borda superior da almofada.",
+   "Alinhe os cotovelos com o eixo de rotação da máquina.",
+   "Segure as manoplas com as palmas voltadas para cima."
+  ],
+  "execution": [
+   "Flexione os cotovelos até os antebraços ficarem quase na vertical.",
+   "Contraia os bíceps por um instante.",
+   "Baixe devagar até os braços ficarem quase estendidos."
+  ],
+  "commonMistake": "Tirar os cotovelos ou os ombros do apoio para terminar a repetição. Mantenha a parte superior dos braços apoiada o tempo todo.",
+  "cues": [
+   "Cotovelos no apoio",
+   "Alongue os bíceps na descida",
+   "Desça devagar"
+  ],
+  "tutorial": "O apoio estabiliza a parte superior dos braços e concentra o esforço nos bíceps, especialmente na posição alongada. Com carga alta, pare a descida pouco antes de estender totalmente os cotovelos. Mantenha os punhos em posição neutra."
+ },
+ "cable_curl": {
+  "name": "Rosca na polia",
+  "shortName": "Rosca na polia",
+  "machineName": "Rosca direta na polia baixa",
+  "setup": [
+   "Ajuste a polia na posição mais baixa e use uma barra reta ou EZ.",
+   "Fique em pé, com o tronco ereto e os cotovelos junto ao corpo."
+  ],
+  "execution": [
+   "Flexione os cotovelos para levar a barra até a altura dos ombros.",
+   "Baixe a barra devagar."
+  ],
+  "commonMistake": "Deixar os cotovelos avançarem.",
+  "cues": [
+   "Cotovelos junto ao corpo",
+   "Não balance o tronco"
+  ],
+  "tutorial": "O cabo mantém os bíceps sob tensão mesmo na parte baixa do movimento."
+ },
+ "dumbbell_curl": {
+  "name": "Rosca direta com halteres",
+  "shortName": "Rosca halteres",
+  "machineName": "Rosca com halteres",
+  "setup": [
+   "Fique em pé, com o tronco ereto, os halteres ao lado do corpo e as palmas voltadas para a frente."
+  ],
+  "execution": [
+   "Flexione os cotovelos para subir os halteres e depois desça devagar."
+  ],
+  "commonMistake": "Balançar o tronco para levantar o peso.",
+  "cues": [
+   "Cotovelos parados",
+   "Contraia no topo"
+  ],
+  "tutorial": "Um exercício simples e eficaz para desenvolver os bíceps."
+ },
+ "cable_triceps_pushdown": {
+  "name": "Tríceps na polia alta",
+  "shortName": "Tríceps polia",
+  "machineName": "Tríceps pulley",
+  "setup": [
+   "Coloque a polia na posição mais alta e use uma corda ou barra reta.",
+   "Fique perto da polia, com o tronco levemente inclinado para a frente.",
+   "Mantenha os cotovelos junto ao corpo."
+  ],
+  "execution": [
+   "Empurre a corda ou a barra para baixo até estender os braços.",
+   "Contraia os tríceps no fim da descida.",
+   "Deixe a corda ou a barra subir devagar até os antebraços passarem da horizontal."
+  ],
+  "commonMistake": "Deixar os cotovelos avançarem e usar os ombros e o peso do corpo para empurrar.",
+  "cues": [
+   "Cotovelos fixos junto ao corpo",
+   "Só os antebraços se movem",
+   "Extensão completa"
+  ],
+  "tutorial": "Os tríceps respondem pela maior parte do volume dos braços. Mantenha a parte superior dos braços parada e mova apenas os antebraços, dobrando e estendendo os cotovelos. Se usar corda, afaste as pontas no fim da descida para intensificar a contração."
+ },
+ "overhead_cable_triceps_extension": {
+  "name": "Tríceps francês na polia",
+  "shortName": "Francês na polia",
+  "machineName": "Tríceps francês no cabo",
+  "setup": [
+   "Prenda uma corda à polia baixa ou à meia altura e fique de costas para o aparelho.",
+   "Segure a corda atrás da cabeça, com os cotovelos apontados para a frente."
+  ],
+  "execution": [
+   "Estenda os braços acima da cabeça e volte devagar até sentir um bom alongamento."
+  ],
+  "commonMistake": "Abrir demais os cotovelos para os lados.",
+  "cues": [
+   "Cotovelos para a frente",
+   "Alongue bem"
+  ],
+  "tutorial": "Trabalha a cabeça longa do tríceps em posição alongada."
+ },
+ "triceps_extension_machine": {
+  "name": "Extensão de tríceps na máquina",
+  "shortName": "Tríceps máquina",
+  "machineName": "Máquina de tríceps",
+  "setup": [
+   "Ajuste o assento para alinhar os cotovelos com o eixo de rotação da máquina."
+  ],
+  "execution": [
+   "Estenda os braços por completo e volte devagar."
+  ],
+  "commonMistake": "Tirar os cotovelos do apoio.",
+  "cues": [
+   "Cotovelos no apoio",
+   "Extensão completa"
+  ],
+  "tutorial": "Um exercício guiado que isola os tríceps."
+ },
+ "leg_press": {
+  "name": "Leg press 45°",
+  "shortName": "Leg press",
+  "machineName": "Leg press 45°",
+  "setup": [
+   "Sente-se com as costas e o quadril bem apoiados.",
+   "Posicione os pés no centro da plataforma, à largura dos ombros.",
+   "Solte as travas de segurança."
+  ],
+  "execution": [
+   "Baixe a plataforma até os joelhos dobrarem cerca de 90° ou até o limite em que a lombar ainda fique apoiada.",
+   "Empurre a plataforma de volta para cima com o pé inteiro.",
+   "Pare antes de travar os joelhos."
+  ],
+  "commonMistake": "Deixar o quadril e a lombar saírem do apoio no fim da descida. Se isso acontecer, desça menos.",
+  "cues": [
+   "Costas apoiadas",
+   "Joelhos na direção dos dedos dos pés",
+   "Não trave os joelhos"
+  ],
+  "tutorial": "O leg press trabalha quadríceps e glúteos com as costas apoiadas. Como o objetivo é manter o que você já ganhou nas pernas, faça séries controladas e deixe duas repetições na reserva. Sempre acione as travas de segurança antes de sair do aparelho."
+ },
+ "leg_press_selectorized": {
+  "name": "Leg press sentado",
+  "shortName": "Leg press sentado",
+  "machineName": "Leg press horizontal com torre de pesos",
+  "setup": [
+   "Ajuste o assento para que os joelhos fiquem dobrados a cerca de 90° com os pés na plataforma."
+  ],
+  "execution": [
+   "Empurre a plataforma até as pernas ficarem quase estendidas e volte devagar."
+  ],
+  "commonMistake": "Travar os joelhos bruscamente no fim da extensão.",
+  "cues": [
+   "Pé inteiro na plataforma",
+   "Joelhos sem travar"
+  ],
+  "tutorial": "Uma versão do leg press com carga selecionada por pino."
+ },
+ "hack_squat": {
+  "name": "Agachamento hack",
+  "shortName": "Hack squat",
+  "machineName": "Hack squat",
+  "setup": [
+   "Posicione os ombros sob os apoios, mantenha as costas apoiadas no carrinho e coloque os pés no centro da plataforma."
+  ],
+  "execution": [
+   "Desça de forma controlada e empurre a plataforma para voltar à posição inicial."
+  ],
+  "commonMistake": "Tirar os calcanhares da plataforma.",
+  "cues": [
+   "Calcanhares apoiados",
+   "Peito erguido"
+  ],
+  "tutorial": "Um agachamento na máquina com foco nos quadríceps."
+ },
+ "leg_extension": {
+  "name": "Extensão de pernas",
+  "shortName": "Extensora",
+  "machineName": "Cadeira extensora",
+  "setup": [
+   "Alinhe os joelhos com o eixo de rotação da máquina.",
+   "Coloque o rolo acolchoado logo acima dos tornozelos."
+  ],
+  "execution": [
+   "Estenda as pernas por completo, contraia os quadríceps e desça devagar."
+  ],
+  "commonMistake": "Dar um chute para levantar o peso no embalo.",
+  "cues": [
+   "Pause no topo",
+   "Desça devagar"
+  ],
+  "tutorial": "Isola os quadríceps."
+ },
+ "seated_leg_curl": {
+  "name": "Flexão de Pernas Sentada",
+  "shortName": "Flexora Sentada",
+  "machineName": "Cadeira flexora",
+  "setup": [
+   "Alinhe os joelhos com o eixo de rotação da máquina.",
+   "Posicione o rolo inferior na parte de trás das pernas, logo acima dos tornozelos.",
+   "Abaixe o apoio das coxas até que as pernas fiquem bem firmes."
+  ],
+  "execution": [
+   "Leve os calcanhares para baixo e para trás, até o limite da amplitude.",
+   "Contraia brevemente os isquiotibiais.",
+   "Volte devagar até estender as pernas."
+  ],
+  "commonMistake": "Tirar o quadril do assento para mover mais carga — mantenha o apoio das coxas bem ajustado.",
+  "cues": [
+   "Quadril no assento",
+   "Calcanhares em direção aos glúteos",
+   "Volte devagar"
+  ],
+  "tutorial": "A flexora sentada trabalha os isquiotibiais em posição alongada, o que torna o exercício muito eficaz. Incline levemente o tronco para a frente para aumentar o alongamento. Mantenha os pés relaxados ou puxe levemente as pontas em direção às canelas."
+ },
+ "lying_leg_curl": {
+  "name": "Flexão de Pernas Deitada",
+  "shortName": "Flexora Deitada",
+  "machineName": "Mesa flexora",
+  "setup": [
+   "Deite-se de barriga para baixo, com os joelhos logo além da borda do banco e o rolo acima dos calcanhares."
+  ],
+  "execution": [
+   "Leve os calcanhares em direção aos glúteos e depois abaixe devagar."
+  ],
+  "commonMistake": "Tirar o quadril do banco.",
+  "cues": [
+   "Quadril no banco",
+   "Amplitude completa"
+  ],
+  "tutorial": "Uma alternativa à cadeira flexora, feita de barriga para baixo."
+ },
+ "hip_thrust_machine": {
+  "name": "Elevação Pélvica na Máquina",
+  "shortName": "Elevação Pélvica",
+  "machineName": "Máquina de elevação pélvica",
+  "setup": [
+   "Apoie a parte superior das costas no encosto e posicione o cinto ou a almofada sobre o quadril.",
+   "Mantenha os pés bem apoiados, na largura dos ombros, com as canelas na vertical no topo do movimento.",
+   "Recolha levemente o queixo."
+  ],
+  "execution": [
+   "Empurre com os calcanhares e eleve o quadril até formar uma linha reta dos ombros aos joelhos.",
+   "Contraia os glúteos por um segundo.",
+   "Desça com controle."
+  ],
+  "commonMistake": "Arquear demais a lombar no topo — finalize com os glúteos e mantenha as costelas baixas.",
+  "cues": [
+   "Costelas baixas",
+   "Empurre com os calcanhares",
+   "Contraia no topo"
+  ],
+  "tutorial": "A elevação pélvica fortalece os glúteos com pouca sobrecarga na lombar. As canelas devem ficar na vertical no topo; ajuste a posição dos pés se necessário. Olhe para a frente, não para o teto."
+ },
+ "glute_kickback_machine": {
+  "name": "Extensão de Quadril na Máquina",
+  "shortName": "Coice de Glúteo",
+  "machineName": "Máquina de glúteo",
+  "setup": [
+   "Apoie o tronco na almofada e coloque um pé na plataforma."
+  ],
+  "execution": [
+   "Empurre a plataforma para trás estendendo o quadril e volte devagar."
+  ],
+  "commonMistake": "Arquear a lombar para finalizar a repetição.",
+  "cues": [
+   "Mova o quadril, não a lombar",
+   "Volte devagar"
+  ],
+  "tutorial": "Exercício unilateral que isola os glúteos."
+ },
+ "calf_raise_machine": {
+  "name": "Panturrilha em Pé na Máquina",
+  "shortName": "Panturrilha em Pé",
+  "machineName": "Máquina de panturrilha em pé",
+  "setup": [
+   "Apoie a parte da frente dos pés na borda da plataforma.",
+   "Ajuste os apoios dos ombros para ficar em pé com o tronco ereto e os joelhos estendidos."
+  ],
+  "execution": [
+   "Abaixe os calcanhares devagar até sentir um bom alongamento.",
+   "Faça uma pausa de um segundo embaixo.",
+   "Suba na ponta dos pés o máximo que puder e contraia as panturrilhas."
+  ],
+  "commonMistake": "Usar o impulso na parte baixa do movimento — faça uma pausa no alongamento para que as panturrilhas façam o trabalho.",
+  "cues": [
+   "Pause embaixo",
+   "Suba ao máximo",
+   "Joelhos estendidos"
+  ],
+  "tutorial": "As panturrilhas respondem bem à amplitude completa e ao movimento controlado. A pausa na posição alongada evita o impulso do reflexo de estiramento. Mantenha os joelhos estendidos, mas sem travá-los."
+ },
+ "seated_calf_raise": {
+  "name": "Elevação de Panturrilha Sentada",
+  "shortName": "Panturrilha Sentada",
+  "machineName": "Máquina de panturrilha sentada",
+  "setup": [
+   "Sente-se com a almofada sobre as coxas, perto dos joelhos, e apoie a parte da frente dos pés na plataforma."
+  ],
+  "execution": [
+   "Abaixe os calcanhares até sentir o alongamento e depois eleve-os o máximo que puder."
+  ],
+  "commonMistake": "Fazer o movimento com amplitude muito curta.",
+  "cues": [
+   "Alongue por completo",
+   "Contraia ao máximo"
+  ],
+  "tutorial": "Elevações de panturrilha com os joelhos flexionados dão mais ênfase ao sóleo."
+ },
+ "leg_press_calf_raise": {
+  "name": "Panturrilha no Leg Press",
+  "shortName": "Panturrilha no Leg Press",
+  "machineName": "Panturrilha no leg press",
+  "setup": [
+   "Sente-se no leg press e apoie a parte da frente dos pés na borda inferior da plataforma.",
+   "Mantenha as travas de segurança acionadas."
+  ],
+  "execution": [
+   "Empurre a plataforma com a parte da frente dos pés e depois abaixe os calcanhares até sentir o alongamento."
+  ],
+  "commonMistake": "Dobrar os joelhos para ajudar no movimento.",
+  "cues": [
+   "Joelhos estendidos",
+   "Pause no alongamento"
+  ],
+  "tutorial": "Uma alternativa prática quando a máquina de panturrilha está ocupada."
+ },
+ "ab_crunch_machine": {
+  "name": "Abdominal na Máquina",
+  "shortName": "Abdominal",
+  "machineName": "Máquina de abdominal",
+  "setup": [
+   "Ajuste o assento para que as almofadas fiquem sobre a parte superior do peito ou as alças fiquem na altura dos ombros.",
+   "Prenda os pés sob os rolos."
+  ],
+  "execution": [
+   "Flexione a coluna, aproximando as costelas da pelve.",
+   "Contraia o abdômen por um instante.",
+   "Volte devagar, sem deixar as placas de peso se apoiarem."
+  ],
+  "commonMistake": "Puxar com os braços ou dobrar o tronco pelo quadril — flexione a coluna usando o abdômen.",
+  "cues": [
+   "Costelas em direção ao quadril",
+   "Solte o ar ao contrair",
+   "Arredonde a coluna, não dobre o quadril"
+  ],
+  "tutorial": "A definição abdominal depende de pouca gordura corporal e de músculos bem desenvolvidos. O abdominal com carga fortalece o reto abdominal. Solte todo o ar no ponto de maior contração de cada repetição e mantenha o quadril parado."
+ },
+ "cable_crunch": {
+  "name": "Abdominal na polia",
+  "shortName": "Abdominal na polia",
+  "machineName": "Abdominal ajoelhado na polia alta",
+  "setup": [
+   "Ajoelhe-se em frente à polia alta e segure as pontas da corda ao lado da cabeça."
+  ],
+  "execution": [
+   "Flexione a coluna para aproximar o tronco dos joelhos e volte devagar."
+  ],
+  "commonMistake": "Levar o quadril para trás em vez de flexionar a coluna.",
+  "cues": [
+   "Quadril parado",
+   "Cotovelos em direção aos joelhos"
+  ],
+  "tutorial": "Uma alternativa à máquina de abdominal que permite ajustar a carga."
+ },
+ "reverse_crunch": {
+  "name": "Abdominal inverso",
+  "shortName": "Abdominal inverso",
+  "machineName": "Abdominal inverso no banco ou no colchonete",
+  "setup": [
+   "Deite-se de costas em um colchonete ou banco reto, com os braços ao lado do corpo ou segurando o banco atrás da cabeça.",
+   "Eleve as pernas até que o quadril e os joelhos fiquem flexionados a 90°."
+  ],
+  "execution": [
+   "Enrole a pelve para tirar o quadril do apoio e aproximar os joelhos do peito.",
+   "Faça uma breve pausa.",
+   "Abaixe o quadril devagar, sem deixar as pernas caírem."
+  ],
+  "commonMistake": "Balançar as pernas em vez de enrolar a pelve. O quadril precisa sair do apoio.",
+  "cues": [
+   "Enrole a pelve",
+   "Vá devagar",
+   "Sem balanço"
+  ],
+  "tutorial": "O abdominal inverso enfatiza a parte inferior do abdômen. O segredo é elevar o quadril, enrolando a pelve em direção às costelas, sem dar impulso com as pernas. Para dificultar, faça a descida mais devagar."
+ },
+ "hanging_knee_raise": {
+  "name": "Elevação de joelhos na barra fixa",
+  "shortName": "Elevação de joelhos na barra",
+  "machineName": "Elevação de joelhos na barra fixa",
+  "setup": [
+   "Pendure-se na barra com uma pegada firme e mantenha os ombros ativos."
+  ],
+  "execution": [
+   "Enrole a pelve para elevar os joelhos em direção ao peito e depois desça devagar."
+  ],
+  "commonMistake": "Balançar o corpo.",
+  "cues": [
+   "Enrole a pelve, sem balançar"
+  ],
+  "tutorial": "Uma progressão mais exigente do abdominal inverso."
+ },
+ "captains_chair_knee_raise": {
+  "name": "Elevação de joelhos na cadeira romana",
+  "shortName": "Elevação de joelhos",
+  "machineName": "Cadeira romana com encosto",
+  "setup": [
+   "Apoie os antebraços nas almofadas e mantenha as costas no encosto."
+  ],
+  "execution": [
+   "Eleve os joelhos em direção ao peito, enrolando a pelve, e depois desça devagar."
+  ],
+  "commonMistake": "Deixar as pernas caírem rapidamente.",
+  "cues": [
+   "Costas no encosto",
+   "Desça devagar"
+  ],
+  "tutorial": "O apoio torna esta elevação de joelhos mais fácil de controlar do que a versão na barra fixa."
+ },
+ "upright_bike": {
+  "name": "Bicicleta ergométrica vertical",
+  "shortName": "Pedalada",
+  "machineName": "Bicicleta ergométrica",
+  "setup": [
+   "Ajuste o selim para que o joelho fique ligeiramente flexionado quando o pedal estiver no ponto mais baixo.",
+   "Ajuste o guidão para manter o tronco ereto com conforto."
+  ],
+  "execution": [
+   "Pedale de forma fluida, entre 75 e 90 rpm.",
+   "Na fase moderada, mantenha um ritmo que permita conversar."
+  ],
+  "commonMistake": "Deixar o selim baixo demais, o que sobrecarrega os joelhos.",
+  "cues": [
+   "Pedalada fluida",
+   "Ombros relaxados",
+   "Mantenha um ritmo que permita falar"
+  ],
+  "tutorial": "Pedalar em ritmo constante melhora o condicionamento cardiovascular e ajuda na recuperação sem atrapalhar o treino de força. O ritmo é moderado se você ainda consegue falar frases completas."
+ },
+ "sauna": {
+  "name": "Sauna",
+  "shortName": "Sauna",
+  "machineName": "Sauna",
+  "setup": [
+   "Hidrate-se antes de entrar.",
+   "Se for a primeira vez, sente-se sobre uma toalha em um dos bancos mais baixos."
+  ],
+  "execution": [
+   "Relaxe por até 15 minutos.",
+   "Saia imediatamente se sentir tontura ou mal-estar.",
+   "Deixe o corpo esfriar aos poucos e beba água depois."
+  ],
+  "commonMistake": "Usar a sauna para tentar emagrecer pelo suor: você perde água, não gordura.",
+  "cues": [
+   "Respire devagar",
+   "Preste atenção aos sinais do corpo",
+   "Reidrate-se"
+  ],
+  "tutorial": "A sauna é uma etapa de relaxamento, não um recurso para perder gordura ou ganhar massa muscular. Não use a sauna se tiver problemas cardiovasculares, estiver passando mal, tiver consumido álcool ou estiver desidratado. Respeite os limites de temperatura e as regras afixadas no local."
+ }
+}

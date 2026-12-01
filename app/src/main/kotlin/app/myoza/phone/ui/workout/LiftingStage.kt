@@ -13,6 +13,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.*
+import androidx.compose.material.icons.automirrored.rounded.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -321,7 +322,7 @@ fun LiftingDoneStage(s: SessionState) {
         Text(stringResource(R.string.weights_done_body, s.totalCompletedWorkingSets), style = MaterialTheme.typography.bodyLarge, color = rm.textSecondary, textAlign = TextAlign.Center)
         Spacer(Modifier.height(28.dp))
         if (s.plan.cardio != null && s.cardio.startedAt == null) {
-            PrimaryButton(stringResource(R.string.start_cycling), { scope.launch { c.workout.act { cmd, sid -> cmd.cardioStart(sid) } } }, Modifier.fillMaxWidth(), icon = Icons.Rounded.DirectionsBike)
+            PrimaryButton(stringResource(R.string.start_cycling), { scope.launch { c.workout.act { cmd, sid -> cmd.cardioStart(sid) } } }, Modifier.fillMaxWidth(), icon = Icons.AutoMirrored.Rounded.DirectionsBike)
             Spacer(Modifier.height(10.dp))
             SecondaryButton(stringResource(R.string.skip_cycling), { scope.launch { c.workout.act { cmd, sid -> cmd.stage(sid, Stage.COOLDOWN) } } }, Modifier.fillMaxWidth())
         } else {

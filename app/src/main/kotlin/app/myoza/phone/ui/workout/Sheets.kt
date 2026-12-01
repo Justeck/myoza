@@ -8,6 +8,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.*
+import androidx.compose.material.icons.automirrored.rounded.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -106,7 +107,7 @@ fun BusyMachineSheet(s: SessionState, ex: ExerciseState, onDismiss: () -> Unit) 
                         scope.launch { c.workout.act { cmd, sid -> cmd.postpone(sid, ex.key, "busy") }; c.workout.act { cmd, sid -> cmd.select(sid, e.key) }; onDismiss() }
                     }.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
                         Text(c.texts.text(e.exerciseId, lang)?.shortName ?: e.exerciseId, style = MaterialTheme.typography.titleSmall, color = rm.textPrimary, modifier = Modifier.weight(1f))
-                        Icon(Icons.Rounded.ChevronRight, null, tint = rm.textTertiary)
+                        Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, null, tint = rm.textTertiary)
                     }
                 }
             }

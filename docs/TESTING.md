@@ -1,0 +1,45 @@
+# Testing
+
+## Automated
+| Suite | Command | Result (1 Dec 2026) |
+|---|---|---|
+| Domain unit tests (session engine, sync convergence, progression, readiness, rep counter, validator, generator, Connect parser) | `./gradlew :core:domain:test` | 36 passed |
+| Data instrumentation (schema v1 migration validation, event dedup/projection, backup round-trip + idempotent restore) | `ANDROID_SERIAL=emulator-5554 ./gradlew :core:data:connectedDebugAndroidTest` | 3 passed |
+| MCP bridge (tools, shared validator, schema) | `cd mcp && node test.mjs` | PASS |
+| MCP → phone delivery | `MYOZA_ADB=1 ANDROID_SERIAL=emulator-5554 node mcp/test-deliver.mjs` | delivered, preview shown |
+
+UI automation helpers: `scripts/drive.py` (UI Automator dump + taps) and `scripts/dev.sh`. Screenshots: `qa/screens/` (not committed).
+
+## Emulator verification (Medium Phone API 37 + Wear OS XL Round API 37, paired)
+| Area | Verified |
+|---|---|
+| Personal seed → Today (Tue = Workout B, adaptation 1/8, Italian machine names) | ✅ |
+| Review weights, never-invented starting weights, weight dialog | ✅ |
+| Guided flow: prepare, weigh-in (82.4 kg recorded into the session), begin lifting | ✅ |
+| Set timing, Discreet Set Mode full-screen black overlay with grey End Set | ✅ |
+| Confirm reps/weight/difficulty while rest counts down; auto-advance to next exercise | ✅ |
+| End workout early → local summary (completion, volume, next-time recommendation +5 kg) | ✅ |
+| AI post-workout report (gpt-6.2-sol), Friday + Monday reports, coach chat | ✅ |
+| Monday report retry after interruption | ✅ |
+| Watch: home, set screen, rest ring, weight editor (± and crown), confirm reps + difficulty, actions, exercise list | ✅ |
+| Start on watch → shows on phone; end on phone → watch confirms in ~2.5 s; confirm on watch → phone in ~2.4 s | ✅ |
+| Offline: watch in airplane mode logs a full set while phone edits weight; reconnect → identical 7-event logs on both, same state | ✅ |
+| Heart rate (Health Services synthetic) displayed and attached to sets | ✅ (synthetic) |
+| Health Connect permissions, read sleep/HRV/RHR/steps (simulated records), readiness 79 on Today | ✅ (simulated data) |
+| Morning prep + departure notifications | ✅ |
+| Myoza Connect: MCP plan → preview → Apply → new version; Restore previous version | ✅ |
+| Programme version history | ✅ |
+| Demo gallery: all 20 scenes reviewed at start/mid/finish; 4 poses corrected | ✅ |
+| Translations (9 languages), Arabic RTL | see STATUS |
+| Release (R8) builds installed and smoke-tested | see STATUS |
+
+## Physical device checklist (to do on S24 Ultra + Watch Ultra)
+1. Install release APKs (docs/INSTALL.md); confirm phone and watch connect (watch home shows today's plan).
+2. Start a set on the watch, end on the phone and vice versa during a real session.
+3. Rep counting accuracy per exercise (expect good on presses/pulldowns/curls/raises, weak on leg press/curl/calf — the app still asks you to confirm).
+4. Heart rate during sets and cycling; rest-end haptic on wrist and phone.
+5. Discreet mode in the gym (trigger the one-time Android full-screen hint at home first).
+6. Health Connect: Samsung Health › Settings › Health Connect sync enabled; check sleep/HRV/resting HR appear in Myoza › Settings › Health Connect.
+7. Reminders arrive at 05:45 / 06:20 on training days only; nothing on Wed/Sat/Sun.
+8. Watch battery over a 2-hour session; screen timeout/ambient behaviour.
+9. Tile on the watch face carousel.

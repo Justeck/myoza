@@ -21,6 +21,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.*
+import androidx.compose.material.icons.automirrored.rounded.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -164,7 +165,7 @@ fun ExerciseDetailScreen(nav: NavHostController, exerciseId: String) {
                         Box(Modifier.size(48.dp).clip(RoundedCornerShape(12.dp)).background(rm.surface)) { ExerciseDemo(a.id, Modifier.fillMaxSize().padding(2.dp), staticProgress = 0.5f) }
                         Spacer(Modifier.width(12.dp))
                         Text(c.texts.name(a.id, lang), style = MaterialTheme.typography.bodyLarge, color = rm.textPrimary, modifier = Modifier.weight(1f))
-                        Icon(Icons.Rounded.ChevronRight, null, tint = rm.textTertiary)
+                        Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, null, tint = rm.textTertiary)
                     }
                 }
             }

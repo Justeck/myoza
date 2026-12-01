@@ -477,5 +477,420 @@
    "Kein Schwung"
   ],
   "tutorial": "Der Kabelzug hält den Bizeps auch am unteren Ende der Bewegung unter Spannung."
+ },
+ "dumbbell_curl": {
+  "name": "Kurzhantelcurl",
+  "shortName": "KH-Curl",
+  "machineName": "Kurzhantel-Curls",
+  "setup": [
+   "Steh aufrecht und halte die Kurzhanteln seitlich am Körper. Die Handflächen zeigen nach vorn."
+  ],
+  "execution": [
+   "Beuge die Ellenbogen, um die Hanteln anzuheben, und senke sie dann langsam ab."
+  ],
+  "commonMistake": "Mit dem Oberkörper Schwung holen, um die Hanteln anzuheben.",
+  "cues": [
+   "Ellenbogen ruhig halten",
+   "Oben den Bizeps anspannen"
+  ],
+  "tutorial": "Eine einfache, effektive Übung für den Bizeps."
+ },
+ "cable_triceps_pushdown": {
+  "name": "Trizepsdrücken am Kabelzug",
+  "shortName": "Pushdown",
+  "machineName": "Trizepsdrücken am Kabelzug",
+  "setup": [
+   "Stell die Umlenkrolle ganz nach oben und befestige ein Seil oder eine gerade Stange.",
+   "Stell dich nah an den Kabelzug und neige den Oberkörper leicht nach vorn.",
+   "Halte die Ellenbogen eng am Körper."
+  ],
+  "execution": [
+   "Drück den Griff nach unten, bis die Arme gestreckt sind.",
+   "Spann den Trizeps unten bewusst an.",
+   "Lass den Griff langsam wieder hochkommen, bis die Unterarme über die Waagerechte hinausgehen."
+  ],
+  "commonMistake": "Die Ellenbogen wandern nach vorn, und du drückst mit den Schultern und dem Körpergewicht nach.",
+  "cues": [
+   "Ellenbogen eng am Körper",
+   "Nur die Unterarme bewegen",
+   "Arme vollständig strecken"
+  ],
+  "tutorial": "Der Trizeps macht den größten Teil des Oberarmumfangs aus. Halte die Oberarme ruhig und bewege dich nur im Ellenbogengelenk. Zieh beim Seilgriff die Enden unten auseinander, um den Trizeps stärker anzuspannen."
+ },
+ "overhead_cable_triceps_extension": {
+  "name": "Überkopf-Trizepsstrecken am Kabelzug",
+  "shortName": "Überkopfstrecken",
+  "machineName": "Trizepsstrecken über Kopf am Kabelzug",
+  "setup": [
+   "Befestige ein Seil an der tief oder mittelhoch eingestellten Umlenkrolle und stell dich mit dem Rücken zum Kabelzug.",
+   "Halte das Seil hinter dem Kopf. Die Ellenbogen zeigen nach vorn."
+  ],
+  "execution": [
+   "Streck die Arme über Kopf und beuge sie dann langsam wieder, bis du eine deutliche Dehnung im Trizeps spürst."
+  ],
+  "commonMistake": "Die Ellenbogen weichen weit nach außen aus.",
+  "cues": [
+   "Ellenbogen nach vorn",
+   "Dehnung spüren"
+  ],
+  "tutorial": "Trainiert den langen Kopf des Trizeps in gedehnter Position."
+ },
+ "triceps_extension_machine": {
+  "name": "Trizepsstrecken an der Maschine",
+  "shortName": "Trizepsmaschine",
+  "machineName": "Trizepsmaschine",
+  "setup": [
+   "Stell den Sitz so ein, dass deine Ellenbogen auf Höhe der Drehachse liegen."
+  ],
+  "execution": [
+   "Streck die Arme vollständig und beuge sie dann langsam wieder."
+  ],
+  "commonMistake": "Die Ellenbogen vom Polster abheben.",
+  "cues": [
+   "Ellenbogen auf dem Polster",
+   "Arme vollständig strecken"
+  ],
+  "tutorial": "Eine geführte Isolationsübung für den Trizeps."
+ },
+ "leg_press": {
+  "name": "Beinpresse",
+  "shortName": "Beinpresse",
+  "machineName": "45°-Beinpresse",
+  "setup": [
+   "Setz dich so hin, dass Rücken und Gesäß flach am Polster anliegen.",
+   "Stell die Füße schulterbreit mittig auf die Plattform.",
+   "Löse die Sicherheitshebel."
+  ],
+  "execution": [
+   "Senk die Plattform ab, bis die Knie etwa 90° gebeugt sind, oder geh so tief, wie der untere Rücken am Polster bleibt.",
+   "Drück die Plattform über die ganze Fußsohle wieder nach oben.",
+   "Stopp kurz vor der vollständigen Kniestreckung."
+  ],
+  "commonMistake": "Gesäß und unterer Rücken heben unten vom Polster ab. Geh in diesem Fall weniger tief.",
+  "cues": [
+   "Rücken flach am Polster",
+   "Knie folgen den Zehen",
+   "Knie nicht durchdrücken"
+  ],
+  "tutorial": "Die Beinpresse trainiert Quadrizeps und Gesäßmuskulatur bei stabilem Rücken. Da du deine Beinmuskulatur vor allem erhalten willst, trainiere kontrolliert und lass zwei Wiederholungen in Reserve. Raste vor dem Aussteigen immer die Sicherheitshebel wieder ein."
+ },
+ "leg_press_selectorized": {
+  "name": "Beinpresse im Sitzen",
+  "shortName": "Sitz-Beinpresse",
+  "machineName": "Sitzende Beinpresse mit Gewichtsblock",
+  "setup": [
+   "Stell den Sitz so ein, dass deine Knie bei aufgesetzten Füßen etwa 90° gebeugt sind."
+  ],
+  "execution": [
+   "Drück die Plattform weg, bis die Beine fast gestreckt sind, und kehr langsam zur Ausgangsposition zurück."
+  ],
+  "commonMistake": "Die Knie am Ende der Bewegung ruckartig durchdrücken.",
+  "cues": [
+   "Über die ganze Fußsohle drücken",
+   "Knie leicht gebeugt lassen"
+  ],
+  "tutorial": "Eine Beinpresse mit Steckgewichten."
+ },
+ "hack_squat": {
+  "name": "Hackenschmidt-Kniebeuge",
+  "shortName": "Hack Squat",
+  "machineName": "Hack-Squat-Maschine",
+  "setup": [
+   "Geh mit den Schultern unter die Polster, leg den Rücken flach am Schlitten an und stell die Füße mittig auf die Plattform."
+  ],
+  "execution": [
+   "Geh kontrolliert in die Knie und drück dich dann wieder nach oben."
+  ],
+  "commonMistake": "Die Fersen heben von der Plattform ab.",
+  "cues": [
+   "Fersen unten lassen",
+   "Brust aufrichten"
+  ],
+  "tutorial": "Eine geführte Kniebeuge mit Schwerpunkt auf dem Quadrizeps."
+ },
+ "leg_extension": {
+  "name": "Beinstrecken",
+  "shortName": "Beinstrecken",
+  "machineName": "Beinstrecker",
+  "setup": [
+   "Richte deine Knie an der Drehachse der Maschine aus.",
+   "Positioniere das Rollenpolster knapp oberhalb der Sprunggelenke."
+  ],
+  "execution": [
+   "Streck die Beine vollständig, spann den Quadrizeps kurz an und senk das Gewicht langsam ab."
+  ],
+  "commonMistake": "Das Gewicht mit Schwung nach oben treten.",
+  "cues": [
+   "Oben kurz halten",
+   "Langsam absenken"
+  ],
+  "tutorial": "Isoliert den Quadrizeps."
+ },
+ "seated_leg_curl": {
+  "name": "Beinbeugen sitzend",
+  "shortName": "Beinbeuger sitzend",
+  "machineName": "Sitzender Beinbeuger",
+  "setup": [
+   "Richte deine Knie auf die Drehachse des Geräts aus.",
+   "Positioniere das untere Polster hinten am Unterschenkel, knapp oberhalb der Knöchel.",
+   "Senke das Oberschenkelpolster ab, bis es deine Beine sicher fixiert."
+  ],
+  "execution": [
+   "Zieh die Fersen so weit wie möglich nach unten und hinten.",
+   "Spann die hintere Oberschenkelmuskulatur kurz an.",
+   "Streck die Beine langsam wieder."
+  ],
+  "commonMistake": "Das Becken anheben, um mehr Gewicht zu bewegen – stell das Oberschenkelpolster fest ein.",
+  "cues": [
+   "Becken unten",
+   "Fersen zum Po",
+   "Langsam zurück"
+  ],
+  "tutorial": "Beim sitzenden Beinbeugen trainierst du die hintere Oberschenkelmuskulatur effektiv in gedehnter Position. Neig den Oberkörper leicht nach vorn, um die Dehnung zu verstärken. Lass die Füße locker oder zieh die Zehen leicht zu dir."
+ },
+ "lying_leg_curl": {
+  "name": "Beinbeugen liegend",
+  "shortName": "Beinbeuger liegend",
+  "machineName": "Liegender Beinbeuger",
+  "setup": [
+   "Leg dich auf den Bauch, sodass die Knie knapp über das Bankende hinausragen und das Polster knapp oberhalb der Fersen anliegt."
+  ],
+  "execution": [
+   "Zieh die Fersen zum Gesäß und senk sie dann langsam wieder ab."
+  ],
+  "commonMistake": "Das Becken von der Bank abheben.",
+  "cues": [
+   "Becken unten",
+   "Voller Bewegungsumfang"
+  ],
+  "tutorial": "Eine Alternative zum sitzenden Beinbeugen, die du in Bauchlage ausführst."
+ },
+ "hip_thrust_machine": {
+  "name": "Hip Thrust an der Maschine",
+  "shortName": "Hip Thrust",
+  "machineName": "Hip-Thrust-Maschine",
+  "setup": [
+   "Lehn den oberen Rücken ans Polster und leg den Gurt oder das Polster über die Hüfte.",
+   "Stell die Füße schulterbreit und flach auf. Oben sollen die Schienbeine senkrecht stehen.",
+   "Zieh das Kinn leicht ein."
+  ],
+  "execution": [
+   "Drück über die Fersen und heb die Hüfte, bis Schultern, Hüfte und Knie eine gerade Linie bilden.",
+   "Spann das Gesäß eine Sekunde lang an.",
+   "Senk die Hüfte kontrolliert ab."
+  ],
+  "commonMistake": "Oben ins Hohlkreuz gehen – streck die Hüfte aus dem Gesäß und lass die Rippen unten.",
+  "cues": [
+   "Rippen runter",
+   "Über die Fersen drücken",
+   "Oben Gesäß anspannen"
+  ],
+  "tutorial": "Hip Thrusts trainieren das Gesäß und belasten den unteren Rücken wenig. Stehen die Schienbeine oben nicht senkrecht, passe die Fußposition an. Schau nach vorn statt zur Decke."
+ },
+ "glute_kickback_machine": {
+  "name": "Glute Kickback an der Maschine",
+  "shortName": "Glute Kickback",
+  "machineName": "Glute-Kickback-Maschine",
+  "setup": [
+   "Stütz den Oberkörper am Polster ab und stell einen Fuß auf die Plattform."
+  ],
+  "execution": [
+   "Drück die Plattform durch Strecken der Hüfte nach hinten und führ sie langsam zurück."
+  ],
+  "commonMistake": "Am Ende der Wiederholung ins Hohlkreuz gehen.",
+  "cues": [
+   "Aus der Hüfte, nicht aus dem Rücken",
+   "Langsam zurück"
+  ],
+  "tutorial": "Eine einbeinige Isolationsübung für die Gesäßmuskulatur."
+ },
+ "calf_raise_machine": {
+  "name": "Wadenheben stehend an der Maschine",
+  "shortName": "Wadenheben",
+  "machineName": "Wadenmaschine stehend",
+  "setup": [
+   "Stell die Fußballen auf die Kante der Stufe.",
+   "Stell die Schulterpolster so ein, dass du mit gestreckten Knien aufrecht darunter stehst."
+  ],
+  "execution": [
+   "Senk die Fersen langsam ab, bis du eine deutliche Dehnung spürst.",
+   "Halte unten eine Sekunde inne.",
+   "Drück dich auf den Fußballen so hoch wie möglich und spann die Waden an."
+  ],
+  "commonMistake": "Unten aus der Dehnung federn – halte kurz inne, damit die Waden die Arbeit übernehmen.",
+  "cues": [
+   "Unten pausieren",
+   "Ganz hoch",
+   "Knie gestreckt"
+  ],
+  "tutorial": "Trainiere die Waden kontrolliert über den vollen Bewegungsumfang. Die Pause in der Dehnung verhindert, dass du den Dehnungsreflex zum Hochfedern nutzt. Halte die Knie gestreckt, ohne sie durchzudrücken."
+ },
+ "seated_calf_raise": {
+  "name": "Wadenheben sitzend",
+  "shortName": "Wadenheben sitzend",
+  "machineName": "Wadenmaschine sitzend",
+  "setup": [
+   "Setz dich so hin, dass das Polster knapp oberhalb der Knie auf den Oberschenkeln liegt und die Fußballen auf der Stufe stehen."
+  ],
+  "execution": [
+   "Senk die Fersen ab, bis du eine Dehnung spürst, und heb sie dann so weit wie möglich an."
+  ],
+  "commonMistake": "Die Fersen nur ein kleines Stück bewegen.",
+  "cues": [
+   "Volle Dehnung",
+   "Oben kräftig anspannen"
+  ],
+  "tutorial": "Wadenheben mit gebeugten Knien betont den Schollenmuskel (Soleus)."
+ },
+ "leg_press_calf_raise": {
+  "name": "Wadenheben an der Beinpresse",
+  "shortName": "Wadenheben Beinpresse",
+  "machineName": "Wadenheben an der Beinpresse",
+  "setup": [
+   "Setz dich in die Beinpresse und stell die Fußballen an den unteren Rand der Fußplatte.",
+   "Lass die Sicherheitsarretierung eingerastet."
+  ],
+  "execution": [
+   "Drück die Fußplatte mit den Fußballen weg und lass die Fersen dann kontrolliert zurück, bis du eine Dehnung spürst."
+  ],
+  "commonMistake": "Die Knie beugen, um mit den Beinen nachzuhelfen.",
+  "cues": [
+   "Knie gestreckt",
+   "In der Dehnung pausieren"
+  ],
+  "tutorial": "Eine praktische Alternative, wenn die Wadenmaschine besetzt ist."
+ },
+ "ab_crunch_machine": {
+  "name": "Crunch an der Bauchmaschine",
+  "shortName": "Bauchcrunch",
+  "machineName": "Bauchmaschine",
+  "setup": [
+   "Stell den Sitz so ein, dass die Polster am oberen Brustkorb anliegen oder die Griffe auf Schulterhöhe sind.",
+   "Fixiere die Füße unter den Rollen."
+  ],
+  "execution": [
+   "Roll den Oberkörper ein, indem du die Rippen zum Becken führst.",
+   "Spann die Bauchmuskeln kurz an.",
+   "Kehr langsam zurück, ohne das Gewicht abzusetzen."
+  ],
+  "commonMistake": "Mit den Armen ziehen oder nur in der Hüfte abknicken – roll die Wirbelsäule mit der Kraft der Bauchmuskeln ein.",
+  "cues": [
+   "Rippen zum Becken",
+   "Beim Einrollen ausatmen",
+   "Einrollen, nicht abknicken"
+  ],
+  "tutorial": "Sichtbare Bauchmuskeln brauchen einen niedrigen Körperfettanteil und gut entwickelte Muskulatur. Crunches mit Widerstand trainieren den geraden Bauchmuskel. Atme am Ende jeder Einrollbewegung vollständig aus und halte die Hüfte ruhig."
+ },
+ "cable_crunch": {
+  "name": "Crunch am Kabelzug",
+  "shortName": "Kabel-Crunch",
+  "machineName": "Kabelzug (Crunches im Knien)",
+  "setup": [
+   "Knie dich vor den hohen Kabelzug und halte die Seilenden seitlich am Kopf."
+  ],
+  "execution": [
+   "Rolle den Oberkörper nach unten ein und kehre langsam in die Ausgangsposition zurück."
+  ],
+  "commonMistake": "Die Hüfte nach hinten schieben, statt den Oberkörper einzurollen.",
+  "cues": [
+   "Hüfte ruhig halten",
+   "Ellbogen Richtung Knie"
+  ],
+  "tutorial": "Eine Alternative zur Bauchmaschine, bei der du das Gewicht einstellen kannst."
+ },
+ "reverse_crunch": {
+  "name": "Reverse Crunch",
+  "shortName": "Reverse Crunch",
+  "machineName": "Reverse Crunch (Flachbank oder Matte)",
+  "setup": [
+   "Lege dich auf den Rücken auf eine Matte oder Flachbank. Halte dich hinter dem Kopf an der Bank fest oder lege die Arme seitlich ab.",
+   "Hebe die Beine an, sodass Hüfte und Knie jeweils etwa 90° gebeugt sind."
+  ],
+  "execution": [
+   "Rolle das Becken zu den Rippen ein, sodass sich die Hüfte von der Unterlage abhebt und die Knie zur Brust kommen.",
+   "Halte kurz inne.",
+   "Senke die Hüfte langsam ab, ohne die Beine fallen zu lassen."
+  ],
+  "commonMistake": "Mit den Beinen Schwung holen, statt das Becken einzurollen. Die Hüfte muss sich von der Unterlage abheben.",
+  "cues": [
+   "Becken einrollen",
+   "Langsam absenken",
+   "Kein Schwung"
+  ],
+  "tutorial": "Der Reverse Crunch betont den unteren Bereich der Bauchmuskulatur. Hebe die Hüfte, indem du das Becken zu den Rippen einrollst, statt mit den Beinen Schwung zu holen. Langsameres Absenken macht die Übung anspruchsvoller."
+ },
+ "hanging_knee_raise": {
+  "name": "Hängendes Knieheben",
+  "shortName": "Knieheben im Hang",
+  "machineName": "Klimmzugstange (hängendes Knieheben)",
+  "setup": [
+   "Hänge dich mit festem Griff an die Stange und halte Spannung im Schultergürtel."
+  ],
+  "execution": [
+   "Rolle das Becken ein, um die Knie zur Brust zu führen, und senke die Beine dann langsam ab."
+  ],
+  "commonMistake": "Mit dem Körper schwingen.",
+  "cues": [
+   "Becken einrollen, keinen Schwung holen"
+  ],
+  "tutorial": "Eine anspruchsvollere Variante des Reverse Crunch."
+ },
+ "captains_chair_knee_raise": {
+  "name": "Knieheben am Beinhebeständer",
+  "shortName": "Knieheben",
+  "machineName": "Beinhebeständer",
+  "setup": [
+   "Stütze die Unterarme auf den Polstern ab und lehne den Rücken an das Rückenpolster."
+  ],
+  "execution": [
+   "Rolle das Becken ein, um die Knie zur Brust zu führen, und senke die Beine dann langsam ab."
+  ],
+  "commonMistake": "Die Beine zu schnell absinken lassen.",
+  "cues": [
+   "Rücken am Polster",
+   "Langsam absenken"
+  ],
+  "tutorial": "Durch die Abstützung ist diese Variante leichter zu kontrollieren als Knieheben im Hang."
+ },
+ "upright_bike": {
+  "name": "Fahrradergometer",
+  "shortName": "Radfahren",
+  "machineName": "Fahrradergometer",
+  "setup": [
+   "Stelle den Sattel so ein, dass dein Knie am tiefsten Punkt der Pedalbewegung leicht gebeugt ist.",
+   "Stelle den Lenker so ein, dass du bequem aufrecht sitzen kannst."
+  ],
+  "execution": [
+   "Tritt gleichmäßig mit 75–90 Umdrehungen pro Minute.",
+   "Fahre im moderaten Abschnitt so, dass du dich noch unterhalten kannst."
+  ],
+  "commonMistake": "Ein zu niedrig eingestellter Sattel belastet die Knie.",
+  "cues": [
+   "Gleichmäßig treten",
+   "Schultern locker lassen",
+   "Sprechen sollte noch möglich sein"
+  ],
+  "tutorial": "Gleichmäßiges Radfahren verbessert die Ausdauer und unterstützt die Erholung, ohne dein Krafttraining zu beeinträchtigen. Bei moderater Intensität kannst du noch in ganzen Sätzen sprechen."
+ },
+ "sauna": {
+  "name": "Sauna",
+  "shortName": "Sauna",
+  "machineName": "Sauna",
+  "setup": [
+   "Trinke vor dem Saunagang ausreichend Wasser.",
+   "Setze dich beim ersten Saunagang mit einem Handtuch auf eine der unteren Bänke."
+  ],
+  "execution": [
+   "Entspanne dich bis zu 15 Minuten.",
+   "Verlasse die Sauna sofort, wenn dir schwindlig oder unwohl wird.",
+   "Kühle dich langsam ab und trinke danach Wasser."
+  ],
+  "commonMistake": "Versuchen, Gewicht „auszuschwitzen“ – dabei verlierst du nur Wasser, kein Fett.",
+  "cues": [
+   "Ruhig atmen",
+   "Auf deinen Körper hören",
+   "Flüssigkeit nachfüllen"
+  ],
+  "tutorial": "Die Sauna dient der Entspannung, nicht dem Fettabbau oder Muskelaufbau. Gehe nicht in die Sauna, wenn du eine Herz-Kreislauf-Erkrankung hast, dich unwohl fühlst, Alkohol getrunken hast oder dehydriert bist. Beachte die Temperaturgrenzen und die ausgehängten Regeln der Anlage."
  }
 }

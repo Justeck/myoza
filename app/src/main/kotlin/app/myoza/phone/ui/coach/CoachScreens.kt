@@ -9,6 +9,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.Send
 import androidx.compose.material.icons.rounded.*
+import androidx.compose.material.icons.automirrored.rounded.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -72,7 +73,7 @@ fun CoachScreen(nav: NavHostController) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(Icons.Rounded.Hub, null, tint = rm.accent); Spacer(Modifier.width(12.dp))
                     Column(Modifier.weight(1f)) { Text(stringResource(R.string.myoza_connect), style = MaterialTheme.typography.titleMedium, color = rm.textPrimary); Text(stringResource(R.string.myoza_connect_body), style = MaterialTheme.typography.bodySmall, color = rm.textSecondary) }
-                    Icon(Icons.Rounded.ChevronRight, null, tint = rm.textTertiary)
+                    Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, null, tint = rm.textTertiary)
                 }
             }
         }
@@ -140,7 +141,7 @@ private fun AiWorkout(a: WorkoutAiReport, model: String?) {
         }
         Spacer(Modifier.height(10.dp))
         Text(a.summary, style = MaterialTheme.typography.bodyLarge, color = rm.textSecondary)
-        BulletBlock(stringResource(R.string.highlights), a.highlights, Icons.Rounded.TrendingUp, rm.success)
+        BulletBlock(stringResource(R.string.highlights), a.highlights, Icons.AutoMirrored.Rounded.TrendingUp, rm.success)
         BulletBlock(stringResource(R.string.watch_outs), a.concerns, Icons.Rounded.WarningAmber, rm.warning)
         BulletBlock(stringResource(R.string.next_time), a.adjustments, Icons.Rounded.Tune, rm.accent)
         Spacer(Modifier.height(8.dp))
@@ -208,8 +209,8 @@ private fun LocalWorkout(s: WorkoutSummary, nav: NavHostController) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(c.texts.name(e.exerciseId, lang), style = MaterialTheme.typography.titleSmall, color = rm.textPrimary, modifier = Modifier.weight(1f))
                 when (e.trend) {
-                    Trend.UP -> Pill(stringResource(R.string.trend_up), color = rm.success, icon = Icons.Rounded.TrendingUp)
-                    Trend.DOWN -> Pill(stringResource(R.string.trend_down), color = rm.warning, icon = Icons.Rounded.TrendingDown)
+                    Trend.UP -> Pill(stringResource(R.string.trend_up), color = rm.success, icon = Icons.AutoMirrored.Rounded.TrendingUp)
+                    Trend.DOWN -> Pill(stringResource(R.string.trend_down), color = rm.warning, icon = Icons.AutoMirrored.Rounded.TrendingDown)
                     Trend.SAME -> Pill(stringResource(R.string.trend_same))
                     Trend.NEW -> Pill(stringResource(R.string.trend_new), color = rm.info)
                 }
