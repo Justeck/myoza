@@ -32,10 +32,10 @@ class WearSync(context: Context) {
                     dataMap.putString(KEY_JSON, MyozaWireJson.encodeToString(SessionEvent.serializer(), e))
                     dataMap.putLong(KEY_LAMPORT, e.lamport)
                 }.asPutDataRequest().setUrgent()
-                data.putDataItem(req).await()
+                kotlinx.coroutines.withTimeout(10_000) { data.putDataItem(req).await() }
                 ok += e.id
             } catch (t: Throwable) {
-                Log.w(TAG, "publish failed for ${e.id}: ${t.message}")
+                Log.w(TAG, "publish failed for ${e.id}: ${t.javaClass.simpleName} ${t.message}")
             }
         }
         return ok

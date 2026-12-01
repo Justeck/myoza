@@ -56,6 +56,7 @@ class WorkoutController(
         if (pending.isEmpty()) return@withLock
         val ok = sync.publishEvents(pending)
         repo.markSynced(ok)
+        Log.i(WearSync.TAG, "published ${ok.size}/${pending.size} events")
         if (ok.size < pending.size) Log.w(WearSync.TAG, "${pending.size - ok.size} events pending publish")
     }
 

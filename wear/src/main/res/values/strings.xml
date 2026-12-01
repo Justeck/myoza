@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Myoza</string>
+    <string name="channel_workout">Active workout</string>
+    <string name="workout_active">Workout in progress</string>
+    <string name="start">Start</string>
+    <string name="sync">Sync</string>
+    <string name="open_phone">Open Myoza on your phone to load today\'s plan.</string>
+    <string name="rest_day">Rest day</string>
+    <string name="today">TODAY</string>
+    <string name="ex_sets_min">%1$d exercises · %2$d sets · ~%3$d min</string>
+    <string name="begin">Begin</string>
+    <string name="prepare_hint">Weigh in on your phone, warm up, then begin.</string>
+    <string name="start_set">Start set</string>
+    <string name="extra_set">Extra set</string>
+    <string name="end_set">End set</string>
+    <string name="set_x_of_y">Set %1$d of %2$d</string>
+    <string name="rest_tap_extend">Rest · tap +30s</string>
+    <string name="reps_x">%1$d–%2$d reps</string>
+    <string name="weight">Weight (kg)</string>
+    <string name="turn_crown">Turn the crown</string>
+    <string name="done">Done</string>
+    <string name="next">Next</string>
+    <string name="reps_done">Reps done</string>
+    <string name="watch_counted">Watch counted ~%1$d</string>
+    <string name="rest_x">Rest %1$s</string>
+    <string name="how_hard">How hard?</string>
+    <string name="d1">Very easy</string>
+    <string name="d2">Easy</string>
+    <string name="d3">Ideal</string>
+    <string name="d4">Hard</string>
+    <string name="d5">Max</string>
+    <string name="back">Back</string>
+    <string name="start_cycling">Start cycling</string>
+    <string name="finish">Finish</string>
+    <string name="weights_done">Weights done</string>
+    <string name="sets_logged">%1$d sets logged</string>
+    <string name="cycling">CYCLING</string>
+    <string name="end">End</string>
+    <string name="sauna">SAUNA</string>
+    <string name="sauna_hint">Relax. Leave if you feel unwell.</string>
+    <string name="cooldown">Cool down &amp; hydrate</string>
+    <string name="start_sauna">Sauna (optional)</string>
+    <string name="exercises">Exercises</string>
+    <string name="actions">Actions</string>
+    <string name="machine_busy">Machine busy</string>
+    <string name="do_later">Do it later</string>
+    <string name="skip_exercise">Skip exercise</string>
+    <string name="add_set">Add set</string>
+    <string name="skip_rest">Skip rest</string>
+    <string name="pause">Pause</string>
+    <string name="resume">Resume</string>
+    <string name="end_workout">End workout</string>
+    <string name="tap_to_confirm">Tap again to end</string>
+    <string name="set_weight">Set weight</string>
+    <string name="tile_label">Today\'s workout</string>
+</resources>

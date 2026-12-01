@@ -47,6 +47,8 @@ class WorkoutService : LifecycleService() {
                 scheduleRestHaptic(s)
             }
         }
+        // Safety net: retry any events that could not be handed to the Data Layer.
+        lifecycleScope.launch { while (true) { delay(30_000); runCatching { c.workout.publishPending() } } }
         // Completed sessions: kick off reports once.
         lifecycleScope.launch {
             c.sessions.completedSessions.collectLatest { list ->
