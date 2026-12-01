@@ -1,0 +1,896 @@
+{
+ "incline_chest_press_machine": {
+  "name": "Développé incliné à la machine",
+  "shortName": "Développé incliné",
+  "machineName": "Chest press inclinée",
+  "setup": [
+   "Réglez le siège pour que les poignées arrivent en haut des pectoraux, juste sous les clavicules.",
+   "Gardez le dos et la tête contre le dossier, les pieds bien à plat.",
+   "Saisissez les poignées, les poignets droits et alignés avec les coudes."
+  ],
+  "execution": [
+   "Poussez vers le haut et l’avant jusqu’à ce que les bras soient presque tendus, sans verrouiller les coudes.",
+   "Marquez une courte pause, puis redescendez en contrôlant le mouvement pendant environ deux secondes.",
+   "Arrêtez-vous à un étirement confortable des pectoraux, en gardant les épaules basses et en arrière."
+  ],
+  "commonMistake": "Laisser les épaules rouler vers l’avant en fin de poussée : gardez les omoplates rapprochées contre le dossier.",
+  "cues": [
+   "Poitrine haute",
+   "Coudes à environ 45° du buste",
+   "Descente lente"
+  ],
+  "tutorial": "Le développé incliné sollicite davantage le haut des pectoraux, près des clavicules. La hauteur du siège est essentielle : trop bas, le mouvement ressemble à un développé épaules ; trop haut, à un développé horizontal. Gardez le haut du dos légèrement cambré et les omoplates rapprochées contre le dossier. En bas, laissez les coudes passer légèrement derrière le buste si l’amplitude reste confortable. Expirez en poussant. Si vous sentez surtout l’avant des épaules, vérifiez que les poignées arrivent juste sous les clavicules et gardez la poitrine haute."
+ },
+ "chest_press_machine": {
+  "name": "Développé horizontal à la machine",
+  "shortName": "Chest Press",
+  "machineName": "Chest press",
+  "setup": [
+   "Réglez le siège pour que les poignées soient à mi-hauteur des pectoraux.",
+   "Asseyez-vous droit, le dos contre le dossier et les pieds à plat.",
+   "Prenez les poignées en prise neutre ou en pronation, les poignets droits."
+  ],
+  "execution": [
+   "Poussez les poignées vers l’avant jusqu’à ce que les bras soient presque tendus.",
+   "Revenez lentement jusqu’à ce que les mains soient de chaque côté de la poitrine et que vous sentiez un léger étirement.",
+   "Gardez les omoplates basses et rapprochées pendant tout le mouvement."
+  ],
+  "commonMistake": "Écarter les coudes à angle droit du buste : gardez-les plutôt à environ 45°.",
+  "cues": [
+   "Poussez le dos contre le dossier",
+   "Ne verrouillez pas les coudes",
+   "Contrôlez le retour"
+  ],
+  "tutorial": "Le développé horizontal sollicite l’ensemble des pectoraux. L’appui du dossier apporte de la stabilité et permet de travailler près de l’échec musculaire. Réglez le siège pour que les poignées partent à mi-hauteur des pectoraux. En poussant, pensez à rapprocher les bras l’un de l’autre, pas seulement à les avancer. Ne laissez pas les plaques se reposer entre les répétitions afin de garder les muscles sous tension."
+ },
+ "pec_deck": {
+  "name": "Écarté à la machine",
+  "shortName": "Pec Deck",
+  "machineName": "Pec deck / butterfly",
+  "setup": [
+   "Réglez le siège pour que les coudes soient juste sous la hauteur des épaules.",
+   "Placez les avant-bras sur les supports ou saisissez les poignées en gardant les coudes légèrement fléchis.",
+   "Asseyez-vous droit, le dos contre le dossier."
+  ],
+  "execution": [
+   "Rapprochez les bras devant la poitrine en décrivant un arc.",
+   "Contractez brièvement les pectoraux, puis ouvrez lentement jusqu’à sentir un étirement.",
+   "Gardez le même angle aux coudes pendant tout le mouvement."
+  ],
+  "commonMistake": "Ouvrir les bras trop loin derrière le buste : arrêtez-vous à un étirement confortable pour les épaules.",
+  "cues": [
+   "Comme pour enlacer un arbre",
+   "Poitrine haute",
+   "Ouvrez lentement"
+  ],
+  "tutorial": "Le pec deck isole les pectoraux par adduction horizontale des bras. Décrivez un arc sans transformer le mouvement en développé. Choisissez une charge que vous maîtrisez même en position d’étirement."
+ },
+ "cable_fly": {
+  "name": "Écarté aux poulies",
+  "shortName": "Écarté poulies",
+  "machineName": "Poulie vis-à-vis",
+  "setup": [
+   "Réglez les deux poulies à peu près à hauteur d’épaules.",
+   "Prenez une poignée dans chaque main et avancez un pied pour vous stabiliser.",
+   "Penchez-vous légèrement vers l’avant, les coudes légèrement fléchis."
+  ],
+  "execution": [
+   "Rapprochez les mains devant la poitrine en décrivant un grand arc.",
+   "Revenez lentement jusqu’à sentir un étirement des pectoraux."
+  ],
+  "commonMistake": "Transformer l’écarté en développé en pliant davantage les coudes pendant le mouvement.",
+  "cues": [
+   "Angle des coudes fixe",
+   "Grand arc",
+   "Contractez en fin de rapprochement"
+  ],
+  "tutorial": "Les poulies maintiennent la tension sur toute l’amplitude. Gardez les épaules basses et faites partir le mouvement des épaules, sans changer l’angle des coudes."
+ },
+ "incline_dumbbell_press": {
+  "name": "Développé incliné aux haltères",
+  "shortName": "Incliné haltères",
+  "machineName": "Développé incliné haltères",
+  "setup": [
+   "Inclinez le banc à environ 30°.",
+   "Asseyez-vous avec les haltères sur les cuisses, puis allongez-vous en les amenant de chaque côté de la poitrine.",
+   "Rapprochez les omoplates et gardez les pieds bien à plat."
+  ],
+  "execution": [
+   "Poussez les haltères vers le haut, au-dessus du haut des pectoraux.",
+   "Redescendez lentement jusqu’à ce que les coudes passent légèrement sous le plan du dossier, si l’amplitude reste confortable."
+  ],
+  "commonMistake": "Incliner le banc trop haut et transformer le mouvement en développé épaules.",
+  "cues": [
+   "Banc à 30°",
+   "Poignets au-dessus des coudes",
+   "Descente contrôlée"
+  ],
+  "tutorial": "Les haltères permettent une trajectoire naturelle et un étirement plus prononcé. Descendez-les vers la poitrine sans dépasser une amplitude confortable."
+ },
+ "dumbbell_bench_press": {
+  "name": "Développé couché aux haltères",
+  "shortName": "Couché haltères",
+  "machineName": "Développé couché haltères",
+  "setup": [
+   "Allongez-vous sur un banc plat, les haltères à hauteur de poitrine.",
+   "Gardez les pieds à plat et les omoplates rapprochées."
+  ],
+  "execution": [
+   "Poussez les haltères vers le haut jusqu’à ce que les bras soient presque tendus.",
+   "Redescendez lentement jusqu’à hauteur de poitrine."
+  ],
+  "commonMistake": "Repartir en rebond en bas du mouvement au lieu de contrôler le changement de direction.",
+  "cues": [
+   "Haut du dos gainé",
+   "Coudes à 45°",
+   "Pause en bas"
+  ],
+  "tutorial": "Une alternative à la chest press avec des charges libres. Commencez léger pour apprendre à stabiliser les haltères."
+ },
+ "smith_incline_press": {
+  "name": "Développé incliné à la barre guidée",
+  "shortName": "Incliné Smith",
+  "machineName": "Développé incliné à la Smith machine",
+  "setup": [
+   "Placez un banc incliné à environ 30° sous la barre pour que celle-ci descende vers le haut des pectoraux.",
+   "Réglez les butées de sécurité pour qu’elles arrêtent la barre juste au-dessus de la poitrine."
+  ],
+  "execution": [
+   "Décrochez la barre, descendez-la vers le haut des pectoraux, puis repoussez-la vers le haut."
+  ],
+  "commonMistake": "Mal placer le banc et faire descendre la barre vers le cou ou le milieu de la poitrine.",
+  "cues": [
+   "Barre vers le haut des pectoraux",
+   "Butées réglées",
+   "Prise symétrique"
+  ],
+  "tutorial": "La barre guidée apporte de la stabilité pour charger davantage le développé incliné. Réglez toujours les butées de sécurité."
+ },
+ "lat_pulldown": {
+  "name": "Tirage vertical à la poulie",
+  "shortName": "Tirage vertical",
+  "machineName": "Poulie haute",
+  "setup": [
+   "Réglez les boudins pour bien caler les cuisses.",
+   "Saisissez la barre avec une prise un peu plus large que les épaules.",
+   "Asseyez-vous droit, puis inclinez le buste d’environ 10° vers l’arrière."
+  ],
+  "execution": [
+   "Tirez la barre vers le haut de la poitrine en amenant les coudes vers le bas et l’arrière.",
+   "Contractez brièvement le dos en bas du mouvement.",
+   "Laissez la barre remonter lentement jusqu’à tendre les bras et sentir un étirement des grands dorsaux."
+  ],
+  "commonMistake": "Se pencher trop en arrière et tirer avec de l’élan : gardez le buste presque vertical et menez le mouvement avec les coudes.",
+  "cues": [
+   "Coudes vers les poches arrière",
+   "Poitrine haute vers la barre",
+   "Étirement complet en haut"
+  ],
+  "tutorial": "Le tirage vertical développe les grands dorsaux, qui donnent au buste sa forme en V. Imaginez que vos mains sont des crochets et tirez avec les coudes. Gardez la poitrine haute sans vous arrondir vers l’avant. Ne tirez pas la barre derrière la nuque. Si vos biceps fatiguent en premier, essayez une prise légèrement plus large et dirigez les coudes vers les hanches."
+ },
+ "machine_pulldown": {
+  "name": "Tirage vertical à la machine",
+  "shortName": "Tirage vertical",
+  "machineName": "Machine de tirage vertical",
+  "setup": [
+   "Réglez le siège et le cale-cuisses pour être bien maintenu.",
+   "Saisissez les poignées, bras complètement tendus."
+  ],
+  "execution": [
+   "Tirez les poignées jusqu’à hauteur des épaules en dirigeant les coudes vers les hanches.",
+   "Laissez les poignées remonter lentement jusqu’à sentir un étirement complet."
+  ],
+  "commonMistake": "Hausser les épaules en haut du mouvement et relâcher la tension dans les dorsaux.",
+  "cues": [
+   "Abaissez d’abord les épaules",
+   "Coudes vers les hanches"
+  ],
+  "tutorial": "Cette machine à leviers impose une trajectoire fixe, idéale pour apprendre le mouvement."
+ },
+ "assisted_pull_up": {
+  "name": "Tractions assistées",
+  "shortName": "Tractions assistées",
+  "machineName": "Machine à tractions assistées",
+  "setup": [
+   "Réglez le poids d’assistance : plus il est élevé, plus l’exercice est facile.",
+   "Placez-vous à genoux ou debout sur la plateforme et saisissez les poignées."
+  ],
+  "execution": [
+   "Rapprochez la poitrine de la barre en tirant les coudes vers le bas.",
+   "Redescendez lentement jusqu’à tendre complètement les bras."
+  ],
+  "commonMistake": "Donner un coup de jambes ou se balancer pour monter. Gardez le contrôle du mouvement.",
+  "cues": [
+   "Poitrine vers la barre",
+   "Descente lente"
+  ],
+  "tutorial": "Le poids d’assistance se soustrait à votre poids de corps. Pour progresser, réduisez l’assistance."
+ },
+ "single_arm_cable_pulldown": {
+  "name": "Tirage vertical à un bras à la poulie",
+  "shortName": "Tirage vertical 1 bras",
+  "machineName": "Poulie haute",
+  "setup": [
+   "Placez la poulie en position haute et fixez une poignée simple.",
+   "Placez-vous à genoux ou asseyez-vous face à la poulie."
+  ],
+  "execution": [
+   "Ramenez le coude vers le bas, le long du corps.",
+   "Laissez le bras remonter lentement jusqu’à sentir un étirement complet."
+  ],
+  "commonMistake": "Tourner le buste pour terminer la répétition.",
+  "cues": [
+   "Coude vers la hanche",
+   "Restez de face"
+  ],
+  "tutorial": "Travailler un bras à la fois aide à corriger les déséquilibres entre les deux côtés."
+ },
+ "seated_cable_row": {
+  "name": "Tirage horizontal assis à la poulie",
+  "shortName": "Tirage horizontal",
+  "machineName": "Poulie basse",
+  "setup": [
+   "Asseyez-vous, les pieds sur les repose-pieds et les genoux légèrement fléchis.",
+   "Saisissez la poignée et redressez le buste, bras tendus."
+  ],
+  "execution": [
+   "Tirez la poignée vers le bas des côtes en ramenant les coudes vers l’arrière.",
+   "Rapprochez brièvement les omoplates.",
+   "Retendez les bras lentement en laissant les épaules avancer légèrement."
+  ],
+  "commonMistake": "Balancer le buste d’avant en arrière pour déplacer la charge. Gardez-le presque immobile.",
+  "cues": [
+   "Poitrine haute",
+   "Coudes vers l’arrière",
+   "Marquez une pause, serrez les omoplates"
+  ],
+  "tutorial": "Le tirage horizontal développe l’épaisseur du milieu du dos et aide à améliorer la posture. Menez le mouvement avec les coudes et gardez la nuque dans le prolongement du dos. En fin de répétition, laissez les épaules avancer légèrement, sans balancer le buste."
+ },
+ "seated_row_machine": {
+  "name": "Tirage horizontal assis à la machine",
+  "shortName": "Rowing machine",
+  "machineName": "Machine de tirage horizontal",
+  "setup": [
+   "Réglez l’appui de poitrine de façon à pouvoir saisir les poignées bras tendus.",
+   "Asseyez-vous bien droit, la poitrine contre l’appui."
+  ],
+  "execution": [
+   "Tirez les poignées en ramenant les coudes derrière le buste.",
+   "Revenez lentement jusqu’à tendre complètement les bras."
+  ],
+  "commonMistake": "Décoller la poitrine de l’appui pour finir les dernières répétitions.",
+  "cues": [
+   "Poitrine contre l’appui",
+   "Coudes vers l’arrière",
+   "Serrez les omoplates"
+  ],
+  "tutorial": "L’appui de poitrine soulage les lombaires et permet de se concentrer sur le haut du dos."
+ },
+ "chest_supported_row_machine": {
+  "name": "Rowing avec appui de poitrine",
+  "shortName": "Rowing avec appui",
+  "machineName": "T-bar row avec appui",
+  "setup": [
+   "Installez-vous avec la poitrine contre le coussin et saisissez les poignées."
+  ],
+  "execution": [
+   "Tirez les poignées vers les côtes, puis redescendez lentement."
+  ],
+  "commonMistake": "Hausser les épaules pour soulever la charge au lieu de mener le tirage avec les coudes.",
+  "cues": [
+   "Poitrine contre l’appui",
+   "Coudes vers l’arrière"
+  ],
+  "tutorial": "Cette machine de rowing à disques permet de charger lourd sans fatiguer les lombaires."
+ },
+ "lateral_raise_machine": {
+  "name": "Élévations latérales à la machine",
+  "shortName": "Élévations latérales",
+  "machineName": "Machine à élévations latérales",
+  "setup": [
+   "Réglez le siège pour aligner les épaules avec les axes de rotation de la machine.",
+   "Placez les coussins contre l’extérieur des bras, juste au-dessus des coudes.",
+   "Asseyez-vous bien droit, la poitrine contre l’appui si la machine en est équipée."
+  ],
+  "execution": [
+   "Levez les bras sur les côtés jusqu’à peu près à hauteur des épaules.",
+   "Marquez une courte pause en haut.",
+   "Redescendez lentement, en deux secondes environ."
+  ],
+  "commonMistake": "Hausser les épaules vers les oreilles. Gardez-les basses pour cibler les deltoïdes latéraux.",
+  "cues": [
+   "Menez avec les coudes",
+   "Épaules basses",
+   "Arrêtez à hauteur d’épaules"
+  ],
+  "tutorial": "Les deltoïdes latéraux donnent de la largeur aux épaules et accentuent la carrure. Alignez les axes de la machine avec vos articulations d’épaule pour éviter que les coussins ne glissent le long des bras. Privilégiez une charge modérée et des séries plus longues, sans élan. Arrêtez-vous à hauteur des épaules : au-delà, les trapèzes prennent davantage le relais."
+ },
+ "cable_lateral_raise": {
+  "name": "Élévation latérale à la poulie",
+  "shortName": "Élévation à la poulie",
+  "machineName": "Poulie basse",
+  "setup": [
+   "Réglez la poulie au plus bas.",
+   "Placez-vous de profil et saisissez la poignée avec la main la plus éloignée de la poulie."
+  ],
+  "execution": [
+   "Levez le bras sur le côté jusqu’à hauteur d’épaule.",
+   "Redescendez lentement."
+  ],
+  "commonMistake": "Pencher le buste à l’opposé de la poulie et utiliser l’élan du corps pour monter la charge.",
+  "cues": [
+   "Menez avec le coude",
+   "Descente lente"
+  ],
+  "tutorial": "La poulie maintient la tension sur le deltoïde latéral en bas du mouvement, là où un haltère le sollicite peu."
+ },
+ "dumbbell_lateral_raise": {
+  "name": "Élévations latérales aux haltères",
+  "shortName": "Élév. latérales",
+  "machineName": "Élévations latérales aux haltères",
+  "setup": [
+   "Tiens-toi droit, un haltère léger dans chaque main, bras le long du corps."
+  ],
+  "execution": [
+   "Monte les bras sur les côtés jusqu’à hauteur des épaules, coudes légèrement fléchis.",
+   "Redescends lentement."
+  ],
+  "commonMistake": "Prendre de l’élan avec les jambes et le dos.",
+  "cues": [
+   "Comme pour verser une carafe",
+   "Épaules basses"
+  ],
+  "tutorial": "Commence léger : les deltoïdes latéraux répondent bien aux séries longues exécutées sans élan."
+ },
+ "shoulder_press_machine": {
+  "name": "Développé épaules à la machine",
+  "shortName": "Développé machine",
+  "machineName": "Presse à épaules",
+  "setup": [
+   "Règle le siège pour que les poignées soient à hauteur des épaules au départ.",
+   "Assieds-toi, le dos bien appuyé contre le dossier."
+  ],
+  "execution": [
+   "Pousse les poignées au-dessus de la tête jusqu’à ce que les bras soient presque tendus.",
+   "Redescends lentement jusqu’à hauteur des épaules."
+  ],
+  "commonMistake": "Cambrer le bas du dos et le décoller du dossier pour pousser plus lourd.",
+  "cues": [
+   "Côtes basses",
+   "Pousse vers le haut et légèrement vers l’arrière"
+  ],
+  "tutorial": "Cet exercice sollicite les deltoïdes antérieurs et les triceps. Garde le tronc gainé."
+ },
+ "dumbbell_shoulder_press": {
+  "name": "Développé épaules aux haltères",
+  "shortName": "Développé haltères",
+  "machineName": "Développé assis aux haltères",
+  "setup": [
+   "Assieds-toi sur un banc avec le dossier en position verticale.",
+   "Amène les haltères à hauteur des épaules."
+  ],
+  "execution": [
+   "Pousse les haltères au-dessus de la tête, puis redescends-les à hauteur des épaules."
+  ],
+  "commonMistake": "Laisser les haltères partir trop loin devant les épaules.",
+  "cues": [
+   "Poignets au-dessus des coudes",
+   "Dos contre le dossier"
+  ],
+  "tutorial": "Une variante avec charges libres du développé épaules à la machine."
+ },
+ "reverse_pec_deck": {
+  "name": "Pec deck inversé",
+  "shortName": "Pec deck inversé",
+  "machineName": "Pec deck inversé",
+  "setup": [
+   "Assieds-toi face à la machine, poitrine contre le coussin.",
+   "Règle les poignées pour avoir les bras tendus devant toi, à hauteur des épaules.",
+   "Prends les poignées en prise neutre, coudes légèrement fléchis."
+  ],
+  "execution": [
+   "Écarte les bras en décrivant un large arc jusqu’à ce qu’ils soient dans l’alignement du buste.",
+   "Marque une courte pause.",
+   "Reviens lentement au départ sans laisser les plaques se toucher."
+  ],
+  "commonMistake": "Serrer fortement les omoplates et transformer le mouvement en rowing. Fais partir le mouvement des épaules pour cibler les deltoïdes postérieurs.",
+  "cues": [
+   "Pousse les poignées vers l’extérieur",
+   "Décris un large arc",
+   "Arrête-toi dans l’alignement du buste"
+  ],
+  "tutorial": "Les deltoïdes postérieurs donnent du relief aux épaules et équilibrent le travail des développés. Imagine que tu pousses les poignées vers les murs de chaque côté plutôt que de les tirer vers l’arrière. Utilise une charge légère et contrôle tout le mouvement. Garde la poitrine contre le coussin et la nuque dans l’alignement du dos."
+ },
+ "face_pull": {
+  "name": "Face pull à la corde",
+  "shortName": "Face pull",
+  "machineName": "Face pull à la poulie",
+  "setup": [
+   "Fixe une corde à la poulie, entre le haut de la poitrine et le visage.",
+   "Saisis la corde, pouces orientés vers l’arrière."
+  ],
+  "execution": [
+   "Tire la corde vers le visage en écartant les mains.",
+   "Reviens lentement à la position de départ."
+  ],
+  "commonMistake": "Tirer trop bas, vers la poitrine.",
+  "cues": [
+   "Mains vers les oreilles",
+   "Coudes hauts"
+  ],
+  "tutorial": "Cet exercice renforce les deltoïdes postérieurs et aide à garder les épaules en bonne santé."
+ },
+ "cable_rear_delt_fly": {
+  "name": "Oiseau à la poulie",
+  "shortName": "Oiseau poulie",
+  "machineName": "Oiseau à la poulie vis-à-vis",
+  "setup": [
+   "Règle les deux poulies à hauteur des épaules et croise les câbles."
+  ],
+  "execution": [
+   "Écarte les bras sur les côtés en décrivant un large arc, puis reviens lentement."
+  ],
+  "commonMistake": "Plier davantage les coudes en tirant.",
+  "cues": [
+   "Garde le même angle aux coudes",
+   "Décris un large arc"
+  ],
+  "tutorial": "Une variante du pec deck inversé qui maintient une tension constante."
+ },
+ "preacher_curl_machine": {
+  "name": "Curl au pupitre à la machine",
+  "shortName": "Curl au pupitre",
+  "machineName": "Curl Scott à la machine",
+  "setup": [
+   "Règle le siège pour que tes aisselles arrivent au bord supérieur du pupitre.",
+   "Aligne tes coudes avec l’axe de rotation de la machine.",
+   "Saisis les poignées en supination, paumes vers le haut."
+  ],
+  "execution": [
+   "Monte les poignées jusqu’à ce que les avant-bras soient presque à la verticale.",
+   "Contracte brièvement les biceps.",
+   "Redescends lentement jusqu’à ce que les bras soient presque tendus."
+  ],
+  "commonMistake": "Décoller les coudes ou les épaules du pupitre pour finir la répétition. Garde les bras en appui.",
+  "cues": [
+   "Coudes contre le pupitre",
+   "Étire les biceps",
+   "Descends lentement"
+  ],
+  "tutorial": "Le pupitre stabilise le haut des bras pour concentrer l’effort sur les biceps, surtout en position étirée. Sous charge lourde, arrête la descente juste avant de tendre complètement les bras, sans verrouiller les coudes. Garde les poignets dans l’alignement des avant-bras."
+ },
+ "cable_curl": {
+  "name": "Curl à la poulie",
+  "shortName": "Curl poulie",
+  "machineName": "Curl à la poulie basse",
+  "setup": [
+   "Règle la poulie au plus bas et fixe une barre droite ou EZ.",
+   "Tiens-toi droit, les coudes près du corps."
+  ],
+  "execution": [
+   "Monte la barre jusqu’à hauteur des épaules en pliant les coudes.",
+   "Redescends lentement."
+  ],
+  "commonMistake": "Laisser les coudes avancer.",
+  "cues": [
+   "Coudes près du corps",
+   "Pas d’élan"
+  ],
+  "tutorial": "La poulie maintient les biceps sous tension même en bas du mouvement."
+ },
+ "dumbbell_curl": {
+  "name": "Curl avec haltères",
+  "shortName": "Curl haltères",
+  "machineName": "Curl haltères",
+  "setup": [
+   "Tiens-toi droit, les haltères le long du corps, paumes vers l’avant."
+  ],
+  "execution": [
+   "Monte les haltères en pliant les coudes, puis redescends lentement."
+  ],
+  "commonMistake": "Balancer le buste pour soulever les haltères.",
+  "cues": [
+   "Coudes fixes",
+   "Contracte en haut"
+  ],
+  "tutorial": "Un exercice simple et efficace pour développer les biceps."
+ },
+ "cable_triceps_pushdown": {
+  "name": "Extension des triceps à la poulie haute",
+  "shortName": "Pushdown",
+  "machineName": "Poulie haute (pushdown)",
+  "setup": [
+   "Place la poulie en position haute et fixe une corde ou une barre droite.",
+   "Place-toi près de la poulie, le buste légèrement incliné vers l’avant.",
+   "Garde les coudes collés au corps."
+  ],
+  "execution": [
+   "Pousse la poignée vers le bas jusqu’à tendre complètement les bras.",
+   "Contracte les triceps en bas du mouvement.",
+   "Laisse la poignée remonter lentement jusqu’à ce que les avant-bras dépassent l’horizontale."
+  ],
+  "commonMistake": "Laisser les coudes avancer et s’aider des épaules et du poids du corps pour pousser.",
+  "cues": [
+   "Coudes collés au corps",
+   "Seuls les avant-bras bougent",
+   "Extension complète"
+  ],
+  "tutorial": "Les triceps représentent la majeure partie du volume du haut du bras. Garde le haut des bras immobile et ne bouge qu’au niveau des coudes. Avec une corde, écarte les extrémités en bas pour accentuer la contraction."
+ },
+ "overhead_cable_triceps_extension": {
+  "name": "Extension des triceps au-dessus de la tête à la poulie",
+  "shortName": "Ext. triceps au-dessus",
+  "machineName": "Extension triceps à la corde au-dessus de la tête",
+  "setup": [
+   "Fixe une corde à la poulie en position basse ou intermédiaire et tourne le dos à la machine.",
+   "Tiens la corde derrière la tête, les coudes orientés vers l’avant."
+  ],
+  "execution": [
+   "Tends les bras au-dessus de la tête, puis reviens lentement jusqu’à sentir un bon étirement."
+  ],
+  "commonMistake": "Laisser les coudes s’écarter sur les côtés.",
+  "cues": [
+   "Coudes vers l’avant",
+   "Étirement marqué"
+  ],
+  "tutorial": "Travaille le chef long du triceps en position étirée."
+ },
+ "triceps_extension_machine": {
+  "name": "Extension des triceps à la machine",
+  "shortName": "Triceps machine",
+  "machineName": "Machine à triceps",
+  "setup": [
+   "Règle le siège de façon à aligner tes coudes avec l’axe de rotation de la machine."
+  ],
+  "execution": [
+   "Tends complètement les bras, puis reviens lentement."
+  ],
+  "commonMistake": "Décoller les coudes du coussin.",
+  "cues": [
+   "Coudes sur le coussin",
+   "Extension complète"
+  ],
+  "tutorial": "Un exercice guidé qui isole les triceps."
+ },
+ "leg_press": {
+  "name": "Presse à cuisses",
+  "shortName": "Presse à cuisses",
+  "machineName": "Presse à cuisses à 45°",
+  "setup": [
+   "Assieds-toi, le dos et le bassin bien plaqués contre le dossier.",
+   "Place les pieds au milieu de la plateforme, à la largeur des épaules.",
+   "Déverrouille les poignées de sécurité."
+  ],
+  "execution": [
+   "Descends la plateforme jusqu’à ce que les genoux soient pliés à environ 90°, ou aussi bas que possible sans décoller le bas du dos du dossier.",
+   "Repousse la plateforme en prenant appui sur toute la plante des pieds.",
+   "Arrête-toi juste avant de verrouiller les genoux."
+  ],
+  "commonMistake": "Décoller le bassin et le bas du dos du dossier en bas du mouvement : réduis plutôt l’amplitude.",
+  "cues": [
+   "Dos plaqué",
+   "Genoux dans l’axe des orteils",
+   "Ne verrouille pas les genoux"
+  ],
+  "tutorial": "La presse à cuisses travaille les quadriceps et les fessiers tout en maintenant le dos stable. Comme ton objectif pour les jambes est de maintenir tes acquis, contrôle le mouvement et garde deux répétitions en réserve. Réenclenche toujours les sécurités avant de quitter la machine."
+ },
+ "leg_press_selectorized": {
+  "name": "Presse à cuisses assise",
+  "shortName": "Presse assise",
+  "machineName": "Presse à cuisses assise à charges guidées",
+  "setup": [
+   "Règle le siège pour que tes genoux soient pliés à environ 90° lorsque tes pieds sont sur la plateforme."
+  ],
+  "execution": [
+   "Repousse la plateforme jusqu’à ce que les jambes soient presque tendues, puis reviens lentement."
+  ],
+  "commonMistake": "Verrouiller brusquement les genoux en fin de poussée.",
+  "cues": [
+   "Appui sur tout le pied",
+   "Genoux non verrouillés"
+  ],
+  "tutorial": "Une variante de la presse à cuisses dont la charge se règle à l’aide d’une goupille."
+ },
+ "hack_squat": {
+  "name": "Hack squat",
+  "shortName": "Hack squat",
+  "machineName": "Machine à hack squat",
+  "setup": [
+   "Place les épaules sous les coussins, le dos plaqué contre le dossier du chariot et les pieds au milieu de la plateforme."
+  ],
+  "execution": [
+   "Descends en fléchissant les genoux de façon contrôlée, puis pousse pour remonter."
+  ],
+  "commonMistake": "Décoller les talons de la plateforme.",
+  "cues": [
+   "Talons en appui",
+   "Buste redressé"
+  ],
+  "tutorial": "Un squat guidé qui cible surtout les quadriceps."
+ },
+ "leg_extension": {
+  "name": "Extension des jambes à la machine",
+  "shortName": "Leg extension",
+  "machineName": "Leg extension",
+  "setup": [
+   "Aligne tes genoux avec l’axe de rotation de la machine.",
+   "Place le rouleau juste au-dessus des chevilles."
+  ],
+  "execution": [
+   "Tends complètement les jambes, contracte les quadriceps, puis redescends lentement."
+  ],
+  "commonMistake": "Donner un coup de jambe pour soulever la charge avec de l’élan.",
+  "cues": [
+   "Marque une pause en haut",
+   "Redescends lentement"
+  ],
+  "tutorial": "Isole les quadriceps."
+ },
+ "seated_leg_curl": {
+  "name": "Leg curl assis",
+  "shortName": "Leg curl assis",
+  "machineName": "Leg curl assis",
+  "setup": [
+   "Alignez vos genoux avec l’axe de rotation de la machine.",
+   "Placez le rouleau inférieur juste au-dessus de l’arrière des chevilles.",
+   "Abaissez le coussin sur vos cuisses pour bien les maintenir."
+  ],
+  "execution": [
+   "Fléchissez les genoux pour ramener les talons le plus loin possible vers le bas et l’arrière.",
+   "Contractez brièvement les ischio-jambiers.",
+   "Retendez lentement les jambes."
+  ],
+  "commonMistake": "Décoller le bassin du siège pour soulever plus lourd : ajustez le coussin pour bien maintenir les cuisses.",
+  "cues": [
+   "Bassin plaqué",
+   "Talons vers les fessiers",
+   "Retour lent"
+  ],
+  "tutorial": "Le leg curl assis est très efficace pour travailler les ischio-jambiers en position étirée. Penchez légèrement le buste vers l’avant pour accentuer l’étirement. Gardez les pieds relâchés ou relevez légèrement les pointes."
+ },
+ "lying_leg_curl": {
+  "name": "Leg curl allongé",
+  "shortName": "Leg curl allongé",
+  "machineName": "Leg curl allongé",
+  "setup": [
+   "Allongez-vous sur le ventre, les genoux juste au-delà du bord du banc et le rouleau au-dessus des talons."
+  ],
+  "execution": [
+   "Ramenez les talons vers les fessiers, puis redescendez lentement."
+  ],
+  "commonMistake": "Décoller le bassin du banc.",
+  "cues": [
+   "Bassin plaqué",
+   "Amplitude complète"
+  ],
+  "tutorial": "Une variante du leg curl assis qui se pratique allongé sur le ventre."
+ },
+ "hip_thrust_machine": {
+  "name": "Hip thrust à la machine",
+  "shortName": "Hip thrust",
+  "machineName": "Machine à hip thrust",
+  "setup": [
+   "Appuyez le haut du dos contre le dossier et placez la ceinture ou le coussin sur votre bassin.",
+   "Posez les pieds à plat, à la largeur des épaules. En haut du mouvement, les tibias doivent être verticaux.",
+   "Rentrez légèrement le menton."
+  ],
+  "execution": [
+   "Poussez dans les talons et soulevez le bassin jusqu’à aligner les épaules, les hanches et les genoux.",
+   "Contractez les fessiers pendant une seconde.",
+   "Redescendez en contrôlant le mouvement."
+  ],
+  "commonMistake": "Trop cambrer le bas du dos en haut du mouvement : terminez en contractant les fessiers et gardez les côtes abaissées.",
+  "cues": [
+   "Côtes basses",
+   "Poussez dans les talons",
+   "Contractez en haut"
+  ],
+  "tutorial": "Le hip thrust développe les fessiers en sollicitant peu le bas du dos. Ajustez la position des pieds pour que les tibias soient verticaux en haut du mouvement. Regardez devant vous plutôt que vers le plafond."
+ },
+ "glute_kickback_machine": {
+  "name": "Kickback fessier à la machine",
+  "shortName": "Kickback fessier",
+  "machineName": "Machine à kickback",
+  "setup": [
+   "Appuyez le buste contre le coussin et placez un pied sur la plateforme."
+  ],
+  "execution": [
+   "Poussez la plateforme vers l’arrière en tendant la hanche, puis revenez lentement."
+  ],
+  "commonMistake": "Cambrer le bas du dos pour finir la répétition.",
+  "cues": [
+   "Bougez la hanche, pas le dos",
+   "Retour lent"
+  ],
+  "tutorial": "Un exercice d’isolation qui travaille les fessiers un côté à la fois."
+ },
+ "calf_raise_machine": {
+  "name": "Extensions des mollets debout à la machine",
+  "shortName": "Mollets debout",
+  "machineName": "Machine à mollets debout",
+  "setup": [
+   "Placez l’avant des pieds sur le bord de la marche.",
+   "Réglez les coussins d’épaules pour pouvoir vous tenir bien droit dessous, les genoux tendus."
+  ],
+  "execution": [
+   "Abaissez lentement les talons pour bien étirer les mollets.",
+   "Marquez une pause d’une seconde en bas.",
+   "Montez le plus haut possible sur la pointe des pieds et contractez les mollets."
+  ],
+  "commonMistake": "Rebondir en bas du mouvement : marquez une pause en position étirée pour faire travailler les mollets.",
+  "cues": [
+   "Pause en bas",
+   "Montez au maximum",
+   "Genoux tendus"
+  ],
+  "tutorial": "Travaillez les mollets sur toute l’amplitude et contrôlez le mouvement. La pause en position étirée évite le rebond dû au réflexe d’étirement. Gardez les genoux tendus, sans les verrouiller."
+ },
+ "seated_calf_raise": {
+  "name": "Extensions des mollets assis",
+  "shortName": "Mollets assis",
+  "machineName": "Machine à mollets assis",
+  "setup": [
+   "Asseyez-vous, le coussin sur le bas des cuisses et l’avant des pieds sur la marche."
+  ],
+  "execution": [
+   "Abaissez les talons pour étirer les mollets, puis remontez le plus haut possible."
+  ],
+  "commonMistake": "Travailler sur une amplitude trop courte.",
+  "cues": [
+   "Étirez en bas",
+   "Contractez à fond en haut"
+  ],
+  "tutorial": "Les extensions des mollets avec les genoux fléchis ciblent davantage le soléaire."
+ },
+ "leg_press_calf_raise": {
+  "name": "Extensions des mollets à la presse",
+  "shortName": "Mollets à la presse",
+  "machineName": "Mollets à la presse à cuisses",
+  "setup": [
+   "Asseyez-vous dans la presse à cuisses et placez l’avant des pieds sur le bord inférieur de la plateforme.",
+   "Laissez les sécurités enclenchées."
+  ],
+  "execution": [
+   "Poussez la plateforme avec l’avant des pieds, puis laissez les talons redescendre pour étirer les mollets."
+  ],
+  "commonMistake": "Fléchir les genoux pour s’aider.",
+  "cues": [
+   "Genoux tendus",
+   "Pause en position étirée"
+  ],
+  "tutorial": "Une variante pratique quand la machine à mollets est occupée."
+ },
+ "ab_crunch_machine": {
+  "name": "Crunch à la machine",
+  "shortName": "Crunch machine",
+  "machineName": "Machine à abdos",
+  "setup": [
+   "Réglez le siège pour que les coussins reposent sur le haut de la poitrine ou que les poignées soient à hauteur des épaules.",
+   "Calez vos pieds sous les rouleaux."
+  ],
+  "execution": [
+   "Enroulez le buste en rapprochant les côtes du bassin.",
+   "Contractez brièvement les abdominaux.",
+   "Revenez lentement sans laisser les poids se reposer."
+  ],
+  "commonMistake": "Tirer avec les bras ou basculer au niveau des hanches : le dos doit s’arrondir sous l’action des abdominaux.",
+  "cues": [
+   "Côtes vers le bassin",
+   "Expirez en vous enroulant",
+   "Arrondissez le dos sans plier les hanches"
+  ],
+  "tutorial": "Pour que les abdominaux soient visibles, il faut à la fois peu de masse grasse et des muscles bien développés. Les crunchs avec charge renforcent le grand droit. Expirez complètement en fin d’enroulement à chaque répétition et gardez le bassin immobile."
+ },
+ "cable_crunch": {
+  "name": "Crunch à la poulie",
+  "shortName": "Crunch à la poulie",
+  "machineName": "Crunch à la poulie haute avec corde",
+  "setup": [
+   "Agenouillez-vous sous une poulie haute, en tenant les extrémités de la corde de chaque côté de la tête."
+  ],
+  "execution": [
+   "Enroulez le dos pour rapprocher les côtes du bassin, puis revenez lentement à la position de départ."
+  ],
+  "commonMistake": "Reculer les hanches au lieu d’enrouler le dos.",
+  "cues": [
+   "Hanches fixes",
+   "Coudes vers les genoux"
+  ],
+  "tutorial": "Une alternative au crunch à la machine, avec une charge réglable."
+ },
+ "reverse_crunch": {
+  "name": "Crunch inversé",
+  "shortName": "Crunch inversé",
+  "machineName": "Crunch inversé (sur banc ou au sol)",
+  "setup": [
+   "Allongez-vous sur le dos sur un tapis ou un banc plat. Gardez les bras le long du corps ou, sur un banc, agrippez-le derrière la tête.",
+   "Relevez les jambes de façon à fléchir les hanches et les genoux à 90°."
+  ],
+  "execution": [
+   "Enroulez le bassin pour décoller les hanches du support et rapprocher les genoux de la poitrine.",
+   "Marquez une courte pause.",
+   "Reposez lentement les hanches sans laisser retomber les jambes."
+  ],
+  "commonMistake": "Balancer les jambes au lieu d’enrouler le bassin : les hanches doivent décoller du support.",
+  "cues": [
+   "Enroulez le bassin",
+   "Ralentissez",
+   "Pas d’élan"
+  ],
+  "tutorial": "Le crunch inversé sollicite davantage la partie basse des abdos. Pour décoller les hanches, enroulez le bassin vers les côtes sans donner d’élan avec les jambes. Pour augmenter la difficulté, ralentissez la descente."
+ },
+ "hanging_knee_raise": {
+  "name": "Relevé de genoux en suspension",
+  "shortName": "Relevé de genoux suspendu",
+  "machineName": "Relevé de genoux à la barre fixe",
+  "setup": [
+   "Suspendez-vous à une barre, avec une prise ferme et les épaules engagées."
+  ],
+  "execution": [
+   "Montez les genoux vers la poitrine en enroulant le bassin, puis redescendez lentement."
+  ],
+  "commonMistake": "Se balancer.",
+  "cues": [
+   "Enroulez le bassin, sans élan"
+  ],
+  "tutorial": "Une variante plus exigeante du crunch inversé."
+ },
+ "captains_chair_knee_raise": {
+  "name": "Relevé de genoux à la chaise romaine",
+  "shortName": "Relevé de genoux",
+  "machineName": "Chaise romaine",
+  "setup": [
+   "Posez les avant-bras sur les accoudoirs et appuyez le dos contre le dossier."
+  ],
+  "execution": [
+   "Montez les genoux vers la poitrine en enroulant le bassin, puis redescendez lentement."
+  ],
+  "commonMistake": "Laisser retomber les jambes trop vite.",
+  "cues": [
+   "Dos contre le dossier",
+   "Descente lente"
+  ],
+  "tutorial": "Les appuis rendent ce relevé de genoux plus facile à contrôler que la version en suspension."
+ },
+ "upright_bike": {
+  "name": "Vélo d’appartement droit",
+  "shortName": "Vélo",
+  "machineName": "Vélo d’appartement",
+  "setup": [
+   "Réglez la selle de façon à garder le genou légèrement fléchi quand la pédale est au plus bas.",
+   "Réglez le guidon pour pouvoir pédaler le buste droit, sans inconfort."
+  ],
+  "execution": [
+   "Pédalez avec fluidité à 75–90 tr/min.",
+   "Pendant la phase d’intensité modérée, gardez une allure qui vous permet de parler."
+  ],
+  "commonMistake": "Régler la selle trop bas, ce qui sollicite excessivement les genoux.",
+  "cues": [
+   "Pédalage fluide",
+   "Épaules détendues",
+   "Vous pouvez encore parler"
+  ],
+  "tutorial": "Pédaler à allure régulière améliore l’endurance cardiovasculaire et favorise la récupération sans nuire à vos séances de musculation. À cette intensité, vous devez pouvoir parler en phrases complètes."
+ },
+ "sauna": {
+  "name": "Sauna",
+  "shortName": "Sauna",
+  "machineName": "Sauna",
+  "setup": [
+   "Hydratez-vous avant d’entrer.",
+   "Si c’est votre première fois, asseyez-vous sur une serviette sur le banc du bas."
+  ],
+  "execution": [
+   "Détendez-vous pendant 15 minutes au maximum.",
+   "Sortez immédiatement si vous avez des vertiges ou si vous vous sentez mal.",
+   "Laissez votre corps refroidir progressivement et buvez de l’eau ensuite."
+  ],
+  "commonMistake": "Chercher à perdre du poids en transpirant : vous ne perdez que de l’eau, pas de graisse.",
+  "cues": [
+   "Respirez lentement",
+   "Écoutez votre corps",
+   "Réhydratez-vous"
+  ],
+  "tutorial": "Le sauna sert à se détendre, pas à perdre de la graisse ni à prendre du muscle. N’y allez pas si vous souffrez d’un problème cardiovasculaire, si vous vous sentez mal, si vous avez bu de l’alcool ou si vous êtes déshydraté. Respectez les limites de température de l’établissement et les consignes affichées."
+ }
+}

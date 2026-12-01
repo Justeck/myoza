@@ -42,7 +42,37 @@ class HealthManager(private val c: AppContainer) {
         HealthPermission.getWritePermission(ExerciseSessionRecord::class),
         HealthPermission.getWritePermission(WeightRecord::class),
     )
-    val allPermissions get() = readPermissions + writePermissions
+    /** Debug-only permissions used to insert SIMULATED test data (declared in src/debug manifest). */
+    val debugWritePermissions: Set<String> = setOf(
+        HealthPermission.getWritePermission(SleepSessionRecord::class),
+        HealthPermission.getWritePermission(HeartRateVariabilityRmssdRecord::class),
+        HealthPermission.getWritePermission(RestingHeartRateRecord::class),
+        HealthPermission.getWritePermission(StepsRecord::class),
+    )
+    val allPermissions get() = readPermissions + writePermissions + if (app.myoza.phone.BuildConfig.DEBUG) debugWritePermissions else emptySet()
+
+    /** Inserts 7 days of clearly SIMULATED recovery data (debug builds) to exercise the real read path. */
+    suspend fun insertSimulatedData(): Int {
+        val hc = client() ?: return 0
+        val zone = ZoneId.systemDefault()
+        val meta = Metadata.manualEntry()
+        val records = mutableListOf<Record>()
+        for (d in 1..7) {
+            val day = LocalDate.now().minusDays((d - 1).toLong())
+            val nowI = Instant.now().minusSeconds(120)
+            val wake = minOf(day.atTime(5, 30).atZone(zone).toInstant(), nowI)
+            val hours = listOf(7.6, 6.4, 8.1, 7.2, 5.9, 7.8, 8.3)[d - 1]
+            val start = wake.minusSeconds((hours * 3600).toLong())
+            val off = zone.rules.getOffset(wake)
+            records += SleepSessionRecord(startTime = start, startZoneOffset = off, endTime = wake, endZoneOffset = off, title = "SIMULATED", metadata = meta)
+            records += HeartRateVariabilityRmssdRecord(time = wake, zoneOffset = off, heartRateVariabilityMillis = listOf(58.0, 49.0, 62.0, 55.0, 44.0, 60.0, 64.0)[d - 1], metadata = meta)
+            records += RestingHeartRateRecord(time = wake, zoneOffset = off, beatsPerMinute = listOf(54L, 58L, 52L, 55L, 60L, 53L, 51L)[d - 1], metadata = meta)
+            val stepsStart = day.atTime(9, 0).atZone(zone).toInstant()
+            if (stepsStart.isBefore(nowI)) records += StepsRecord(startTime = stepsStart, startZoneOffset = off, endTime = minOf(day.atTime(20, 0).atZone(zone).toInstant(), nowI), endZoneOffset = off, count = 6000L + d * 900L, metadata = meta)
+        }
+        hc.insertRecords(records)
+        return records.size
+    }
 
     fun status(): Status = when (HealthConnectClient.getSdkStatus(c.appContext)) {
         HealthConnectClient.SDK_AVAILABLE -> Status.AVAILABLE

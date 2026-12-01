@@ -31,6 +31,7 @@ import app.myoza.phone.ui.components.*
 import app.myoza.phone.ui.theme.Numerals
 import app.myoza.phone.ui.theme.rm
 import app.myoza.phone.ui.today.ReportRow
+import kotlinx.coroutines.async
 import kotlinx.coroutines.launch
 import java.util.Locale
 
@@ -102,13 +103,18 @@ fun ReportScreen(nav: NavHostController, reportId: String) {
                 when (report.aiStatus) {
                     "DONE" -> if (report.type == ReportService.TYPE_WORKOUT) runCatching { MyozaJson.decodeFromString(WorkoutAiReport.serializer(), report.aiText!!) }.getOrNull()?.let { AiWorkout(it, report.aiModel) }
                     else runCatching { MyozaJson.decodeFromString(WeeklyAiReport.serializer(), report.aiText!!) }.getOrNull()?.let { AiWeekly(it, report.aiModel) }
-                    "PENDING" -> RmCard { Row(verticalAlignment = Alignment.CenterVertically) { CircularProgressIndicator(Modifier.size(22.dp), color = rm.accent, strokeWidth = 2.dp); Spacer(Modifier.width(12.dp)); Text(stringResource(R.string.ai_writing), color = rm.textSecondary) } }
+                    "PENDING" -> RmCard {
+                        var slow by remember { mutableStateOf(false) }
+                        LaunchedEffect(report.id) { kotlinx.coroutines.delay(25_000); slow = true }
+                        Row(verticalAlignment = Alignment.CenterVertically) { CircularProgressIndicator(Modifier.size(22.dp), color = rm.accent, strokeWidth = 2.dp); Spacer(Modifier.width(12.dp)); Text(stringResource(R.string.ai_writing), color = rm.textSecondary) }
+                        if (slow) TextButton(onClick = { c.scope.launch { if (report.type == ReportService.TYPE_WORKOUT) c.reportService.generateWorkoutAi(report.id) else c.reportService.generateWeeklyAi(report.id) } }) { Text(stringResource(R.string.generate_ai_report), color = rm.accent) }
+                    }
                     else -> RmCard {
                         Text(if (report.aiStatus == "SKIPPED") stringResource(R.string.ai_skipped) else stringResource(R.string.ai_failed), style = MaterialTheme.typography.bodyMedium, color = rm.textSecondary)
                         Spacer(Modifier.height(8.dp))
                         SecondaryButton(stringResource(R.string.generate_ai_report), {
                             generating = true
-                            scope.launch { if (report.type == ReportService.TYPE_WORKOUT) c.reportService.generateWorkoutAi(report.id) else c.reportService.generateWeeklyAi(report.id); generating = false }
+                            c.scope.launch { if (report.type == ReportService.TYPE_WORKOUT) c.reportService.generateWorkoutAi(report.id) else c.reportService.generateWeeklyAi(report.id); generating = false }
                         }, enabled = !generating, icon = Icons.Rounded.AutoAwesome)
                     }
                 }
@@ -266,7 +272,7 @@ fun ChatScreen(nav: NavHostController, thread: String) {
                 RoundIconButton(Icons.AutoMirrored.Rounded.Send, stringResource(R.string.send), background = rm.accent, tint = rm.onAccent) {
                     val text = input.trim(); if (text.isEmpty() || busy) return@RoundIconButton
                     input = ""; busy = true; error = null
-                    scope.launch { error = CoachChat.send(c, thread, text); busy = false }
+                    scope.launch { error = c.scope.async { CoachChat.send(c, thread, text) }.await(); busy = false }
                 }
             }
         }) { pad ->

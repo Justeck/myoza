@@ -1,0 +1,896 @@
+{
+ "incline_chest_press_machine": {
+  "name": "Press inclinado de pecho en máquina",
+  "shortName": "Press inclinado",
+  "machineName": "Máquina de press inclinado",
+  "setup": [
+   "Ajusta el asiento para que las empuñaduras queden a la altura de la parte alta del pecho, justo por debajo de las clavículas.",
+   "Siéntate con la espalda y la cabeza apoyadas en el respaldo y los pies firmes en el suelo.",
+   "Agarra las empuñaduras con las muñecas rectas y alineadas sobre los codos."
+  ],
+  "execution": [
+   "Empuja hacia arriba y hacia delante hasta casi extender los brazos, sin bloquear los codos.",
+   "Haz una pausa breve y vuelve de forma controlada en unos dos segundos.",
+   "Detente cuando notes un estiramiento cómodo en el pecho. Mantén los hombros abajo y atrás."
+  ],
+  "commonMistake": "Dejar que los hombros se adelanten y se despeguen del respaldo al final del empuje. Mantén los omóplatos hacia atrás.",
+  "cues": [
+   "Pecho arriba",
+   "Codos a unos 45° del torso",
+   "Baja despacio"
+  ],
+  "tutorial": "El press inclinado da más énfasis a la porción clavicular del pectoral y aporta volumen cerca de las clavículas. La altura del asiento es clave: si queda demasiado bajo, el movimiento se parece a un press de hombros; si queda demasiado alto, se parece más a un press plano. Mantén un arco leve en la parte alta de la espalda y los omóplatos hacia atrás contra el respaldo. Al bajar, deja que los codos pasen ligeramente por detrás del torso si te resulta cómodo. Exhala al empujar. Si notas el esfuerzo sobre todo en la parte delantera de los hombros, comprueba que las empuñaduras no queden demasiado altas: si es así, sube el asiento un punto y mantén el pecho elevado."
+ },
+ "chest_press_machine": {
+  "name": "Press de pecho en máquina",
+  "shortName": "Press de pecho",
+  "machineName": "Máquina de press de pecho",
+  "setup": [
+   "Ajusta el asiento para que las empuñaduras queden a la altura de la mitad del pecho.",
+   "Siéntate erguido, con la espalda en el respaldo y los pies planos en el suelo.",
+   "Usa un agarre neutro o toma las empuñaduras horizontales, con las muñecas rectas."
+  ],
+  "execution": [
+   "Empuja las empuñaduras hacia delante hasta casi extender los brazos.",
+   "Vuelve despacio hasta que las manos queden a los lados del pecho y notes un estiramiento leve.",
+   "Mantén los omóplatos atrás y abajo durante todo el movimiento."
+  ],
+  "commonMistake": "Abrir los codos completamente hacia los lados. Mantenlos a unos 45° del torso para no sobrecargar los hombros.",
+  "cues": [
+   "Empuja la espalda contra el respaldo",
+   "No bloquees los codos al extender",
+   "Controla el regreso"
+  ],
+  "tutorial": "El press horizontal trabaja todo el pectoral. El respaldo aporta estabilidad y facilita entrenar cerca del fallo. Coloca las empuñaduras a media altura del pecho. Al empujar, piensa en acercar los brazos entre sí, no solo en llevarlos hacia delante. No dejes que las placas se apoyen entre repeticiones para mantener la tensión."
+ },
+ "pec_deck": {
+  "name": "Aperturas en máquina",
+  "shortName": "Pec deck",
+  "machineName": "Pec deck / máquina de mariposa",
+  "setup": [
+   "Ajusta el asiento para que los codos queden justo por debajo de los hombros.",
+   "Apoya los antebrazos en las almohadillas o sujeta las empuñaduras con los codos ligeramente flexionados.",
+   "Siéntate erguido con la espalda apoyada en el respaldo."
+  ],
+  "execution": [
+   "Junta los brazos frente al pecho trazando un arco.",
+   "Contrae el pecho un instante y abre lentamente hasta notar un estiramiento cómodo.",
+   "Mantén el mismo ángulo de los codos durante todo el movimiento."
+  ],
+  "commonMistake": "Abrir demasiado los brazos por detrás del torso. Detente en un estiramiento cómodo para no forzar los hombros.",
+  "cues": [
+   "Como si abrazaras un árbol",
+   "Pecho arriba",
+   "Abre despacio"
+  ],
+  "tutorial": "El pec deck aísla el pectoral mediante la aducción horizontal del hombro. Traza un arco en lugar de empujar como en un press. Elige un peso que puedas controlar incluso en el punto de mayor estiramiento."
+ },
+ "cable_fly": {
+  "name": "Aperturas en polea",
+  "shortName": "Aperturas en polea",
+  "machineName": "Cruce de poleas",
+  "setup": [
+   "Coloca ambas poleas aproximadamente a la altura de los hombros.",
+   "Toma una empuñadura con cada mano y da un paso al frente, dejando un pie delante del otro.",
+   "Inclina ligeramente el torso hacia delante y flexiona un poco los codos."
+  ],
+  "execution": [
+   "Junta las manos delante del pecho trazando un arco amplio.",
+   "Vuelve despacio hasta notar un estiramiento en el pecho."
+  ],
+  "commonMistake": "Flexionar más los codos al cerrar los brazos, convirtiendo la apertura en un press.",
+  "cues": [
+   "Mantén el ángulo de los codos",
+   "Traza un arco amplio",
+   "Contrae el pecho al juntar las manos"
+  ],
+  "tutorial": "Las poleas mantienen la tensión en todo el recorrido. Mantén los hombros abajo y mueve los brazos desde los hombros sin cambiar el ángulo de los codos."
+ },
+ "incline_dumbbell_press": {
+  "name": "Press inclinado con mancuernas",
+  "shortName": "Press inclinado c/m",
+  "machineName": "Press inclinado con mancuernas",
+  "setup": [
+   "Ajusta el respaldo del banco a unos 30°.",
+   "Siéntate con las mancuernas sobre los muslos. Recuéstate y llévalas a la altura del pecho.",
+   "Lleva los omóplatos hacia atrás y apoya bien los pies en el suelo."
+  ],
+  "execution": [
+   "Empuja las mancuernas hacia arriba, sobre la parte alta del pecho.",
+   "Baja despacio hasta que los codos queden un poco por debajo del plano del banco, si el recorrido te resulta cómodo."
+  ],
+  "commonMistake": "Inclinar demasiado el banco, convirtiendo el ejercicio en un press de hombros.",
+  "cues": [
+   "Banco a 30°",
+   "Muñecas sobre los codos",
+   "Controla la bajada"
+  ],
+  "tutorial": "Las mancuernas permiten seguir una trayectoria natural y lograr un mayor estiramiento. Acércalas al pecho solo hasta donde te resulte cómodo."
+ },
+ "dumbbell_bench_press": {
+  "name": "Press de banca con mancuernas",
+  "shortName": "Press plano c/m",
+  "machineName": "Press plano con mancuernas",
+  "setup": [
+   "Túmbate en un banco plano con las mancuernas a la altura del pecho.",
+   "Apoya los pies en el suelo y junta los omóplatos."
+  ],
+  "execution": [
+   "Empuja las mancuernas hacia arriba hasta casi extender los brazos.",
+   "Bájalas despacio hasta la altura del pecho."
+  ],
+  "commonMistake": "Rebotar al llegar al punto más bajo del movimiento.",
+  "cues": [
+   "Espalda alta firme",
+   "Codos a 45° del torso",
+   "Pausa abajo"
+  ],
+  "tutorial": "Es una alternativa con peso libre al press de pecho en máquina. Empieza con poco peso para aprender a estabilizar las mancuernas."
+ },
+ "smith_incline_press": {
+  "name": "Press inclinado en máquina Smith",
+  "shortName": "Press inclinado Smith",
+  "machineName": "Press inclinado en Smith / multipower",
+  "setup": [
+   "Coloca un banco inclinado a unos 30° bajo la barra, de modo que esta baje hacia la parte alta del pecho.",
+   "Ajusta los topes de seguridad para que detengan la barra justo por encima del pecho."
+  ],
+  "execution": [
+   "Desengancha la barra, bájala de forma controlada hacia la parte alta del pecho y vuelve a empujarla hacia arriba."
+  ],
+  "commonMistake": "Colocar mal el banco y hacer que la barra baje hacia el cuello o la mitad del pecho en lugar de hacia la parte alta del pecho.",
+  "cues": [
+   "Barra hacia la parte alta del pecho",
+   "Ajusta los topes",
+   "Agarre simétrico"
+  ],
+  "tutorial": "La trayectoria guiada da estabilidad al press inclinado con cargas altas. Ajusta siempre los topes de seguridad."
+ },
+ "lat_pulldown": {
+  "name": "Jalón al pecho",
+  "shortName": "Jalón al pecho",
+  "machineName": "Polea alta / máquina de jalón al pecho",
+  "setup": [
+   "Ajusta la almohadilla para que los muslos queden bien sujetos debajo.",
+   "Agarra la barra con las manos un poco más separadas que el ancho de los hombros.",
+   "Siéntate erguido e inclina el torso hacia atrás unos 10°."
+  ],
+  "execution": [
+   "Baja la barra hacia la parte alta del pecho llevando los codos hacia abajo y atrás.",
+   "Contrae los dorsales un instante al final del jalón.",
+   "Deja que la barra suba despacio hasta extender los brazos y notar un estiramiento en los dorsales."
+  ],
+  "commonMistake": "Inclinarte demasiado hacia atrás y tirar con un impulso. Mantén el torso casi vertical y guía el movimiento con los codos.",
+  "cues": [
+   "Codos hacia los bolsillos traseros",
+   "Pecho arriba, hacia la barra",
+   "Estira bien arriba"
+  ],
+  "tutorial": "El jalón trabaja los dorsales, que dan al torso su forma de V. Imagina que las manos son ganchos y tira con los codos. Mantén el pecho elevado sin encorvarte hacia delante. No lleves la barra detrás de la nuca. Si se te cansan primero los bíceps, prueba un agarre ligeramente más ancho y concéntrate en llevar los codos hacia las caderas."
+ },
+ "machine_pulldown": {
+  "name": "Jalón en máquina",
+  "shortName": "Jalón en máquina",
+  "machineName": "Máquina de jalón al pecho",
+  "setup": [
+   "Ajusta el asiento y el rodillo para que los muslos queden bien sujetos.",
+   "Agarra las asas con los brazos completamente extendidos."
+  ],
+  "execution": [
+   "Baja las asas hasta la altura de los hombros, llevando los codos hacia las caderas.",
+   "Vuelve lentamente hasta sentir un estiramiento completo."
+  ],
+  "commonMistake": "Encoger los hombros al subir y perder la tensión en los dorsales.",
+  "cues": [
+   "Primero, baja los hombros",
+   "Codos hacia las caderas"
+  ],
+  "tutorial": "El jalón con palancas tiene un recorrido fijo, ideal para aprender el movimiento."
+ },
+ "assisted_pull_up": {
+  "name": "Dominada asistida",
+  "shortName": "Dominada asistida",
+  "machineName": "Máquina de dominadas asistidas",
+  "setup": [
+   "Selecciona el peso de asistencia: cuanto más peso, más fácil.",
+   "Colócate de rodillas o de pie sobre la plataforma y agarra las asas."
+  ],
+  "execution": [
+   "Acerca el pecho a la barra llevando los codos hacia abajo.",
+   "Baja lentamente hasta extender por completo los brazos."
+  ],
+  "commonMistake": "Dar patadas o balancearte para subir; controla el movimiento.",
+  "cues": [
+   "Pecho hacia la barra",
+   "Bajada lenta"
+  ],
+  "tutorial": "La asistencia reduce el peso corporal que tienes que levantar. Para progresar, ve reduciéndola."
+ },
+ "single_arm_cable_pulldown": {
+  "name": "Jalón unilateral en polea",
+  "shortName": "Jalón a un brazo",
+  "machineName": "Polea alta con agarre individual",
+  "setup": [
+   "Coloca la polea en la posición más alta y acopla un asa individual.",
+   "Arrodíllate o siéntate frente a la polea."
+  ],
+  "execution": [
+   "Baja el codo hasta llevarlo al costado.",
+   "Vuelve lentamente hasta sentir un estiramiento completo."
+  ],
+  "commonMistake": "Girar el torso para terminar la repetición.",
+  "cues": [
+   "Codo hacia la cadera",
+   "Torso de frente"
+  ],
+  "tutorial": "Trabajar un lado a la vez ayuda a corregir desequilibrios entre ambos lados."
+ },
+ "seated_cable_row": {
+  "name": "Remo sentado en polea",
+  "shortName": "Remo en polea",
+  "machineName": "Remo en polea baja",
+  "setup": [
+   "Siéntate con los pies apoyados en la plataforma y las rodillas ligeramente flexionadas.",
+   "Sujeta el agarre y mantén el torso erguido con los brazos extendidos."
+  ],
+  "execution": [
+   "Lleva el agarre hacia las costillas inferiores tirando de los codos hacia atrás.",
+   "Junta los omóplatos un instante.",
+   "Extiende los brazos lentamente y deja que los hombros avancen un poco."
+  ],
+  "commonMistake": "Balancear el torso para mover el peso; mantenlo casi inmóvil.",
+  "cues": [
+   "Pecho alto",
+   "Codos hacia atrás",
+   "Pausa y junta los omóplatos"
+  ],
+  "tutorial": "El remo desarrolla la zona media de la espalda y ayuda a mejorar la postura. Guía el movimiento con los codos y mantén el cuello neutro. Al extender los brazos, deja que los hombros avancen un poco, sin balancear el torso."
+ },
+ "seated_row_machine": {
+  "name": "Remo sentado en máquina",
+  "shortName": "Remo en máquina",
+  "machineName": "Máquina de remo sentado",
+  "setup": [
+   "Ajusta el apoyo del pecho para que puedas sujetar las asas con los brazos totalmente extendidos.",
+   "Siéntate erguido con el pecho apoyado en la almohadilla."
+  ],
+  "execution": [
+   "Tira de las asas llevando los codos hacia atrás.",
+   "Vuelve lentamente hasta extender por completo los brazos."
+  ],
+  "commonMistake": "Separar el pecho del apoyo para completar las últimas repeticiones.",
+  "cues": [
+   "Pecho apoyado",
+   "Codos hacia atrás",
+   "Junta los omóplatos"
+  ],
+  "tutorial": "El apoyo del pecho reduce la carga sobre la zona lumbar y te permite concentrarte en la parte alta de la espalda."
+ },
+ "chest_supported_row_machine": {
+  "name": "Remo con apoyo de pecho",
+  "shortName": "Remo con apoyo",
+  "machineName": "Remo en T con apoyo de pecho",
+  "setup": [
+   "Apoya el pecho en la almohadilla y agarra las asas."
+  ],
+  "execution": [
+   "Tira de las asas hacia las costillas y luego bájalas lentamente."
+  ],
+  "commonMistake": "Encoger los hombros para levantar el peso en vez de tirar con los codos.",
+  "cues": [
+   "Pecho apoyado",
+   "Codos hacia atrás"
+  ],
+  "tutorial": "Este remo con discos permite mover cargas altas sin fatigar la zona lumbar."
+ },
+ "lateral_raise_machine": {
+  "name": "Elevación lateral en máquina",
+  "shortName": "Elevación lateral",
+  "machineName": "Máquina de elevaciones laterales",
+  "setup": [
+   "Ajusta el asiento para alinear los hombros con los ejes de giro de la máquina.",
+   "Coloca las almohadillas en la parte externa de los brazos, justo por encima de los codos.",
+   "Siéntate erguido y apoya el pecho si la máquina tiene almohadilla."
+  ],
+  "execution": [
+   "Eleva los brazos hacia los lados hasta aproximadamente la altura de los hombros.",
+   "Haz una pausa breve arriba.",
+   "Baja lentamente en unos dos segundos."
+  ],
+  "commonMistake": "Encoger los hombros hacia las orejas; mantenlos bajos para que trabajen los deltoides laterales.",
+  "cues": [
+   "Guía con los codos",
+   "Hombros abajo",
+   "Hasta la altura de los hombros"
+  ],
+  "tutorial": "Los deltoides laterales dan amplitud a los hombros. Alinea el eje de giro de la máquina con la articulación del hombro para que las almohadillas no se deslicen por los brazos. Usa una carga moderada y series de más repeticiones, sin balancearte. Detente a la altura de los hombros: si subes más, aumenta la participación del trapecio."
+ },
+ "cable_lateral_raise": {
+  "name": "Elevación lateral en polea",
+  "shortName": "Lateral en polea",
+  "machineName": "Elevación lateral en polea baja",
+  "setup": [
+   "Coloca la polea en la posición más baja.",
+   "Ponte de lado y sujeta el asa con la mano más alejada de la polea."
+  ],
+  "execution": [
+   "Eleva el brazo hacia el lado hasta la altura del hombro.",
+   "Baja lentamente."
+  ],
+  "commonMistake": "Inclinarte en sentido contrario a la polea y balancear el cuerpo para mover el peso.",
+  "cues": [
+   "Guía con el codo",
+   "Bajada lenta"
+  ],
+  "tutorial": "La polea mantiene la tensión en el deltoides lateral al inicio del recorrido, donde la mancuerna ofrece menos resistencia."
+ },
+ "dumbbell_lateral_raise": {
+  "name": "Elevaciones laterales con mancuernas",
+  "shortName": "Laterales con mancuernas",
+  "machineName": "Elevaciones laterales con mancuernas",
+  "setup": [
+   "Ponte de pie, con el torso erguido y una mancuerna ligera a cada lado."
+  ],
+  "execution": [
+   "Eleva los brazos hacia los lados hasta la altura de los hombros, con los codos ligeramente flexionados.",
+   "Baja despacio."
+  ],
+  "commonMistake": "Tomar impulso con las piernas y la espalda.",
+  "cues": [
+   "Como si vertieras agua de una jarra",
+   "No encojas los hombros"
+  ],
+  "tutorial": "Empieza con poco peso. El deltoides lateral responde bien a series de más repeticiones con técnica estricta."
+ },
+ "shoulder_press_machine": {
+  "name": "Press de hombros en máquina",
+  "shortName": "Press de hombros",
+  "machineName": "Máquina de press de hombros",
+  "setup": [
+   "Ajusta el asiento para que las empuñaduras queden a la altura de los hombros al empezar.",
+   "Siéntate con la espalda apoyada en el respaldo."
+  ],
+  "execution": [
+   "Empuja hacia arriba hasta que los brazos queden casi extendidos.",
+   "Baja despacio hasta la altura de los hombros."
+  ],
+  "commonMistake": "Arquear la zona lumbar y despegarla del respaldo para mover más peso.",
+  "cues": [
+   "Costillas abajo",
+   "Empuja hacia arriba y ligeramente hacia atrás"
+  ],
+  "tutorial": "Trabaja el deltoides anterior y los tríceps. Mantén el abdomen firme."
+ },
+ "dumbbell_shoulder_press": {
+  "name": "Press de hombros con mancuernas",
+  "shortName": "Press con mancuernas",
+  "machineName": "Press militar sentado con mancuernas",
+  "setup": [
+   "Siéntate en un banco con el respaldo vertical.",
+   "Lleva las mancuernas a la altura de los hombros."
+  ],
+  "execution": [
+   "Empuja las mancuernas por encima de la cabeza y bájalas hasta la altura de los hombros."
+  ],
+  "commonMistake": "Dejar que las mancuernas se desplacen hacia delante, alejándose de los hombros.",
+  "cues": [
+   "Muñecas sobre los codos",
+   "Espalda contra el respaldo"
+  ],
+  "tutorial": "Es una alternativa con peso libre al press en máquina."
+ },
+ "reverse_pec_deck": {
+  "name": "Aperturas inversas en máquina",
+  "shortName": "Aperturas inversas",
+  "machineName": "Pec deck inverso",
+  "setup": [
+   "Siéntate de cara a la máquina con el pecho apoyado en la almohadilla.",
+   "Ajusta las empuñaduras para que los brazos queden extendidos al frente, a la altura de los hombros.",
+   "Usa un agarre neutro y flexiona ligeramente los codos."
+  ],
+  "execution": [
+   "Abre los brazos hacia los lados en un arco amplio hasta que queden alineados con el torso.",
+   "Haz una pausa breve.",
+   "Vuelve despacio al inicio sin dejar que las placas de peso se apoyen entre sí."
+  ],
+  "commonMistake": "Juntar con fuerza los omóplatos y convertir el ejercicio en un remo. Mueve los brazos desde los hombros para trabajar el deltoides posterior.",
+  "cues": [
+   "Empuja las empuñaduras hacia los lados",
+   "Traza un arco amplio",
+   "Detente al quedar en línea con el torso"
+  ],
+  "tutorial": "Los deltoides posteriores dan volumen a los hombros y equilibran el trabajo de los presses. Imagina que empujas las empuñaduras hacia las paredes, no que tiras de ellas hacia atrás. Usa poco peso y controla todo el recorrido. Mantén el pecho apoyado y el cuello en posición neutra."
+ },
+ "face_pull": {
+  "name": "Face pull con cuerda",
+  "shortName": "Face pull",
+  "machineName": "Face pull en polea con cuerda",
+  "setup": [
+   "Coloca la cuerda en una polea entre la altura de la parte superior del pecho y la de la cara.",
+   "Agarra la cuerda con los pulgares apuntando hacia atrás."
+  ],
+  "execution": [
+   "Tira de la cuerda hacia la cara mientras separas las manos.",
+   "Vuelve despacio a la posición inicial."
+  ],
+  "commonMistake": "Tirar demasiado bajo, hacia el pecho.",
+  "cues": [
+   "Manos hacia las orejas",
+   "Codos altos"
+  ],
+  "tutorial": "Trabaja los deltoides posteriores y ayuda a mantener los hombros saludables."
+ },
+ "cable_rear_delt_fly": {
+  "name": "Aperturas inversas en polea",
+  "shortName": "Aperturas inversas en polea",
+  "machineName": "Pájaros en polea",
+  "setup": [
+   "Ajusta dos poleas a la altura de los hombros y cruza los cables."
+  ],
+  "execution": [
+   "Abre bien los brazos hacia los lados y vuelve despacio a la posición inicial."
+  ],
+  "commonMistake": "Flexionar más los codos al abrir los brazos.",
+  "cues": [
+   "Mantén el ángulo de los codos",
+   "Traza un arco amplio"
+  ],
+  "tutorial": "Es la variante del pec deck inverso con tensión constante."
+ },
+ "preacher_curl_machine": {
+  "name": "Curl Scott en máquina",
+  "shortName": "Curl Scott",
+  "machineName": "Máquina de curl Scott",
+  "setup": [
+   "Ajusta el asiento para que las axilas queden apoyadas en el borde superior de la almohadilla.",
+   "Alinea los codos con el eje de giro de la máquina.",
+   "Sujeta las empuñaduras con las palmas hacia arriba."
+  ],
+  "execution": [
+   "Flexiona los codos hasta que los antebrazos queden casi verticales.",
+   "Contrae los bíceps un instante.",
+   "Baja despacio hasta que los brazos queden casi extendidos."
+  ],
+  "commonMistake": "Despegar los codos o los hombros de la almohadilla para terminar la repetición. Mantén los brazos apoyados.",
+  "cues": [
+   "Codos apoyados",
+   "Estira sin bloquear",
+   "Baja despacio"
+  ],
+  "tutorial": "El curl Scott estabiliza la parte superior del brazo para concentrar el esfuerzo en los bíceps, sobre todo en la posición de estiramiento. Con cargas altas, no bloquees los codos abajo: detente justo antes de extenderlos por completo. Mantén las muñecas en posición neutra."
+ },
+ "cable_curl": {
+  "name": "Curl de bíceps en polea",
+  "shortName": "Curl en polea",
+  "machineName": "Curl de bíceps en polea baja",
+  "setup": [
+   "Ajusta la polea en la posición más baja y coloca una barra recta o EZ.",
+   "Ponte de pie, con el torso erguido y los codos a los lados."
+  ],
+  "execution": [
+   "Flexiona los codos para subir la barra hasta la altura de los hombros.",
+   "Baja despacio."
+  ],
+  "commonMistake": "Dejar que los codos se desplacen hacia delante.",
+  "cues": [
+   "Codos pegados al cuerpo",
+   "No te balancees"
+  ],
+  "tutorial": "La polea mantiene los bíceps en tensión en la parte baja del recorrido."
+ },
+ "dumbbell_curl": {
+  "name": "Curl con mancuernas",
+  "shortName": "Curl mancuernas",
+  "machineName": "Curl con mancuernas",
+  "setup": [
+   "Ponte de pie con el torso erguido, las mancuernas a los lados y las palmas hacia delante."
+  ],
+  "execution": [
+   "Flexiona los codos para subir las mancuernas y luego bájalas despacio."
+  ],
+  "commonMistake": "Balancear el torso para levantar el peso.",
+  "cues": [
+   "Codos quietos",
+   "Aprieta arriba"
+  ],
+  "tutorial": "Un ejercicio sencillo y eficaz para desarrollar los bíceps."
+ },
+ "cable_triceps_pushdown": {
+  "name": "Extensión de tríceps en polea alta",
+  "shortName": "Tríceps en polea",
+  "machineName": "Tríceps en polea alta",
+  "setup": [
+   "Coloca la polea en la posición más alta y usa una cuerda o una barra recta.",
+   "Ponte cerca de la polea e inclina el torso ligeramente hacia delante.",
+   "Mantén los codos pegados a los costados."
+  ],
+  "execution": [
+   "Empuja el agarre hacia abajo hasta extender los brazos.",
+   "Contrae los tríceps al final del recorrido.",
+   "Deja que el agarre suba despacio hasta que los antebrazos sobrepasen la horizontal."
+  ],
+  "commonMistake": "Adelantar los codos y usar los hombros y el peso del cuerpo para empujar.",
+  "cues": [
+   "Codos pegados al cuerpo",
+   "Solo se mueven los antebrazos",
+   "Extensión completa"
+  ],
+  "tutorial": "Los tríceps aportan la mayor parte del volumen del brazo. Mantén fija la parte superior de los brazos y mueve solo los antebrazos flexionando y extendiendo los codos. Si usas cuerda, separa los extremos al final del recorrido para intensificar la contracción."
+ },
+ "overhead_cable_triceps_extension": {
+  "name": "Extensión de tríceps sobre la cabeza en polea",
+  "shortName": "Ext. sobre cabeza",
+  "machineName": "Extensión de tríceps con cuerda sobre la cabeza",
+  "setup": [
+   "Coloca una cuerda en la polea baja o a media altura y ponte de espaldas a la máquina.",
+   "Sujeta la cuerda detrás de la cabeza con los codos apuntando hacia delante."
+  ],
+  "execution": [
+   "Extiende los brazos por encima de la cabeza y vuelve despacio hasta sentir un buen estiramiento."
+  ],
+  "commonMistake": "Abrir demasiado los codos hacia los lados.",
+  "cues": [
+   "Codos hacia delante",
+   "Buen estiramiento"
+  ],
+  "tutorial": "Trabaja la cabeza larga del tríceps en una posición de estiramiento."
+ },
+ "triceps_extension_machine": {
+  "name": "Extensión de tríceps en máquina",
+  "shortName": "Tríceps máquina",
+  "machineName": "Máquina de tríceps",
+  "setup": [
+   "Ajusta el asiento para alinear los codos con el eje de giro de la máquina."
+  ],
+  "execution": [
+   "Extiende los brazos por completo y vuelve despacio."
+  ],
+  "commonMistake": "Despegar los codos del apoyo.",
+  "cues": [
+   "Codos apoyados",
+   "Extensión completa"
+  ],
+  "tutorial": "Un ejercicio guiado para aislar los tríceps."
+ },
+ "leg_press": {
+  "name": "Prensa de piernas",
+  "shortName": "Prensa",
+  "machineName": "Prensa a 45°",
+  "setup": [
+   "Siéntate con la espalda y la cadera bien apoyadas.",
+   "Coloca los pies en el centro de la plataforma, separados al ancho de los hombros.",
+   "Libera los seguros."
+  ],
+  "execution": [
+   "Baja la plataforma hasta que las rodillas queden flexionadas unos 90° o hasta donde puedas sin despegar la zona lumbar del respaldo.",
+   "Empuja la plataforma con toda la planta del pie.",
+   "Detente justo antes de bloquear las rodillas."
+  ],
+  "commonMistake": "Despegar la cadera y la zona lumbar al bajar. Si ocurre, reduce la profundidad.",
+  "cues": [
+   "Espalda apoyada",
+   "Rodillas en línea con los pies",
+   "No bloquees las rodillas"
+  ],
+  "tutorial": "La prensa trabaja los cuádriceps y los glúteos con la espalda apoyada. Como tu objetivo para las piernas es mantener lo ganado, haz series controladas y deja dos repeticiones en reserva. Vuelve a colocar los seguros antes de salir de la máquina."
+ },
+ "leg_press_selectorized": {
+  "name": "Prensa de piernas sentada",
+  "shortName": "Prensa sentada",
+  "machineName": "Prensa horizontal con selector de peso",
+  "setup": [
+   "Ajusta el asiento para que las rodillas queden flexionadas unos 90° con los pies sobre la plataforma."
+  ],
+  "execution": [
+   "Empuja la plataforma hasta que las piernas queden casi rectas y vuelve despacio."
+  ],
+  "commonMistake": "Bloquear las rodillas bruscamente al final del empuje.",
+  "cues": [
+   "Empuja con todo el pie",
+   "Rodillas sin bloquear"
+  ],
+  "tutorial": "Una variante de la prensa de piernas con selector de peso."
+ },
+ "hack_squat": {
+  "name": "Sentadilla hack",
+  "shortName": "Sentadilla hack",
+  "machineName": "Máquina de sentadilla hack",
+  "setup": [
+   "Coloca los hombros bajo las almohadillas, apoya la espalda en el respaldo y pon los pies en el centro de la plataforma."
+  ],
+  "execution": [
+   "Baja en sentadilla de forma controlada y luego empuja para subir."
+  ],
+  "commonMistake": "Despegar los talones de la plataforma.",
+  "cues": [
+   "Talones apoyados",
+   "Pecho arriba"
+  ],
+  "tutorial": "Una sentadilla en máquina que enfatiza el trabajo de los cuádriceps."
+ },
+ "leg_extension": {
+  "name": "Extensión de piernas",
+  "shortName": "Ext. de piernas",
+  "machineName": "Máquina de extensión de cuádriceps",
+  "setup": [
+   "Alinea las rodillas con el eje de giro de la máquina.",
+   "Coloca el rodillo justo por encima de los tobillos."
+  ],
+  "execution": [
+   "Estira las piernas, contrae los cuádriceps y luego baja despacio."
+  ],
+  "commonMistake": "Dar una patada para subir el peso con impulso.",
+  "cues": [
+   "Pausa arriba",
+   "Baja despacio"
+  ],
+  "tutorial": "Aísla los cuádriceps."
+ },
+ "seated_leg_curl": {
+  "name": "Curl femoral sentado",
+  "shortName": "Curl femoral sentado",
+  "machineName": "Máquina de curl femoral sentado",
+  "setup": [
+   "Alinea las rodillas con el eje de giro de la máquina.",
+   "Coloca el rodillo inferior justo por encima de la parte posterior de los tobillos.",
+   "Baja la almohadilla de los muslos hasta que las piernas queden bien sujetas."
+  ],
+  "execution": [
+   "Flexiona las rodillas y lleva los talones hacia abajo y atrás todo lo que puedas.",
+   "Contrae brevemente los isquiotibiales.",
+   "Vuelve despacio hasta estirar las piernas."
+  ],
+  "commonMistake": "Levantar la cadera del asiento para mover más peso. Mantén bien ajustada la almohadilla de los muslos.",
+  "cues": [
+   "Cadera pegada al asiento",
+   "Talones hacia los glúteos",
+   "Vuelta lenta"
+  ],
+  "tutorial": "El curl femoral sentado trabaja los isquiotibiales en una posición de estiramiento, lo que lo hace muy eficaz. Inclina un poco el torso hacia delante para aumentar el estiramiento. Mantén los pies relajados o lleva ligeramente las puntas hacia las espinillas."
+ },
+ "lying_leg_curl": {
+  "name": "Curl femoral tumbado",
+  "shortName": "Curl femoral tumbado",
+  "machineName": "Máquina de curl femoral acostado",
+  "setup": [
+   "Túmbate boca abajo con las rodillas justo más allá del borde del banco y el rodillo por encima de los talones."
+  ],
+  "execution": [
+   "Lleva los talones hacia los glúteos y luego baja despacio."
+  ],
+  "commonMistake": "Despegar la cadera del banco.",
+  "cues": [
+   "Cadera pegada al banco",
+   "Recorrido completo"
+  ],
+  "tutorial": "Una alternativa al curl femoral sentado que se realiza boca abajo."
+ },
+ "hip_thrust_machine": {
+  "name": "Hip thrust en máquina",
+  "shortName": "Hip thrust",
+  "machineName": "Máquina de hip thrust",
+  "setup": [
+   "Apoya la parte alta de la espalda en el respaldo y coloca el cinturón o la almohadilla sobre la cadera.",
+   "Apoya bien los pies, separados al ancho de los hombros. Las espinillas deben quedar verticales arriba.",
+   "Recoge ligeramente la barbilla."
+  ],
+  "execution": [
+   "Empuja con los talones y eleva la cadera hasta formar una línea recta de los hombros a las rodillas.",
+   "Aprieta los glúteos durante un segundo.",
+   "Baja de forma controlada."
+  ],
+  "commonMistake": "Arquear demasiado la zona lumbar al llegar arriba. Termina el movimiento con los glúteos y mantén las costillas abajo.",
+  "cues": [
+   "Costillas abajo",
+   "Empuja con los talones",
+   "Aprieta los glúteos arriba"
+  ],
+  "tutorial": "El hip thrust fortalece los glúteos con poca carga en la zona lumbar. Las espinillas deben quedar verticales arriba; si no es así, ajusta la posición de los pies. Mira al frente, no al techo."
+ },
+ "glute_kickback_machine": {
+  "name": "Patada de glúteo en máquina",
+  "shortName": "Patada de glúteo",
+  "machineName": "Máquina de patada de glúteo",
+  "setup": [
+   "Apoya el torso en la almohadilla y coloca un pie en la plataforma."
+  ],
+  "execution": [
+   "Empuja la plataforma hacia atrás extendiendo la cadera y vuelve despacio."
+  ],
+  "commonMistake": "Arquear la zona lumbar para terminar la repetición.",
+  "cues": [
+   "Mueve la cadera, no la espalda",
+   "Vuelta lenta"
+  ],
+  "tutorial": "Un ejercicio de aislamiento para trabajar el glúteo de una pierna a la vez."
+ },
+ "calf_raise_machine": {
+  "name": "Elevación de talones de pie en máquina",
+  "shortName": "Gemelos de pie",
+  "machineName": "Máquina de gemelos de pie",
+  "setup": [
+   "Apoya la parte delantera de los pies en el borde del escalón.",
+   "Ajusta las almohadillas de los hombros para quedar erguido, con las rodillas rectas."
+  ],
+  "execution": [
+   "Baja los talones despacio hasta sentir un buen estiramiento.",
+   "Haz una pausa de un segundo abajo.",
+   "Ponte de puntillas lo más alto que puedas y contrae las pantorrillas."
+  ],
+  "commonMistake": "Rebotar abajo. Haz una pausa en el estiramiento para que las pantorrillas hagan el trabajo.",
+  "cues": [
+   "Pausa abajo",
+   "Sube al máximo",
+   "Rodillas rectas"
+  ],
+  "tutorial": "Las pantorrillas responden bien a un recorrido completo y controlado. La pausa en el estiramiento evita el rebote del reflejo de estiramiento. Mantén las rodillas rectas, sin bloquearlas."
+ },
+ "seated_calf_raise": {
+  "name": "Elevación de talones sentado",
+  "shortName": "Gemelos sentado",
+  "machineName": "Máquina de gemelos sentado",
+  "setup": [
+   "Siéntate con la almohadilla sobre la parte baja de los muslos y la parte delantera de los pies apoyada en el escalón."
+  ],
+  "execution": [
+   "Baja los talones hasta sentir el estiramiento y luego elévalos lo más alto que puedas."
+  ],
+  "commonMistake": "Hacer el movimiento con un recorrido muy corto.",
+  "cues": [
+   "Estiramiento completo",
+   "Contracción máxima"
+  ],
+  "tutorial": "Las elevaciones de talones con las rodillas flexionadas dan más protagonismo al sóleo."
+ },
+ "leg_press_calf_raise": {
+  "name": "Elevación de talones en prensa",
+  "shortName": "Gemelos en prensa",
+  "machineName": "Gemelos en prensa",
+  "setup": [
+   "Siéntate en la prensa y apoya la parte delantera de los pies en el borde inferior de la plataforma.",
+   "Mantén puestos los seguros."
+  ],
+  "execution": [
+   "Empuja la plataforma con la parte delantera de los pies y luego baja los talones hasta sentir el estiramiento."
+  ],
+  "commonMistake": "Doblar las rodillas para ayudar al movimiento.",
+  "cues": [
+   "Rodillas rectas",
+   "Pausa en el estiramiento"
+  ],
+  "tutorial": "Una alternativa práctica para trabajar las pantorrillas cuando la máquina de gemelos está ocupada."
+ },
+ "ab_crunch_machine": {
+  "name": "Crunch abdominal en máquina",
+  "shortName": "Crunch abdominal",
+  "machineName": "Máquina de abdominales",
+  "setup": [
+   "Ajusta el asiento para que las almohadillas queden sobre la parte alta del pecho o las agarraderas a la altura de los hombros.",
+   "Coloca los pies debajo de los rodillos."
+  ],
+  "execution": [
+   "Redondea el torso acercando las costillas a la pelvis.",
+   "Contrae los abdominales un instante.",
+   "Vuelve despacio sin dejar que las pesas se apoyen."
+  ],
+  "commonMistake": "Tirar con los brazos o doblarte por la cadera. Flexiona la columna con la fuerza de los abdominales.",
+  "cues": [
+   "Costillas hacia la pelvis",
+   "Suelta el aire al flexionar",
+   "Redondea la espalda sin doblar la cadera"
+  ],
+  "tutorial": "Para que se marquen los abdominales, hace falta un porcentaje bajo de grasa corporal y una musculatura bien desarrollada. El crunch con carga fortalece el recto abdominal. Suelta todo el aire al final de cada flexión y mantén la cadera quieta."
+ },
+ "cable_crunch": {
+  "name": "Crunch en polea",
+  "shortName": "Crunch en polea",
+  "machineName": "Crunch en polea alta de rodillas",
+  "setup": [
+   "Arrodíllate frente a una polea alta y sujeta los extremos de la cuerda a ambos lados de la cabeza."
+  ],
+  "execution": [
+   "Flexiona la columna para llevar el torso hacia abajo y vuelve lentamente a la posición inicial."
+  ],
+  "commonMistake": "Llevar la cadera hacia los talones en vez de flexionar la columna.",
+  "cues": [
+   "Cadera quieta",
+   "Codos hacia las rodillas"
+  ],
+  "tutorial": "Una alternativa a la máquina de abdominales que permite ajustar la carga."
+ },
+ "reverse_crunch": {
+  "name": "Crunch inverso",
+  "shortName": "Crunch inverso",
+  "machineName": "Crunch inverso (en banco o colchoneta)",
+  "setup": [
+   "Túmbate boca arriba en una colchoneta o un banco plano. Deja los brazos a los lados o, si usas un banco, agárralo por detrás de la cabeza.",
+   "Eleva las piernas hasta que las caderas y las rodillas queden flexionadas a 90°."
+  ],
+  "execution": [
+   "Enrolla la pelvis para despegar la cadera de la superficie y acercar las rodillas al pecho.",
+   "Haz una breve pausa.",
+   "Baja la cadera despacio sin dejar caer las piernas."
+  ],
+  "commonMistake": "Balancear las piernas en vez de enrollar la pelvis. La cadera debe despegarse de la superficie.",
+  "cues": [
+   "Enrolla la pelvis",
+   "Ve más despacio",
+   "Sin balanceo"
+  ],
+  "tutorial": "El crunch inverso pone énfasis en la parte inferior de los abdominales. La clave es despegar la cadera llevando la pelvis hacia las costillas, sin dar impulso con las piernas. Para hacerlo más difícil, baja más despacio."
+ },
+ "hanging_knee_raise": {
+  "name": "Elevación de rodillas en barra",
+  "shortName": "Rodillas en barra",
+  "machineName": "Elevación de rodillas colgado en barra",
+  "setup": [
+   "Cuélgate de una barra con un agarre firme y mantén los hombros activos."
+  ],
+  "execution": [
+   "Acerca las rodillas al pecho enrollando la pelvis y luego baja despacio."
+  ],
+  "commonMistake": "Balancear el cuerpo.",
+  "cues": [
+   "Enrolla la pelvis, no te balancees"
+  ],
+  "tutorial": "Una variante más exigente del crunch inverso."
+ },
+ "captains_chair_knee_raise": {
+  "name": "Elevación de rodillas en silla romana",
+  "shortName": "Elevación de rodillas",
+  "machineName": "Silla romana con respaldo",
+  "setup": [
+   "Apoya los antebrazos en las almohadillas y la espalda en el respaldo."
+  ],
+  "execution": [
+   "Acerca las rodillas al pecho enrollando la pelvis y luego baja despacio."
+  ],
+  "commonMistake": "Dejar caer las piernas demasiado rápido.",
+  "cues": [
+   "Espalda en el respaldo",
+   "Baja despacio"
+  ],
+  "tutorial": "Los apoyos facilitan el control del movimiento en comparación con la versión colgado de una barra."
+ },
+ "upright_bike": {
+  "name": "Bicicleta estática vertical",
+  "shortName": "Ciclismo",
+  "machineName": "Bicicleta estática",
+  "setup": [
+   "Ajusta el sillín para que la rodilla quede ligeramente flexionada cuando el pedal esté en su punto más bajo.",
+   "Ajusta el manillar para poder sentarte con el tronco erguido y sin tensión."
+  ],
+  "execution": [
+   "Pedalea con fluidez a 75–90 rpm.",
+   "En el tramo de intensidad moderada, mantén un ritmo que te permita conversar."
+  ],
+  "commonMistake": "Colocar el sillín demasiado bajo, lo que sobrecarga las rodillas.",
+  "cues": [
+   "Pedaleo fluido",
+   "Hombros relajados",
+   "Mantén un ritmo que te permita hablar"
+  ],
+  "tutorial": "Pedalear a ritmo constante mejora la capacidad cardiovascular y favorece la recuperación sin interferir con el entrenamiento de fuerza. A ritmo conversacional, puedes hablar en frases completas."
+ },
+ "sauna": {
+  "name": "Sauna",
+  "shortName": "Sauna",
+  "machineName": "Sauna",
+  "setup": [
+   "Hidrátate antes de entrar.",
+   "Si es tu primera vez, siéntate sobre una toalla en un banco bajo."
+  ],
+  "execution": [
+   "Relájate durante un máximo de 15 minutos.",
+   "Sal de inmediato si sientes mareo o malestar.",
+   "Deja que el cuerpo se enfríe poco a poco y luego bebe agua."
+  ],
+  "commonMistake": "Usar la sauna para perder peso sudando: solo pierdes agua, no grasa.",
+  "cues": [
+   "Respira despacio",
+   "Escucha a tu cuerpo",
+   "Rehidrátate"
+  ],
+  "tutorial": "La sauna sirve para relajarte, no para perder grasa ni ganar músculo. No la uses si tienes una afección cardiovascular, te encuentras mal, has bebido alcohol o estás deshidratado. Respeta los límites de temperatura y las normas indicadas en la instalación."
+ }
+}

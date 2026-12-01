@@ -398,13 +398,16 @@ fun DeveloperScreen(nav: NavHostController) {
             item { SettingRow("Simulate watch rep estimate (SIMULATED)", "Attaches sensorReps=10 to the latest set", onClick = {
                 scope.launch { val s = c.workout.state(); val set = s?.sets?.lastOrNull(); if (s != null && set != null) { c.workout.dispatch { it.observe(s.sessionId, set.setId, 10, 0.8, 128, 141) }; msg = "Observed" } }
             }) }
+            item { SettingRow("Insert SIMULATED Health Connect data", "7 days of sleep, HRV, resting HR, steps", onClick = {
+                scope.launch { msg = runCatching { "inserted " + c.healthManager.insertSimulatedData() + ", synced " + c.healthManager.sync(14) }.getOrElse { "failed: ${it.message}" } }
+            }) }
             item { SettingRow("Demo gallery", "All exercise demonstrations at start / mid / finish", onClick = { nav.navigate("dev/demos") }) }
             item { SettingRow("Re-apply personal seed", null, onClick = { scope.launch { msg = "seed=" + c.today.applyPersonalSeed() } }) }
             item { SettingRow("Publish today to watch", null, onClick = { scope.launch { c.today.publishToday(); msg = "nodes=" + c.wearSync.connectedNodes() } }) }
             item { SettingRow("Reconcile with watch", null, onClick = { scope.launch { c.workout.reconcile(); msg = "reconciled" } }) }
-            item { SettingRow("Retry AI reports", null, onClick = { scope.launch { c.reportService.retryPending(); msg = "retried" } }) }
-            item { SettingRow("Generate Friday report now", null, onClick = { scope.launch { c.reportService.weekly(app.myoza.phone.ai.ReportService.TYPE_FRIDAY, java.time.LocalDate.now().with(java.time.DayOfWeek.MONDAY)); msg = "done" } }) }
-            item { SettingRow("Generate Monday report now", null, onClick = { scope.launch { c.reportService.weekly(app.myoza.phone.ai.ReportService.TYPE_MONDAY, java.time.LocalDate.now().with(java.time.DayOfWeek.MONDAY)); msg = "done" } }) }
+            item { SettingRow("Retry AI reports", null, onClick = { c.scope.launch { c.reportService.retryPending(); msg = "retried" } }) }
+            item { SettingRow("Generate Friday report now", null, onClick = { c.scope.launch { c.reportService.weekly(app.myoza.phone.ai.ReportService.TYPE_FRIDAY, java.time.LocalDate.now().with(java.time.DayOfWeek.MONDAY)); msg = "done" } }) }
+            item { SettingRow("Generate Monday report now", null, onClick = { c.scope.launch { c.reportService.weekly(app.myoza.phone.ai.ReportService.TYPE_MONDAY, java.time.LocalDate.now().with(java.time.DayOfWeek.MONDAY)); msg = "done" } }) }
             msg?.let { item { Text(it, color = rm.accent) } }
         }
     }

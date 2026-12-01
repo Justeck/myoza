@@ -1,0 +1,481 @@
+{
+ "incline_chest_press_machine": {
+  "name": "Schrägbrustpresse",
+  "shortName": "Schrägbrustpresse",
+  "machineName": "Schrägbrustpresse",
+  "setup": [
+   "Stell den Sitz so ein, dass die Griffe auf Höhe der oberen Brust knapp unter den Schlüsselbeinen liegen.",
+   "Lehn Rücken und Kopf ans Polster und stell die Füße fest auf den Boden.",
+   "Greif so, dass die Handgelenke gerade und über den Ellbogen bleiben."
+  ],
+  "execution": [
+   "Drück die Griffe nach oben und vorn, bis die Arme fast gestreckt sind, ohne die Ellbogen durchzudrücken.",
+   "Halte kurz inne und senk die Griffe dann etwa zwei Sekunden lang kontrolliert ab.",
+   "Stoppe bei einer angenehmen Dehnung in der Brust und halte die Schultern hinten und unten."
+  ],
+  "commonMistake": "Die Schultern kommen am oberen Ende nach vorn vom Polster weg – halte die Schulterblätter hinten am Polster.",
+  "cues": [
+   "Brust raus",
+   "Ellbogen etwa 45° vom Oberkörper",
+   "Langsam absenken"
+  ],
+  "tutorial": "Die Schrägbrustpresse betont den oberen Teil der Brustmuskulatur am Schlüsselbein. Entscheidend ist die Sitzhöhe: Sitzt du zu tief, ähnelt die Bewegung eher einer Schulterpresse; sitzt du zu hoch, eher einer horizontalen Brustpresse. Heb den Brustkorb leicht an, halte die Schulterblätter hinten am Polster und lass die Ellbogen am unteren Ende leicht hinter den Oberkörper kommen. Atme beim Drücken aus. Wenn du die Übung vor allem vorn in den Schultern spürst, prüf, ob die Griffe knapp unter den Schlüsselbeinen starten und der Brustkorb angehoben bleibt."
+ },
+ "chest_press_machine": {
+  "name": "Brustpresse",
+  "shortName": "Brustpresse",
+  "machineName": "Brustpresse",
+  "setup": [
+   "Stell den Sitz so ein, dass die Griffe auf Höhe der Brustmitte liegen.",
+   "Sitz aufrecht mit dem Rücken am Polster und den Füßen flach auf dem Boden.",
+   "Wähle einen neutralen Griff oder greif die waagerechten Griffe. Halte die Handgelenke gerade."
+  ],
+  "execution": [
+   "Drück die Griffe nach vorn, bis die Arme fast gestreckt sind.",
+   "Führ die Griffe langsam zurück, bis die Hände neben der Brust sind und du eine leichte Dehnung spürst.",
+   "Halte die Schulterblätter während der gesamten Bewegung hinten und unten."
+  ],
+  "commonMistake": "Die Ellbogen gehen gerade zur Seite – halte sie etwa 45° vom Oberkörper, um die Schultern zu entlasten.",
+  "cues": [
+   "Drück den Rücken ins Polster",
+   "Ellbogen nicht durchdrücken",
+   "Kontrolliert zurückführen"
+  ],
+  "tutorial": "Die horizontale Brustpresse trainiert die gesamte Brustmuskulatur. Das Rückenpolster gibt dir Stabilität, sodass du kontrolliert bis nahe ans Muskelversagen trainieren kannst. Stell den Sitz so ein, dass die Griffe auf Höhe der Brustmitte starten. Stell dir vor, du führst die Oberarme beim Drücken aufeinander zu, statt nur nach vorn zu drücken. Lass den Gewichtsstapel zwischen den Wiederholungen nicht aufsetzen, damit die Spannung erhalten bleibt."
+ },
+ "pec_deck": {
+  "name": "Butterfly am Gerät",
+  "shortName": "Butterfly",
+  "machineName": "Butterfly-Maschine",
+  "setup": [
+   "Stell den Sitz so ein, dass die Ellbogen knapp unter Schulterhöhe liegen.",
+   "Leg die Unterarme an die Polster oder greif die Griffe mit leicht gebeugten Ellbogen.",
+   "Sitz aufrecht mit dem Rücken am Polster."
+  ],
+  "execution": [
+   "Führ die Arme in einem Bogen vor der Brust zusammen.",
+   "Spann die Brust kurz an und öffne die Arme dann langsam, bis du eine Dehnung spürst.",
+   "Halte den Ellbogenwinkel während der gesamten Bewegung konstant."
+  ],
+  "commonMistake": "Die Arme zu weit hinter den Körper führen – öffne sie nur bis zu einer angenehmen Dehnung.",
+  "cues": [
+   "Umarme einen Baum",
+   "Brust raus",
+   "Langsam öffnen"
+  ],
+  "tutorial": "Beim Butterfly trainierst du die Brust gezielt, indem du die Oberarme vor dem Körper zusammenführst. Beweg die Arme in einem Bogen, statt nach vorn zu drücken. Wähle ein Gewicht, das du auch in der gedehnten Position kontrollieren kannst."
+ },
+ "cable_fly": {
+  "name": "Fliegende am Kabelzug",
+  "shortName": "Kabel-Flys",
+  "machineName": "Kabelzug / Cable Crossover",
+  "setup": [
+   "Stell beide Rollen etwa auf Schulterhöhe ein.",
+   "Nimm in jede Hand einen Griff und geh einen Schritt nach vorn in den Ausfallschritt.",
+   "Lehn dich leicht nach vorn und beug die Ellbogen leicht."
+  ],
+  "execution": [
+   "Führ die Hände in einem weiten Bogen vor der Brust zusammen.",
+   "Führ die Arme langsam zurück, bis du eine Dehnung in der Brust spürst."
+  ],
+  "commonMistake": "Aus den Flys eine Druckübung machen, indem du beim Zusammenführen die Ellbogen stärker beugst.",
+  "cues": [
+   "Ellbogenwinkel konstant",
+   "Weiter Bogen",
+   "Brust in der Mitte anspannen"
+  ],
+  "tutorial": "Der Kabelzug hält die Muskulatur über den gesamten Bewegungsumfang unter Spannung. Halte die Schultern tief und führ die Bewegung aus den Schultergelenken, ohne den Ellbogenwinkel zu verändern."
+ },
+ "incline_dumbbell_press": {
+  "name": "Kurzhantel-Schrägbankdrücken",
+  "shortName": "KH-Schrägbankdrücken",
+  "machineName": "Schrägbankdrücken mit Kurzhanteln",
+  "setup": [
+   "Stell die Bank auf etwa 30° ein.",
+   "Setz dich mit den Kurzhanteln auf den Oberschenkeln hin. Lehn dich zurück und bring die Hanteln dabei auf Brusthöhe.",
+   "Zieh die Schulterblätter zurück und stell die Füße fest auf den Boden."
+  ],
+  "execution": [
+   "Drück die Kurzhanteln über der oberen Brust nach oben.",
+   "Senk sie langsam ab, bis die Ellbogen etwas tiefer als die Bank liegen, sofern das angenehm bleibt."
+  ],
+  "commonMistake": "Die Bank zu steil einstellen – dadurch ähnelt die Bewegung eher einem Schulterdrücken.",
+  "cues": [
+   "Bank auf 30°",
+   "Handgelenke über den Ellbogen",
+   "Kontrolliert absenken"
+  ],
+  "tutorial": "Kurzhanteln ermöglichen eine natürliche Bewegungsbahn und eine stärkere Dehnung. Senk die Hanteln zur Brust hin nur so weit ab, wie es sich angenehm anfühlt."
+ },
+ "dumbbell_bench_press": {
+  "name": "Kurzhantel-Bankdrücken",
+  "shortName": "KH-Bankdrücken",
+  "machineName": "Flachbankdrücken mit Kurzhanteln",
+  "setup": [
+   "Leg dich mit den Kurzhanteln auf Brusthöhe auf eine Flachbank.",
+   "Stell die Füße flach auf den Boden und zieh die Schulterblätter zusammen."
+  ],
+  "execution": [
+   "Drück die Kurzhanteln nach oben, bis die Arme fast gestreckt sind.",
+   "Senk die Hanteln langsam auf Brusthöhe ab."
+  ],
+  "commonMistake": "Am unteren Punkt Schwung holen, statt die Bewegung kontrolliert umzukehren.",
+  "cues": [
+   "Oberen Rücken anspannen",
+   "Ellbogen etwa 45° vom Oberkörper",
+   "Unten kurz pausieren"
+  ],
+  "tutorial": "Eine Alternative zur Brustpresse mit freien Gewichten. Fang leicht an, um die Hanteln sicher auszubalancieren."
+ },
+ "smith_incline_press": {
+  "name": "Schrägbankdrücken an der Multipresse",
+  "shortName": "Schrägdrücken Multipresse",
+  "machineName": "Multipresse",
+  "setup": [
+   "Stell eine Schrägbank mit etwa 30° Neigung so unter die Stange, dass diese beim Absenken auf Höhe der oberen Brust ankommt.",
+   "Stell die Sicherheitsanschläge knapp oberhalb der Brusthöhe ein, damit sie die Stange im Notfall abfangen."
+  ],
+  "execution": [
+   "Häng die Stange aus, senk sie kontrolliert bis zur oberen Brust ab und drück sie wieder nach oben."
+  ],
+  "commonMistake": "Die Bank so positionieren, dass die Stange zum Hals oder zur Brustmitte statt zur oberen Brust geführt wird.",
+  "cues": [
+   "Stange zur oberen Brust",
+   "Sicherheitsanschläge einstellen",
+   "Symmetrisch greifen"
+  ],
+  "tutorial": "Die geführte Stange sorgt für Stabilität, auch bei höherem Gewicht. Stell vor jedem Satz die Sicherheitsanschläge ein."
+ },
+ "lat_pulldown": {
+  "name": "Latziehen",
+  "shortName": "Latziehen",
+  "machineName": "Latzug",
+  "setup": [
+   "Stell das Oberschenkelpolster so ein, dass deine Oberschenkel fest darunter sitzen.",
+   "Greif die Stange etwas breiter als schulterbreit.",
+   "Sitz aufrecht und lehn den Oberkörper etwa 10° nach hinten."
+  ],
+  "execution": [
+   "Zieh die Stange zur oberen Brust, indem du die Ellbogen nach unten und hinten führst.",
+   "Spann unten die Rückenmuskulatur kurz an.",
+   "Lass die Stange langsam nach oben zurückgleiten, bis die Arme lang sind und du eine Dehnung im Latissimus spürst."
+  ],
+  "commonMistake": "Dich weit zurücklehnen und ruckartig mit Schwung ziehen – bleib weitgehend aufrecht und führ die Bewegung mit den Ellbogen.",
+  "cues": [
+   "Ellbogen Richtung Gesäßtaschen",
+   "Brust zur Stange heben",
+   "Oben die Dehnung zulassen"
+  ],
+  "tutorial": "Latziehen trainiert den breiten Rückenmuskel, der dem Oberkörper seine V-Form gibt. Stell dir die Hände als Haken vor und führ den Zug mit den Ellbogen. Halte den Brustkorb angehoben, statt dich nach vorn einzurollen. Zieh die Stange nicht in den Nacken. Wenn der Bizeps zuerst ermüdet, probier einen etwas breiteren Griff und führ die Ellbogen bewusst in Richtung Hüfte."
+ },
+ "machine_pulldown": {
+  "name": "Latzug an der Maschine",
+  "shortName": "Maschinen-Latzug",
+  "machineName": "Latzugmaschine",
+  "setup": [
+   "Stell Sitz und Oberschenkelpolster so ein, dass du stabil sitzt.",
+   "Greif die Griffe mit vollständig gestreckten Armen."
+  ],
+  "execution": [
+   "Zieh die Griffe bis auf Schulterhöhe nach unten und führ die Ellbogen Richtung Hüfte.",
+   "Lass die Griffe langsam wieder nach oben, bis du eine volle Dehnung spürst."
+  ],
+  "commonMistake": "Oben die Schultern zu den Ohren ziehen und dabei die Spannung im Latissimus verlieren.",
+  "cues": [
+   "Erst Schultern senken",
+   "Ellbogen zur Hüfte"
+  ],
+  "tutorial": "Die Hebelmaschine gibt die Bewegungsbahn vor und erleichtert das Erlernen der Bewegung."
+ },
+ "assisted_pull_up": {
+  "name": "Unterstützter Klimmzug",
+  "shortName": "Klimmzug mit Hilfe",
+  "machineName": "Klimmzugmaschine mit Gegengewicht",
+  "setup": [
+   "Wähl das Unterstützungsgewicht: Je höher das Gewicht, desto leichter der Klimmzug.",
+   "Knie oder stell dich auf die Plattform und greif die Griffe."
+  ],
+  "execution": [
+   "Zieh die Brust Richtung Stange, indem du die Ellbogen nach unten führst.",
+   "Senk dich langsam ab, bis die Arme vollständig gestreckt sind."
+  ],
+  "commonMistake": "Mit den Beinen Schwung holen oder den Körper hin und her schwingen. Zieh dich kontrolliert hoch.",
+  "cues": [
+   "Brust zur Stange",
+   "Langsam absenken"
+  ],
+  "tutorial": "Das Gegengewicht reduziert die Last, die du von deinem Körpergewicht heben musst. Verringere die Unterstützung, wenn du stärker wirst."
+ },
+ "single_arm_cable_pulldown": {
+  "name": "Einarmiger Latzug am Kabel",
+  "shortName": "Einarmiger Latzug",
+  "machineName": "Kabelzug mit Einzelgriff",
+  "setup": [
+   "Stell die Umlenkrolle ganz nach oben und befestige einen Einzelgriff.",
+   "Knie oder setz dich mit Blick zum Kabelzug hin."
+  ],
+  "execution": [
+   "Zieh den Ellbogen seitlich am Körper nach unten.",
+   "Lass den Griff langsam wieder nach oben, bis du eine volle Dehnung spürst."
+  ],
+  "commonMistake": "Den Oberkörper am Ende der Wiederholung mitdrehen.",
+  "cues": [
+   "Ellbogen zur Hüfte",
+   "Oberkörper gerade halten"
+  ],
+  "tutorial": "Einarmiges Training kann helfen, Kraftunterschiede zwischen den Seiten auszugleichen."
+ },
+ "seated_cable_row": {
+  "name": "Sitzendes Kabelrudern",
+  "shortName": "Kabelrudern",
+  "machineName": "Ruderzug am Kabel",
+  "setup": [
+   "Setz dich mit den Füßen auf die Fußstützen und beug die Knie leicht.",
+   "Greif den Griff und sitz mit gestreckten Armen aufrecht."
+  ],
+  "execution": [
+   "Zieh den Griff zu den unteren Rippen und führ die Ellbogen nach hinten.",
+   "Zieh die Schulterblätter kurz zusammen.",
+   "Streck die Arme langsam und lass die Schultern dabei leicht nach vorne gleiten."
+  ],
+  "commonMistake": "Mit dem Oberkörper vor- und zurückschwingen, um das Gewicht zu bewegen. Halt den Oberkörper möglichst ruhig.",
+  "cues": [
+   "Brust aufrichten",
+   "Ellbogen nach hinten",
+   "Kurz halten und Schulterblätter zusammenziehen"
+  ],
+  "tutorial": "Rudern kräftigt den mittleren Rücken und kann die Haltung verbessern. Führ die Bewegung mit den Ellbogen und halt den Nacken neutral. Die Schultern dürfen beim Strecken der Arme leicht nach vorne gleiten, ohne dass der Oberkörper dabei Schwung holt."
+ },
+ "seated_row_machine": {
+  "name": "Sitzendes Rudern an der Maschine",
+  "shortName": "Maschinenrudern",
+  "machineName": "Rudermaschine mit Brustpolster",
+  "setup": [
+   "Stell das Brustpolster so ein, dass du die Griffe mit vollständig gestreckten Armen erreichst.",
+   "Sitz aufrecht und leg die Brust am Polster an."
+  ],
+  "execution": [
+   "Zieh die Griffe zu dir und führ die Ellbogen hinter den Oberkörper.",
+   "Lass die Griffe langsam nach vorne, bis die Arme wieder vollständig gestreckt sind."
+  ],
+  "commonMistake": "Bei den letzten Wiederholungen die Brust vom Polster abheben, um nachzuhelfen.",
+  "cues": [
+   "Brust am Polster",
+   "Ellbogen nach hinten",
+   "Schulterblätter zusammenziehen"
+  ],
+  "tutorial": "Das Brustpolster entlastet den unteren Rücken, sodass du dich auf den oberen Rücken konzentrieren kannst."
+ },
+ "chest_supported_row_machine": {
+  "name": "Brustgestütztes Rudern",
+  "shortName": "Brustgestütztes Rudern",
+  "machineName": "T-Bar-Rudermaschine mit Brustpolster",
+  "setup": [
+   "Leg die Brust auf das Polster und greif die Griffe."
+  ],
+  "execution": [
+   "Zieh die Griffe nach oben zu den Rippen und senk sie dann langsam ab."
+  ],
+  "commonMistake": "Die Schultern hochziehen, statt die Bewegung mit den Ellbogen zu führen.",
+  "cues": [
+   "Brust am Polster",
+   "Ellbogen nach hinten"
+  ],
+  "tutorial": "Die mit Hantelscheiben beladene Rudermaschine erlaubt hohe Lasten, ohne den unteren Rücken stark zu ermüden."
+ },
+ "lateral_raise_machine": {
+  "name": "Seitheben an der Maschine",
+  "shortName": "Seitheben",
+  "machineName": "Seithebemaschine",
+  "setup": [
+   "Stell den Sitz so ein, dass deine Schultergelenke auf Höhe der Drehachsen der Maschine liegen.",
+   "Leg die Polster außen an die Oberarme, knapp oberhalb der Ellbogen.",
+   "Sitz aufrecht und leg die Brust am Polster an, falls eines vorhanden ist."
+  ],
+  "execution": [
+   "Heb die Arme seitlich an, bis die Oberarme etwa auf Schulterhöhe sind.",
+   "Halt oben kurz inne.",
+   "Senk die Arme in etwa zwei Sekunden kontrolliert ab."
+  ],
+  "commonMistake": "Die Schultern zu den Ohren ziehen. Halt sie unten, damit vor allem die seitlichen Schultermuskeln arbeiten.",
+  "cues": [
+   "Mit den Ellbogen führen",
+   "Schultern unten halten",
+   "Auf Schulterhöhe stoppen"
+  ],
+  "tutorial": "Die seitlichen Schultermuskeln lassen die Schultern breiter wirken. Richte die Drehachsen der Maschine an deinen Schultergelenken aus, damit die Polster nicht am Arm verrutschen. Trainiere mit moderatem Gewicht und mehr Wiederholungen, ohne Schwung zu holen. Stopp auf Schulterhöhe: Darüber arbeitet der Trapezmuskel stärker mit."
+ },
+ "cable_lateral_raise": {
+  "name": "Seitheben am Kabelzug",
+  "shortName": "Kabel-Seitheben",
+  "machineName": "Kabelzug",
+  "setup": [
+   "Stell die Umlenkrolle ganz nach unten.",
+   "Stell dich seitlich zum Kabelzug und greif den Griff mit der vom Kabelzug abgewandten Hand."
+  ],
+  "execution": [
+   "Heb den Arm seitlich bis auf Schulterhöhe an.",
+   "Senk den Arm langsam ab."
+  ],
+  "commonMistake": "Sich vom Kabelzug wegneigen und das Gewicht mit dem Oberkörper hochschwingen.",
+  "cues": [
+   "Ellbogen führt",
+   "Langsam absenken"
+  ],
+  "tutorial": "Der Kabelzug belastet die seitliche Schulter schon unten in der Bewegung, wo Kurzhanteln nur wenig Widerstand bieten."
+ },
+ "dumbbell_lateral_raise": {
+  "name": "Seitheben mit Kurzhanteln",
+  "shortName": "KH-Seitheben",
+  "machineName": "Kurzhantel-Seitheben",
+  "setup": [
+   "Steh aufrecht und halte leichte Kurzhanteln seitlich am Körper."
+  ],
+  "execution": [
+   "Hebe die Arme mit leicht gebeugten Ellbogen seitlich bis auf Schulterhöhe.",
+   "Senke die Hanteln langsam ab."
+  ],
+  "commonMistake": "Mit den Beinen oder dem Oberkörper Schwung holen.",
+  "cues": [
+   "Wie aus einer Kanne ausgießen",
+   "Schultern tief halten"
+  ],
+  "tutorial": "Beginne mit leichtem Gewicht. Für die seitliche Schulter eignen sich Sätze mit mehr Wiederholungen und sauberer Technik."
+ },
+ "shoulder_press_machine": {
+  "name": "Schulterdrücken an der Maschine",
+  "shortName": "Schulterdrücken",
+  "machineName": "Schulterpresse",
+  "setup": [
+   "Stell den Sitz so ein, dass die Griffe in der Startposition auf Schulterhöhe sind.",
+   "Setz dich so hin, dass dein Rücken an der Lehne anliegt."
+  ],
+  "execution": [
+   "Drück die Griffe über den Kopf, bis die Arme fast gestreckt sind.",
+   "Senke die Griffe langsam wieder auf Schulterhöhe ab."
+  ],
+  "commonMistake": "Ins Hohlkreuz gehen und den unteren Rücken von der Lehne lösen, um mehr Gewicht zu drücken.",
+  "cues": [
+   "Rippen unten halten",
+   "Nach oben und leicht nach hinten drücken"
+  ],
+  "tutorial": "Trainiert die vordere Schulter und den Trizeps. Halte den Rumpf angespannt."
+ },
+ "dumbbell_shoulder_press": {
+  "name": "Schulterdrücken mit Kurzhanteln",
+  "shortName": "KH-Schulterdrücken",
+  "machineName": "Kurzhantel-Schulterdrücken im Sitzen",
+  "setup": [
+   "Setz dich auf eine Bank mit aufrecht eingestellter Rückenlehne.",
+   "Bring die Kurzhanteln auf Schulterhöhe."
+  ],
+  "execution": [
+   "Drück die Hanteln über den Kopf und senke sie dann wieder auf Schulterhöhe ab."
+  ],
+  "commonMistake": "Die Hanteln vor die Schultern abdriften lassen.",
+  "cues": [
+   "Handgelenke über den Ellbogen",
+   "Rücken an der Lehne"
+  ],
+  "tutorial": "Die Freihantel-Alternative zum Schulterdrücken an der Maschine."
+ },
+ "reverse_pec_deck": {
+  "name": "Butterfly Reverse",
+  "shortName": "Butterfly Reverse",
+  "machineName": "Butterfly-Reverse-Maschine",
+  "setup": [
+   "Setz dich mit dem Gesicht zur Maschine und der Brust am Polster hin.",
+   "Stell die Griffe so ein, dass deine Arme in der Startposition auf Schulterhöhe nach vorn zeigen.",
+   "Greif neutral, mit den Handflächen zueinander, und beuge die Ellbogen leicht."
+  ],
+  "execution": [
+   "Führe die Arme in einem weiten Bogen nach außen und hinten, bis die Oberarme auf einer Linie mit dem Oberkörper sind.",
+   "Halte kurz inne.",
+   "Kehre langsam zur Startposition zurück, ohne den Gewichtsblock abzusetzen."
+  ],
+  "commonMistake": "Die Schulterblätter zu stark zusammenziehen und die Bewegung zum Rudern machen. Führe die Bewegung aus den Schultern, um die hintere Schulter zu treffen.",
+  "cues": [
+   "Griffe nach außen wegdrücken",
+   "Weiter Bogen",
+   "Auf Höhe des Oberkörpers stoppen"
+  ],
+  "tutorial": "Die hintere Schulter sorgt für eine rundere Schulterform und ergänzt Druckübungen. Denk daran, die Griffe zu den Seitenwänden zu drücken, statt sie nach hinten zu ziehen. Wähle ein leichtes Gewicht und führe die Bewegung kontrolliert aus. Lass die Brust am Polster und halte den Nacken neutral."
+ },
+ "face_pull": {
+  "name": "Face Pull",
+  "shortName": "Face Pull",
+  "machineName": "Face Pull am Kabelzug mit Seil",
+  "setup": [
+   "Stell den Kabelzug mit Seilgriff auf Höhe der oberen Brust bis auf Gesichtshöhe ein.",
+   "Greif das Seil so, dass die Daumen zu dir zeigen."
+  ],
+  "execution": [
+   "Zieh das Seil zum Gesicht und führe dabei die Hände auseinander.",
+   "Kehre langsam zur Startposition zurück."
+  ],
+  "commonMistake": "Das Seil zu tief in Richtung Brust ziehen.",
+  "cues": [
+   "Hände zu den Ohren",
+   "Ellbogen hoch"
+  ],
+  "tutorial": "Trainiert die hintere Schulter und kann die Schulterstabilität unterstützen."
+ },
+ "cable_rear_delt_fly": {
+  "name": "Reverse Fly am Kabelzug",
+  "shortName": "Kabel-Reverse-Fly",
+  "machineName": "Reverse Flys am Kabelzug",
+  "setup": [
+   "Stell beide Umlenkrollen auf Schulterhöhe ein und greif die Kabel über Kreuz."
+  ],
+  "execution": [
+   "Führe die Arme in einem weiten Bogen zu den Seiten und kehre langsam zur Startposition zurück."
+  ],
+  "commonMistake": "Die Ellbogen beim Ziehen stärker beugen.",
+  "cues": [
+   "Ellbogenwinkel beibehalten",
+   "Weiter Bogen"
+  ],
+  "tutorial": "Die Kabelvariante des Butterfly Reverse hält die hintere Schulter durchgehend unter Spannung."
+ },
+ "preacher_curl_machine": {
+  "name": "Scott-Curl an der Maschine",
+  "shortName": "Scott-Curl",
+  "machineName": "Scott-Curl-Maschine",
+  "setup": [
+   "Stell den Sitz so ein, dass deine Achseln an der Oberkante des Polsters anliegen.",
+   "Richte deine Ellbogen an der Drehachse der Maschine aus.",
+   "Fass die Griffe im Untergriff."
+  ],
+  "execution": [
+   "Beuge die Arme, bis die Unterarme fast senkrecht stehen.",
+   "Spanne den Bizeps kurz an.",
+   "Senke die Griffe langsam ab, bis die Arme fast gestreckt sind."
+  ],
+  "commonMistake": "Zum Abschluss der Wiederholung die Ellbogen oder Schultern vom Polster abheben. Lass die Oberarme durchgehend am Polster.",
+  "cues": [
+   "Ellbogen am Polster",
+   "Dehnung nutzen",
+   "Langsam absenken"
+  ],
+  "tutorial": "Das Polster stabilisiert die Oberarme, sodass vor allem der Bizeps arbeitet, besonders in der gedehnten Position. Streck die Ellbogen bei hoher Last unten nicht ganz durch. Halte die Handgelenke neutral."
+ },
+ "cable_curl": {
+  "name": "Bizepscurl am Kabelzug",
+  "shortName": "Kabelcurl",
+  "machineName": "Bizepscurls am Kabelzug",
+  "setup": [
+   "Stell die Umlenkrolle ganz nach unten und befestige eine gerade Stange oder einen SZ-Griff.",
+   "Steh aufrecht und halte die Ellbogen seitlich am Körper."
+  ],
+  "execution": [
+   "Beuge die Arme und führe die Stange bis auf Schulterhöhe.",
+   "Senke die Stange langsam ab."
+  ],
+  "commonMistake": "Die Ellbogen nach vorn wandern lassen.",
+  "cues": [
+   "Ellbogen am Körper halten",
+   "Kein Schwung"
+  ],
+  "tutorial": "Der Kabelzug hält den Bizeps auch am unteren Ende der Bewegung unter Spannung."
+ }
+}

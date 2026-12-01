@@ -181,7 +181,7 @@ private fun TargetCard(s: SessionState, ex: ExerciseState, setNumber: Int, targe
             Text(stringResource(R.string.rest_sec, ex.restSec), style = MaterialTheme.typography.labelLarge, color = rm.textSecondary)
         }
         prev?.let { Text(stringResource(R.string.last_time, it.sets.joinToString("  ") { p -> "${fmtKg(p.weightKg)}×${p.reps}" + (p.difficulty?.let { d -> " @$d" } ?: "") }), style = MaterialTheme.typography.bodySmall, color = rm.textTertiary, modifier = Modifier.padding(top = 4.dp)) }
-        RecommendationLine(s.plan.exercises.firstOrNull { it.key == ex.key }?.recommendation)
+        if (setNumber == 1) RecommendationLine(s.plan.exercises.firstOrNull { it.key == ex.key }?.recommendation)
     }
 }
 
