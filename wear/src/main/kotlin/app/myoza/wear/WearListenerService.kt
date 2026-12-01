@@ -25,6 +25,9 @@ class WearListenerService : WearableListenerService() {
     }
 
     override fun onMessageReceived(event: MessageEvent) {
-        if (event.path == WearPaths.PONG) return
+        if (event.path == WearPaths.EVENT_FAST) WearSync.decodeEvent(String(event.data))?.let { e ->
+            runBlocking { (application as WearApp).container.workout.onRemote(listOf(e)) }
+            if (e is SessionEvent.Started) runCatching { ContextCompat.startForegroundService(this, Intent(this, WatchWorkoutService::class.java)) }
+        }
     }
 }

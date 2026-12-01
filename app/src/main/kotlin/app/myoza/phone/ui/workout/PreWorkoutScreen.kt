@@ -90,7 +90,7 @@ fun PreWorkoutScreen(nav: NavHostController, date: String, workoutId: String) {
                         Column(Modifier.weight(1f)) {
                             Text("${idx + 1}. ${text?.name ?: e.exerciseId}", style = MaterialTheme.typography.titleMedium, color = rm.textPrimary, maxLines = 2, overflow = TextOverflow.Ellipsis)
                             if (secondary != null) Text(secondary, style = MaterialTheme.typography.bodySmall, color = rm.textTertiary)
-                            Text("${e.sets.size} × ${e.sets.first().repMin}–${e.sets.first().repMax} · ${stringResource(R.string.rest_sec, e.restSec)}", style = MaterialTheme.typography.bodySmall, color = rm.textSecondary)
+                            Text(ltr("${e.sets.size} × ${e.sets.first().repMin}–${e.sets.first().repMax}") + " · " + "${stringResource(R.string.rest_sec, e.restSec)}", style = MaterialTheme.typography.bodySmall, color = rm.textSecondary)
                         }
                         val w = e.sets.first().weightKg
                         Column(
@@ -104,7 +104,7 @@ fun PreWorkoutScreen(nav: NavHostController, date: String, workoutId: String) {
                     Spacer(Modifier.height(10.dp))
                     RecommendationLine(e.recommendation)
                     e.previous?.let { prev ->
-                        Text(stringResource(R.string.last_time, prev.sets.joinToString("  ") { "${fmtKg(it.weightKg)}×${it.reps}" }), style = MaterialTheme.typography.bodySmall, color = rm.textSecondary)
+                        Text(stringResource(R.string.last_time, prev.sets.joinToString("  ") { ltr("${fmtKg(it.weightKg)}×${it.reps}") }), style = MaterialTheme.typography.bodySmall, color = rm.textSecondary)
                     }
                     machine?.let { m ->
                         val settingsLine = listOfNotNull(m.seatPosition.takeIf { it.isNotBlank() }?.let { stringResource(R.string.seat_x, it) }, m.backrest.takeIf { it.isNotBlank() }?.let { stringResource(R.string.back_x, it) }, m.padPosition.takeIf { it.isNotBlank() }?.let { stringResource(R.string.pad_x, it) }).joinToString(" · ")

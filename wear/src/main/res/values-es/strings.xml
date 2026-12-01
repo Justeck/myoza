@@ -54,4 +54,5 @@
     <string name="tap_to_confirm">Toca otra vez para terminar</string>
     <string name="set_weight">Ajustar peso</string>
     <string name="tile_label">Entreno de hoy</string>
+    <string name="done_today">Hecho por hoy</string>
 </resources>

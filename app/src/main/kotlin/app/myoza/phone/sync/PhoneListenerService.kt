@@ -31,6 +31,11 @@ class PhoneListenerService : WearableListenerService() {
 
     override fun onMessageReceived(event: MessageEvent) {
         when (event.path) {
+            WearPaths.EVENT_FAST -> WearSync.decodeEvent(String(event.data))?.let { e ->
+                val c = (application as MyozaApp).container
+                runBlocking { c.workout.onRemote(listOf(e)) }
+                if (e is SessionEvent.Started) runCatching { ContextCompat.startForegroundService(this, Intent(this, WorkoutService::class.java)) }
+            }
             WearPaths.HEART_RATE -> runCatching {
                 LiveHeartRate.update(MyozaWireJson.decodeFromString(HeartRateSample.serializer(), String(event.data)))
             }

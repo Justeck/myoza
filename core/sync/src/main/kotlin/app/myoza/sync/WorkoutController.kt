@@ -4,6 +4,8 @@ import android.util.Log
 import app.myoza.data.repo.SessionRepository
 import app.myoza.domain.session.*
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
@@ -22,6 +24,7 @@ class WorkoutController(
     private val clock: () -> Long = System::currentTimeMillis,
 ) {
     val commands = SessionCommands(origin, clock)
+    private val peerCapability = if (origin == Origin.WATCH) WearPaths.CAP_PHONE else WearPaths.CAP_WATCH
     private val publishLock = Mutex()
     private var lamportLoaded = false
 
@@ -37,8 +40,14 @@ class WorkoutController(
     suspend fun dispatch(build: (SessionCommands) -> SessionEvent): SessionState? {
         ensureLamport()
         val e = build(commands)
-        repo.append(listOf(e))
-        scope.launch { publishPending() }
+        // Callers are often UI coroutines that get cancelled as soon as the new state recomposes the
+        // screen; persisting + scheduling the publish must survive that, or the peer only hears about
+        // the event from the periodic retry (seen as ~25 s confirm latency on the watch).
+        withContext(NonCancellable) {
+            repo.append(listOf(e))
+            scope.launch { sync.sendEventFast(e, peerCapability) }
+            scope.launch { publishPending() }
+        }
         return repo.state(e.sessionId)
     }
 

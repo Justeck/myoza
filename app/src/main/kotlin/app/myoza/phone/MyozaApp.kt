@@ -3,6 +3,7 @@ package app.myoza.phone
 import android.app.Application
 import android.app.NotificationChannel
 import android.app.NotificationManager
+import app.myoza.domain.session.SessionEvent
 import app.myoza.phone.reminders.ReminderScheduler
 import kotlinx.coroutines.launch
 
@@ -20,6 +21,12 @@ class MyozaApp : Application() {
             container.today.publishToday()
             ReminderScheduler.scheduleAll(this@MyozaApp)
             container.reportService.retryPending()
+        }
+        // Keep the watch's "today" card current when a session starts or ends on either device.
+        container.scope.launch {
+            container.sessions.newEvents.collect { evs ->
+                if (evs.any { it is SessionEvent.Ended || it is SessionEvent.Started }) runCatching { container.today.publishToday() }
+            }
         }
     }
 }

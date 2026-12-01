@@ -6,6 +6,7 @@ Protocol v1 (`core/sync/WearProtocol.kt`):
 |---|---|---|---|
 | `/rm/ev/{sessionId}/{eventId}` | DataItem (urgent) | both | one `SessionEvent` JSON |
 | `/rm/today` | DataItem | phone → watch | `TodayPayload`: plan with recommended weights, localised exercise names, settings |
+| `/rm/evf` | Message | both | the same `SessionEvent` sent directly for low latency (best effort; DataItem stays authoritative, duplicates ignored by id) |
 | `/rm/hr` | Message | watch → phone | live heart rate |
 | `/rm/ping` / `/rm/pong` | Message | both | refresh request |
 
@@ -24,3 +25,8 @@ Capabilities: `myoza_phone`, `myoza_watch`. Both apps share `applicationId = app
 - Confirm difficulty on watch → phone updates in ~2.4 s — ✅
 - Events recorded while disconnected are delivered after reconnect (`published n/n`) — ✅
 See `docs/TESTING.md` for the full matrix and what still needs physical devices.
+
+## Latency notes
+- Every action is persisted locally first, then sent twice: a direct message (`/rm/evf`, arrives in ~1–2 s while connected) and an urgent DataItem (store-and-forward, survives disconnection). The receiver ignores whichever copy arrives second.
+- `WorkoutController.dispatch` persists and schedules publishing under `NonCancellable`: UI coroutines are often cancelled by the very state change the event causes, which previously left some events waiting for the 30 s retry loop.
+- Measured on release builds (emulators): watch → phone 2.2–2.3 s, phone → watch 2.2–2.5 s for start set, end set, confirm, discard (includes ~1 s UI-dump overhead of the measuring script).

@@ -41,6 +41,13 @@ class WearSync(context: Context) {
         return ok
     }
 
+    /** Low-latency copy of an event via MessageClient (best effort; DataItems remain authoritative). */
+    suspend fun sendEventFast(e: SessionEvent, capability: String): Int {
+        val bytes = MyozaWireJson.encodeToString(SessionEvent.serializer(), e).toByteArray()
+        if (bytes.size > 90_000) return 0
+        return sendMessage(WearPaths.EVENT_FAST, bytes, capability)
+    }
+
     suspend fun publishToday(payload: TodayPayload): Boolean = try {
         val req = PutDataMapRequest.create(WearPaths.TODAY).apply {
             dataMap.putString(KEY_JSON, MyozaWireJson.encodeToString(TodayPayload.serializer(), payload))

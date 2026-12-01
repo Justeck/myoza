@@ -216,7 +216,7 @@ private fun LocalWorkout(s: WorkoutSummary, nav: NavHostController) {
                 }
                 if (e.isPersonalRecord) Icon(Icons.Rounded.EmojiEvents, null, tint = rm.accent, modifier = Modifier.padding(start = 6.dp).size(18.dp))
             }
-            Text(e.sets.filter { it.kind != app.myoza.domain.session.SetKind.WARMUP }.joinToString("   ") { "${fmtKg(it.weightKg)}×${it.reps}" + (it.difficulty?.let { d -> "@$d" } ?: "") }, style = MaterialTheme.typography.bodyMedium, color = rm.textSecondary, modifier = Modifier.padding(top = 4.dp))
+            Text(e.sets.filter { it.kind != app.myoza.domain.session.SetKind.WARMUP }.joinToString("   ") { ltr("${fmtKg(it.weightKg)}×${it.reps}") + (it.difficulty?.let { d -> "@$d" } ?: "") }, style = MaterialTheme.typography.bodyMedium, color = rm.textSecondary, modifier = Modifier.padding(top = 4.dp))
             e.next?.let { RecommendationLineCompact(it) }
         }
     }

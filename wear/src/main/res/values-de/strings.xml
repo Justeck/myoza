@@ -54,4 +54,5 @@
     <string name="tap_to_confirm">Zum Beenden erneut tippen</string>
     <string name="set_weight">Gewicht einstellen</string>
     <string name="tile_label">Heutiges Training</string>
+    <string name="done_today">Für heute erledigt</string>
 </resources>

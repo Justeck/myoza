@@ -11,6 +11,9 @@ import kotlinx.serialization.Serializable
  *                                 Replicated by Play services with store-and-forward, so
  *                                 disconnections never lose events. Duplicates are ignored by id.
  *  /rm/today                      DataItem, phone → watch — [TodayPayload] (plan for today, settings).
+ *  /rm/evf                        Message, both directions — the same SessionEvent sent directly for
+ *                                 low latency while connected. Best effort; the DataItem stays the
+ *                                 source of truth, and duplicates are ignored by id.
  *  /rm/hr                         Message, watch → phone — live heart rate (non-persistent).
  *  /rm/ping                       Message, either way — connectivity probe, answered with /rm/pong.
  *
@@ -20,6 +23,7 @@ object WearPaths {
     const val PREFIX = "/rm"
     const val EVENT_PREFIX = "/rm/ev/"
     const val TODAY = "/rm/today"
+    const val EVENT_FAST = "/rm/evf"
     const val HEART_RATE = "/rm/hr"
     const val PING = "/rm/ping"
     const val PONG = "/rm/pong"

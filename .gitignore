@@ -17,3 +17,4 @@ personal/
 mcp/node_modules/
 mcp/dist/
 qa/screens/
+dist/

@@ -54,4 +54,5 @@
     <string name="tap_to_confirm">再点一次结束</string>
     <string name="set_weight">设置重量</string>
     <string name="tile_label">今日训练</string>
+    <string name="done_today">今天已完成</string>
 </resources>

@@ -93,7 +93,8 @@ fun AppearanceScreen(nav: NavHostController) {
     val (s, update) = settingsState()
     val scope = rememberCoroutineScope()
     val st = s ?: return
-    val langs = ExerciseTexts.SUPPORTED
+    // UI locales: Simplified Chinese must carry its region to match values-zh-rCN.
+    val langs = ExerciseTexts.SUPPORTED.map { if (it == "zh") "zh-CN" else it }
     Scaffold(containerColor = rm.background, topBar = { RmTopBar(stringResource(R.string.appearance_language), onBack = { nav.popBackStack() }) }) { pad ->
         LazyColumn(Modifier.padding(pad), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             item { Overline(stringResource(R.string.theme)) }
@@ -403,6 +404,10 @@ fun DeveloperScreen(nav: NavHostController) {
             }) }
             item { SettingRow("Post morning reminders now", "Prep + departure notifications (forced)", onClick = {
                 c.scope.launch { val ctx = c.appContext; msg = "posted=" + app.myoza.phone.reminders.DailyReminders.post(ctx, app.myoza.phone.reminders.ReminderScheduler.Kind.PREP, true) + "/" + app.myoza.phone.reminders.DailyReminders.post(ctx, app.myoza.phone.reminders.ReminderScheduler.Kind.DEPART, true) }
+            }) }
+            item { SettingRow("Reset onboarding (keeps all data)", "Shows the welcome/consultation again", onClick = {
+                c.scope.launch { c.settings.update { it.copy(onboardingComplete = false) }; c.kv.putString("onboarding.draft", "{}") }
+                nav.navigate(app.myoza.phone.ui.Routes.ONBOARDING) { popUpTo(0) }
             }) }
             item { SettingRow("Demo gallery", "All exercise demonstrations at start / mid / finish", onClick = { nav.navigate("dev/demos") }) }
             item { SettingRow("Re-apply personal seed", null, onClick = { scope.launch { msg = "seed=" + c.today.applyPersonalSeed() } }) }

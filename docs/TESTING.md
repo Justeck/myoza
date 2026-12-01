@@ -3,7 +3,7 @@
 ## Automated
 | Suite | Command | Result (1 Dec 2026) |
 |---|---|---|
-| Domain unit tests (session engine, sync convergence, progression, readiness, rep counter, validator, generator, Connect parser) | `./gradlew :core:domain:test` | 36 passed |
+| Domain unit tests (session engine, sync convergence, progression, readiness, rep counter, validator, generator, Connect parser) | `./gradlew :core:domain:test` | 38 passed |
 | Data instrumentation (schema v1 migration validation, event dedup/projection, backup round-trip + idempotent restore) | `ANDROID_SERIAL=emulator-5554 ./gradlew :core:data:connectedDebugAndroidTest` | 3 passed |
 | MCP bridge (tools, shared validator, schema) | `cd mcp && node test.mjs` | PASS |
 | MCP → phone delivery | `MYOZA_ADB=1 ANDROID_SERIAL=emulator-5554 node mcp/test-deliver.mjs` | delivered, preview shown |
@@ -30,8 +30,13 @@ UI automation helpers: `scripts/drive.py` (UI Automator dump + taps) and `script
 | Myoza Connect: MCP plan → preview → Apply → new version; Restore previous version | ✅ |
 | Programme version history | ✅ |
 | Demo gallery: all 20 scenes reviewed at start/mid/finish; 4 poses corrected | ✅ |
-| Translations (9 languages), Arabic RTL | see STATUS |
-| Release (R8) builds installed and smoke-tested | see STATUS |
+| Translations (9 languages): Italian, Chinese, Arabic screens checked; Arabic RTL layout with correctly ordered numeric ranges (2 × 10–12) | ✅ |
+| Language switch EN ↔ IT ↔ AR without stale splash window | ✅ |
+| Release (R8) builds: same signing certificate on both APKs, no API key inside the phone APK | ✅ |
+| Release: personal setup → Today; watch receives plan; start on watch → continue on phone → sets started/ended/confirmed on both → end on watch → local summary; "Done for today" on watch; discard syncs | ✅ |
+| Release: Progress, Library, Coach ("AI coach not connected"), Settings › AI coach (no key), Body — no crashes | ✅ |
+| Release sync latency (watch→phone / phone→watch) | 2.2–2.5 s |
+| In-place upgrade (`adb install -r`) keeps an active session | ✅ |
 
 ## Physical device checklist (to do on S24 Ultra + Watch Ultra)
 1. Install release APKs (docs/INSTALL.md); confirm phone and watch connect (watch home shows today's plan).

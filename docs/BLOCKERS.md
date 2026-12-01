@@ -34,3 +34,8 @@ Format: problem · cause · attempts · alternatives · needed from owner · aff
 - Translation script 400 error (Responses API requires the word "json" in the input for `json_object`) — fixed.
 - Monday report stuck "writing" when leaving the screen — AI work now runs on the app scope; pending reports auto-retry; manual retry button after 25 s.
 - Lost publish of an event when the app was killed mid-publish — 10 s timeout per write, retry every 30 s, reconcile on start.
+- Stale system splash window could cover the app after a language change — adopted the AndroidX SplashScreen API (kept until settings load) and always draw a frame.
+- Numeric ranges reversed in Arabic ("12–10") — LTR isolates in strings and code-built labels.
+- Occasional 10–25 s sync delay for watch confirmations — UI-scope cancellation skipped the immediate publish; dispatch is now non-cancellable and events also travel as direct messages.
+- Watch offered "Start" for a workout already finished today — watch now shows "Done for today"; phone republishes today's card when a session starts/ends.
+- Emulator pairing link dropped after reinstalling (Play services "0 connected") — environment only; fixed by restarting Play services on both emulators. Not an app issue.

@@ -73,7 +73,7 @@ fun ProgrammeScreen(nav: NavHostController) {
                         w.exercises.forEach { e ->
                             Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).clickable { edit = w.id to e }.padding(vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                                 Text(c.texts.text(e.exerciseId, lang)?.shortName ?: e.exerciseId, style = MaterialTheme.typography.bodyMedium, color = rm.textPrimary, modifier = Modifier.weight(1f))
-                                Text("${e.sets}×${e.repMin}–${e.repMax} · ${e.restSec}s", style = MaterialTheme.typography.labelMedium, color = rm.textSecondary)
+                                Text(ltr("${e.sets}×${e.repMin}–${e.repMax} · ${e.restSec}s"), style = MaterialTheme.typography.labelMedium, color = rm.textSecondary)
                                 Icon(Icons.Rounded.Edit, null, tint = rm.textTertiary, modifier = Modifier.padding(start = 6.dp).size(16.dp))
                             }
                         }

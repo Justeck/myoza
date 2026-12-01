@@ -134,7 +134,7 @@ fun LiftingStage(s: SessionState, now: Long, onOpenExercise: (String) -> Unit, o
             }
         }
         Spacer(Modifier.height(18.dp))
-        UpNext(s, lang, onOpenList)
+        UpNext(s, lang, ex.key, onOpenList)
         Spacer(Modifier.height(40.dp))
     }
 
@@ -181,7 +181,7 @@ private fun TargetCard(s: SessionState, ex: ExerciseState, setNumber: Int, targe
             Text(stringResource(R.string.reps_range, target?.repMin ?: 0, target?.repMax ?: 0), style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold), color = rm.textPrimary, modifier = Modifier.weight(1f))
             Text(stringResource(R.string.rest_sec, ex.restSec), style = MaterialTheme.typography.labelLarge, color = rm.textSecondary)
         }
-        prev?.let { Text(stringResource(R.string.last_time, it.sets.joinToString("  ") { p -> "${fmtKg(p.weightKg)}×${p.reps}" + (p.difficulty?.let { d -> " @$d" } ?: "") }), style = MaterialTheme.typography.bodySmall, color = rm.textTertiary, modifier = Modifier.padding(top = 4.dp)) }
+        prev?.let { Text(stringResource(R.string.last_time, it.sets.joinToString("  ") { p -> ltr("${fmtKg(p.weightKg)}×${p.reps}") + (p.difficulty?.let { d -> " @$d" } ?: "") }), style = MaterialTheme.typography.bodySmall, color = rm.textTertiary, modifier = Modifier.padding(top = 4.dp)) }
         if (setNumber == 1) RecommendationLine(s.plan.exercises.firstOrNull { it.key == ex.key }?.recommendation)
     }
 }
@@ -292,9 +292,10 @@ private fun ConfirmSetPanel(s: SessionState, set: LoggedSet, ex: ExerciseState, 
 }
 
 @Composable
-private fun UpNext(s: SessionState, lang: String, onOpenList: () -> Unit) {
+private fun UpNext(s: SessionState, lang: String, shownKey: String, onOpenList: () -> Unit) {
     val c = LocalContainer.current
-    val next = s.upNext.filter { it.key != s.activeKey }.take(3)
+    // Exclude the exercise on screen (while confirming a final set, activeKey has already moved on).
+    val next = s.upNext.filter { it.key != shownKey }.take(3)
     if (next.isEmpty()) return
     Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(rm.surface).clickable(onClick = onOpenList).padding(14.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -305,7 +306,7 @@ private fun UpNext(s: SessionState, lang: String, onOpenList: () -> Unit) {
             Row(Modifier.padding(top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                 if (e.status == ExerciseStatus.POSTPONED) Icon(Icons.Rounded.Schedule, null, tint = rm.warning, modifier = Modifier.size(16.dp).padding(end = 4.dp))
                 Text(c.texts.text(e.exerciseId, lang)?.shortName ?: e.exerciseId, style = MaterialTheme.typography.bodyMedium, color = rm.textSecondary, modifier = Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis)
-                Text("${e.targets.size} × ${e.targets.firstOrNull()?.let { "${it.repMin}–${it.repMax}" } ?: ""}", style = MaterialTheme.typography.labelMedium, color = rm.textTertiary)
+                Text(ltr("${e.targets.size} × ${e.targets.firstOrNull()?.let { "${it.repMin}–${it.repMax}" } ?: ""}"), style = MaterialTheme.typography.labelMedium, color = rm.textTertiary)
             }
         }
     }

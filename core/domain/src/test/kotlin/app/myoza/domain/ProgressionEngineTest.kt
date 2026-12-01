@@ -17,6 +17,18 @@ class ProgressionEngineTest {
         assertThat(r.weightKg).isNull()
     }
 
+    @Test fun loadedExerciseWithoutLoggedWeightNeverTargetsRepsAboveRange() {
+        val r = ProgressionEngine.recommend(input(exp(Triple(null, 12, 3), Triple(null, 12, 3))))
+        assertThat(r.action).isEqualTo(ProgressionAction.CALIBRATE)
+        assertThat(r.repTarget).isAtMost(12)
+    }
+
+    @Test fun bodyweightExerciseProgressesRepsBeyondRange() {
+        val r = ProgressionEngine.recommend(ProgressionInput(8, 12, 2, 2.5, listOf(exp(Triple(null, 12, 3))), bodyweight = true))
+        assertThat(r.action).isEqualTo(ProgressionAction.HOLD)
+        assertThat(r.repTarget).isEqualTo(13)
+    }
+
     @Test fun topOfRangeAtIdealEffortIncreases() {
         val r = ProgressionEngine.recommend(input(exp(Triple(40.0, 12, 3), Triple(40.0, 12, 3), Triple(40.0, 12, 3))))
         assertThat(r.action).isEqualTo(ProgressionAction.INCREASE)

@@ -112,9 +112,13 @@ private fun HomeScreen(today: TodayPayload?, onStarted: () -> Unit) {
     val c = container()
     val scope = rememberCoroutineScope()
     var syncing by remember { mutableStateOf(false) }
+    // Finished today's session already (on either device)? Don't offer to start it again.
+    val doneToday by produceState(false, today?.date) {
+        value = today != null && c.sessions.completed().any { it.date == today.date && it.status == "COMPLETED" }
+    }
     Screen(edgeButton = {
         when {
-            today?.plan != null && !today.isRestDay -> EdgeButton(onClick = {
+            today?.plan != null && !today.isRestDay && !doneToday -> EdgeButton(onClick = {
                 scope.launch {
                     val plan = today.plan!!
                     // Start with a fresh session id so a stale plan never collides with history.
@@ -133,6 +137,10 @@ private fun HomeScreen(today: TodayPayload?, onStarted: () -> Unit) {
             when {
                 today == null -> {
                     Text(stringResource(R.string.open_phone), style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center, color = pal.textSecondary)
+                }
+                doneToday -> {
+                    Text(stringResource(R.string.done_today), style = MaterialTheme.typography.titleLarge, color = pal.textPrimary, textAlign = TextAlign.Center)
+                    today.nextWorkoutLabel?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = pal.textSecondary, textAlign = TextAlign.Center) }
                 }
                 today.isRestDay -> {
                     Text(stringResource(R.string.rest_day), style = MaterialTheme.typography.titleLarge, color = pal.textPrimary)
@@ -411,7 +419,7 @@ private fun CardioScreen(s: SessionState) {
             Column(Modifier.fillMaxSize().padding(pad), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
                 Text(stringResource(R.string.cycling), style = MaterialTheme.typography.labelSmall, color = pal.textTertiary)
                 Text(clock(elapsed), style = bigNum, color = pal.textPrimary)
-                Text("${seg.intensity.name.lowercase()} · ${seg.rpmMin ?: 75}–${seg.rpmMax ?: 90} rpm", style = MaterialTheme.typography.labelSmall, color = pal.textSecondary)
+                Text("${seg.intensity.name.lowercase()} · ⁦${seg.rpmMin ?: 75}–${seg.rpmMax ?: 90} rpm⁩", style = MaterialTheme.typography.labelSmall, color = pal.textSecondary)
                 hr?.let { Text("♥ $it", style = MaterialTheme.typography.labelMedium, color = pal.danger) }
             }
         }

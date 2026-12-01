@@ -99,7 +99,8 @@ object WorkoutSummarizer {
             val thisExposure = Exposure(0, null, working.map { ExposureSet(it.weightKg ?: it.plannedWeightKg, it.reps ?: 0, it.difficulty, it.discomfort != Discomfort.NONE) })
             val (rmin, rmax) = repRange(ex.key)
             val next = if (working.isEmpty()) null else ProgressionEngine.recommend(
-                ProgressionInput(rmin, rmax, ex.targetRir, increment(ex.key), listOf(thisExposure) + prev),
+                ProgressionInput(rmin, rmax, ex.targetRir, increment(ex.key), listOf(thisExposure) + prev,
+                    bodyweight = app.myoza.domain.model.ExerciseCatalog[ex.exerciseId]?.loadType == app.myoza.domain.model.LoadType.BODYWEIGHT),
             )
             ExerciseFact(
                 key = ex.key, exerciseId = ex.exerciseId, status = ex.status, plannedSets = ex.targets.size, sets = setFacts,

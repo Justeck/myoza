@@ -179,7 +179,7 @@ private fun ExerciseList(nav: NavHostController) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
                         Text(c.texts.name(id, lang), style = MaterialTheme.typography.titleMedium, color = rm.textPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                        Text(stringResource(R.string.last_time, last.joinToString("  ") { "${fmtKg(it.weightKg)}×${it.reps}" }), style = MaterialTheme.typography.bodySmall, color = rm.textSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Text(stringResource(R.string.last_time, last.joinToString("  ") { ltr("${fmtKg(it.weightKg)}×${it.reps}") }), style = MaterialTheme.typography.bodySmall, color = rm.textSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     }
                     best?.let { Column(horizontalAlignment = Alignment.End) { Text(fmtKg(it), style = Numerals.small, color = rm.accent); Text(stringResource(R.string.e1rm_est), style = MaterialTheme.typography.labelSmall, color = rm.textTertiary) } }
                 }

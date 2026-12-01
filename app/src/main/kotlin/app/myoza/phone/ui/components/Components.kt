@@ -305,3 +305,7 @@ fun fmtClock(ms: Long): String {
     val m = total / 60; val s = total % 60
     return if (m >= 60) String.format(Locale.getDefault(), "%d:%02d:%02d", m / 60, m % 60, s) else String.format(Locale.getDefault(), "%d:%02d", m, s)
 }
+
+
+/** Isolates a numeric/latin run (e.g. "2 × 10–12", "80×12") so RTL layouts don't reorder it. */
+fun ltr(s: String): String = "⁦" + s + "⁩"

@@ -54,4 +54,5 @@
     <string name="tap_to_confirm">Toque de novo para encerrar</string>
     <string name="set_weight">Definir carga</string>
     <string name="tile_label">Treino de hoje</string>
+    <string name="done_today">Feito por hoje</string>
 </resources>

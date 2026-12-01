@@ -9,7 +9,13 @@ import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.*
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.compose.ui.graphics.toArgb
 import androidx.lifecycle.lifecycleScope
 import app.myoza.data.settings.AppSettings
@@ -25,12 +31,21 @@ class MainActivity : ComponentActivity() {
     private val pendingImport = MutableStateFlow<String?>(null)
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        val splash = installSplashScreen()
         super.onCreate(savedInstanceState)
         val container = (application as MyozaApp).container
+        var ready = false
+        splash.setKeepOnScreenCondition { !ready }
         handleIntent(intent)
         setContent {
             val settings by container.settings.settings.collectAsState(initial = null)
-            val s = settings ?: return@setContent
+            val s = settings
+            if (s == null) {
+                // Always draw a frame (black) so no system starting window can linger over the activity.
+                Box(Modifier.fillMaxSize().background(Color.Black))
+                return@setContent
+            }
+            SideEffect { ready = true }
             val palette = MyozaThemes.byId(s.themeId)
             LaunchedEffect(s.themeId) {
                 val bar = if (palette.isDark) SystemBarStyle.dark(palette.background.toArgb()) else SystemBarStyle.light(palette.background.toArgb(), palette.textPrimary.toArgb())

@@ -54,4 +54,5 @@
     <string name="tap_to_confirm">Touchez à nouveau pour terminer</string>
     <string name="set_weight">Régler la charge</string>
     <string name="tile_label">Séance du jour</string>
+    <string name="done_today">Terminé pour aujourd’hui</string>
 </resources>

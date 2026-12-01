@@ -369,6 +369,7 @@
     <string name="exported">Esportazione completata</string>
     <string name="mcp_bridge">Bridge MCP</string>
     <string name="mcp_bridge_body">Gli assistenti compatibili con MCP possono collegarsi al bridge Myoza sul tuo computer (vedi docs/MCP.md) per leggere gli ID degli esercizi, convalidare le schede e preparare modifiche da importare qui.</string>
+    <string name="export_ai_context">Esporta contesto IA</string>
     <string name="includes_profile">Include i dati del profilo e i vincoli</string>
     <string name="body_title">Corpo</string>
     <string name="new_measurement">Registra peso</string>

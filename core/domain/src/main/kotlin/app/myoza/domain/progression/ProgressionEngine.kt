@@ -81,6 +81,8 @@ data class ProgressionInput(
     val minWeightKg: Double = 0.0,
     /** Selectorized stacks often have a fixed step; snap recommendations to it. */
     val weightStepKg: Double? = null,
+    /** Bodyweight movements progress by reps beyond the range; loaded movements never do. */
+    val bodyweight: Boolean = false,
 )
 
 /**
@@ -108,9 +110,11 @@ object ProgressionEngine {
             return Recommendation(ProgressionAction.CALIBRATE, lastWeight, input.repMin, ReasonCode.DIFFERENT_MACHINE, 0.25, lastWeight)
         }
         if (lastWeight == null) {
-            // Bodyweight movement: progress reps only.
             val best = working.maxOfOrNull { it.reps } ?: input.repMin
-            return Recommendation(ProgressionAction.HOLD, null, (best + 1).coerceAtMost(input.repMax + 5), ReasonCode.BUILD_REPS, confidenceBase)
+            // Bodyweight movement: progress reps only.
+            if (input.bodyweight) return Recommendation(ProgressionAction.HOLD, null, (best + 1).coerceAtMost(input.repMax + 5), ReasonCode.BUILD_REPS, confidenceBase)
+            // Loaded movement logged without a weight: never push reps past the range — ask for a weight instead.
+            return Recommendation(ProgressionAction.CALIBRATE, null, (best + 1).coerceIn(input.repMin, input.repMax), ReasonCode.NO_HISTORY, 0.2)
         }
 
         val atWeight = working.filter { it.weightKg == lastWeight }

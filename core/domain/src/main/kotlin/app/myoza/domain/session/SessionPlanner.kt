@@ -51,6 +51,7 @@ object SessionPlanner {
                     repMin = pe.repMin, repMax = pe.repMax, targetRir = rir, incrementKg = increment,
                     history = ctx.history(pe.exerciseId), machineId = machine?.id, inAdaptation = adapting,
                     readiness = ctx.readiness, minWeightKg = machine?.minWeightKg ?: 0.0, weightStepKg = machine?.weightStepKg,
+                    bodyweight = def?.loadType == LoadType.BODYWEIGHT,
                 ),
             )
             val sets = if (adapting && adaptation != null) minOf(pe.sets, adaptation.maxSetsPerExercise) else pe.sets

@@ -54,4 +54,5 @@
     <string name="tap_to_confirm">Tap again to end</string>
     <string name="set_weight">Set weight</string>
     <string name="tile_label">Today\'s workout</string>
+    <string name="done_today">Done for today</string>
 </resources>

@@ -126,7 +126,7 @@ class TodayPlanner(private val c: AppContainer) {
                 TodayPayload(
                     date = date.toString(), isRestDay = info.isRestDay && active == null,
                     workoutName = plan?.workoutName ?: info.workout?.name, focus = info.workout?.focus,
-                    plan = plan, nextWorkoutLabel = info.nextWorkout?.let { "${info.nextDate?.dayOfWeek?.name?.take(3)} · ${it.name}" },
+                    plan = plan, nextWorkoutLabel = info.nextWorkout?.let { "${info.nextDate?.dayOfWeek?.getDisplayName(java.time.format.TextStyle.SHORT, java.util.Locale.forLanguageTag(lang))?.uppercase(java.util.Locale.forLanguageTag(lang))} · ${it.name}" },
                     estimatedMinutes = info.estimatedMinutes, activeSessionId = active?.sessionId, texts = texts,
                     settings = WatchSettings(units = s.units.name, repDetection = s.repDetection, haptics = s.haptics, themeId = s.themeId, language = lang, machineLanguage = s.machineLanguage),
                     generatedAt = System.currentTimeMillis(),

@@ -211,7 +211,7 @@ private fun HeroWorkoutCard(i: TodayInfo, lang: String, activeSession: Boolean, 
                     Text(name, style = MaterialTheme.typography.bodyLarge, color = if (i.doneToday) rm.textTertiary else rm.textPrimary, textDecoration = if (i.doneToday) TextDecoration.LineThrough else null, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     if (machine != null) Text(machine, style = MaterialTheme.typography.bodySmall, color = rm.textTertiary, maxLines = 1)
                 }
-                Text("${maxSets?.let { minOf(it, e.sets) } ?: e.sets} × ${e.repMin}–${e.repMax}", style = MaterialTheme.typography.labelLarge, color = rm.textSecondary)
+                Text(ltr("${maxSets?.let { minOf(it, e.sets) } ?: e.sets} × ${e.repMin}–${e.repMax}"), style = MaterialTheme.typography.labelLarge, color = rm.textSecondary)
             }
         }
         Spacer(Modifier.height(18.dp))
