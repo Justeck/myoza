@@ -25,7 +25,6 @@ import app.myoza.domain.progression.ProgressionAction
 import app.myoza.domain.progression.Recommendation
 import app.myoza.domain.session.PlannedExercise
 import app.myoza.domain.session.SessionPlan
-import app.myoza.designsystem.demo.ExerciseDemo
 import app.myoza.phone.R
 import app.myoza.phone.i18n.ExerciseTexts
 import app.myoza.phone.ui.LocalContainer
@@ -84,7 +83,7 @@ fun PreWorkoutScreen(nav: NavHostController, date: String, workoutId: String) {
                 RmCard(padding = 16.dp) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Box(Modifier.size(64.dp).clip(RoundedCornerShape(16.dp)).background(rm.surface)) {
-                            ExerciseDemo(e.exerciseId, Modifier.fillMaxSize().padding(4.dp), staticProgress = 0.5f)
+                            app.myoza.phone.ui.components.ExerciseMedia(e.exerciseId, Modifier.fillMaxSize().padding(4.dp), staticProgress = 0.5f)
                         }
                         Spacer(Modifier.width(12.dp))
                         Column(Modifier.weight(1f)) {

@@ -56,8 +56,9 @@ android {
         debug {
             // Developer-only key for emulator testing; never present in release builds.
             buildConfigField("String", "DEV_OPENAI_KEY", "\"${secrets.getProperty("OPENAI_API_KEY", "")}\"")
-            // No real project configured: use the Firebase Local Emulator Suite (10.0.2.2 = host PC from the emulator).
-            if (fb("projectId").isBlank()) {
+            // No real project configured, or `-PfirebaseEmulator` given: use the Firebase Local Emulator Suite
+            // (10.0.2.2 = host PC from the emulator), so automated tests never create accounts in production.
+            if (fb("projectId").isBlank() || project.hasProperty("firebaseEmulator")) {
                 buildConfigField("String", "FIREBASE_PROJECT_ID", "\"demo-myoza\"")
                 buildConfigField("String", "FIREBASE_API_KEY", "\"demo-api-key\"")
                 buildConfigField("String", "FIREBASE_APP_ID", "\"1:000000000000:android:0000000000000000\"")
@@ -84,6 +85,9 @@ android {
     // bundled into builds made on the owner's machine. Public builds simply omit it.
     val personalAssets = File(myozaHome, "personal-assets")
     if (personalAssets.exists()) sourceSets["main"].assets.srcDir(personalAssets)
+    // Licensed RepDB catalogue + illustrations, generated outside the repo by scripts/import_repdb.py (never committed:
+    // the licence forbids redistributing the dataset). Builds without it fall back to the curated exercises.
+    File(myozaHome, "generated/repdb-assets").takeIf { it.exists() }?.let { sourceSets["main"].assets.srcDir(it) }
     packaging { resources.excludes += setOf("/META-INF/{AL2.0,LGPL2.1}", "META-INF/LICENSE*", "META-INF/NOTICE*") }
 }
 

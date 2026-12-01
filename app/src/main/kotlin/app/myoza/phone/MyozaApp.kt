@@ -13,6 +13,9 @@ class MyozaApp : Application() {
 
     override fun onCreate() {
         super.onCreate()
+        // Licensed exercise catalogue (RepDB) — absent in builds without the dataset, then only curated exercises exist.
+        // Parsed off the main thread (a few hundred ms on slow devices); screens observe ExerciseCatalog.revision.
+        Thread { val t0 = System.nanoTime(); runCatching { assets.open("repdb/catalog.json").bufferedReader().use { app.myoza.domain.model.CatalogLoader.install(it.readText()) } }.onSuccess { android.util.Log.i("MyozaCatalog", "installed $it exercises in ${(System.nanoTime() - t0) / 1_000_000} ms") } }.apply { name = "catalog"; start() }
         container = AppContainer(this)
         app.myoza.phone.account.Cloud.init(this)
         Notifications.createChannels(this)
@@ -38,6 +41,7 @@ class MyozaApp : Application() {
                     marker.delete()
                 }
             }
+            runCatching { app.myoza.phone.content.PersonalContent.reloadExercises(container) }
             // Recover anything the watch recorded while we were not running, then refresh the watch.
             runCatching { container.workout.reconcile() }
             container.today.publishToday()

@@ -16,7 +16,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import app.myoza.designsystem.demo.ExerciseDemo
 import app.myoza.domain.model.CardioIntensity
 import app.myoza.domain.session.SessionState
 import app.myoza.domain.session.Stage
@@ -93,7 +92,7 @@ fun CardioStage(s: SessionState, now: Long) {
     var rpm by remember { mutableStateOf("") }
 
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(18.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-        Box(Modifier.fillMaxWidth().height(170.dp).clip(RoundedCornerShape(24.dp)).background(rm.surface)) { ExerciseDemo("upright_bike", Modifier.fillMaxSize().padding(8.dp)) }
+        Box(Modifier.fillMaxWidth().height(170.dp).clip(RoundedCornerShape(24.dp)).background(rm.surface)) { app.myoza.phone.ui.components.ExerciseMedia("upright_bike", Modifier.fillMaxSize().padding(8.dp)) }
         Spacer(Modifier.height(16.dp))
         Ring(totalProgress, Modifier.size(220.dp), stroke = 12.dp) {
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
@@ -162,7 +161,7 @@ fun SaunaStage(s: SessionState, now: Long, onFinish: () -> Unit) {
     val start = s.wellness.startedAt ?: now
     val elapsed = (s.pausedAt ?: now) - start
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(18.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-        Box(Modifier.fillMaxWidth().height(170.dp).clip(RoundedCornerShape(24.dp)).background(rm.surface)) { ExerciseDemo("sauna", Modifier.fillMaxSize().padding(8.dp)) }
+        Box(Modifier.fillMaxWidth().height(170.dp).clip(RoundedCornerShape(24.dp)).background(rm.surface)) { app.myoza.phone.ui.components.ExerciseMedia("sauna", Modifier.fillMaxSize().padding(8.dp)) }
         Spacer(Modifier.height(16.dp))
         Ring((elapsed / planned.toFloat()).coerceIn(0f, 1f), Modifier.size(200.dp), color = rm.warning) {
             Text(fmtClock((planned - elapsed).coerceAtLeast(0)), style = Numerals.medium, color = rm.textPrimary)

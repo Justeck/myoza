@@ -1,6 +1,7 @@
 package app.myoza.data.db
 
 import android.content.Context
+import androidx.room.AutoMigration
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
@@ -18,9 +19,12 @@ import androidx.room.RoomDatabase
         SetRecordEntity::class, MachineEntity::class, MeasurementEntity::class, ScaleProfileEntity::class,
         ProgressPhotoEntity::class, ReportEntity::class, AiUsageEntity::class, CoachMemoryEntity::class,
         ChatMessageEntity::class, HealthMetricEntity::class,
+        LibraryItemEntity::class, FoodLogEntity::class, FoodCacheEntity::class,
     ],
-    version = 1,
+    version = 2,
     exportSchema = true,
+    // v2 (Myoza 0.5): personal library, food diary, product cache — new tables only.
+    autoMigrations = [AutoMigration(from = 1, to = 2)],
 )
 abstract class MyozaDatabase : RoomDatabase() {
     abstract fun kv(): KvDao
@@ -30,6 +34,8 @@ abstract class MyozaDatabase : RoomDatabase() {
     abstract fun body(): BodyDao
     abstract fun reports(): ReportDao
     abstract fun health(): HealthDao
+    abstract fun library(): LibraryDao
+    abstract fun food(): FoodDao
 
     companion object {
         const val NAME = "myoza.db"

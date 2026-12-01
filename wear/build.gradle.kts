@@ -48,6 +48,8 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
     androidResources { generateLocaleConfig = true }
+    // Licensed exercise catalogue (no images) generated outside the repo by scripts/import_repdb.py.
+    File(myozaHome, "generated/repdb-wear").takeIf { it.exists() }?.let { sourceSets["main"].assets.srcDir(it) }
     packaging { resources.excludes += setOf("/META-INF/{AL2.0,LGPL2.1}", "META-INF/LICENSE*", "META-INF/NOTICE*") }
 }
 

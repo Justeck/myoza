@@ -23,10 +23,10 @@ fun MuscleGroup.region(): BodyRegion = when (this) {
 }
 
 @Serializable
-enum class EquipmentType { SELECTORIZED_MACHINE, PLATE_LOADED_MACHINE, CABLE, DUMBBELL, BARBELL, BODYWEIGHT, BENCH, BIKE, SAUNA }
+enum class EquipmentType { SELECTORIZED_MACHINE, PLATE_LOADED_MACHINE, CABLE, DUMBBELL, BARBELL, BODYWEIGHT, BENCH, BIKE, SAUNA, KETTLEBELL, BAND, CARDIO_MACHINE, OTHER }
 
 @Serializable
-enum class MovementPattern { HORIZONTAL_PUSH, INCLINE_PUSH, VERTICAL_PUSH, VERTICAL_PULL, HORIZONTAL_PULL, SHOULDER_ABDUCTION, REAR_DELT_FLY, CHEST_FLY, ELBOW_FLEXION, ELBOW_EXTENSION, SQUAT, HIP_HINGE, HIP_EXTENSION, KNEE_FLEXION, KNEE_EXTENSION, PLANTAR_FLEXION, SPINAL_FLEXION, HIP_FLEXION, CYCLING, WELLNESS }
+enum class MovementPattern { HORIZONTAL_PUSH, INCLINE_PUSH, VERTICAL_PUSH, VERTICAL_PULL, HORIZONTAL_PULL, SHOULDER_ABDUCTION, REAR_DELT_FLY, CHEST_FLY, ELBOW_FLEXION, ELBOW_EXTENSION, SQUAT, HIP_HINGE, HIP_EXTENSION, KNEE_FLEXION, KNEE_EXTENSION, PLANTAR_FLEXION, SPINAL_FLEXION, HIP_FLEXION, CYCLING, WELLNESS, CARRY, MOBILITY, CONDITIONING, POWER, ISOMETRIC, OTHER }
 
 /**
  * How reliably a wrist-worn IMU can count repetitions for this movement.
@@ -61,7 +61,30 @@ data class ExerciseDefinition(
     val animationKey: String = id,
     val unilateral: Boolean = false,
     val custom: Boolean = false,
+    /** Licensed illustration set (RepDB id) shown instead of the procedural demo; null = procedural demo or none. */
+    val mediaId: String? = null,
+    /** 2 = start/peak pair (crossfade), 1 = single main pose. */
+    val mediaFrames: Int = 0,
+    val source: ExerciseSource = ExerciseSource.CURATED,
+    /** strength · stretching · cardio · olympic · plyometrics */
+    val category: String? = null,
+    /** beginner · intermediate · advanced */
+    val difficulty: String? = null,
+    val variationGroup: String? = null,
+    /** Fine-grained equipment key (e.g. "ez_bar", "smith_machine") used by filters. */
+    val equipmentKey: String? = null,
+    val bodyPart: String? = null,
+    /** Fine-grained anatomical muscles (e.g. "latissimus_dorsi"). */
+    val muscles: List<String> = emptyList(),
+    val secondaryMuscles: List<String> = emptyList(),
+    val tags: List<String> = emptyList(),
+    /** Metabolic equivalent of task, for calorie *estimates* (kcal = MET × kg × hours). */
+    val met: Double? = null,
+    val requires: List<String> = emptyList(),
 )
+
+@Serializable
+enum class ExerciseSource { CURATED, REPDB, CUSTOM }
 
 /** Localised, human-facing exercise content. */
 @Serializable
@@ -74,6 +97,8 @@ data class ExerciseText(
     val commonMistake: String = "",
     val cues: List<String> = emptyList(),
     val tutorial: String = "",
+    /** Other names people use (search only). */
+    val aliases: List<String> = emptyList(),
 )
 
 interface ExerciseTextProvider {

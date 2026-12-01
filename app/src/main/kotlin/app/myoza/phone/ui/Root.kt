@@ -52,6 +52,8 @@ object Routes {
     fun preWorkout(date: String, workoutId: String) = "prework/$date/$workoutId"
     fun report(id: String) = "report/$id"
     fun exercise(id: String) = "exercise/$id"
+    fun customExercise(name: String = "", edit: String = "") = "exercise-new?name=${android.net.Uri.encode(name)}&edit=$edit"
+    const val CREDITS = "settings/credits"
     fun machine(id: String?, exerciseId: String) = "machine?id=${id ?: ""}&exercise=$exerciseId"
     fun session(id: String) = "session/$id"
     fun history(exerciseId: String) = "history/$exerciseId"
@@ -131,6 +133,10 @@ private fun AppNav(nav: NavHostController, start: String) {
         composable("prework/{date}/{workoutId}") { e -> PreWorkoutScreen(nav, e.arguments?.getString("date")!!, e.arguments?.getString("workoutId")!!) }
         composable("report/{id}") { e -> ReportScreen(nav, e.arguments?.getString("id")!!) }
         composable("exercise/{id}") { e -> ExerciseDetailScreen(nav, e.arguments?.getString("id")!!) }
+        composable("exercise-new?name={name}&edit={edit}", arguments = listOf(navArgument("name") { type = NavType.StringType; defaultValue = "" }, navArgument("edit") { type = NavType.StringType; defaultValue = "" })) { e ->
+            app.myoza.phone.ui.library.CustomExerciseScreen(nav, e.arguments?.getString("name") ?: "", e.arguments?.getString("edit")?.ifBlank { null })
+        }
+        composable(Routes.CREDITS) { app.myoza.phone.ui.settings.CreditsScreen(nav) }
         composable("machine?id={id}&exercise={exercise}", arguments = listOf(navArgument("id") { type = NavType.StringType; defaultValue = "" }, navArgument("exercise") { type = NavType.StringType; defaultValue = "" })) { e ->
             MachineEditScreen(nav, e.arguments?.getString("id")?.ifBlank { null }, e.arguments?.getString("exercise") ?: "")
         }

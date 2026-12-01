@@ -121,3 +121,35 @@ interface HealthDao {
     @Query("SELECT * FROM health_metrics WHERE epochDay BETWEEN :from AND :to ORDER BY epochDay") fun observeRange(from: Long, to: Long): Flow<List<HealthMetricEntity>>
     @Query("SELECT * FROM health_metrics") suspend fun all(): List<HealthMetricEntity>
 }
+
+@Dao
+interface LibraryDao {
+    @Upsert suspend fun upsert(i: LibraryItemEntity)
+    @Upsert suspend fun upsertAll(i: List<LibraryItemEntity>)
+    @Query("SELECT * FROM library_items WHERE id = :id") suspend fun get(id: String): LibraryItemEntity?
+    @Query("SELECT * FROM library_items WHERE deletedAt IS NULL ORDER BY favorite DESC, COALESCE(lastUsedAt, updatedAt) DESC") fun observeAll(): Flow<List<LibraryItemEntity>>
+    @Query("SELECT * FROM library_items WHERE kind = :kind AND deletedAt IS NULL ORDER BY favorite DESC, COALESCE(lastUsedAt, updatedAt) DESC") fun observeKind(kind: String): Flow<List<LibraryItemEntity>>
+    @Query("SELECT * FROM library_items WHERE kind = :kind AND deletedAt IS NULL") suspend fun byKind(kind: String): List<LibraryItemEntity>
+    @Query("SELECT * FROM library_items") suspend fun all(): List<LibraryItemEntity>
+    @Query("UPDATE library_items SET useCount = useCount + 1, lastUsedAt = :at WHERE id = :id") suspend fun markUsed(id: String, at: Long)
+}
+
+@Dao
+interface FoodDao {
+    @Upsert suspend fun upsertLog(e: FoodLogEntity)
+    @Query("SELECT * FROM food_log WHERE day = :day AND deletedAt IS NULL ORDER BY loggedAt") fun observeDay(day: String): Flow<List<FoodLogEntity>>
+    @Query("SELECT * FROM food_log WHERE day = :day AND deletedAt IS NULL ORDER BY loggedAt") suspend fun day(day: String): List<FoodLogEntity>
+    @Query("SELECT * FROM food_log WHERE day BETWEEN :from AND :to AND deletedAt IS NULL ORDER BY day, loggedAt") suspend fun range(from: String, to: String): List<FoodLogEntity>
+    @Query("SELECT * FROM food_log WHERE day BETWEEN :from AND :to AND deletedAt IS NULL ORDER BY day, loggedAt") fun observeRange(from: String, to: String): Flow<List<FoodLogEntity>>
+    @Query("SELECT * FROM food_log WHERE loggedAt > :since AND deletedAt IS NULL AND kind IN ('FOOD','RECIPE','MEAL','SUPPLEMENT','DRINK') ORDER BY loggedAt DESC") suspend fun recent(since: Long): List<FoodLogEntity>
+    @Query("SELECT * FROM food_log WHERE id = :id") suspend fun get(id: String): FoodLogEntity?
+    @Query("SELECT * FROM food_log") suspend fun all(): List<FoodLogEntity>
+
+    @Upsert suspend fun cache(f: FoodCacheEntity)
+    @Upsert suspend fun cacheAll(f: List<FoodCacheEntity>)
+    @Query("SELECT * FROM food_cache WHERE barcode = :barcode LIMIT 1") suspend fun byBarcode(barcode: String): FoodCacheEntity?
+    @Query("SELECT * FROM food_cache WHERE id = :id") suspend fun cached(id: String): FoodCacheEntity?
+    @Query("SELECT * FROM food_cache WHERE name LIKE :q OR brand LIKE :q ORDER BY fetchedAt DESC LIMIT :limit") suspend fun searchCache(q: String, limit: Int): List<FoodCacheEntity>
+    @Query("SELECT * FROM food_cache WHERE source IN ('USER','LABEL_OCR')") suspend fun userCache(): List<FoodCacheEntity>
+    @Query("SELECT COUNT(*) FROM food_cache WHERE source = :source") suspend fun countSource(source: String): Int
+}

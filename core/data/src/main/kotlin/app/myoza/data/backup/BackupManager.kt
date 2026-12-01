@@ -28,6 +28,9 @@ data class BackupV1(
     val coachMemory: List<KvRow>,
     val chat: List<ChatRow>,
     val health: List<HealthRow>,
+    val library: List<LibraryRow> = emptyList(),
+    val foodLog: List<FoodLogRow> = emptyList(),
+    val userFoods: List<FoodCacheRow> = emptyList(),
 )
 
 @Serializable data class KvRow(val key: String, val value: String, val updatedAt: Long)
@@ -39,6 +42,9 @@ data class BackupV1(
 @Serializable data class PhotoRow(val id: String, val takenAt: Long, val path: String, val pose: String, val notes: String?)
 @Serializable data class ReportRow(val id: String, val type: String, val refId: String, val createdAt: Long, val language: String, val localJson: String, val aiText: String?, val aiModel: String?, val aiStatus: String, val read: Boolean)
 @Serializable data class ChatRow(val id: String, val threadId: String, val role: String, val content: String, val at: Long)
+@Serializable data class LibraryRow(val id: String, val kind: String, val title: String, val payload: String, val originId: String?, val originVersion: String?, val originKind: String, val keepPrivate: Boolean, val contributedHash: String?, val shareToken: String?, val favorite: Boolean, val useCount: Int, val lastUsedAt: Long?, val createdAt: Long, val updatedAt: Long, val deletedAt: Long?)
+@Serializable data class FoodLogRow(val id: String, val day: String, val meal: String, val kind: String, val refId: String?, val name: String, val amount: Double, val unit: String, val grams: Double?, val nutrients: String, val confidence: String, val photoPath: String?, val note: String, val loggedAt: Long, val createdAt: Long, val updatedAt: Long, val deletedAt: Long?)
+@Serializable data class FoodCacheRow(val id: String, val barcode: String?, val name: String, val brand: String?, val payload: String, val source: String, val fetchedAt: Long)
 @Serializable data class HealthRow(val type: String, val epochDay: Long, val value: Double, val source: String, val updatedAt: Long)
 
 class BackupManager(private val db: MyozaDatabase, private val appVersion: String, private val clock: () -> Long = System::currentTimeMillis) {
@@ -61,6 +67,10 @@ class BackupManager(private val db: MyozaDatabase, private val appVersion: Strin
             coachMemory = db.reports().memory().map { KvRow(it.key, it.value, it.updatedAt) },
             chat = db.reports().allMessages().map { ChatRow(it.id, it.threadId, it.role, it.content, it.at) },
             health = db.health().all().map { HealthRow(it.type, it.epochDay, it.value, it.source, it.updatedAt) },
+            library = db.library().all().map { LibraryRow(it.id, it.kind, it.title, it.payload, it.originId, it.originVersion, it.originKind, it.keepPrivate, it.contributedHash, it.shareToken, it.favorite, it.useCount, it.lastUsedAt, it.createdAt, it.updatedAt, it.deletedAt) },
+            foodLog = db.food().all().map { FoodLogRow(it.id, it.day, it.meal, it.kind, it.refId, it.name, it.amount, it.unit, it.grams, it.nutrients, it.confidence, it.photoPath, it.note, it.loggedAt, it.createdAt, it.updatedAt, it.deletedAt) },
+            // Only the user's own products: online lookups are re-fetchable caches.
+            userFoods = db.food().userCache().map { FoodCacheRow(it.id, it.barcode, it.name, it.brand, it.payload, it.source, it.fetchedAt) },
         )
         return MyozaJson.encodeToString(BackupV1.serializer(), b)
     }
@@ -93,6 +103,16 @@ class BackupManager(private val db: MyozaDatabase, private val appVersion: Strin
             b.coachMemory.forEach { db.reports().putMemory(CoachMemoryEntity(it.key, it.value, it.updatedAt)) }
             b.chat.forEach { db.reports().putMessage(ChatMessageEntity(it.id, it.threadId, it.role, it.content, it.at)) }
             db.health().upsert(b.health.map { HealthMetricEntity(type = it.type, epochDay = it.epochDay, value = it.value, source = it.source, updatedAt = it.updatedAt) })
+            // Library items and diary lines carry updatedAt: on a merge keep whichever side changed last (deletions are soft).
+            b.library.forEach { r ->
+                if (!preferNewer || (db.library().get(r.id)?.updatedAt ?: 0L) < r.updatedAt)
+                    db.library().upsert(LibraryItemEntity(r.id, r.kind, r.title, r.payload, r.originId, r.originVersion, r.originKind, r.keepPrivate, r.contributedHash, r.shareToken, r.favorite, r.useCount, r.lastUsedAt, r.createdAt, r.updatedAt, r.deletedAt))
+            }
+            b.foodLog.forEach { r ->
+                if (!preferNewer || (db.food().get(r.id)?.updatedAt ?: 0L) < r.updatedAt)
+                    db.food().upsertLog(FoodLogEntity(r.id, r.day, r.meal, r.kind, r.refId, r.name, r.amount, r.unit, r.grams, r.nutrients, r.confidence, r.photoPath, r.note, r.loggedAt, r.createdAt, r.updatedAt, r.deletedAt))
+            }
+            db.food().cacheAll(b.userFoods.map { FoodCacheEntity(it.id, it.barcode, it.name, it.brand, it.payload, it.source, it.fetchedAt) })
         }
         return ImportResult(b.events.size, sessions.size, b.measurements.size, b.programmeVersions.size) to sessions
     }

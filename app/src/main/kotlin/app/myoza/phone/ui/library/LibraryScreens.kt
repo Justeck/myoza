@@ -17,6 +17,9 @@ import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
@@ -35,9 +38,12 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import app.myoza.data.db.MachineEntity
-import app.myoza.designsystem.demo.ExerciseDemo
 import app.myoza.domain.model.BodyRegion
 import app.myoza.domain.model.ExerciseCatalog
+import app.myoza.domain.model.ExerciseDefinition
+import app.myoza.domain.model.EquipmentType
+import app.myoza.domain.model.LoadType
+import app.myoza.domain.model.ExerciseSource
 import app.myoza.domain.model.region
 import app.myoza.phone.R
 import app.myoza.phone.i18n.ExerciseTexts
@@ -53,45 +59,187 @@ import kotlinx.coroutines.withContext
 import java.io.File
 import java.util.Locale
 
+/** Filters for the exercise library (all optional; empty = no restriction). */
+data class LibraryFilter(
+    val region: BodyRegion? = null,
+    val equipment: Set<EquipmentType> = emptySet(),
+    val categories: Set<String> = emptySet(),
+    val difficulty: Set<String> = emptySet(),
+    val tags: Set<String> = emptySet(),
+    val unilateralOnly: Boolean = false,
+    val bodyweightOnly: Boolean = false,
+    val myEquipmentOnly: Boolean = false,
+) {
+    val activeCount get() = equipment.size + categories.size + difficulty.size + tags.size +
+        listOf(unilateralOnly, bodyweightOnly, myEquipmentOnly).count { it }
+}
+
+private val MARKS = Regex("\\p{M}+")
+fun foldSearch(s: String): String = java.text.Normalizer.normalize(s.lowercase(), java.text.Normalizer.Form.NFD).replace(MARKS, "")
+
+/** Tags worth exposing as filters (RepDB "tags"/"goals" vocabulary). */
+private val FILTER_TAGS = listOf("knee_safe", "no_axial_load", "home_friendly", "beginner_friendly", "low_impact", "hypertrophy", "strength", "mobility", "fat_loss", "rehab")
+
 @Composable
 fun LibraryScreen(nav: NavHostController) {
     val c = LocalContainer.current
     val lang = ExerciseTexts.normalize(Locale.getDefault().toLanguageTag())
-    var query by remember { mutableStateOf("") }
-    var region by remember { mutableStateOf<BodyRegion?>(null) }
+    var query by rememberSaveable { mutableStateOf("") }
+    var filter by remember { mutableStateOf(LibraryFilter()) }
+    var showFilters by remember { mutableStateOf(false) }
     val settings by c.settings.settings.collectAsState(initial = null)
+    val profile by c.profiles.profile.collectAsState(initial = null)
     val collator = remember(lang) { java.text.Collator.getInstance(Locale.forLanguageTag(lang)).apply { strength = java.text.Collator.PRIMARY } }
-    val list = ExerciseCatalog.liftingExercises.filter { e ->
-        (region == null || e.primary.firstOrNull()?.region() == region) &&
-            (query.isBlank() || c.texts.name(e.id, lang).contains(query, true) || (settings?.let { c.texts.machineName(e.id, lang, it.machineLanguage) } ?: "").contains(query, true))
-    }.let { l ->
-        // "All" is an A–Z index (locale-aware); the region tabs keep the curated movement order.
-        if (region == null) l.sortedWith(compareBy(collator) { c.texts.name(it.id, lang) }) else l
+    val machineLang = settings?.machineLanguage
+    val revision by ExerciseCatalog.revision.collectAsState()
+    // Search index built once per language: accent-free name + aliases + English name + machine name.
+    val index = remember(lang, machineLang, revision) {
+        ExerciseCatalog.library.associate { e ->
+            e.id to foldSearch(c.texts.searchText(e.id, lang) + " | " + (machineLang?.let { c.texts.machineName(e.id, lang, it) } ?: ""))
+        }
+    }
+    val owned = profile?.availableEquipment?.toSet()
+    val list = remember(query, filter, index, owned) {
+        val q = foldSearch(query.trim())
+        val words = q.split(' ').filter { it.isNotBlank() }
+        ExerciseCatalog.library.filter { e ->
+            (filter.region == null || e.primary.firstOrNull()?.region() == filter.region) &&
+                (filter.equipment.isEmpty() || e.equipment in filter.equipment) &&
+                (filter.categories.isEmpty() || (e.category ?: "strength") in filter.categories) &&
+                (filter.difficulty.isEmpty() || e.difficulty in filter.difficulty) &&
+                (filter.tags.isEmpty() || filter.tags.all { it in e.tags }) &&
+                (!filter.unilateralOnly || e.unilateral) &&
+                (!filter.bodyweightOnly || e.loadType == LoadType.BODYWEIGHT || e.equipment == EquipmentType.BODYWEIGHT) &&
+                (!filter.myEquipmentOnly || owned == null || e.equipment in owned || e.equipment == EquipmentType.BODYWEIGHT) &&
+                (words.isEmpty() || words.all { w -> index[e.id]?.contains(w) == true })
+        }.let { l ->
+            if (q.isNotEmpty()) {
+                // Best matches first: name starts with the query, then curated exercises, then A–Z.
+                l.sortedWith(
+                    compareBy<ExerciseDefinition>({ if (foldSearch(c.texts.name(it.id, lang)).startsWith(q)) 0 else 1 }, { if (it.source == ExerciseSource.CURATED) 0 else 1 })
+                        .thenBy(collator) { c.texts.name(it.id, lang) },
+                )
+            } else l.sortedWith(compareBy(collator) { c.texts.name(it.id, lang) })
+        }
     }
     Column(Modifier.fillMaxSize().background(rm.background).statusBarsPadding()) {
         Row(Modifier.padding(start = 18.dp, end = 8.dp, top = 12.dp), verticalAlignment = Alignment.CenterVertically) {
             Text(stringResource(R.string.tab_library), style = MaterialTheme.typography.headlineMedium, color = rm.textPrimary, modifier = Modifier.weight(1f))
             TextButton(onClick = { nav.navigate(Routes.GYM) }) { Icon(Icons.Rounded.Store, null, tint = rm.accent); Spacer(Modifier.width(6.dp)); Text(stringResource(R.string.my_gym), color = rm.accent) }
         }
-        OutlinedTextField(query, { query = it }, placeholder = { Text(stringResource(R.string.search_exercises)) }, leadingIcon = { Icon(Icons.Rounded.Search, null) }, singleLine = true,
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 8.dp), shape = RoundedCornerShape(18.dp))
-        Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 18.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            SelectPill(stringResource(R.string.all), region == null, { region = null })
-            BodyRegion.entries.filter { it != BodyRegion.CARDIO }.forEach { r -> SelectPill(regionLabel(r), region == r, { region = r }) }
-        }
-        LazyVerticalGrid(GridCells.Adaptive(160.dp), contentPadding = PaddingValues(start = 18.dp, end = 18.dp, top = 12.dp, bottom = 96.dp), horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            items(list, key = { it.id }) { e ->
-                Column(Modifier.clip(RoundedCornerShape(20.dp)).background(rm.surfaceRaised).border(1.dp, rm.outline, RoundedCornerShape(20.dp)).clickable { nav.navigate(Routes.exercise(e.id)) }) {
-                    Box(Modifier.fillMaxWidth().height(120.dp).background(rm.surface)) { ExerciseDemo(e.id, Modifier.fillMaxSize().padding(6.dp), staticProgress = 0.55f) }
-                    Column(Modifier.padding(12.dp)) {
-                        Text(c.texts.text(e.id, lang)?.shortName ?: e.id, style = MaterialTheme.typography.titleSmall, color = rm.textPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                        val m = settings?.let { c.texts.machineName(e.id, lang, it.machineLanguage) }
-                        Text(m ?: regionLabel(e.primary.first().region()), style = MaterialTheme.typography.bodySmall, color = rm.textTertiary, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                    }
-                }
+        Row(Modifier.padding(horizontal = 18.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+            OutlinedTextField(
+                query, { query = it }, placeholder = { Text(stringResource(R.string.search_exercises)) }, leadingIcon = { Icon(Icons.Rounded.Search, null) }, singleLine = true,
+                trailingIcon = { if (query.isNotEmpty()) IconButton(onClick = { query = "" }) { Icon(Icons.Rounded.Close, stringResource(R.string.clear)) } },
+                modifier = Modifier.weight(1f), shape = RoundedCornerShape(18.dp),
+            )
+            Spacer(Modifier.width(8.dp))
+            BadgedBox(badge = { if (filter.activeCount > 0) Badge(containerColor = rm.accent, contentColor = rm.onAccent) { Text("${filter.activeCount}") } }) {
+                FilledTonalIconButton(onClick = { showFilters = true }) { Icon(Icons.Rounded.Tune, stringResource(R.string.filters)) }
             }
         }
+        Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 18.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            SelectPill(stringResource(R.string.all), filter.region == null, { filter = filter.copy(region = null) })
+            BodyRegion.entries.forEach { r -> SelectPill(regionLabel(r), filter.region == r, { filter = filter.copy(region = if (filter.region == r) null else r) }) }
+        }
+        Text(pluralStringResource(R.plurals.n_exercises, list.size, list.size), style = MaterialTheme.typography.labelMedium, color = rm.textTertiary, modifier = Modifier.padding(start = 20.dp, top = 8.dp))
+        if (list.isEmpty()) EmptyState(
+            stringResource(R.string.no_exercise_found), stringResource(R.string.no_exercise_found_body), icon = Icons.Rounded.SearchOff,
+            action = stringResource(R.string.create_exercise), onAction = { nav.navigate(Routes.customExercise(query.trim())) },
+        )
+        LazyVerticalGrid(GridCells.Adaptive(160.dp), contentPadding = PaddingValues(start = 18.dp, end = 18.dp, top = 8.dp, bottom = 96.dp), horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            items(list, key = { it.id }) { e -> ExerciseTile(e, lang, machineLang) { nav.navigate(Routes.exercise(e.id)) } }
+        }
     }
+    if (showFilters) LibraryFilterSheet(filter, onChange = { filter = it }, onDismiss = { showFilters = false })
+}
+
+@Composable
+private fun ExerciseTile(e: ExerciseDefinition, lang: String, machineLang: String?, onClick: () -> Unit) {
+    val c = LocalContainer.current
+    Column(Modifier.clip(RoundedCornerShape(20.dp)).background(rm.surfaceRaised).border(1.dp, rm.outline, RoundedCornerShape(20.dp)).clickable(onClick = onClick)) {
+        Box(Modifier.fillMaxWidth().height(120.dp).background(rm.surface)) {
+            ExerciseMedia(e.id, Modifier.fillMaxSize(), staticProgress = 0.55f, thumbnail = true)
+            if (e.source == ExerciseSource.CUSTOM) Pill(stringResource(R.string.unverified), Modifier.align(Alignment.TopStart).padding(6.dp), color = rm.warning)
+        }
+        Column(Modifier.padding(12.dp)) {
+            Text(c.texts.text(e.id, lang)?.shortName ?: c.texts.name(e.id, lang), style = MaterialTheme.typography.titleSmall, color = rm.textPrimary, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            val m = machineLang?.let { c.texts.machineName(e.id, lang, it) }
+            Text(m ?: "${regionLabel(e.primary.first().region())} · ${equipmentLabel(e.equipment)}", style = MaterialTheme.typography.bodySmall, color = rm.textTertiary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        }
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun LibraryFilterSheet(f: LibraryFilter, onChange: (LibraryFilter) -> Unit, onDismiss: () -> Unit) {
+    ModalBottomSheet(onDismissRequest = onDismiss, containerColor = rm.surfaceRaised) {
+        Column(Modifier.verticalScroll(rememberScrollState()).padding(horizontal = 20.dp).padding(bottom = 28.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(stringResource(R.string.filters), style = MaterialTheme.typography.titleLarge, color = rm.textPrimary, modifier = Modifier.weight(1f))
+                if (f.activeCount > 0) TextButton(onClick = { onChange(LibraryFilter(region = f.region)) }) { Text(stringResource(R.string.reset), color = rm.accent) }
+            }
+            Overline(stringResource(R.string.equipment))
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                EquipmentType.entries.filter { it != EquipmentType.SAUNA && it != EquipmentType.BENCH }.forEach { eq ->
+                    SelectPill(equipmentLabel(eq), eq in f.equipment, { onChange(f.copy(equipment = f.equipment.toggle(eq))) })
+                }
+            }
+            Overline(stringResource(R.string.exercise_type))
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                listOf("strength", "stretching", "cardio", "plyometrics", "olympic").forEach { k -> SelectPill(categoryLabel(k), k in f.categories, { onChange(f.copy(categories = f.categories.toggle(k))) }) }
+            }
+            Overline(stringResource(R.string.difficulty))
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                listOf("beginner", "intermediate", "advanced").forEach { k -> SelectPill(difficultyLabel(k), k in f.difficulty, { onChange(f.copy(difficulty = f.difficulty.toggle(k))) }) }
+            }
+            val available = remember { ExerciseCatalog.library.flatMap { it.tags }.toSet() }
+            val tags = FILTER_TAGS.filter { it in available }
+            if (tags.isNotEmpty()) {
+                Overline(stringResource(R.string.good_for))
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    tags.forEach { k -> SelectPill(tagLabel(k), k in f.tags, { onChange(f.copy(tags = f.tags.toggle(k))) }) }
+                }
+            }
+            SettingRow(stringResource(R.string.only_my_equipment), trailing = { RmSwitch(f.myEquipmentOnly) { onChange(f.copy(myEquipmentOnly = it)) } })
+            SettingRow(stringResource(R.string.bodyweight_only), trailing = { RmSwitch(f.bodyweightOnly) { onChange(f.copy(bodyweightOnly = it)) } })
+            SettingRow(stringResource(R.string.one_side_at_a_time), trailing = { RmSwitch(f.unilateralOnly) { onChange(f.copy(unilateralOnly = it)) } })
+        }
+    }
+}
+
+private fun <T> Set<T>.toggle(v: T): Set<T> = if (v in this) this - v else this + v
+
+@Composable
+fun equipmentLabel(e: EquipmentType): String = stringResource(
+    when (e) {
+        EquipmentType.SELECTORIZED_MACHINE -> R.string.eq_machines; EquipmentType.PLATE_LOADED_MACHINE -> R.string.eq_plate
+        EquipmentType.CABLE -> R.string.eq_cables; EquipmentType.DUMBBELL -> R.string.eq_dumbbells; EquipmentType.BARBELL -> R.string.eq_barbells
+        EquipmentType.BODYWEIGHT -> R.string.eq_bodyweight; EquipmentType.BENCH -> R.string.eq_bench; EquipmentType.BIKE -> R.string.eq_bike
+        EquipmentType.SAUNA -> R.string.eq_sauna; EquipmentType.KETTLEBELL -> R.string.eq_kettlebell; EquipmentType.BAND -> R.string.eq_band
+        EquipmentType.CARDIO_MACHINE -> R.string.eq_cardio_machine; EquipmentType.OTHER -> R.string.eq_other
+    },
+)
+
+@Composable
+fun categoryLabel(k: String): String = stringResource(
+    when (k) {
+        "stretching" -> R.string.cat_stretching; "cardio" -> R.string.cat_cardio; "plyometrics" -> R.string.cat_plyometrics
+        "olympic" -> R.string.cat_olympic; else -> R.string.cat_strength
+    },
+)
+
+@Composable
+fun difficultyLabel(k: String): String = stringResource(when (k) { "beginner" -> R.string.diff_beginner; "advanced" -> R.string.diff_advanced; else -> R.string.diff_intermediate })
+
+@Composable
+fun tagLabel(k: String): String = when (k) {
+    "knee_safe" -> stringResource(R.string.tag_knee_safe); "no_axial_load" -> stringResource(R.string.tag_no_axial_load)
+    "home_friendly" -> stringResource(R.string.tag_home); "beginner_friendly" -> stringResource(R.string.diff_beginner)
+    "low_impact" -> stringResource(R.string.tag_low_impact); "hypertrophy" -> stringResource(R.string.tag_hypertrophy)
+    "strength" -> stringResource(R.string.cat_strength); "mobility" -> stringResource(R.string.tag_mobility)
+    "fat_loss" -> stringResource(R.string.tag_fat_loss); "rehab" -> stringResource(R.string.tag_rehab)
+    else -> k.replace('_', ' ')
 }
 
 @Composable
@@ -102,26 +250,35 @@ fun ExerciseDetailScreen(nav: NavHostController, exerciseId: String) {
     val def = ExerciseCatalog[exerciseId]
     val settings by c.settings.settings.collectAsState(initial = null)
     var machines by remember { mutableStateOf<List<MachineEntity>>(emptyList()) }
-    LaunchedEffect(exerciseId) { machines = c.machines.forExercise(exerciseId) }
-    var expanded by remember { mutableStateOf(false) }
-    Scaffold(containerColor = rm.background, topBar = { RmTopBar(t?.shortName ?: exerciseId, onBack = { nav.popBackStack() }, actions = {
-        IconButton(onClick = { nav.navigate(Routes.history(exerciseId)) }) { Icon(Icons.Rounded.Insights, stringResource(R.string.history)) }
-    }) }) { pad ->
+    var bodyKg by remember { mutableStateOf<Double?>(null) }
+    LaunchedEffect(exerciseId) {
+        machines = c.machines.forExercise(exerciseId)
+        bodyKg = c.body.latest(app.myoza.domain.model.MetricKind.WEIGHT.name)?.value
+    }
+    var guideOpen by remember { mutableStateOf(false) }
+    val source = remember(exerciseId) { ExerciseMediaResolver.sourceFor(exerciseId) }
+    Scaffold(containerColor = rm.background, topBar = {
+        RmTopBar(t?.shortName ?: exerciseId, onBack = { nav.popBackStack() }, actions = {
+            IconButton(onClick = { nav.navigate(Routes.history(exerciseId)) }) { Icon(Icons.Rounded.Insights, stringResource(R.string.history)) }
+        })
+    }) { pad ->
         LazyColumn(Modifier.padding(pad), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
             item {
-                Box(Modifier.fillMaxWidth().height(260.dp).clip(RoundedCornerShape(28.dp)).background(rm.surface).border(1.dp, rm.outline, RoundedCornerShape(28.dp))) {
-                    ExerciseDemo(exerciseId, Modifier.fillMaxSize().padding(12.dp), description = t?.name ?: "")
+                Box(Modifier.fillMaxWidth().aspectRatio(1.15f).clip(RoundedCornerShape(28.dp)).background(rm.surface).border(1.dp, rm.outline, RoundedCornerShape(28.dp))) {
+                    ExerciseMedia(exerciseId, Modifier.fillMaxSize(), description = t?.name ?: "")
                 }
-                Spacer(Modifier.height(10.dp))
-                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    listOf(0f to R.string.start_position, 1f to R.string.finish_position).forEach { (p, label) ->
-                        Column(Modifier.weight(1f).clip(RoundedCornerShape(18.dp)).background(rm.surface).padding(8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                            ExerciseDemo(exerciseId, Modifier.fillMaxWidth().height(100.dp), staticProgress = p)
-                            Text(stringResource(label), style = MaterialTheme.typography.labelMedium, color = rm.textSecondary)
+                if (source !is MediaSource.Still) {
+                    Spacer(Modifier.height(10.dp))
+                    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                        listOf(0f to R.string.start_position, 1f to R.string.finish_position).forEach { (p, label) ->
+                            Column(Modifier.weight(1f).clip(RoundedCornerShape(18.dp)).background(rm.surface).padding(bottom = 8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                                ExerciseMedia(exerciseId, Modifier.fillMaxWidth().height(110.dp).clip(RoundedCornerShape(topStart = 18.dp, topEnd = 18.dp)), staticProgress = p, thumbnail = true)
+                                Text(stringResource(label), style = MaterialTheme.typography.labelMedium, color = rm.textSecondary, modifier = Modifier.padding(top = 6.dp))
+                            }
                         }
                     }
                 }
-                if (!app.myoza.designsystem.demo.Demos.isDedicated(exerciseId)) Text(stringResource(R.string.demo_shared_note), style = MaterialTheme.typography.bodySmall, color = rm.textTertiary, modifier = Modifier.padding(top = 6.dp))
+                if (source is MediaSource.Procedural && !app.myoza.designsystem.demo.Demos.isDedicated(exerciseId)) Text(stringResource(R.string.demo_shared_note), style = MaterialTheme.typography.bodySmall, color = rm.textTertiary, modifier = Modifier.padding(top = 6.dp))
             }
             item {
                 Text(t?.name ?: exerciseId, style = MaterialTheme.typography.headlineSmall, color = rm.textPrimary)
@@ -132,6 +289,14 @@ fun ExerciseDetailScreen(nav: NavHostController, exerciseId: String) {
                         d.primary.forEach { Pill(muscleLabel(it), color = rm.onAccent, background = rm.accent) }
                         d.secondary.forEach { Pill(muscleLabel(it)) }
                     }
+                    Spacer(Modifier.height(6.dp))
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Pill(equipmentLabel(d.equipment), icon = Icons.Rounded.FitnessCenter)
+                        d.difficulty?.let { Pill(difficultyLabel(it), icon = Icons.Rounded.SignalCellularAlt) }
+                        d.category?.takeIf { it != "strength" }?.let { Pill(categoryLabel(it)) }
+                        if (d.unilateral) Pill(stringResource(R.string.one_side_at_a_time))
+                        if (d.source == ExerciseSource.CUSTOM) Pill(stringResource(R.string.unverified), color = rm.warning)
+                    }
                 }
             }
             if (!t?.commonMistake.isNullOrBlank()) item {
@@ -141,21 +306,28 @@ fun ExerciseDetailScreen(nav: NavHostController, exerciseId: String) {
                     Column { Overline(stringResource(R.string.common_mistake), color = rm.warning); Text(t!!.commonMistake, style = MaterialTheme.typography.bodyMedium, color = rm.textPrimary) }
                 }
             }
-            if (t != null) {
-                item { StepList(stringResource(R.string.setup), t.setup, Icons.Rounded.Tune) }
-                item { StepList(stringResource(R.string.execution), t.execution, Icons.Rounded.PlayCircle) }
-                if (t.cues.isNotEmpty()) item {
-                    FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) { t.cues.forEach { Pill("“$it”", color = rm.textPrimary) } }
-                }
-                if (t.tutorial.isNotBlank()) item {
-                    RmCard(onClick = { expanded = !expanded }, modifier = Modifier.animateContentSize()) {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Text(stringResource(R.string.detailed_tutorial), style = MaterialTheme.typography.titleMedium, color = rm.textPrimary, modifier = Modifier.weight(1f))
-                            Icon(if (expanded) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore, null, tint = rm.textSecondary)
+            if (t != null && (t.setup.isNotEmpty() || t.execution.isNotEmpty() || t.tutorial.isNotBlank() || t.cues.isNotEmpty())) item {
+                RmCard(onClick = { guideOpen = !guideOpen }, modifier = Modifier.animateContentSize()) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Icon(Icons.AutoMirrored.Rounded.MenuBook, null, tint = rm.accent); Spacer(Modifier.width(8.dp))
+                        Text(stringResource(R.string.how_to_do_it), style = MaterialTheme.typography.titleMedium, color = rm.textPrimary, modifier = Modifier.weight(1f))
+                        Icon(if (guideOpen) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore, null, tint = rm.textSecondary)
+                    }
+                    if (t.tutorial.isNotBlank()) Text(t.tutorial, style = MaterialTheme.typography.bodyMedium, color = rm.textSecondary, modifier = Modifier.padding(top = 8.dp), maxLines = if (guideOpen) Int.MAX_VALUE else 2, overflow = TextOverflow.Ellipsis)
+                    if (guideOpen) {
+                        StepBlock(stringResource(R.string.setup), t.setup)
+                        StepBlock(stringResource(R.string.execution), t.execution)
+                        if (t.cues.isNotEmpty()) {
+                            Overline(stringResource(R.string.tips), modifier = Modifier.padding(top = 14.dp))
+                            t.cues.forEach { Text("• $it", style = MaterialTheme.typography.bodyMedium, color = rm.textSecondary, modifier = Modifier.padding(top = 4.dp)) }
                         }
-                        if (expanded) Text(t.tutorial, style = MaterialTheme.typography.bodyMedium, color = rm.textSecondary, modifier = Modifier.padding(top = 8.dp))
                     }
                 }
+            }
+            if (def?.met != null) item {
+                val kg = bodyKg ?: 75.0
+                val kcal = app.myoza.domain.model.CatalogLoader.kcalEstimate(def, kg, 10.0) ?: 0.0
+                Text(stringResource(R.string.kcal_estimate_x, kcal.toInt(), fmtKg(kg)), style = MaterialTheme.typography.bodySmall, color = rm.textTertiary)
             }
             item { ExerciseAskCard(exerciseId) }
             item {
@@ -163,18 +335,41 @@ fun ExerciseDetailScreen(nav: NavHostController, exerciseId: String) {
                 if (machines.isEmpty()) Text(stringResource(R.string.no_machine_yet), style = MaterialTheme.typography.bodySmall, color = rm.textTertiary)
                 machines.forEach { m -> MachineRow(m) { nav.navigate(Routes.machine(m.id, exerciseId)) } }
             }
-            val alts = ExerciseCatalog.alternativesFor(exerciseId).take(6)
-            if (alts.isNotEmpty()) item {
-                SectionHeader(stringResource(R.string.alternatives))
-                alts.forEach { a ->
-                    Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).clickable { nav.navigate(Routes.exercise(a.id)) }.padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Box(Modifier.size(48.dp).clip(RoundedCornerShape(12.dp)).background(rm.surface)) { ExerciseDemo(a.id, Modifier.fillMaxSize().padding(2.dp), staticProgress = 0.5f) }
-                        Spacer(Modifier.width(12.dp))
-                        Text(c.texts.name(a.id, lang), style = MaterialTheme.typography.bodyLarge, color = rm.textPrimary, modifier = Modifier.weight(1f))
-                        Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, null, tint = rm.textTertiary)
-                    }
+            val variations = ExerciseCatalog.variationsOf(exerciseId).take(8)
+            if (variations.isNotEmpty()) item { ExerciseLinkList(stringResource(R.string.variations), variations, lang, nav) }
+            val alts = ExerciseCatalog.alternativesFor(exerciseId, exclude = variations.map { it.id }.toSet()).take(6)
+            if (alts.isNotEmpty()) item { ExerciseLinkList(stringResource(R.string.alternatives), alts, lang, nav) }
+        }
+    }
+}
+
+@Composable
+private fun ExerciseLinkList(title: String, list: List<ExerciseDefinition>, lang: String, nav: NavHostController) {
+    val c = LocalContainer.current
+    Column {
+        SectionHeader(title)
+        list.forEach { a ->
+            Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).clickable { nav.navigate(Routes.exercise(a.id)) }.padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+                Box(Modifier.size(52.dp).clip(RoundedCornerShape(12.dp)).background(rm.surface)) { ExerciseMedia(a.id, Modifier.fillMaxSize(), staticProgress = 0.5f, thumbnail = true) }
+                Spacer(Modifier.width(12.dp))
+                Column(Modifier.weight(1f)) {
+                    Text(c.texts.name(a.id, lang), style = MaterialTheme.typography.bodyLarge, color = rm.textPrimary)
+                    Text(equipmentLabel(a.equipment), style = MaterialTheme.typography.bodySmall, color = rm.textTertiary)
                 }
+                Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, null, tint = rm.textTertiary)
             }
+        }
+    }
+}
+
+@Composable
+private fun StepBlock(title: String, steps: List<String>) {
+    if (steps.isEmpty()) return
+    Overline(title, modifier = Modifier.padding(top = 14.dp))
+    steps.forEachIndexed { i, s ->
+        Row(Modifier.padding(top = 6.dp)) {
+            Text("${i + 1}", style = MaterialTheme.typography.labelLarge, color = rm.accent, modifier = Modifier.width(22.dp))
+            Text(s, style = MaterialTheme.typography.bodyMedium, color = rm.textSecondary)
         }
     }
 }
@@ -244,20 +439,6 @@ fun muscleLabel(m: app.myoza.domain.model.MuscleGroup): String {
         app.myoza.domain.model.MuscleGroup.CARDIO -> R.string.region_cardio
     }
     return stringResource(id)
-}
-
-@Composable
-private fun StepList(title: String, steps: List<String>, icon: androidx.compose.ui.graphics.vector.ImageVector) {
-    if (steps.isEmpty()) return
-    RmCard {
-        Row(verticalAlignment = Alignment.CenterVertically) { Icon(icon, null, tint = rm.accent); Spacer(Modifier.width(8.dp)); Text(title, style = MaterialTheme.typography.titleMedium, color = rm.textPrimary) }
-        steps.forEachIndexed { i, s ->
-            Row(Modifier.padding(top = 10.dp)) {
-                Text("${i + 1}", style = MaterialTheme.typography.labelLarge, color = rm.accent, modifier = Modifier.width(22.dp))
-                Text(s, style = MaterialTheme.typography.bodyMedium, color = rm.textSecondary)
-            }
-        }
-    }
 }
 
 @Composable

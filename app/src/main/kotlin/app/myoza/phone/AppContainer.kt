@@ -37,6 +37,8 @@ class AppContainer(context: Context) {
     val body = BodyRepository(db.body())
     val reports = ReportRepository(db.reports())
     val health = HealthRepository(db.health())
+    val library = app.myoza.data.repo.LibraryRepository(db.library())
+    val food = app.myoza.data.repo.FoodRepository(db.food())
     val backup = BackupManager(db, BuildConfig.VERSION_NAME)
 
     val wearSync = WearSync(appContext)

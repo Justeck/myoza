@@ -48,6 +48,8 @@ class WearApp : Application() {
 
     override fun onCreate() {
         super.onCreate()
+        // Parsed off the main thread (a few hundred ms on slow devices); screens observe ExerciseCatalog.revision.
+        Thread { runCatching { assets.open("repdb/catalog.json").bufferedReader().use { app.myoza.domain.model.CatalogLoader.install(it.readText()) } } }.apply { name = "catalog"; start() }
         container = WearContainer(this)
         getSystemService(NotificationManager::class.java).createNotificationChannel(
             NotificationChannel(CHANNEL, getString(R.string.channel_workout), NotificationManager.IMPORTANCE_LOW).apply { setSound(null, null) },

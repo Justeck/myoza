@@ -17,7 +17,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import app.myoza.designsystem.demo.ExerciseDemo
 import app.myoza.domain.model.ExerciseCatalog
 import app.myoza.domain.session.ExerciseState
 import app.myoza.domain.session.ExerciseStatus
@@ -121,7 +120,7 @@ fun BusyMachineSheet(s: SessionState, ex: ExerciseState, onDismiss: () -> Unit) 
                             onDismiss()
                         }
                     }.padding(10.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Box(Modifier.size(52.dp).clip(RoundedCornerShape(12.dp)).background(rm.surfaceRaised)) { ExerciseDemo(a.id, Modifier.fillMaxSize().padding(3.dp), staticProgress = 0.5f) }
+                        Box(Modifier.size(52.dp).clip(RoundedCornerShape(12.dp)).background(rm.surfaceRaised)) { app.myoza.phone.ui.components.ExerciseMedia(a.id, Modifier.fillMaxSize().padding(3.dp), staticProgress = 0.5f) }
                         Spacer(Modifier.width(12.dp))
                         Column(Modifier.weight(1f)) {
                             Text(c.texts.text(a.id, lang)?.name ?: a.id, style = MaterialTheme.typography.titleSmall, color = rm.textPrimary)

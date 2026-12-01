@@ -29,6 +29,19 @@ class DataLayerTest {
         helper.runMigrationsAndValidate(name, 1, true, *MyozaDatabase.MIGRATIONS)
     }
 
+    /** v1 → v2 adds the personal library, food diary and product cache without touching existing rows. */
+    @Test fun migrateV1ToV2KeepsData() {
+        val name = "migration-v2.db"
+        helper.createDatabase(name, 1).use { db ->
+            db.execSQL("INSERT INTO kv(`key`, `value`, updatedAt) VALUES ('profile', '{}', 1)")
+            db.execSQL("INSERT INTO measurements(id, takenAt, kind, value, source) VALUES ('w1', 1, 'WEIGHT', 82.4, 'MANUAL')")
+        }
+        helper.runMigrationsAndValidate(name, 2, true, *MyozaDatabase.MIGRATIONS).use { db ->
+            db.query("SELECT value FROM measurements WHERE id = 'w1'").use { c -> c.moveToFirst(); com.google.common.truth.Truth.assertThat(c.getDouble(0)).isEqualTo(82.4) }
+            db.query("SELECT COUNT(*) FROM library_items").use { c -> c.moveToFirst(); com.google.common.truth.Truth.assertThat(c.getInt(0)).isEqualTo(0) }
+        }
+    }
+
     private fun plan() = SessionPlanner.plan(PlannerContext(BuiltInProgrammes.upperLowerAesthetic, "A", "2026-12-07", 10, { emptyList() }, { null }, { null }, weightOverrides = mapOf("a1" to 40.0)), "s1")
 
     @Test fun eventsAreDeduplicatedAndProjected() = runTest {

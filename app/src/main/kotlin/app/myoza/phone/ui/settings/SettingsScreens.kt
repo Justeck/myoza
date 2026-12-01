@@ -386,9 +386,32 @@ fun AboutScreen(nav: NavHostController) {
             item { RmCard { Overline(stringResource(R.string.privacy)); Text(stringResource(R.string.privacy_body), style = MaterialTheme.typography.bodySmall, color = rm.textSecondary) } }
             item { RmCard { Overline(stringResource(R.string.disclaimer)); Text(stringResource(R.string.disclaimer_body), style = MaterialTheme.typography.bodySmall, color = rm.textSecondary) } }
             item { RmCard { Overline(stringResource(R.string.licenses)); Text(stringResource(R.string.licenses_body), style = MaterialTheme.typography.bodySmall, color = rm.textSecondary) } }
+            item { SettingRow(stringResource(R.string.credits), stringResource(R.string.credits_sub), icon = Icons.Rounded.Favorite, onClick = { nav.navigate(app.myoza.phone.ui.Routes.CREDITS) }) }
         }
     }
 }
+
+/** Third-party data credits. The RepDB line is a licence requirement and must stay visible. */
+@Composable
+fun CreditsScreen(nav: NavHostController) {
+    val uri = androidx.compose.ui.platform.LocalUriHandler.current
+    Scaffold(containerColor = rm.background, topBar = { RmTopBar(stringResource(R.string.credits), onBack = { nav.popBackStack() }) }) { pad ->
+        LazyColumn(Modifier.padding(pad), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            item { Text(stringResource(R.string.credits_intro), style = MaterialTheme.typography.bodyMedium, color = rm.textSecondary) }
+            items(CREDITS) { (line, url) ->
+                RmCard(onClick = { uri.openUri(url) }) {
+                    Text(line, style = MaterialTheme.typography.titleSmall, color = rm.textPrimary)
+                    Text(url, style = MaterialTheme.typography.bodySmall, color = rm.accentBright)
+                }
+            }
+        }
+    }
+}
+
+/** (visible text, link). Data credits required by licences; shown verbatim (not translated) where the licence specifies wording. */
+val CREDITS = listOf(
+    "Exercise data by RepDB (repdb.co)" to "https://repdb.co",
+)
 
 /** Debug-only tools for emulator testing. Simulated data is labelled and never shipped in release builds. */
 @Composable

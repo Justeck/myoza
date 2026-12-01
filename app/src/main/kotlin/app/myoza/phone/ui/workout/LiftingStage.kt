@@ -24,7 +24,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import app.myoza.designsystem.demo.ExerciseDemo
 import app.myoza.domain.model.ExerciseCatalog
 import app.myoza.domain.model.LoadType
 import app.myoza.domain.progression.Difficulty
@@ -79,7 +78,7 @@ fun LiftingStage(s: SessionState, now: Long, onOpenExercise: (String) -> Unit, o
         // ---- Demo + always-visible common mistake
         val compact = pending != null
         if (!compact) Box(Modifier.fillMaxWidth().height(if (inSet != null) 150.dp else 210.dp).clip(RoundedCornerShape(24.dp)).background(rm.surface).border(1.dp, rm.outline, RoundedCornerShape(24.dp)).clickable { onOpenExercise(ex.exerciseId) }) {
-            ExerciseDemo(ex.exerciseId, Modifier.fillMaxSize().padding(10.dp), description = text?.name ?: "")
+            app.myoza.phone.ui.components.ExerciseMedia(ex.exerciseId, Modifier.fillMaxSize().padding(10.dp), description = text?.name ?: "")
             Row(Modifier.align(Alignment.TopEnd).padding(10.dp)) { Pill(stringResource(R.string.how_to), icon = Icons.Rounded.PlayCircle, background = rm.surfaceHigh.copy(alpha = 0.9f)) }
         }
         if (!compact && !text?.commonMistake.isNullOrBlank()) {

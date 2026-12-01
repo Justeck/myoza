@@ -11,7 +11,8 @@ import app.myoza.domain.model.RepDetectability.*
  */
 object ExerciseCatalog {
 
-    val all: List<ExerciseDefinition> = listOf(
+    /** Hand-tuned exercises: used by the programme generator, validator and coach (stable, predictable). */
+    val curated: List<ExerciseDefinition> = listOf(
         // ---- Chest
         ExerciseDefinition("incline_chest_press_machine", SELECTORIZED_MACHINE, INCLINE_PUSH, listOf(UPPER_CHEST, CHEST), listOf(FRONT_DELTS, TRICEPS), repDetectability = HIGH, alternatives = listOf("incline_dumbbell_press", "chest_press_machine", "smith_incline_press")),
         ExerciseDefinition("chest_press_machine", SELECTORIZED_MACHINE, HORIZONTAL_PUSH, listOf(CHEST), listOf(FRONT_DELTS, TRICEPS), repDetectability = HIGH, alternatives = listOf("dumbbell_bench_press", "incline_chest_press_machine", "pec_deck")),
@@ -73,19 +74,64 @@ object ExerciseCatalog {
         ExerciseDefinition("sauna", SAUNA, WELLNESS, listOf(CARDIO), loadType = LoadType.DURATION, repDetectability = NONE, defaultIncrementKg = 0.0),
     )
 
-    private val byId = all.associateBy { it.id }
+    @Volatile private var extended: List<ExerciseDefinition> = emptyList()
+    @Volatile private var custom: List<ExerciseDefinition> = emptyList()
+    @Volatile private var enriched: List<ExerciseDefinition> = curated
+    @Volatile private var byId: Map<String, ExerciseDefinition> = curated.associateBy { it.id }
+    @Volatile private var aliases: Map<String, String> = emptyMap()
 
-    operator fun get(id: String): ExerciseDefinition? = byId[id]
-    fun require(id: String): ExerciseDefinition = byId[id] ?: error("Unknown exercise id: $id")
-    fun contains(id: String) = id in byId
-    val liftingExercises: List<ExerciseDefinition> get() = all.filter { it.pattern != CYCLING && it.pattern != WELLNESS }
+    /** Every known exercise: curated (enriched with licensed media) + licensed catalogue + the user's own. */
+    val all: List<ExerciseDefinition> get() = enriched + extended + custom
+
+    /**
+     * Installs the licensed catalogue (RepDB) at runtime. [curatedMedia] enriches curated exercises with media/metadata;
+     * [aliasIds] maps catalogue ids that duplicate a curated exercise to that curated id.
+     */
+    @Synchronized
+    fun install(catalogue: List<ExerciseDefinition>, curatedMedia: Map<String, ExerciseDefinition.() -> ExerciseDefinition>, aliasIds: Map<String, String>) {
+        enriched = curated.map { c -> curatedMedia[c.id]?.invoke(c) ?: c }
+        extended = catalogue.filter { it.id !in curatedIds }
+        aliases = aliasIds
+        rebuild()
+    }
+
+    /** The user's own exercises (from the personal library). */
+    @Synchronized
+    fun installCustom(defs: List<ExerciseDefinition>) {
+        custom = defs.filter { it.id !in curatedIds && extended.none { e -> e.id == it.id } }
+        rebuild()
+    }
+
+    private fun rebuild() { byId = all.associateBy { it.id }; _revision.value = _revision.value + 1 }
+
+    private val _revision = kotlinx.coroutines.flow.MutableStateFlow(0)
+    /** Bumps whenever the catalogue changes (licensed catalogue loaded in the background, custom exercises edited). */
+    val revision: kotlinx.coroutines.flow.StateFlow<Int> = _revision
+    private val curatedIds = curated.map { it.id }.toSet()
+
+    /** Resolves ids, including catalogue ids that are aliases of curated exercises. */
+    operator fun get(id: String): ExerciseDefinition? = byId[id] ?: aliases[id]?.let { byId[it] }
+    fun canonicalId(id: String): String = if (id in byId) id else aliases[id] ?: id
+    fun require(id: String): ExerciseDefinition = get(id) ?: error("Unknown exercise id: $id")
+    fun contains(id: String) = get(id) != null
+    fun isCurated(id: String) = id in curatedIds
+    /** Curated lifts only: the generator, validator and coach work from this predictable set. */
+    val liftingExercises: List<ExerciseDefinition> get() = enriched.filter { it.pattern != CYCLING && it.pattern != WELLNESS }
+    /** Everything browsable in the library (curated, licensed, custom), excluding non-exercise stages like the sauna. */
+    val library: List<ExerciseDefinition> get() = all.filter { it.pattern != WELLNESS }
+    fun variationsOf(id: String): List<ExerciseDefinition> {
+        val g = get(id)?.variationGroup ?: return emptyList()
+        return library.filter { it.variationGroup == g && it.id != canonicalId(id) }
+    }
 
     /** Alternatives ranked by same pattern first, then shared primary muscles. */
     fun alternativesFor(id: String, exclude: Set<String> = emptySet()): List<ExerciseDefinition> {
-        val ex = byId[id] ?: return emptyList()
-        val declared = ex.alternatives.mapNotNull { byId[it] }
-        val samePattern = liftingExercises.filter { it.pattern == ex.pattern && it.id != id }
-        val sharedMuscle = liftingExercises.filter { c -> c.id != id && c.primary.any { it in ex.primary } }
-        return (declared + samePattern + sharedMuscle).distinctBy { it.id }.filter { it.id !in exclude }
+        val ex = get(id) ?: return emptyList()
+        val cid = ex.id
+        val pool = if (ex.source == ExerciseSource.CURATED) liftingExercises else library.filter { it.pattern !in setOf(CYCLING, WELLNESS) }
+        val declared = ex.alternatives.mapNotNull { get(it) }
+        val samePattern = pool.filter { it.pattern == ex.pattern && it.id != cid }
+        val sharedMuscle = pool.filter { c -> c.id != cid && c.primary.any { it in ex.primary } }
+        return (declared + samePattern + sharedMuscle).distinctBy { it.id }.filter { it.id !in exclude && it.id != cid }
     }
 }
