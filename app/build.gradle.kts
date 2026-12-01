@@ -88,6 +88,8 @@ android {
     // Licensed RepDB catalogue + illustrations, generated outside the repo by scripts/import_repdb.py (never committed:
     // the licence forbids redistributing the dataset). Builds without it fall back to the curated exercises.
     File(myozaHome, "generated/repdb-assets").takeIf { it.exists() }?.let { sourceSets["main"].assets.srcDir(it) }
+    // Generic food database (USDA FoodData Central + UK CoFID) built by scripts/build_foods.py.
+    File(myozaHome, "generated/food-assets").takeIf { it.exists() }?.let { sourceSets["main"].assets.srcDir(it) }
     packaging { resources.excludes += setOf("/META-INF/{AL2.0,LGPL2.1}", "META-INF/LICENSE*", "META-INF/NOTICE*") }
 }
 
@@ -117,6 +119,8 @@ dependencies {
     implementation(libs.firebase.firestore)
     implementation(libs.mlkit.pose)
     implementation(libs.mlkit.subject.segmentation)
+    implementation(libs.code.scanner)
+    implementation(libs.mlkit.text)
     testImplementation(libs.junit)
     testImplementation(libs.truth)
     testImplementation(libs.okhttp.mockwebserver)

@@ -54,6 +54,8 @@ object Routes {
     fun exercise(id: String) = "exercise/$id"
     fun customExercise(name: String = "", edit: String = "") = "exercise-new?name=${android.net.Uri.encode(name)}&edit=$edit"
     const val CREDITS = "settings/credits"
+    const val FOOD = "food"; const val NUTRITION_SETTINGS = "food/settings"; const val MY_LIBRARY = "mine"
+    fun logFood(meal: String = "", day: String = "") = "food/log?meal=$meal&day=$day"
     fun machine(id: String?, exerciseId: String) = "machine?id=${id ?: ""}&exercise=$exerciseId"
     fun session(id: String) = "session/$id"
     fun history(exerciseId: String) = "history/$exerciseId"
@@ -64,6 +66,7 @@ object Routes {
 private data class Tab(val route: String, val label: Int, val icon: ImageVector)
 private val tabs = listOf(
     Tab(Routes.TODAY, R.string.tab_today, Icons.Rounded.Today),
+    Tab(Routes.FOOD, R.string.tab_food, Icons.Rounded.Restaurant),
     Tab(Routes.PROGRESS, R.string.tab_progress, Icons.Rounded.Insights),
     Tab(Routes.LIBRARY, R.string.tab_library, Icons.Rounded.FitnessCenter),
     Tab(Routes.COACH, R.string.tab_coach, Icons.Rounded.AutoAwesome),
@@ -137,6 +140,12 @@ private fun AppNav(nav: NavHostController, start: String) {
             app.myoza.phone.ui.library.CustomExerciseScreen(nav, e.arguments?.getString("name") ?: "", e.arguments?.getString("edit")?.ifBlank { null })
         }
         composable(Routes.CREDITS) { app.myoza.phone.ui.settings.CreditsScreen(nav) }
+        composable(Routes.FOOD) { app.myoza.phone.ui.food.FoodScreen(nav) }
+        composable(Routes.NUTRITION_SETTINGS) { app.myoza.phone.ui.food.NutritionSettingsScreen(nav) }
+        composable(Routes.MY_LIBRARY) { app.myoza.phone.ui.library.MyLibraryScreen(nav) }
+        composable("food/log?meal={meal}&day={day}", arguments = listOf(navArgument("meal") { type = NavType.StringType; defaultValue = "" }, navArgument("day") { type = NavType.StringType; defaultValue = "" })) { e ->
+            app.myoza.phone.ui.food.LogFoodScreen(nav, e.arguments?.getString("meal")?.ifBlank { null }, e.arguments?.getString("day"))
+        }
         composable("machine?id={id}&exercise={exercise}", arguments = listOf(navArgument("id") { type = NavType.StringType; defaultValue = "" }, navArgument("exercise") { type = NavType.StringType; defaultValue = "" })) { e ->
             MachineEditScreen(nav, e.arguments?.getString("id")?.ifBlank { null }, e.arguments?.getString("exercise") ?: "")
         }
