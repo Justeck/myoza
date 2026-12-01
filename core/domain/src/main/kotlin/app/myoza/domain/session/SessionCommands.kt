@@ -27,6 +27,7 @@ class SessionCommands(
     fun restore(sid: String, key: String) = ev { id, at, l -> SessionEvent.ExerciseRestored(id, sid, at, l, origin, key) }
     fun substitute(sid: String, key: String, exerciseId: String, weightKg: Double?, incrementKg: Double?) =
         ev { id, at, l -> SessionEvent.ExerciseSubstituted(id, sid, at, l, origin, key, exerciseId, weightKg, incrementKg) }
+    fun machine(sid: String, key: String, machineId: String?, incrementKg: Double?) = ev { id, at, l -> SessionEvent.MachineChanged(id, sid, at, l, origin, key, machineId, incrementKg) }
     fun weight(sid: String, key: String, kg: Double?, fromSet: Int = 0) = ev { id, at, l -> SessionEvent.WeightChanged(id, sid, at, l, origin, key, kg, fromSet) }
     fun reps(sid: String, key: String, min: Int, max: Int) = ev { id, at, l -> SessionEvent.RepsChanged(id, sid, at, l, origin, key, min, max) }
     fun restConfig(sid: String, key: String, sec: Int) = ev { id, at, l -> SessionEvent.RestConfigChanged(id, sid, at, l, origin, key, sec) }
@@ -36,6 +37,8 @@ class SessionCommands(
         ev { id, at, l -> SessionEvent.SetStarted(id, sid, at, l, origin, key, setId, kind, weightKg) }
     fun endSet(sid: String, setId: String, sensorReps: Int? = null, confidence: Double? = null, avgHr: Int? = null, maxHr: Int? = null) =
         ev { id, at, l -> SessionEvent.SetEnded(id, sid, at, l, origin, setId, sensorReps, confidence, avgHr, maxHr) }
+    fun observe(sid: String, setId: String, sensorReps: Int?, confidence: Double?, avgHr: Int?, maxHr: Int?) =
+        ev { id, at, l -> SessionEvent.SetObserved(id, sid, at, l, origin, setId, sensorReps, confidence, avgHr, maxHr) }
     fun confirm(sid: String, setId: String, reps: Int, weightKg: Double?, difficulty: Int?, discomfort: Discomfort = Discomfort.NONE, notes: String? = null) =
         ev { id, at, l -> SessionEvent.SetConfirmed(id, sid, at, l, origin, setId, reps, weightKg, difficulty, discomfort, notes) }
     fun logSet(sid: String, key: String, kind: SetKind, reps: Int, weightKg: Double?, difficulty: Int?, notes: String? = null) =

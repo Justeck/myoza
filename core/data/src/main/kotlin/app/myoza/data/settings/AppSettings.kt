@@ -1,0 +1,55 @@
+package app.myoza.data.settings
+
+import kotlinx.serialization.Serializable
+
+@Serializable
+enum class AiProvider { OPENAI, ANTHROPIC, GEMINI, NONE }
+
+@Serializable
+enum class AiTier { ECONOMY, MAX }
+
+@Serializable
+enum class WeightUnit { KG, LB }
+
+@Serializable
+data class ReminderSettings(
+    val morningPrepEnabled: Boolean = true,
+    /** Local time "HH:mm" for the wake/prep card on training days. */
+    val prepTime: String = "05:45",
+    val departureEnabled: Boolean = true,
+    val departureTime: String = "06:20",
+    val weighInReminder: Boolean = true,
+    val bagChecklist: List<String> = listOf("Towel", "Water bottle", "Shoes", "Lock", "Flip-flops", "Shower kit", "Headphones", "Change of clothes"),
+    val weeklyReports: Boolean = true,
+    val alarmIntegration: Boolean = false,
+    val alarmTime: String = "05:30",
+)
+
+@Serializable
+data class AppSettings(
+    val themeId: String = "ember",
+    /** "system" or a BCP-47 tag (en, it, fr, es, de, pt, ru, zh-CN, ar). */
+    val uiLanguage: String = "system",
+    /** Secondary language for exercise and machine names; "off" hides it. */
+    val machineLanguage: String = "off",
+    val discreetMode: Boolean = false,
+    val repDetection: Boolean = true,
+    val units: WeightUnit = WeightUnit.KG,
+    val haptics: Boolean = true,
+    val keepScreenOn: Boolean = true,
+    val aiProvider: AiProvider = AiProvider.OPENAI,
+    val aiTier: AiTier = AiTier.ECONOMY,
+    val aiReports: Boolean = true,
+    /** Optional monthly soft limit in USD; null = unlimited. */
+    val aiMonthlyLimitUsd: Double? = null,
+    val healthConnect: Boolean = false,
+    val reminders: ReminderSettings = ReminderSettings(),
+    val onboardingComplete: Boolean = false,
+    val personalSeedApplied: Boolean = false,
+    val weighInBeforeWorkout: Boolean = true,
+    val activeScaleProfileId: String? = null,
+    val saunaEnabled: Boolean = true,
+    val saunaMedicalAck: Boolean = false,
+    val showWarmupSuggestions: Boolean = true,
+    val reportsConsentHealthData: Boolean = true,
+)

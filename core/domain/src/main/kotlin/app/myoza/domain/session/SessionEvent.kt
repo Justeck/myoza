@@ -51,6 +51,9 @@ sealed class SessionEvent {
     @Serializable @SerialName("substitute")
     data class ExerciseSubstituted(override val id: String, override val sessionId: String, override val at: Long, override val lamport: Long, override val origin: Origin, val key: String, val exerciseId: String, val weightKg: Double? = null, val incrementKg: Double? = null) : SessionEvent()
 
+    @Serializable @SerialName("machine")
+    data class MachineChanged(override val id: String, override val sessionId: String, override val at: Long, override val lamport: Long, override val origin: Origin, val key: String, val machineId: String?, val incrementKg: Double? = null) : SessionEvent()
+
     @Serializable @SerialName("weight")
     data class WeightChanged(override val id: String, override val sessionId: String, override val at: Long, override val lamport: Long, override val origin: Origin, val key: String, val weightKg: Double?, val fromSetIndex: Int = 0) : SessionEvent()
 
@@ -71,6 +74,10 @@ sealed class SessionEvent {
 
     @Serializable @SerialName("set_end")
     data class SetEnded(override val id: String, override val sessionId: String, override val at: Long, override val lamport: Long, override val origin: Origin, val setId: String, val sensorReps: Int? = null, val sensorConfidence: Double? = null, val avgHr: Int? = null, val maxHr: Int? = null) : SessionEvent()
+
+    /** Sensor observations attached to a set after it ended (e.g. watch data when the phone ended the set). */
+    @Serializable @SerialName("set_observed")
+    data class SetObserved(override val id: String, override val sessionId: String, override val at: Long, override val lamport: Long, override val origin: Origin, val setId: String, val sensorReps: Int? = null, val sensorConfidence: Double? = null, val avgHr: Int? = null, val maxHr: Int? = null) : SessionEvent()
 
     @Serializable @SerialName("set_confirm")
     data class SetConfirmed(override val id: String, override val sessionId: String, override val at: Long, override val lamport: Long, override val origin: Origin, val setId: String, val reps: Int, val weightKg: Double?, val difficulty: Int?, val discomfort: Discomfort = Discomfort.NONE, val notes: String? = null) : SessionEvent()

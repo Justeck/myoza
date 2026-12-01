@@ -54,6 +54,10 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
     androidResources { generateLocaleConfig = true }
+    // Personal configuration lives outside the repository (~/.myoza/personal-assets) and is only
+    // bundled into builds made on the owner's machine. Public builds simply omit it.
+    val personalAssets = File(myozaHome, "personal-assets")
+    if (personalAssets.exists()) sourceSets["main"].assets.srcDir(personalAssets)
     packaging { resources.excludes += setOf("/META-INF/{AL2.0,LGPL2.1}", "META-INF/LICENSE*", "META-INF/NOTICE*") }
 }
 

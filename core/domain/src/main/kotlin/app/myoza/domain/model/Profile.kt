@@ -54,6 +54,8 @@ data class UserProfile(
     val coachAutonomy: CoachAutonomy = CoachAutonomy.BALANCED,
     val morningRoutine: List<RoutineStep> = emptyList(),
     val karting: KartingConfig? = null,
+    /** User-level constraints. Strict ones bind the AI coach; flexible ones are preferences. */
+    val constraints: List<Constraint> = emptyList(),
 )
 
 @Serializable

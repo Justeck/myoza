@@ -19,6 +19,7 @@ data class ExerciseState(
     /** Order used to pick the next exercise; postponing moves it to the end. */
     val order: Int,
     val secondsPerRep: Double,
+    val machineId: String? = null,
 )
 
 @Serializable
@@ -41,6 +42,7 @@ data class LoggedSet(
     val maxHr: Int? = null,
     val confirmed: Boolean = false,
     val origin: Origin = Origin.PHONE,
+    val machineId: String? = null,
 ) {
     val durationMs: Long? get() = if (startedAt != null && endedAt != null) endedAt - startedAt else null
 }

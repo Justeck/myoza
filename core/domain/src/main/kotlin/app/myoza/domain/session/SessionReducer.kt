@@ -35,7 +35,7 @@ object SessionReducer {
                 key = p.key, exerciseId = p.exerciseId, originalExerciseId = p.exerciseId,
                 targets = p.sets, restSec = p.restSec, targetRir = p.targetRir, incrementKg = p.incrementKg,
                 status = if (i == 0) ExerciseStatus.ACTIVE else ExerciseStatus.PENDING,
-                order = i, secondsPerRep = p.secondsPerRep,
+                order = i, secondsPerRep = p.secondsPerRep, machineId = p.machineId,
             )
         }
         return SessionState(
@@ -48,6 +48,7 @@ object SessionReducer {
     /** After the session ends only corrections are accepted, so history stays editable. */
     private fun applyAfterEnd(s: SessionState, e: SessionEvent): SessionState = when (e) {
         is SetConfirmed -> confirm(s, e)
+        is SetObserved -> observe(s, e)
         is SetLogged -> logSet(s, e, startRest = false)
         is SetDeleted -> deleteSet(s, e.setId)
         is NoteAdded -> s.copy(notes = s.notes + e.text)
@@ -86,11 +87,13 @@ object SessionReducer {
             s.mapExercise(e.key) { ex ->
                 ex.copy(
                     exerciseId = e.exerciseId,
+                    machineId = null,
                     incrementKg = e.incrementKg ?: ex.incrementKg,
                     targets = ex.targets.mapIndexed { i, t -> if (i >= done) t.copy(weightKg = e.weightKg) else t },
                 )
             }
         }
+        is MachineChanged -> s.mapExercise(e.key) { it.copy(machineId = e.machineId, incrementKg = e.incrementKg ?: it.incrementKg) }
         is WeightChanged -> {
             val from = maxOf(e.fromSetIndex, s.nextSetIndex(e.key))
             s.mapExercise(e.key) { ex -> ex.copy(targets = ex.targets.mapIndexed { i, t -> if (i >= from) t.copy(weightKg = e.weightKg) else t }) }
@@ -129,6 +132,7 @@ object SessionReducer {
         is SetStarted -> startSet(s, e)
         is SetEnded -> endSet(s, e.setId, e.at, e)
         is SetConfirmed -> confirm(s, e)
+        is SetObserved -> observe(s, e)
         is SetLogged -> logSet(s, e, startRest = true)
         is SetDeleted -> deleteSet(s, e.setId)
         is RestAdjusted -> {
@@ -231,7 +235,7 @@ object SessionReducer {
         val set = LoggedSet(
             setId = e.setId, key = e.key, exerciseId = ex.exerciseId, kind = kind,
             startedAt = e.at, endedAt = null, plannedWeightKg = e.weightKg ?: st.nextWeight(e.key),
-            origin = e.origin,
+            origin = e.origin, machineId = ex.machineId,
         )
         val stage = if (kind != SetKind.WARMUP && st.stage.ordinal < Stage.LIFTING.ordinal) Stage.LIFTING
         else if (kind == SetKind.WARMUP && st.stage.ordinal < Stage.WARMUP.ordinal) Stage.WARMUP else st.stage
@@ -247,8 +251,8 @@ object SessionReducer {
         val set = s.sets.first { it.setId == setId }
         val ended = s.mapSet(setId) {
             it.copy(
-                endedAt = at, sensorReps = e?.sensorReps, sensorConfidence = e?.sensorConfidence,
-                avgHr = e?.avgHr, maxHr = e?.maxHr,
+                endedAt = at, sensorReps = e?.sensorReps ?: it.sensorReps, sensorConfidence = e?.sensorConfidence ?: it.sensorConfidence,
+                avgHr = e?.avgHr ?: it.avgHr, maxHr = e?.maxHr ?: it.maxHr,
             )
         }.copy(activeSetId = null)
         val ex = ended.exercise(set.key)!!
@@ -269,6 +273,13 @@ object SessionReducer {
         }
     }
 
+    private fun observe(s: SessionState, e: SetObserved): SessionState = s.mapSet(e.setId) {
+        it.copy(
+            sensorReps = e.sensorReps ?: it.sensorReps, sensorConfidence = e.sensorConfidence ?: it.sensorConfidence,
+            avgHr = e.avgHr ?: it.avgHr, maxHr = e.maxHr ?: it.maxHr,
+        )
+    }
+
     private fun logSet(s: SessionState, e: SetLogged, startRest: Boolean): SessionState {
         if (s.sets.any { it.setId == e.setId } || s.exercise(e.key) == null) return s
         val ex = s.exercise(e.key)!!
@@ -276,7 +287,7 @@ object SessionReducer {
         val set = LoggedSet(
             setId = e.setId, key = e.key, exerciseId = ex.exerciseId, kind = kind, startedAt = null, endedAt = e.at,
             plannedWeightKg = e.weightKg, reps = e.reps, weightKg = e.weightKg, difficulty = e.difficulty,
-            discomfort = e.discomfort, notes = e.notes, confirmed = true, origin = e.origin,
+            discomfort = e.discomfort, notes = e.notes, confirmed = true, origin = e.origin, machineId = ex.machineId,
         )
         var st = s.copy(sets = s.sets + set)
         if (startRest && s.activeSetId == null) st = st.copy(restStartedAt = e.at, restEndsAt = e.at + ex.restSec * 1000L, restKey = e.key)
