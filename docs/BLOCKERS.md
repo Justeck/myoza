@@ -12,7 +12,7 @@ Format: problem · cause · attempts · alternatives · needed from owner · aff
 
 ## B2 — Physical-device sensor behaviour unverified
 - **Problem:** Heart rate, accelerometer rep counting, Samsung Health → Health Connect data and haptics were verified only with emulator/synthetic data.
-- **Cause:** Physical Galaxy S24 Ultra / Watch Ultra intentionally not used in this phase.
+- **Cause:** Needs the watch worn during a real session. Install, phone↔watch sync and sensor presence were verified on the real devices on 1 Dec 2026.
 - **Attempts:** Health Services synthetic HR on the watch emulator (HR 120 shown and attached to sets); rep counter validated with synthetic signals in unit tests; Health Connect read path verified with simulated records written through Health Connect.
 - **Needed from owner:** Run the physical-device checklist in `docs/TESTING.md` and report results.
 - **Affected:** Accuracy of rep estimates, HR quality, Samsung Health data availability (HRV/sleep stages vary by device and settings).
@@ -38,4 +38,5 @@ Format: problem · cause · attempts · alternatives · needed from owner · aff
 - Numeric ranges reversed in Arabic ("12–10") — LTR isolates in strings and code-built labels.
 - Occasional 10–25 s sync delay for watch confirmations — UI-scope cancellation skipped the immediate publish; dispatch is now non-cancellable and events also travel as direct messages.
 - Watch offered "Start" for a workout already finished today — watch now shows "Done for today"; phone republishes today's card when a session starts/ends.
+- AI settings kept showing the previous provider's "Connected" status after switching provider — status now resets per provider (0.1.1).
 - Emulator pairing link dropped after reinstalling (Play services "0 connected") — environment only; fixed by restarting Play services on both emulators. Not an app issue.

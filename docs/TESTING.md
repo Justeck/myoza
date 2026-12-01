@@ -38,7 +38,20 @@ UI automation helpers: `scripts/drive.py` (UI Automator dump + taps) and `script
 | Release sync latency (watch→phone / phone→watch) | 2.2–2.5 s |
 | In-place upgrade (`adb install -r`) keeps an active session | ✅ |
 
-## Physical device checklist (to do on S24 Ultra + Watch Ultra)
+## Physical devices (S24 Ultra SM-S928B + Galaxy Watch Ultra SM-L715F, Android 17, 1 Dec 2026)
+| Area | Result |
+|---|---|
+| Release 0.1.1 installed over wireless debugging on both; same certificate | ✅ |
+| Personal setup → Today (Tue = Lower + Core + Shoulders, adaptation 1/8, Italian machine names) | ✅ |
+| Watch receives today's plan from the phone over the Data Layer | ✅ |
+| Start on watch → phone workout service starts; discard on phone → watch back to Start in ~3.4 s | ✅ |
+| In-place upgrade 0.1.0 → 0.1.1 keeps the active session and saved AI key | ✅ |
+| Watch hardware: Samsung heart-rate sensor + STMicro lsm6dsv accelerometer/gyroscope present; heart-rate and notification permissions granted | ✅ |
+| Real heart rate, rep counting, haptics, Health Connect data, reminders, battery, tile | ⏳ needs the watch worn / a real session |
+
+Wireless-debugging tips: the watch's Wi-Fi sleeps with the screen off — keep it on the charger with *stay awake while charging* (`adb shell svc power stayon true`); if the router blocks device-to-device traffic, connect watch + PC to the PC's Mobile hotspot (2.4 GHz). `adb reconnect offline` revives a dropped watch.
+
+## Physical device checklist (remaining, on S24 Ultra + Watch Ultra)
 1. Install release APKs (docs/INSTALL.md); confirm phone and watch connect (watch home shows today's plan).
 2. Start a set on the watch, end on the phone and vice versa during a real session.
 3. Rep counting accuracy per exercise (expect good on presses/pulldowns/curls/raises, weak on leg press/curl/calf — the app still asks you to confirm).

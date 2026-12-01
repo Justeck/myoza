@@ -145,7 +145,7 @@ fun AiSettingsScreen(nav: NavHostController) {
     var keyInput by remember { mutableStateOf("") }
     var masked by remember(st.aiProvider) { mutableStateOf<String?>(null) }
     var devKey by remember(st.aiProvider) { mutableStateOf(false) }
-    var status by remember { mutableStateOf<String?>(null) }
+    var status by remember(st.aiProvider) { mutableStateOf<String?>(null) }
     var testing by remember { mutableStateOf(false) }
     LaunchedEffect(st.aiProvider, status) { masked = c.keyStore.masked(st.aiProvider); devKey = c.keyStore.isDevKey(st.aiProvider) }
     Scaffold(containerColor = rm.background, topBar = { RmTopBar(stringResource(R.string.ai_coach), onBack = { nav.popBackStack() }) }) { pad ->
