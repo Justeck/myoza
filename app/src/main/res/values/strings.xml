@@ -391,6 +391,7 @@
     <string name="exported">Exported</string>
     <string name="mcp_bridge">MCP bridge</string>
     <string name="mcp_bridge_body">Assistants that support MCP can connect to the Myoza bridge on your computer (see docs/MCP.md) to read exercise ids, validate programmes and draft changes, which you then import here.</string>
+    <string name="export_ai_context">Export AI context</string>
     <string name="includes_profile">Includes profile details and constraints</string>
 
     <!-- Body -->

@@ -13,4 +13,4 @@ dependencyResolutionManagement {
     }
 }
 rootProject.name = "Myoza"
-include(":core:domain", ":core:data", ":core:sync", ":core:designsystem", ":app", ":wear")
+include(":core:domain", ":core:data", ":core:sync", ":core:designsystem", ":app", ":wear", ":tools:connect-cli")

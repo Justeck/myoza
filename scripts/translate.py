@@ -34,7 +34,7 @@ USAGE = {"in": 0, "out": 0}
 
 def ask(system, payload, schema_name="out"):
     body = {
-        "model": MODEL, "instructions": system, "input": json.dumps(payload, ensure_ascii=False), "store": False,
+        "model": MODEL, "instructions": system, "input": "Input JSON: " + json.dumps(payload, ensure_ascii=False), "store": False,
         "reasoning": {"effort": "low"},
         "text": {"format": {"type": "json_object"}},
     }
@@ -48,7 +48,8 @@ def ask(system, payload, schema_name="out"):
             text = "".join(c.get("text", "") for o in d["output"] if o.get("type") == "message" for c in o["content"])
             return json.loads(text)
         except Exception as e:  # noqa
-            print("  retry", attempt + 1, type(e).__name__, str(e)[:120])
+            detail = e.read().decode()[:200] if hasattr(e, "read") else ""
+            print("  retry", attempt + 1, type(e).__name__, str(e)[:120], detail)
             time.sleep(3 * (attempt + 1))
     raise RuntimeError("translation failed")
 

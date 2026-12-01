@@ -68,6 +68,11 @@ class MainActivity : ComponentActivity() {
                     ?.let { uri -> readUri(uri)?.let { pendingImport.value = it } }
             }
             Intent.ACTION_VIEW -> intent.data?.let { uri -> readUri(uri)?.let { pendingImport.value = it } }
+            ACTION_IMPORT -> intent.getStringExtra("file")?.let { name ->
+                // Files dropped by the local MCP bridge / adb into the app's own inbox folder.
+                val f = java.io.File(getExternalFilesDir("inbox"), java.io.File(name).name)
+                if (f.exists() && f.length() < 2_000_000) pendingImport.value = f.readText()
+            }
         }
     }
 
@@ -85,5 +90,6 @@ class MainActivity : ComponentActivity() {
 
     companion object {
         const val EXTRA_REPORT_ID = "report_id"
+        const val ACTION_IMPORT = "app.myoza.IMPORT"
     }
 }

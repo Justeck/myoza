@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://myoza.app/schema/bundle.v1.json",
+  "title": "Myoza bundle v1",
+  "description": "Interchange format for Myoza Connect (.myoza). Unknown fields are ignored. Programmes are always validated by the app before use.",
+  "type": "object",
+  "required": ["format", "version"],
+  "properties": {
+    "format": { "const": "myoza.bundle" },
+    "version": { "const": 1 },
+    "title": { "type": "string" },
+    "createdBy": { "type": "string" },
+    "notes": { "type": "string" },
+    "programme": { "$ref": "#/$defs/programme" },
+    "profile": { "type": "object", "description": "Optional UserProfile: goals, measurements (heightCm, birthYear, targetWeightMinKg/MaxKg), priorityRegions, experience, likes, dislikes, limitations, constraints." },
+    "proposal": { "$ref": "#/$defs/proposal" },
+    "preferences": {
+      "type": "object",
+      "properties": {
+        "uiLanguage": { "type": "string" }, "machineLanguage": { "type": "string" }, "themeId": { "type": "string" },
+        "discreetMode": { "type": "boolean" }, "units": { "enum": ["KG", "LB"] }
+      }
+    }
+  },
+  "$defs": {
+    "exercise": {
+      "type": "object",
+      "required": ["key", "exerciseId", "sets", "repMin", "repMax", "restSec"],
+      "properties": {
+        "key": { "type": "string", "description": "Unique within the workout" },
+        "exerciseId": { "type": "string", "description": "Valid Myoza exercise id" },
+        "sets": { "type": "integer", "minimum": 1, "maximum": 10 },
+        "repMin": { "type": "integer", "minimum": 1, "maximum": 100 },
+        "repMax": { "type": "integer", "minimum": 1, "maximum": 100 },
+        "restSec": { "type": "integer", "minimum": 15, "maximum": 600 },
+        "targetRir": { "type": "integer", "minimum": 0, "maximum": 5, "default": 2 },
+        "warmupSets": { "type": "integer", "minimum": 0 },
+        "notes": { "type": "string" }
+      }
+    },
+    "cardio": {
+      "type": "object",
+      "required": ["segments"],
+      "properties": {
+        "exerciseId": { "type": "string", "default": "upright_bike" },
+        "segments": {
+          "type": "array",
+          "items": {
+            "type": "object", "required": ["label", "minutes", "intensity"],
+            "properties": { "label": { "type": "string" }, "minutes": { "type": "integer" }, "intensity": { "enum": ["EASY", "MODERATE", "HARD"] }, "rpmMin": { "type": "integer" }, "rpmMax": { "type": "integer" } }
+          }
+        }
+      }
+    },
+    "workout": {
+      "type": "object",
+      "required": ["id", "name", "exercises"],
+      "properties": {
+        "id": { "type": "string" }, "name": { "type": "string" }, "focus": { "type": "string" },
+        "exercises": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/exercise" } },
+        "cardio": { "$ref": "#/$defs/cardio" },
+        "cooldownMinutes": { "type": "integer" },
+        "wellness": { "type": "object", "properties": { "kind": { "enum": ["SAUNA", "STRETCHING", "COOLDOWN_WALK"] }, "minutes": { "type": "integer" }, "optional": { "type": "boolean" } } }
+      }
+    },
+    "programme": {
+      "type": "object",
+      "required": ["id", "name", "workouts", "schedule"],
+      "properties": {
+        "id": { "type": "string" }, "name": { "type": "string" }, "description": { "type": "string" },
+        "workouts": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/workout" } },
+        "schedule": { "type": "object", "description": "ISO weekday 1..7 to workout id; missing days are rest days", "propertyNames": { "pattern": "^[1-7]$" }, "additionalProperties": { "type": "string" } },
+        "adaptation": { "type": "object", "properties": { "sessions": { "type": "integer" }, "maxSetsPerExercise": { "type": "integer" }, "startRir": { "type": "integer" }, "endRir": { "type": "integer" } } },
+        "constraints": { "type": "array", "items": { "type": "object", "properties": { "kind": { "type": "string" }, "value": { "type": "string" }, "description": { "type": "string" }, "strict": { "type": "boolean" } } } }
+      }
+    },
+    "proposal": {
+      "type": "object",
+      "required": ["summary", "rationale", "ops"],
+      "properties": {
+        "summary": { "type": "string" }, "rationale": { "type": "string" }, "magnitude": { "enum": ["MINOR", "MAJOR"] },
+        "ops": { "type": "array", "items": { "type": "object", "required": ["type"], "properties": { "type": { "enum": ["set_prescription", "replace_exercise", "add_exercise", "remove_exercise", "reorder", "set_cardio_minutes", "reschedule", "replace_programme"] } } } }
+      }
+    }
+  }
+}

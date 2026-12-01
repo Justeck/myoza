@@ -1,0 +1,896 @@
+{
+ "incline_chest_press_machine": {
+  "name": "Chest press inclinata",
+  "shortName": "Chest press incl.",
+  "machineName": "Chest press inclinata",
+  "setup": [
+   "Regola il sedile in modo che le impugnature siano all'altezza della parte alta del petto, appena sotto le clavicole.",
+   "Siediti con la schiena e la testa appoggiate allo schienale e i piedi ben piantati a terra.",
+   "Afferra le impugnature tenendo i polsi dritti e allineati sopra i gomiti."
+  ],
+  "execution": [
+   "Spingi verso l'alto e in avanti, distendendo le braccia senza bloccare i gomiti.",
+   "Fai una breve pausa, poi torna alla posizione iniziale in circa due secondi, controllando il movimento.",
+   "Fermati quando senti un allungamento confortevole nel petto, mantenendo le spalle basse e indietro."
+  ],
+  "commonMistake": "Lasciare che le spalle si stacchino dallo schienale a fine spinta: tieni le scapole addotte.",
+  "cues": [
+   "Petto alto",
+   "Gomiti a circa 45° dal busto",
+   "Ritorno lento"
+  ],
+  "tutorial": "La chest press inclinata dà più enfasi alla porzione clavicolare del grande pettorale, vicino alle clavicole. L'altezza del sedile è fondamentale: se è troppo basso, la spinta somiglia a una shoulder press; se è troppo alto, somiglia a una distensione su panca piana. Tieni la parte alta della schiena leggermente inarcata e le scapole addotte contro lo schienale. In basso, lascia che i gomiti arretrino appena oltre il piano del busto. Espira mentre spingi. Se senti lavorare soprattutto la parte anteriore delle spalle, verifica che le impugnature non siano troppo alte rispetto al petto e mantieni il petto alto."
+ },
+ "chest_press_machine": {
+  "name": "Chest press",
+  "shortName": "Chest press",
+  "machineName": "Chest press",
+  "setup": [
+   "Regola il sedile in modo che le impugnature siano all'altezza della metà del petto.",
+   "Siediti con il busto eretto, la schiena appoggiata e i piedi ben piantati a terra.",
+   "Usa una presa neutra o orizzontale, con i polsi dritti."
+  ],
+  "execution": [
+   "Spingi le impugnature in avanti finché le braccia sono quasi distese.",
+   "Torna lentamente finché le mani sono ai lati del petto e senti un leggero allungamento.",
+   "Mantieni le scapole indietro e in basso per tutto il movimento."
+  ],
+  "commonMistake": "Aprire troppo i gomiti verso l'esterno: tienili a circa 45° dal busto per non sovraccaricare le spalle.",
+  "cues": [
+   "Spingi la schiena contro lo schienale",
+   "Non bloccare i gomiti",
+   "Controlla il ritorno"
+  ],
+  "tutorial": "La chest press orizzontale allena tutto il pettorale. Lo schienale offre stabilità e facilita il lavoro vicino al cedimento. Regola il sedile in modo che le impugnature partano a metà petto. Mentre spingi, pensa ad avvicinare le braccia tra loro, non solo a portarle avanti. Non far appoggiare il pacco pesi tra una ripetizione e l'altra, così mantieni la tensione."
+ },
+ "pec_deck": {
+  "name": "Pectoral machine",
+  "shortName": "Pec deck",
+  "machineName": "Pectoral machine / pec deck",
+  "setup": [
+   "Regola il sedile in modo che i gomiti siano appena sotto l'altezza delle spalle.",
+   "Appoggia gli avambracci sui cuscinetti oppure afferra le impugnature con i gomiti leggermente piegati.",
+   "Siediti con il busto eretto e la schiena appoggiata allo schienale."
+  ],
+  "execution": [
+   "Avvicina le braccia davanti al petto descrivendo un arco.",
+   "Contrai il petto per un istante, poi riapri lentamente le braccia fino a sentire un allungamento.",
+   "Mantieni invariato l'angolo dei gomiti per tutto il movimento."
+  ],
+  "commonMistake": "Aprire le braccia troppo indietro: fermati a un allungamento confortevole per non sovraccaricare le spalle.",
+  "cues": [
+   "Come se abbracciassi un albero",
+   "Petto alto",
+   "Apri lentamente"
+  ],
+  "tutorial": "La pectoral machine isola i pettorali attraverso l'adduzione orizzontale delle braccia. Descrivi un arco, senza trasformare il movimento in una spinta. Scegli un carico che riesci a controllare anche nel punto di massimo allungamento."
+ },
+ "cable_fly": {
+  "name": "Croci ai cavi",
+  "shortName": "Croci ai cavi",
+  "machineName": "Cavi incrociati / cable crossover",
+  "setup": [
+   "Regola entrambe le carrucole all'altezza delle spalle.",
+   "Prendi un'impugnatura per mano e fai un passo avanti, con un piede davanti all'altro.",
+   "Inclina leggermente il busto in avanti e tieni i gomiti appena piegati."
+  ],
+  "execution": [
+   "Avvicina le mani davanti al petto descrivendo un ampio arco.",
+   "Riapri lentamente le braccia finché senti un allungamento nei pettorali."
+  ],
+  "commonMistake": "Piegare di più i gomiti durante la chiusura, trasformando le croci in una spinta.",
+  "cues": [
+   "Angolo dei gomiti fisso",
+   "Arco ampio",
+   "Contrai il petto in chiusura"
+  ],
+  "tutorial": "I cavi mantengono la tensione per tutta l'escursione. Tieni le spalle basse e muovi le braccia a partire dalle spalle, senza cambiare l'angolo dei gomiti."
+ },
+ "incline_dumbbell_press": {
+  "name": "Distensioni con manubri su panca inclinata",
+  "shortName": "Panca inclinata con manubri",
+  "machineName": "Panca inclinata con manubri",
+  "setup": [
+   "Regola la panca a circa 30°.",
+   "Siediti con i manubri sulle cosce, poi appoggiati allo schienale portandoli ai lati del petto.",
+   "Tieni le scapole addotte e i piedi ben piantati a terra."
+  ],
+  "execution": [
+   "Spingi i manubri verso l'alto, sopra la parte alta del petto.",
+   "Abbassali lentamente finché i gomiti scendono appena oltre il piano dello schienale, se la posizione è confortevole."
+  ],
+  "commonMistake": "Inclinare troppo la panca, trasformando l'esercizio in una shoulder press.",
+  "cues": [
+   "Panca a 30°",
+   "Polsi sopra i gomiti",
+   "Discesa controllata"
+  ],
+  "tutorial": "I manubri consentono una traiettoria naturale e un allungamento maggiore. Abbassali verso il petto solo fin dove ti senti a tuo agio."
+ },
+ "dumbbell_bench_press": {
+  "name": "Distensioni con manubri su panca piana",
+  "shortName": "Panca piana con manubri",
+  "machineName": "Panca piana con manubri",
+  "setup": [
+   "Sdraiati su una panca piana con i manubri ai lati del petto.",
+   "Tieni i piedi ben piantati a terra e le scapole addotte."
+  ],
+  "execution": [
+   "Spingi i manubri verso l'alto finché le braccia sono quasi distese.",
+   "Abbassali lentamente fino all'altezza del petto."
+  ],
+  "commonMistake": "Invertire bruscamente il movimento in basso, sfruttando il rimbalzo.",
+  "cues": [
+   "Parte alta della schiena stabile",
+   "Gomiti a 45° dal busto",
+   "Pausa in basso"
+  ],
+  "tutorial": "Un'alternativa alla chest press con pesi liberi. Inizia con un carico leggero per imparare a stabilizzare i manubri."
+ },
+ "smith_incline_press": {
+  "name": "Distensioni su panca inclinata al multipower",
+  "shortName": "Panca inclinata al multipower",
+  "machineName": "Panca inclinata al multipower",
+  "setup": [
+   "Posiziona una panca inclinata a circa 30° sotto la barra, in modo che in discesa la barra arrivi alla parte alta del petto.",
+   "Regola i fermi di sicurezza subito sotto il punto più basso della ripetizione, in modo che la barra non possa schiacciarti contro la panca."
+  ],
+  "execution": [
+   "Sgancia la barra, abbassala verso la parte alta del petto e poi spingila verso l'alto."
+  ],
+  "commonMistake": "Posizionare male la panca, facendo scendere la barra verso il collo o a metà petto anziché sulla parte alta del petto.",
+  "cues": [
+   "Barra verso la parte alta del petto",
+   "Fermi di sicurezza regolati",
+   "Presa simmetrica"
+  ],
+  "tutorial": "Il multipower offre una traiettoria guidata per eseguire le distensioni su panca inclinata anche con carichi elevati. Regola sempre i fermi di sicurezza."
+ },
+ "lat_pulldown": {
+  "name": "Trazioni alla lat machine",
+  "shortName": "Lat machine",
+  "machineName": "Lat machine",
+  "setup": [
+   "Regola il fermacosce in modo che le cosce restino ben ferme sotto il rullo.",
+   "Afferra la barra con una presa leggermente più larga delle spalle.",
+   "Siediti con il busto eretto, leggermente inclinato indietro di circa 10°."
+  ],
+  "execution": [
+   "Tira la barra verso la parte alta del petto, portando i gomiti in basso e indietro.",
+   "Contrai brevemente i dorsali nel punto più basso.",
+   "Lascia risalire lentamente la barra finché le braccia sono distese e senti allungarsi i dorsali."
+  ],
+  "commonMistake": "Inclinarsi troppo indietro e tirare di slancio: resta quasi verticale e guida il movimento con i gomiti.",
+  "cues": [
+   "Gomiti verso le tasche posteriori",
+   "Petto alto verso la barra",
+   "Allungamento completo in alto"
+  ],
+  "tutorial": "La lat machine allena i dorsali, che contribuiscono alla classica forma a V del busto. Pensa alle mani come a ganci e tira guidando il movimento con i gomiti. Tieni il petto alto senza incurvarti in avanti. Evita di tirare la barra dietro la nuca. Se i bicipiti si affaticano per primi, prova una presa leggermente più larga e concentrati sul portare i gomiti verso i fianchi."
+ },
+ "machine_pulldown": {
+  "name": "Lat machine a leve",
+  "shortName": "Lat a leve",
+  "machineName": "Lat machine a leve",
+  "setup": [
+   "Regola il sedile e il fermacosce in modo da restare stabile.",
+   "Afferra le maniglie con le braccia completamente distese."
+  ],
+  "execution": [
+   "Tira le maniglie fino all'altezza delle spalle, portando i gomiti verso i fianchi.",
+   "Risali lentamente fino a distendere completamente le braccia."
+  ],
+  "commonMistake": "Sollevare le spalle in alto e perdere tensione nei dorsali.",
+  "cues": [
+   "Prima abbassa le spalle",
+   "Gomiti verso i fianchi"
+  ],
+  "tutorial": "La traiettoria guidata della lat machine a leve aiuta a imparare il movimento."
+ },
+ "assisted_pull_up": {
+  "name": "Trazioni assistite",
+  "shortName": "Trazioni assistite",
+  "machineName": "Gravitron",
+  "setup": [
+   "Seleziona il contrappeso: più pesa, più facile è la trazione.",
+   "Mettiti in ginocchio o in piedi sulla pedana e afferra le maniglie."
+  ],
+  "execution": [
+   "Porta il petto verso la sbarra spingendo i gomiti verso il basso.",
+   "Scendi lentamente fino a distendere completamente le braccia."
+  ],
+  "commonMistake": "Darsi slancio con le gambe o oscillare per salire: controlla il movimento.",
+  "cues": [
+   "Petto verso la sbarra",
+   "Discesa lenta"
+  ],
+  "tutorial": "Il contrappeso riduce il peso corporeo che devi sollevare. Per progredire, riduci gradualmente l'assistenza."
+ },
+ "single_arm_cable_pulldown": {
+  "name": "Pulldown a un braccio al cavo alto",
+  "shortName": "Pulldown a un braccio",
+  "machineName": "Cavo alto",
+  "setup": [
+   "Posiziona la carrucola nel punto più alto e aggancia una maniglia singola.",
+   "Mettiti in ginocchio o siediti di fronte alla carrucola."
+  ],
+  "execution": [
+   "Porta il gomito verso il basso, vicino al fianco.",
+   "Risali lentamente fino a distendere completamente il braccio."
+  ],
+  "commonMistake": "Ruotare il busto per completare la ripetizione.",
+  "cues": [
+   "Gomito verso il fianco",
+   "Busto dritto, senza ruotare"
+  ],
+  "tutorial": "Lavorare un braccio alla volta aiuta a correggere gli squilibri tra i due lati."
+ },
+ "seated_cable_row": {
+  "name": "Rematore al pulley basso",
+  "shortName": "Pulley basso",
+  "machineName": "Pulley basso",
+  "setup": [
+   "Siediti con i piedi sulla pedana e le ginocchia leggermente piegate.",
+   "Afferra la maniglia e tieni il busto eretto con le braccia distese."
+  ],
+  "execution": [
+   "Tira la maniglia verso le costole basse, portando indietro i gomiti.",
+   "Avvicina le scapole per un istante.",
+   "Distendi lentamente le braccia, lasciando che le spalle avanzino leggermente."
+  ],
+  "commonMistake": "Oscillare avanti e indietro per spostare il peso: mantieni il busto quasi fermo.",
+  "cues": [
+   "Petto alto",
+   "Gomiti indietro",
+   "Pausa a scapole ravvicinate"
+  ],
+  "tutorial": "Il rematore sviluppa la parte centrale della schiena e aiuta la postura. Guida il movimento con i gomiti e mantieni il collo in posizione neutra. Quando distendi le braccia, lascia avanzare appena le spalle senza oscillare con il busto."
+ },
+ "seated_row_machine": {
+  "name": "Rematore da seduto alla macchina",
+  "shortName": "Rematore alla macchina",
+  "machineName": "Row machine",
+  "setup": [
+   "Regola l'appoggio per il petto in modo da poter afferrare le maniglie con le braccia completamente distese.",
+   "Siediti con il busto eretto e il petto appoggiato al cuscinetto."
+  ],
+  "execution": [
+   "Tira le maniglie verso di te, portando indietro i gomiti.",
+   "Torna lentamente alla posizione iniziale fino a distendere completamente le braccia."
+  ],
+  "commonMistake": "Staccare il petto dall'appoggio per completare le ultime ripetizioni.",
+  "cues": [
+   "Petto sull'appoggio",
+   "Gomiti indietro",
+   "Avvicina le scapole"
+  ],
+  "tutorial": "L'appoggio per il petto riduce lo sforzo lombare e ti permette di concentrarti sulla parte alta della schiena."
+ },
+ "chest_supported_row_machine": {
+  "name": "Rematore con appoggio al petto",
+  "shortName": "Rematore con appoggio",
+  "machineName": "T-bar row con appoggio",
+  "setup": [
+   "Appoggia il petto sul cuscinetto e afferra le maniglie."
+  ],
+  "execution": [
+   "Tira le maniglie verso le costole, poi abbassale lentamente."
+  ],
+  "commonMistake": "Sollevare le spalle verso le orecchie invece di tirare guidando il movimento con i gomiti.",
+  "cues": [
+   "Petto fermo sull'appoggio",
+   "Gomiti indietro"
+  ],
+  "tutorial": "Questo rematore a dischi consente di usare carichi elevati limitando l'affaticamento lombare."
+ },
+ "lateral_raise_machine": {
+  "name": "Alzate laterali alla macchina",
+  "shortName": "Alzate laterali",
+  "machineName": "Lateral raise machine",
+  "setup": [
+   "Regola il sedile in modo che le spalle siano allineate ai perni della macchina.",
+   "Posiziona i cuscinetti sulla parte esterna delle braccia, appena sopra i gomiti.",
+   "Siediti con il busto eretto e, se c'è un appoggio, tieni il petto a contatto."
+  ],
+  "execution": [
+   "Solleva le braccia lateralmente fino a circa l'altezza delle spalle.",
+   "Fai una breve pausa in alto.",
+   "Abbassa le braccia lentamente, in circa due secondi."
+  ],
+  "commonMistake": "Alzare le spalle verso le orecchie: evita di stringerle per mantenere il lavoro sui deltoidi laterali.",
+  "cues": [
+   "Guida con i gomiti",
+   "Spalle basse",
+   "Fermati all'altezza delle spalle"
+  ],
+  "tutorial": "I deltoidi laterali danno larghezza alle spalle. Allinea i perni della macchina alle articolazioni delle spalle per evitare che i cuscinetti scivolino lungo le braccia. Usa carichi moderati e più ripetizioni, senza slanci. Fermati all'altezza delle spalle: salendo oltre aumenta il contributo del trapezio."
+ },
+ "cable_lateral_raise": {
+  "name": "Alzate laterali al cavo",
+  "shortName": "Alzate al cavo",
+  "machineName": "Cavo basso",
+  "setup": [
+   "Posiziona la carrucola nel punto più basso.",
+   "Mettiti di fianco alla carrucola e afferra la maniglia con la mano più lontana."
+  ],
+  "execution": [
+   "Solleva il braccio lateralmente fino all'altezza della spalla.",
+   "Abbassalo lentamente."
+  ],
+  "commonMistake": "Inclinare il busto dalla parte opposta al cavo e usarlo per dare slancio al peso.",
+  "cues": [
+   "Guida con il gomito",
+   "Discesa lenta"
+  ],
+  "tutorial": "Il cavo mantiene in tensione il deltoide laterale anche a inizio movimento, dove con i manubri la resistenza è minore."
+ },
+ "dumbbell_lateral_raise": {
+  "name": "Alzate laterali con manubri",
+  "shortName": "Alzate laterali",
+  "machineName": "Alzate laterali con manubri",
+  "setup": [
+   "Stai in piedi con il busto eretto e due manubri leggeri ai fianchi."
+  ],
+  "execution": [
+   "Solleva le braccia lateralmente fino all'altezza delle spalle, tenendo i gomiti leggermente piegati.",
+   "Abbassa lentamente i manubri."
+  ],
+  "commonMistake": "Darsi slancio con le gambe e la schiena.",
+  "cues": [
+   "Inclina i manubri come per versare da una brocca",
+   "Spalle basse"
+  ],
+  "tutorial": "Inizia con pesi leggeri: per i deltoidi laterali funzionano bene le serie con molte ripetizioni eseguite senza slancio."
+ },
+ "shoulder_press_machine": {
+  "name": "Spinte sopra la testa alla macchina",
+  "shortName": "Shoulder press",
+  "machineName": "Shoulder press machine",
+  "setup": [
+   "Regola il sedile in modo che le impugnature partano all'altezza delle spalle.",
+   "Siediti con la schiena appoggiata allo schienale."
+  ],
+  "execution": [
+   "Spingi verso l'alto finché le braccia sono quasi distese.",
+   "Torna lentamente con le impugnature all'altezza delle spalle."
+  ],
+  "commonMistake": "Inarcare la zona lombare staccandola dallo schienale per sollevare più peso.",
+  "cues": [
+   "Costole basse",
+   "Spingi in alto e leggermente indietro"
+  ],
+  "tutorial": "Allena i deltoidi anteriori e i tricipiti. Tieni l'addome contratto."
+ },
+ "dumbbell_shoulder_press": {
+  "name": "Spinte sopra la testa con manubri",
+  "shortName": "Spinte con manubri",
+  "machineName": "Shoulder press con manubri da seduto",
+  "setup": [
+   "Siediti su una panca con lo schienale verticale.",
+   "Porta i manubri all'altezza delle spalle."
+  ],
+  "execution": [
+   "Spingi i manubri sopra la testa, poi riabbassali all'altezza delle spalle."
+  ],
+  "commonMistake": "Lasciare che i manubri si spostino troppo avanti rispetto alle spalle.",
+  "cues": [
+   "Polsi sopra i gomiti",
+   "Schiena contro lo schienale"
+  ],
+  "tutorial": "Un'alternativa con pesi liberi alla shoulder press alla macchina."
+ },
+ "reverse_pec_deck": {
+  "name": "Aperture inverse alla macchina",
+  "shortName": "Pec deck inversa",
+  "machineName": "Reverse pec deck",
+  "setup": [
+   "Siediti rivolto verso la macchina con il petto contro il cuscino.",
+   "Regola le impugnature in modo da partire con le braccia protese in avanti all'altezza delle spalle.",
+   "Usa una presa neutra e tieni i gomiti leggermente piegati."
+  ],
+  "execution": [
+   "Apri le braccia verso l'esterno e all'indietro con un ampio arco, fino a portarle in linea con il busto.",
+   "Fai una breve pausa.",
+   "Torna lentamente alla posizione iniziale senza far appoggiare il pacco pesi."
+  ],
+  "commonMistake": "Stringere troppo le scapole e trasformare l'esercizio in un rematore. Muovi le braccia a partire dalle spalle per far lavorare i deltoidi posteriori.",
+  "cues": [
+   "Spingi le impugnature verso l'esterno",
+   "Arco ampio",
+   "Fermati in linea con il busto"
+  ],
+  "tutorial": "I deltoidi posteriori danno rotondità alle spalle e bilanciano il lavoro delle spinte. Pensa a spingere le impugnature verso le pareti laterali, anziché tirarle indietro. Usa un carico leggero e controlla tutto il movimento. Tieni il petto appoggiato e il collo in posizione neutra."
+ },
+ "face_pull": {
+  "name": "Face pull",
+  "shortName": "Face pull",
+  "machineName": "Face pull al cavo con corda",
+  "setup": [
+   "Posiziona la corda tra l'altezza della parte alta del petto e quella del viso.",
+   "Afferra la corda con i pollici rivolti all'indietro."
+  ],
+  "execution": [
+   "Tira la corda verso il viso, allontanando le mani tra loro.",
+   "Torna lentamente alla posizione iniziale."
+  ],
+  "commonMistake": "Tirare troppo in basso, verso il petto.",
+  "cues": [
+   "Mani verso le orecchie",
+   "Gomiti alti"
+  ],
+  "tutorial": "Utile per allenare i deltoidi posteriori e mantenere le spalle in salute."
+ },
+ "cable_rear_delt_fly": {
+  "name": "Aperture inverse ai cavi",
+  "shortName": "Aperture inverse",
+  "machineName": "Croci inverse ai cavi",
+  "setup": [
+   "Regola le due carrucole all'altezza delle spalle e incrocia i cavi."
+  ],
+  "execution": [
+   "Apri le braccia ai lati con un ampio arco, poi torna lentamente alla posizione iniziale."
+  ],
+  "commonMistake": "Piegare di più i gomiti durante l'apertura.",
+  "cues": [
+   "Mantieni la stessa piega dei gomiti",
+   "Arco ampio"
+  ],
+  "tutorial": "Variante della pec deck inversa che mantiene la tensione costante."
+ },
+ "preacher_curl_machine": {
+  "name": "Curl alla panca Scott alla macchina",
+  "shortName": "Curl Scott",
+  "machineName": "Panca Scott alla macchina",
+  "setup": [
+   "Regola il sedile in modo che le ascelle poggino sul bordo superiore del cuscino.",
+   "Allinea i gomiti al perno della macchina.",
+   "Afferra le impugnature con i palmi rivolti verso l'alto."
+  ],
+  "execution": [
+   "Fletti i gomiti finché gli avambracci sono quasi verticali.",
+   "Contrai brevemente i bicipiti.",
+   "Abbassa lentamente le impugnature finché le braccia sono quasi distese."
+  ],
+  "commonMistake": "Sollevare i gomiti o le spalle dal cuscino per finire la ripetizione. Tieni la parte superiore delle braccia ben appoggiata.",
+  "cues": [
+   "Gomiti sul cuscino",
+   "Allunga bene i bicipiti",
+   "Discesa lenta"
+  ],
+  "tutorial": "La panca Scott stabilizza la parte superiore delle braccia per isolare i bicipiti, soprattutto in allungamento. Con carichi pesanti, fermati appena prima di distendere completamente i gomiti in basso. Mantieni i polsi in posizione neutra."
+ },
+ "cable_curl": {
+  "name": "Curl al cavo",
+  "shortName": "Curl al cavo",
+  "machineName": "Curl al cavo basso",
+  "setup": [
+   "Regola la carrucola nella posizione più bassa e collega una barra dritta o una barra EZ.",
+   "Stai in piedi con il busto eretto e i gomiti ai fianchi."
+  ],
+  "execution": [
+   "Fletti i gomiti per portare la barra all'altezza delle spalle.",
+   "Abbassa lentamente la barra."
+  ],
+  "commonMistake": "Lasciare che i gomiti avanzino.",
+  "cues": [
+   "Gomiti fermi ai fianchi",
+   "Niente slancio"
+  ],
+  "tutorial": "Il cavo mantiene i bicipiti in tensione anche nella parte bassa del movimento."
+ },
+ "dumbbell_curl": {
+  "name": "Curl con manubri",
+  "shortName": "Curl manubri",
+  "machineName": "Curl con manubri",
+  "setup": [
+   "Stai in piedi con il busto eretto, i manubri lungo i fianchi e i palmi rivolti in avanti."
+  ],
+  "execution": [
+   "Fletti i gomiti per sollevare i manubri, poi abbassali lentamente."
+  ],
+  "commonMistake": "Oscillare con il busto per sollevare il peso.",
+  "cues": [
+   "Gomiti fermi",
+   "Contrai in alto"
+  ],
+  "tutorial": "Un esercizio semplice ed efficace per sviluppare i bicipiti."
+ },
+ "cable_triceps_pushdown": {
+  "name": "Pushdown per tricipiti al cavo",
+  "shortName": "Pushdown",
+  "machineName": "Pushdown al cavo alto",
+  "setup": [
+   "Posiziona la carrucola in alto e monta una corda o una barra dritta.",
+   "Mettiti vicino alla macchina, con il busto leggermente inclinato in avanti.",
+   "Tieni i gomiti aderenti ai fianchi."
+  ],
+  "execution": [
+   "Spingi l'impugnatura verso il basso fino a distendere le braccia.",
+   "Contrai i tricipiti nel punto più basso.",
+   "Lascia risalire lentamente l'impugnatura finché gli avambracci superano l'orizzontale."
+  ],
+  "commonMistake": "Lasciare che i gomiti avanzino e aiutarsi con le spalle e il peso del corpo.",
+  "cues": [
+   "Gomiti fermi ai fianchi",
+   "Muovi solo gli avambracci",
+   "Estensione completa"
+  ],
+  "tutorial": "I tricipiti costituiscono gran parte del volume della parte superiore del braccio. Tieni ferme le braccia tra spalla e gomito e muovi solo gli avambracci. Se usi la corda, separa le estremità in basso per accentuare la contrazione."
+ },
+ "overhead_cable_triceps_extension": {
+  "name": "Estensioni sopra la testa per tricipiti al cavo",
+  "shortName": "Est. sopra la testa",
+  "machineName": "Estensioni tricipiti al cavo sopra la testa",
+  "setup": [
+   "Monta una corda sulla carrucola bassa o a media altezza e mettiti di spalle alla macchina.",
+   "Tieni la corda dietro la testa con i gomiti rivolti in avanti."
+  ],
+  "execution": [
+   "Distendi le braccia sopra la testa, poi torna lentamente fino a sentire un buon allungamento."
+  ],
+  "commonMistake": "Allargare troppo i gomiti.",
+  "cues": [
+   "Gomiti in avanti",
+   "Allunga bene"
+  ],
+  "tutorial": "Allena il capo lungo del tricipite in posizione di allungamento."
+ },
+ "triceps_extension_machine": {
+  "name": "Estensioni per tricipiti alla macchina",
+  "shortName": "Tricipiti macchina",
+  "machineName": "Triceps extension machine",
+  "setup": [
+   "Regola il sedile in modo che i gomiti siano allineati con il perno della macchina."
+  ],
+  "execution": [
+   "Distendi completamente le braccia, poi torna lentamente alla posizione iniziale."
+  ],
+  "commonMistake": "Sollevare i gomiti dal cuscinetto.",
+  "cues": [
+   "Gomiti appoggiati",
+   "Estensione completa"
+  ],
+  "tutorial": "Un esercizio guidato per isolare i tricipiti."
+ },
+ "leg_press": {
+  "name": "Leg press",
+  "shortName": "Leg press",
+  "machineName": "Leg press 45°",
+  "setup": [
+   "Siediti con la schiena e il bacino ben appoggiati allo schienale.",
+   "Posiziona i piedi al centro della pedana, alla larghezza delle spalle.",
+   "Sblocca le leve di sicurezza."
+  ],
+  "execution": [
+   "Abbassa la pedana finché le ginocchia sono piegate a circa 90°, oppure scendi solo fin dove riesci a tenere la zona lombare appoggiata.",
+   "Spingi la pedana verso l'alto facendo pressione con tutta la pianta del piede.",
+   "Fermati appena prima di bloccare le ginocchia."
+  ],
+  "commonMistake": "Staccare il bacino e la zona lombare dallo schienale in basso: se succede, riduci la profondità.",
+  "cues": [
+   "Schiena ben appoggiata",
+   "Ginocchia in linea con le punte dei piedi",
+   "Non bloccare le ginocchia"
+  ],
+  "tutorial": "La leg press allena quadricipiti e glutei con la schiena sostenuta. Poiché per le gambe l'obiettivo è il mantenimento, esegui le serie con controllo e lascia due ripetizioni in riserva. Reinserisci sempre i fermi di sicurezza prima di alzarti."
+ },
+ "leg_press_selectorized": {
+  "name": "Leg press da seduti",
+  "shortName": "Leg press seduta",
+  "machineName": "Leg press orizzontale con pacco pesi",
+  "setup": [
+   "Regola il sedile in modo che, con i piedi sulla pedana, le ginocchia siano piegate a circa 90°."
+  ],
+  "execution": [
+   "Spingi la pedana fino a distendere quasi del tutto le gambe, poi torna lentamente."
+  ],
+  "commonMistake": "Bloccare bruscamente le ginocchia a fine spinta.",
+  "cues": [
+   "Spingi con tutto il piede",
+   "Non bloccare le ginocchia"
+  ],
+  "tutorial": "Una variante della leg press con pacco pesi."
+ },
+ "hack_squat": {
+  "name": "Hack squat",
+  "shortName": "Hack squat",
+  "machineName": "Hack squat",
+  "setup": [
+   "Posiziona le spalle sotto i cuscinetti, appoggia bene la schiena allo schienale della slitta e metti i piedi al centro della pedana."
+  ],
+  "execution": [
+   "Scendi in modo controllato, poi spingi per risalire."
+  ],
+  "commonMistake": "Sollevare i talloni dalla pedana.",
+  "cues": [
+   "Talloni appoggiati",
+   "Petto alto"
+  ],
+  "tutorial": "Uno squat alla macchina che enfatizza il lavoro dei quadricipiti."
+ },
+ "leg_extension": {
+  "name": "Leg extension",
+  "shortName": "Leg extension",
+  "machineName": "Leg extension",
+  "setup": [
+   "Allinea le ginocchia con il perno della macchina.",
+   "Posiziona il rullo appena sopra le caviglie."
+  ],
+  "execution": [
+   "Distendi completamente le gambe, contrai i quadricipiti e poi abbassa il peso lentamente."
+  ],
+  "commonMistake": "Slanciare le gambe per sollevare il peso.",
+  "cues": [
+   "Pausa in alto",
+   "Discesa lenta"
+  ],
+  "tutorial": "Isola i quadricipiti."
+ },
+ "seated_leg_curl": {
+  "name": "Leg curl da seduto",
+  "shortName": "Leg curl seduto",
+  "machineName": "Leg curl da seduto",
+  "setup": [
+   "Allinea le ginocchia al perno della macchina.",
+   "Posiziona il rullo appena sopra le caviglie, sul retro delle gambe.",
+   "Abbassa il fermacosce in modo che tenga ben ferme le gambe."
+  ],
+  "execution": [
+   "Porta i talloni verso il basso e indietro, flettendo il più possibile le ginocchia.",
+   "Contrai brevemente i muscoli posteriori della coscia.",
+   "Torna lentamente alla posizione a gambe distese."
+  ],
+  "commonMistake": "Sollevare il bacino dal sedile per muovere più peso: assicurati che il fermacosce sia ben aderente.",
+  "cues": [
+   "Bacino sul sedile",
+   "Talloni verso i glutei",
+   "Ritorno lento"
+  ],
+  "tutorial": "Il leg curl da seduto allena efficacemente i muscoli posteriori della coscia in posizione di allungamento. Inclina leggermente il busto in avanti per aumentare l'allungamento. Tieni i piedi rilassati o con le punte leggermente verso di te."
+ },
+ "lying_leg_curl": {
+  "name": "Leg curl da sdraiato",
+  "shortName": "Leg curl sdraiato",
+  "machineName": "Leg curl sdraiato",
+  "setup": [
+   "Sdraiati a pancia in giù con le ginocchia appena oltre il bordo della panca e il rullo appena sopra i talloni."
+  ],
+  "execution": [
+   "Porta i talloni verso i glutei, poi abbassali lentamente."
+  ],
+  "commonMistake": "Sollevare il bacino dalla panca.",
+  "cues": [
+   "Bacino sulla panca",
+   "Escursione completa"
+  ],
+  "tutorial": "È la variante in posizione prona del leg curl da seduto."
+ },
+ "hip_thrust_machine": {
+  "name": "Hip thrust alla macchina",
+  "shortName": "Hip thrust",
+  "machineName": "Hip thrust machine",
+  "setup": [
+   "Appoggia la parte alta della schiena al supporto e posiziona la cintura o il cuscinetto sul bacino.",
+   "Tieni i piedi ben appoggiati, alla larghezza delle spalle, con le tibie verticali nel punto più alto.",
+   "Tieni il mento leggermente retratto."
+  ],
+  "execution": [
+   "Spingi sui talloni e solleva il bacino finché spalle, anche e ginocchia sono allineate.",
+   "Contrai i glutei per un secondo.",
+   "Abbassa il bacino in modo controllato."
+  ],
+  "commonMistake": "Inarcare troppo la zona lombare in alto: completa il movimento contraendo i glutei e tenendo le costole abbassate.",
+  "cues": [
+   "Costole giù",
+   "Spingi sui talloni",
+   "Contrai i glutei in alto"
+  ],
+  "tutorial": "L'hip thrust sviluppa i glutei sollecitando poco la zona lombare. In alto le tibie devono essere verticali: se non lo sono, sposta i piedi. Guarda avanti, non verso il soffitto."
+ },
+ "glute_kickback_machine": {
+  "name": "Slancio posteriore alla macchina",
+  "shortName": "Glute kickback",
+  "machineName": "Glute kickback machine",
+  "setup": [
+   "Appoggia il busto al supporto e metti un piede sulla pedana."
+  ],
+  "execution": [
+   "Spingi indietro la pedana estendendo l'anca, poi torna lentamente alla posizione iniziale."
+  ],
+  "commonMistake": "Inarcare la zona lombare per completare la ripetizione.",
+  "cues": [
+   "Muovi l'anca, non la schiena",
+   "Ritorno lento"
+  ],
+  "tutorial": "È un esercizio di isolamento per i glutei, da eseguire con una gamba alla volta."
+ },
+ "calf_raise_machine": {
+  "name": "Calf raise in piedi alla macchina",
+  "shortName": "Calf raise",
+  "machineName": "Calf machine in piedi",
+  "setup": [
+   "Appoggia gli avampiedi sul bordo del rialzo.",
+   "Regola i supporti per le spalle in modo da stare in posizione eretta sotto di essi, con le ginocchia distese."
+  ],
+  "execution": [
+   "Abbassa lentamente i talloni fino a sentire un buon allungamento.",
+   "Fai una pausa di un secondo in basso.",
+   "Sali sulle punte il più possibile e contrai i polpacci."
+  ],
+  "commonMistake": "Rimbalzare in basso: fermati in allungamento per far lavorare i polpacci.",
+  "cues": [
+   "Pausa in basso",
+   "Sali fino in cima",
+   "Ginocchia distese"
+  ],
+  "tutorial": "Per allenare i polpacci, usa tutta l'escursione del movimento e mantieni il controllo. La pausa in allungamento evita il rimbalzo dovuto al riflesso da stiramento. Tieni le ginocchia distese, ma non bloccate."
+ },
+ "seated_calf_raise": {
+  "name": "Calf raise da seduto",
+  "shortName": "Calf seduto",
+  "machineName": "Calf machine da seduto",
+  "setup": [
+   "Siediti con il cuscinetto sulle cosce, appena sopra le ginocchia, e gli avampiedi sul rialzo."
+  ],
+  "execution": [
+   "Abbassa i talloni fino a sentire l'allungamento, poi sollevali il più possibile."
+  ],
+  "commonMistake": "Eseguire il movimento con un'escursione troppo ridotta.",
+  "cues": [
+   "Allungamento completo",
+   "Contrazione completa"
+  ],
+  "tutorial": "Il calf raise a ginocchia piegate dà maggiore enfasi al soleo."
+ },
+ "leg_press_calf_raise": {
+  "name": "Calf raise alla leg press",
+  "shortName": "Calf alla pressa",
+  "machineName": "Polpacci alla pressa",
+  "setup": [
+   "Siediti alla leg press con gli avampiedi sul bordo inferiore della pedana.",
+   "Mantieni inseriti i blocchi di sicurezza."
+  ],
+  "execution": [
+   "Spingi la pedana con gli avampiedi, poi lascia scendere i talloni in modo controllato fino a sentire l'allungamento."
+  ],
+  "commonMistake": "Piegare le ginocchia per aiutarsi.",
+  "cues": [
+   "Ginocchia distese",
+   "Pausa in allungamento"
+  ],
+  "tutorial": "Una comoda alternativa per allenare i polpacci quando la calf machine è occupata."
+ },
+ "ab_crunch_machine": {
+  "name": "Crunch alla macchina",
+  "shortName": "Crunch",
+  "machineName": "Abdominal machine",
+  "setup": [
+   "Regola il sedile in modo che i cuscinetti poggino sulla parte alta del petto o che le impugnature siano all'altezza delle spalle.",
+   "Blocca i piedi sotto i rulli."
+  ],
+  "execution": [
+   "Arrotonda il busto portando le costole verso il bacino.",
+   "Contrai gli addominali per un istante.",
+   "Torna lentamente alla posizione iniziale senza far appoggiare il pacco pesi."
+  ],
+  "commonMistake": "Tirare con le braccia o piegarsi a livello delle anche: sono gli addominali a flettere la colonna.",
+  "cues": [
+   "Costole verso il bacino",
+   "Espira durante il crunch",
+   "Arrotonda la schiena, non piegarti alle anche"
+  ],
+  "tutorial": "Per avere addominali visibili servono una bassa percentuale di grasso corporeo e una muscolatura ben sviluppata. I crunch con sovraccarico sviluppano il retto dell'addome. Espira completamente nel punto di massima contrazione di ogni ripetizione e mantieni fermo il bacino."
+ },
+ "cable_crunch": {
+  "name": "Crunch al cavo",
+  "shortName": "Crunch al cavo",
+  "machineName": "Crunch al cavo alto in ginocchio",
+  "setup": [
+   "Inginocchiati sotto la carrucola alta e impugna la corda con le mani ai lati della testa."
+  ],
+  "execution": [
+   "Fletti la colonna per eseguire il crunch, poi torna lentamente alla posizione iniziale."
+  ],
+  "commonMistake": "Portare indietro il bacino invece di flettere la colonna.",
+  "cues": [
+   "Bacino fermo",
+   "Gomiti verso le ginocchia"
+  ],
+  "tutorial": "Un'alternativa alla macchina per i crunch, con carico regolabile."
+ },
+ "reverse_crunch": {
+  "name": "Crunch inverso",
+  "shortName": "Crunch inverso",
+  "machineName": "Crunch inverso su panca o a terra",
+  "setup": [
+   "Sdraiati sulla schiena su un tappetino o su una panca piana. Afferra la panca dietro la testa oppure tieni le braccia lungo i fianchi.",
+   "Solleva le gambe con anche e ginocchia piegate a 90°."
+  ],
+  "execution": [
+   "Ruota il bacino verso le costole per sollevarlo dall'appoggio, portando le ginocchia verso il petto.",
+   "Fai una breve pausa.",
+   "Riabbassa lentamente il bacino senza lasciar cadere le gambe."
+  ],
+  "commonMistake": "Slanciare le gambe invece di ruotare il bacino: il bacino deve staccarsi dall'appoggio.",
+  "cues": [
+   "Ruota il bacino",
+   "Rallenta",
+   "Niente slanci"
+  ],
+  "tutorial": "Il crunch inverso pone l'accento sulla parte bassa degli addominali. Per sollevare il bacino, ruotalo verso le costole senza slanciare le gambe. Per aumentare la difficoltà, rallenta la discesa."
+ },
+ "hanging_knee_raise": {
+  "name": "Sollevamento delle ginocchia alla sbarra",
+  "shortName": "Ginocchia alla sbarra",
+  "machineName": "Knee raise alla sbarra",
+  "setup": [
+   "Appenditi a una sbarra con una presa salda e le spalle attive."
+  ],
+  "execution": [
+   "Porta le ginocchia verso il petto ruotando il bacino verso le costole, poi riabbassale lentamente."
+  ],
+  "commonMistake": "Oscillare con il corpo.",
+  "cues": [
+   "Ruota il bacino, non oscillare"
+  ],
+  "tutorial": "Una variante più impegnativa del crunch inverso."
+ },
+ "captains_chair_knee_raise": {
+  "name": "Sollevamento delle ginocchia alla sedia romana",
+  "shortName": "Sollevamento ginocchia",
+  "machineName": "Sedia romana per addominali",
+  "setup": [
+   "Appoggia gli avambracci sui cuscinetti e la schiena allo schienale."
+  ],
+  "execution": [
+   "Porta le ginocchia verso il petto ruotando il bacino verso le costole, poi riabbassale lentamente."
+  ],
+  "commonMistake": "Lasciar cadere le gambe troppo in fretta.",
+  "cues": [
+   "Schiena allo schienale",
+   "Discesa lenta"
+  ],
+  "tutorial": "L'appoggio rende il movimento più facile da controllare rispetto alla variante alla sbarra."
+ },
+ "upright_bike": {
+  "name": "Cyclette verticale",
+  "shortName": "Cyclette",
+  "machineName": "Cyclette",
+  "setup": [
+   "Regola la sella in modo che il ginocchio resti leggermente piegato quando il pedale è nel punto più basso.",
+   "Regola il manubrio per stare comodamente con il busto eretto."
+  ],
+  "execution": [
+   "Pedala con fluidità a 75–90 giri al minuto.",
+   "Nella fase a intensità moderata, mantieni un ritmo che ti permetta di parlare."
+  ],
+  "commonMistake": "Tenere la sella troppo bassa, sovraccaricando le ginocchia.",
+  "cues": [
+   "Pedalata fluida",
+   "Spalle rilassate",
+   "Riesci ancora a parlare"
+  ],
+  "tutorial": "Pedalare a ritmo costante migliora la forma cardiovascolare e favorisce il recupero senza interferire con l'allenamento con i pesi. Il ritmo è moderato se riesci a parlare usando frasi intere."
+ },
+ "sauna": {
+  "name": "Sauna",
+  "shortName": "Sauna",
+  "machineName": "Sauna",
+  "setup": [
+   "Idratati prima di entrare.",
+   "Se è la prima volta, siediti su un asciugamano su una delle panche più basse."
+  ],
+  "execution": [
+   "Rilassati per un massimo di 15 minuti.",
+   "Esci subito se avverti capogiri o malessere.",
+   "Raffreddati gradualmente e poi bevi acqua."
+  ],
+  "commonMistake": "Usare la sauna per dimagrire sudando: perdi solo acqua, non grasso.",
+  "cues": [
+   "Respira lentamente",
+   "Ascolta il tuo corpo",
+   "Reidratati"
+  ],
+  "tutorial": "La sauna serve a rilassarsi, non a perdere grasso o aumentare la massa muscolare. Non usarla se hai problemi cardiovascolari, non ti senti bene, hai bevuto alcol o sei disidratato. Rispetta i limiti di temperatura e le regole esposte nella struttura."
+ }
+}

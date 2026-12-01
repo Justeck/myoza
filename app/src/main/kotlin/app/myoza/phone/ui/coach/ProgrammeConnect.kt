@@ -38,6 +38,9 @@ import app.myoza.phone.ui.Routes
 import app.myoza.phone.ui.components.*
 import app.myoza.phone.ui.theme.rm
 import kotlinx.coroutines.launch
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.put
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
@@ -149,6 +152,9 @@ fun ConnectScreen(nav: NavHostController, incoming: String?, onHandled: () -> Un
     val open = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         uri?.let { u -> ctx.contentResolver.openInputStream(u)?.use { s -> text = s.readBytes().toString(Charsets.UTF_8) }; scope.launch { parsed = MyozaConnect.parse(text, c.profiles.current().constraints) } }
     }
+    val saveContext = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
+        uri?.let { u -> scope.launch { val json = exportContext(c); ctx.contentResolver.openOutputStream(u)?.use { it.write(json.toByteArray()) }; result = ctx.getString(R.string.exported) } }
+    }
     val save = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
         uri?.let { u -> scope.launch { val json = exportBundle(c); ctx.contentResolver.openOutputStream(u)?.use { it.write(json.toByteArray()) }; result = ctx.getString(R.string.exported) } }
     }
@@ -204,6 +210,8 @@ fun ConnectScreen(nav: NavHostController, incoming: String?, onHandled: () -> Un
                 RmCard {
                     Row(verticalAlignment = Alignment.CenterVertically) { Icon(Icons.Rounded.Hub, null, tint = rm.accent); Spacer(Modifier.width(8.dp)); Overline(stringResource(R.string.mcp_bridge)) }
                     Text(stringResource(R.string.mcp_bridge_body), style = MaterialTheme.typography.bodySmall, color = rm.textSecondary, modifier = Modifier.padding(top = 6.dp))
+                    Spacer(Modifier.height(8.dp))
+                    SecondaryButton(stringResource(R.string.export_ai_context), { saveContext.launch("context.json") }, icon = Icons.Rounded.Upload)
                 }
             }
         }
@@ -239,6 +247,19 @@ private fun copy(ctx: Context, text: String) {
 
 suspend fun exportBundle(c: app.myoza.phone.AppContainer): String =
     MyozaConnect.encode(MyozaBundle(title = c.programmes.current()?.name ?: "", createdBy = "Myoza", programme = c.programmes.current()))
+
+/** Snapshot for external assistants (MCP bridge): profile, constraints, programme, recent training. No photos, no keys. */
+suspend fun exportContext(c: app.myoza.phone.AppContainer): String {
+    val obj = buildJsonObject {
+        put("format", "myoza.context"); put("version", 1)
+        put("exportedAt", java.time.Instant.now().toString())
+        put("profile", app.myoza.domain.MyozaJson.encodeToJsonElement(app.myoza.domain.model.UserProfile.serializer(), c.profiles.current()))
+        c.programmes.current()?.let { put("programme", app.myoza.domain.MyozaJson.encodeToJsonElement(ProgrammeDefinition.serializer(), it)) }
+        put("recentTraining", CoachContext.recentSessions(c, 12))
+        put("health", CoachContext.health(c, 14))
+    }
+    return app.myoza.domain.MyozaPrettyJson.encodeToString(JsonObject.serializer(), obj)
+}
 
 /** Copy-paste brief for ChatGPT / Claude / Gemini so they answer in Myoza's format. */
 suspend fun assistantInstructions(c: app.myoza.phone.AppContainer): String {

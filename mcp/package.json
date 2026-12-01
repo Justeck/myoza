@@ -1,0 +1,18 @@
+{
+  "name": "myoza-mcp",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local MCP bridge for Myoza Connect (stdio). Lets MCP-capable assistants read exercise ids, validate programmes and hand plans to the Myoza app for user-approved import.",
+  "type": "module",
+  "bin": {
+    "myoza-mcp": "server.mjs"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node test.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^3.25.76"
+  }
+}
