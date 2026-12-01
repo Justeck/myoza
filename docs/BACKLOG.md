@@ -40,6 +40,18 @@ Status: **implementation paused** (owner's instruction, 2026-12-01) until the nu
 
 - **Nutrition & ecosystem expansion** (owner brief "MYOZA — EXPANDED NUTRITION, PERSONAL CONTENT AND PRODUCT ECOSYSTEM", 2026-12-01) — received; research in [NUTRITION_PLAN.md](NUTRITION_PLAN.md); consultation answered 2026-12-01 (decisions above); **waiting for the owner's explicit go.**
 
+## Progress log (keep updated)
+
+- 2026-12-01 · Rename to Myoza + `app.myoza` (Firebase app registered, project display name Myoza) · new two-tone M mark.
+- 2026-12-01 · RepDB catalogue: 708 exercises (668 + 40 curated twins keep old ids), images bundled, texts in 9 languages
+  (ar/de/es "common mistake" lines finishing after the AI cap reset), library search/filters/variations, custom exercises.
+- 2026-12-01 · DB v2 (personal library, food diary, product cache) with migration test · nutrition domain + 13 tests.
+- 2026-12-01 · Food tab MVP verified on the S24: generic DB 16,084 foods (USDA Foundation/SR/FNDDS + UK CoFID), search,
+  portion sheet, logging (80 g pasta → 297 kcal), water, usual items, copy yesterday, barcode (OFF), label OCR, targets screen.
+- Pending data: Ciqual (server 503, retry), AI common names for foods in 9 languages (scheduled after cap reset).
+- Test devices: emulator too RAM-starved on this PC (16 GB, ~0 free) → testing on the S24 with a temporary QA account
+  (`~/.myoza/qa-accounts.properties`), to be deleted after testing.
+
 ## Outstanding work (all preserved)
 
 1. Rename + brand identity (premium), package migration, Firebase app for `app.myoza`.

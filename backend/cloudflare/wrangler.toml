@@ -1,0 +1,19 @@
+name = "myoza-api"
+main = "src/index.ts"
+compatibility_date = "2026-11-01"
+workers_dev = true
+
+[vars]
+FIREBASE_PROJECT_ID = "myoza-app"
+ENVIRONMENT = "development"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "myoza-dev"
+database_id = "LOCAL_PLACEHOLDER"
+migrations_dir = "migrations"
+
+[triggers]
+crons = ["*/30 * * * *"]
+
+# Secrets (never in this file): OPENAI_API_KEY, OWNER_EMAILS  (wrangler secret put …)
