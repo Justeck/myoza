@@ -26,6 +26,18 @@ class MyozaApp : Application() {
                 pending.delete()
                 app.myoza.phone.account.CloudSyncWorker.request(this@MyozaApp, 0)
             }
+            // API keys are device-bound and never in backups: carry them over from the local account that was moved
+            // (also recovers keys for accounts moved before this existed: any local account on this phone).
+            runCatching {
+                val acct = container.accounts.active
+                if (acct?.cloud == true && container.kv.getString("secret.OPENAI").isNullOrEmpty() && container.kv.getString("secret.ANTHROPIC").isNullOrEmpty() && container.kv.getString("secret.GEMINI").isNullOrEmpty()) {
+                    val marker = java.io.File(filesDir, app.myoza.phone.account.Accounts.PENDING_KEYS_FROM)
+                    val sources = listOfNotNull(marker.takeIf { it.exists() }?.readText()?.trim()) + container.accounts.knownUids().filter { it.startsWith("local-") }
+                    sources.distinct().firstNotNullOfOrNull { uid -> container.accounts.secretsOf(uid).takeIf { it.isNotEmpty() } }
+                        ?.forEach { (k, v, _) -> container.kv.putString(k, v) }
+                    marker.delete()
+                }
+            }
             // Recover anything the watch recorded while we were not running, then refresh the watch.
             runCatching { container.workout.reconcile() }
             container.today.publishToday()

@@ -55,7 +55,10 @@ Debug builds without `~/.myoza/firebase.properties` connect to it at `10.0.2.2` 
 Android 17 blocks local-network addresses by default: debug builds declare `ACCESS_LOCAL_NETWORK` —
 grant it once with `adb shell pm grant app.myoza android.permission.ACCESS_LOCAL_NETWORK`.
 
-## Setting up the real project (owner)
+## Production project
+`myoza-app` (display name Myoza) — Spark plan, Google Analytics off, Firestore `(default)` in `eur3`, Email/Password sign-in, rules deployed (`npx firebase-tools deploy --only firestore:rules --project prod` from `backend/firebase/`; `prod` alias in `.firebaserc`).
+
+## Setting up a new project (reference)
 1. console.firebase.google.com → Add project (Analytics off) → Build › Authentication › Sign-in method:
    enable **Email/Password** → Build › Firestore Database: create (production mode, EU region).
 2. Project settings › Your apps › Add app › Android, package `app.myoza`.

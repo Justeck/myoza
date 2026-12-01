@@ -30,13 +30,8 @@ Format: problem · cause · attempts · alternatives · needed from owner · aff
 - **Alternative:** Trigger it once at home (start any set with Discreet mode on) so it never appears in the gym.
 - **Affected:** First discreet set only.
 
-## B5 — Firebase project for real accounts
-- **Problem:** Cloud accounts, backup and feedback delivery need a Firebase project owned by you; creating accounts on your behalf isn't something the agent does.
-- **Status:** Everything is implemented and verified against the Firebase Local Emulator Suite (sign-up/in, adoption of existing data, backup, restore on a wiped phone, feedback). Release builds without a project run in local-account mode (fully usable, no cloud backup) and can be moved to a cloud account later without data loss.
-- **Needed from owner (≈10 min, free Spark plan):** follow docs/BACKEND.md › *Setting up the real project*, put `projectId`, `apiKey`, `appId` in `~/.myoza/firebase.properties`, then ask for a rebuild (or run `scripts/release.sh`) and deploy `backend/firebase/firestore.rules`.
-- **Affected:** sign-in on other phones, cloud backup, feedback reaching you.
-
 ## Resolved
+- B5 Firebase project — created 1 Dec 2026: `myoza-app` (Spark/free, no Analytics), Android app `app.myoza`, Firestore in `eur3`, Email/Password auth, rules deployed. Config in `~/.myoza/firebase.properties` (not in git).
 - Android 17 blocks apps from reaching local-network addresses (the Firebase emulator host) unless `ACCESS_LOCAL_NETWORK` is granted — debug-only permission added.
 - Cloud restore on the same physical device skipped the download (device-id check) and could overwrite the backup with an empty state — pull is now driven by timestamps only, and uploads refuse to replace a real backup with an empty phone.
 - Signing in then restarting immediately could lose the Firebase session / account record — synchronous account save and a short non-blocking pause before restart.

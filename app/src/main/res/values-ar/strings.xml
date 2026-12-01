@@ -766,6 +766,7 @@
     <string name="your_name">اسمك</string>
     <string name="reauth_needed">النسخ الاحتياطي السحابي متوقف مؤقتًا على هذا الهاتف. سجّل الدخول مجددًا لاستئنافه. لم تفقد أي بيانات.</string>
     <string name="reauth_wrong_account">هذا حساب آخر. سجّل الخروج أولًا لتبديل الحساب.</string>
+    <string name="offline_promise_local">كل شيء يعمل دون اتصال بالإنترنت. انتقل إلى حساب سحابي لحفظ نسخة احتياطية من بياناتك واستخدامها على هواتف أخرى.</string>
     <plurals name="n_sets">
         <item quantity="zero">%d مجموعة</item>
         <item quantity="one">%d مجموعة</item>

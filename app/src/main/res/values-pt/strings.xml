@@ -766,6 +766,7 @@
     <string name="your_name">Seu nome</string>
     <string name="reauth_needed">O backup na nuvem está pausado neste celular. Entre novamente para retomá-lo. Nada foi perdido.</string>
     <string name="reauth_wrong_account">Essa é outra conta. Saia da conta atual antes de trocar.</string>
+    <string name="offline_promise_local">Tudo funciona offline. Mude para uma conta na nuvem para fazer backup dos seus dados e acessá-los em outros celulares.</string>
     <plurals name="n_sets">
         <item quantity="one">%d série</item>
         <item quantity="many">%d séries</item>

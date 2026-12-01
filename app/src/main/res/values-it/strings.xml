@@ -766,6 +766,7 @@
     <string name="your_name">Il tuo nome</string>
     <string name="reauth_needed">Il backup sul cloud è in pausa su questo telefono. Accedi di nuovo per riprenderlo: non hai perso nulla.</string>
     <string name="reauth_wrong_account">È un altro account. Per cambiare account, esci prima da quello attuale.</string>
+    <string name="offline_promise_local">Tutto funziona offline. Passa a un account cloud per fare il backup dei tuoi dati e accedervi da altri telefoni.</string>
     <plurals name="n_sets">
         <item quantity="one">%d serie</item>
         <item quantity="other">%d serie</item>

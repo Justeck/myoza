@@ -1,6 +1,6 @@
 # Myoza — build status
 
-_Last updated 1 Dec 2026, version 0.4.0._
+_Last updated 1 Dec 2026, version 0.4.1._
 
 ## Complete and verified on emulators (Medium Phone API 37 + Wear OS XL Round API 37, paired)
 - **Domain core**: event-sourced session engine (Lamport-ordered, idempotent replay), deterministic double progression, readiness, rep counter, programme validator/generator, model-discovery rules — 44 unit tests.
@@ -20,7 +20,7 @@ _Last updated 1 Dec 2026, version 0.4.0._
 - Real sensor behaviour (HR quality, accelerometer rep accuracy, haptics) on Galaxy Watch Ultra.
 - Samsung Health → Health Connect data on the S24 Ultra.
 - AI on the release build needs the owner's key entered in Settings › AI coach.
-- Cloud accounts on release builds need the owner's Firebase project (docs/BACKEND.md › Setting up the real project); until then release builds use local accounts.
+- Firebase production project `myoza-app` is live (EU); release builds from 0.4.1 use real cloud accounts.
 
 ## Next ideas (not required for 0.1.0)
 - Human review of the machine-translated strings (8 languages generated with the OpenAI API).

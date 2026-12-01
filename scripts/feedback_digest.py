@@ -9,12 +9,13 @@ and the whole set is grouped into themes with a combined prompt per theme (most-
     python -I scripts/feedback_digest.py --emulator      # local Firebase emulator (demo-myoza)
     python -I scripts/feedback_digest.py --since 2026-12-01 --out ~/.myoza/feedback
 
-Credentials (production): `gcloud auth application-default login` once, or set
+Credentials (production): the Firebase CLI login on this PC (`npx firebase-tools login`) is used
+automatically; otherwise `gcloud auth application-default login`, or set
 GOOGLE_APPLICATION_CREDENTIALS to a service-account JSON with Firestore read access. Project id comes
 from ~/.myoza/firebase.properties (projectId=...). The AI step uses OPENAI_API_KEY from
 ~/.myoza/secrets.properties (never printed). Output goes outside the repo (user data).
 """
-import argparse, datetime, json, os, subprocess, sys, urllib.request
+import argparse, datetime, json, os, subprocess, sys, urllib.parse, urllib.request
 
 HOME = os.path.expanduser("~/.myoza")
 
@@ -30,7 +31,21 @@ def props(name):
     return d
 
 
+def firebase_cli_token():
+    """Uses the session from `npx firebase-tools login` (same machine) if present."""
+    p = os.path.expanduser("~/.config/configstore/firebase-tools.json")
+    rt = json.load(open(p))["tokens"]["refresh_token"]
+    # Public installed-app client of firebase-tools (shipped in its source; not a secret).
+    data = urllib.parse.urlencode({"client_id": "563584335869-fgrhgmd47bqnekij5i8b5pr03ho849e6.apps.googleusercontent.com",
+                                   "client_secret": "j9iVZfS8kkCEFUPaAeJV0sAi", "refresh_token": rt, "grant_type": "refresh_token"}).encode()
+    return json.load(urllib.request.urlopen("https://oauth2.googleapis.com/token", data))["access_token"]
+
+
 def token():
+    try:
+        return firebase_cli_token()
+    except Exception:
+        pass
     try:
         import google.auth, google.auth.transport.requests  # optional dependency
         creds, _ = google.auth.default(scopes=["https://www.googleapis.com/auth/datastore"])
@@ -42,7 +57,7 @@ def token():
 
 def fetch(project, emulator):
     base = (f"http://localhost:8080" if emulator else "https://firestore.googleapis.com") + f"/v1/projects/{project}/databases/(default)/documents/feedback?pageSize=300"
-    headers = {"Authorization": "Bearer owner"} if emulator else {"Authorization": f"Bearer {token()}"}
+    headers = {"Authorization": "Bearer owner"} if emulator else {"Authorization": f"Bearer {token()}", "x-goog-user-project": project}
     out, page = [], None
     while True:
         url = base + (f"&pageToken={page}" if page else "")

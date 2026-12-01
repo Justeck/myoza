@@ -766,6 +766,7 @@
     <string name="your_name">Dein Name</string>
     <string name="reauth_needed">Das Cloud-Backup ist auf diesem Smartphone pausiert. Melde dich erneut an, um es fortzusetzen. Es sind keine Daten verloren gegangen.</string>
     <string name="reauth_wrong_account">Das ist ein anderes Konto. Melde dich zuerst ab, um das Konto zu wechseln.</string>
+    <string name="offline_promise_local">Alles funktioniert offline. Wechsle zu einem Cloud-Konto, um deine Daten zu sichern und auf anderen Smartphones zu nutzen.</string>
     <plurals name="n_sets">
         <item quantity="one">%d Satz</item>
         <item quantity="other">%d Sätze</item>

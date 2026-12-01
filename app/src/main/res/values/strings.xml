@@ -794,4 +794,5 @@
     <string name="your_name">Your name</string>
     <string name="reauth_needed">Cloud backup is paused on this phone. Sign in again to resume it — nothing has been lost.</string>
     <string name="reauth_wrong_account">That is a different account. Sign out first to switch accounts.</string>
+    <string name="offline_promise_local">Everything works offline. Move to a cloud account to back up your data and use it on other phones.</string>
 </resources>

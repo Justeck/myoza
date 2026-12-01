@@ -71,7 +71,7 @@ fun AccountScreen(nav: NavHostController) {
                             }, style = MaterialTheme.typography.bodySmall, color = rm.textSecondary,
                         )
                     }
-                    Text(stringResource(R.string.offline_promise), style = MaterialTheme.typography.bodySmall, color = rm.textTertiary, modifier = Modifier.padding(top = 6.dp))
+                    Text(stringResource(if (a.cloud) R.string.offline_promise else R.string.offline_promise_local), style = MaterialTheme.typography.bodySmall, color = rm.textTertiary, modifier = Modifier.padding(top = 6.dp))
                 }
             }
             if (a.cloud && Cloud.configured && Cloud.currentUid(ctx) != a.uid) item {
@@ -171,6 +171,7 @@ private fun LinkCloudDialog(onDismiss: () -> Unit, reauthEmail: String? = null) 
                     val acct = if (existing) Cloud.signIn(ctx, email, password) else Cloud.signUp(ctx, name, email, password)
                     // Hand the local data to the new account: it is imported on the next start, then uploaded.
                     File(ctx.filesDir, Accounts.PENDING_IMPORT).writeText(c.scope.async { c.backup.export() }.await())
+                    c.accounts.active?.uid?.let { File(ctx.filesDir, Accounts.PENDING_KEYS_FROM).writeText(it) }
                     c.accounts.activate(acct.copy(displayName = acct.displayName.ifBlank { name }), isNewAccount = false)
                     c.accounts.needsRestore = false
                     Accounts.restartApp(ctx as Activity)

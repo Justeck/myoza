@@ -1,1 +1,1 @@
-{ "projects": { "default": "demo-myoza" } }
+{ "projects": { "default": "demo-myoza", "prod": "myoza-app" } }

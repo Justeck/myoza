@@ -766,6 +766,7 @@
     <string name="your_name">Ваше имя</string>
     <string name="reauth_needed">Резервное копирование в облако на этом телефоне приостановлено. Войдите снова, чтобы продолжить — данные не потеряны.</string>
     <string name="reauth_wrong_account">Это другой аккаунт. Чтобы переключиться на него, сначала выйдите из текущего.</string>
+    <string name="offline_promise_local">Всё работает без интернета. Перейдите на облачный аккаунт, чтобы сохранять резервные копии данных и пользоваться ими на других телефонах.</string>
     <plurals name="n_sets">
         <item quantity="one">%d подход</item>
         <item quantity="few">%d подхода</item>

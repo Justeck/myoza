@@ -766,6 +766,7 @@
     <string name="your_name">Tu nombre</string>
     <string name="reauth_needed">La copia de seguridad en la nube está en pausa en este teléfono. Vuelve a iniciar sesión para reanudarla. No se ha perdido nada.</string>
     <string name="reauth_wrong_account">Esa es otra cuenta. Cierra sesión primero para cambiar de cuenta.</string>
+    <string name="offline_promise_local">Todo funciona sin conexión. Pásate a una cuenta en la nube para guardar una copia de seguridad de tus datos y acceder a ellos desde otros móviles.</string>
     <plurals name="n_sets">
         <item quantity="one">%d serie</item>
         <item quantity="many">%d series</item>

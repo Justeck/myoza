@@ -71,6 +71,26 @@ class Accounts(context: Context) {
         prefs.edit().putBoolean(K_LEGACY_CLAIMED, true).putBoolean(K_NEEDS_RESTORE, false).putBoolean(K_NEW, false).commit()
     }
 
+    /** Accounts that have signed in on this phone (their database files may still be here). */
+    fun knownUids(): Set<String> = prefs.getStringSet(K_KNOWN, emptySet())!!.toSet()
+
+    /**
+     * Device-bound secrets (API keys, encrypted with this phone's Keystore) of another account on this phone.
+     * Used when a local account becomes a cloud account: backups deliberately exclude keys, so they are copied
+     * directly from the old database file instead.
+     */
+    fun secretsOf(uid: String): List<Triple<String, String, Long>> {
+        val f = ctx.getDatabasePath("myoza-$uid.db")
+        if (!f.exists()) return emptyList()
+        return runCatching {
+            android.database.sqlite.SQLiteDatabase.openDatabase(f.path, null, android.database.sqlite.SQLiteDatabase.OPEN_READONLY).use { db ->
+                db.rawQuery("SELECT `key`, `value`, `updatedAt` FROM kv WHERE `key` LIKE 'secret.%' AND `value` != ''", null).use { c ->
+                    buildList { while (c.moveToNext()) add(Triple(c.getString(0), c.getString(1), c.getLong(2))) }
+                }
+            }
+        }.getOrDefault(emptyList())
+    }
+
     fun deleteLocalData(uid: String) {
         val db = ctx.getDatabasePath("myoza-$uid.db")
         for (suffix in listOf("", "-wal", "-shm", "-journal")) File(db.path + suffix).delete()
@@ -84,6 +104,8 @@ class Accounts(context: Context) {
         private const val K_LEGACY_CLAIMED = "legacy_claimed"
         /** Backup JSON handed from a local account to the cloud account it was moved to (imported on next start). */
         const val PENDING_IMPORT = "pending-account-import.json"
+        /** uid of the local account whose data was just moved (its keys are copied over on next start). */
+        const val PENDING_KEYS_FROM = "pending-keys-from.txt"
 
         /** The database is chosen at process start, so switching accounts restarts the app (a second, once). */
         suspend fun restartApp(activity: Activity) {

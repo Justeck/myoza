@@ -766,6 +766,7 @@
     <string name="your_name">Votre nom</string>
     <string name="reauth_needed">La sauvegarde dans le cloud est en pause sur ce téléphone. Reconnectez-vous pour la reprendre. Rien n’a été perdu.</string>
     <string name="reauth_wrong_account">Il s’agit d’un autre compte. Déconnectez-vous d’abord pour changer de compte.</string>
+    <string name="offline_promise_local">Tout fonctionne hors ligne. Passez à un compte cloud pour sauvegarder vos données et y accéder depuis d’autres téléphones.</string>
     <plurals name="n_sets">
         <item quantity="one">%d série</item>
         <item quantity="many">%d séries</item>

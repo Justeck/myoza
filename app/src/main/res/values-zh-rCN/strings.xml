@@ -766,6 +766,7 @@
     <string name="your_name">你的姓名</string>
     <string name="reauth_needed">此手机的云备份已暂停。重新登录即可恢复备份，数据没有丢失。</string>
     <string name="reauth_wrong_account">这不是原来的账号。如需切换账号，请先退出登录。</string>
+    <string name="offline_promise_local">所有功能均可离线使用。切换到云端账号，即可备份数据，并在其他手机上使用。</string>
     <plurals name="n_sets">
         <item quantity="other">%d 组</item>
     </plurals>

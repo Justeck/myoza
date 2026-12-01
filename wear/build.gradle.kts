@@ -17,8 +17,8 @@ android {
         applicationId = "app.myoza"
         minSdk = 33
         targetSdk = 37
-        versionCode = 5
-        versionName = "0.4.0"
+        versionCode = 7
+        versionName = "0.4.2"
     }
     signingConfigs {
         create("release") {
