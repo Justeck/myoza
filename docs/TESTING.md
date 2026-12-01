@@ -38,6 +38,10 @@ UI automation helpers: `scripts/drive.py` (UI Automator dump + taps) and `script
 | Release sync latency (watch→phone / phone→watch) | 2.2–2.5 s |
 | In-place upgrade (`adb install -r`) keeps an active session | ✅ |
 | AI routing (debug, real OpenAI calls): brief, exercise setup and simple chat on gpt-6-luna; nuanced chat escalates to gpt-6.2-sol (Economy) / gpt-6.2-astra (Max) | ✅ |
+| 0.3.0 (emulator, generated test photos): Library "All" A–Z; predictive back keeps shrinking to nothing (recorded frame by frame), cancelled swipe restores the page | ✅ |
+| 0.3.0: weight goal type (karting → fight → karting) changes title + icon on Body and Today; "Add a weight goal" when none | ✅ |
+| 0.3.0: progress photo analysis — two photos (daylight bedroom vs warm-lamp hallway, different distance/tilt) → cut out, same size/position, matched colour; model auto-download handled | ✅ |
+| 0.3.0: machine scan (2 photos) → Technogym / Selection 900 - Leg Press / seat 7 / 5 kg steps; scale scan → Withings Body Smart + 9 metrics + specs (web search) | ✅ |
 | Gemini 4 / Claude live discovery | unit-tested with realistic model lists; no Gemini/Anthropic key available to call live |
 
 ## Physical devices (S24 Ultra SM-S928B + Galaxy Watch Ultra SM-L715F, Android 17, 1 Dec 2026)

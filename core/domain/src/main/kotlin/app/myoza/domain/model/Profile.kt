@@ -58,12 +58,23 @@ data class UserProfile(
     val constraints: List<Constraint> = emptyList(),
 )
 
+/** What a weight limit is for — drives the icon and wording, so the card matches each person's goal. */
+@Serializable
+enum class WeightGoalKind { KARTING, MOTORSPORT, COMBAT, ROWING, CYCLING, RUNNING, CLIMBING, JOCKEY, BODYBUILDING, HEALTH, CUSTOM }
+
+/**
+ * A personal weight limit: body weight + gear must stay under a target (karting class, fight weigh-in,
+ * lightweight rowing, a competition class…). Historically karting-only, hence the name.
+ */
 @Serializable
 data class KartingConfig(
     val enabled: Boolean = true,
     val targetTotalKg: Double = 85.0,
     val equipmentKg: Double = 3.5,
     val equipmentNotes: String = "Helmet, suit, gloves, boots, rib protector",
+    val kind: WeightGoalKind = WeightGoalKind.KARTING,
+    /** Name shown for CUSTOM goals (e.g. "Lightweight class"). */
+    val label: String = "",
 )
 
 /** Result of the karting weight calculator. Positive margin = under the target. */

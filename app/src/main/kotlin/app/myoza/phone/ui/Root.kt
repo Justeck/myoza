@@ -1,6 +1,8 @@
 package app.myoza.phone.ui
 
 import androidx.compose.animation.*
+import androidx.compose.animation.core.FastOutLinearInEasing
+import androidx.compose.animation.core.keyframes
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -103,11 +105,21 @@ fun MyozaRoot(settings: AppSettings, openReportId: String?, onReportOpened: () -
     }
 }
 
+/** Full length of the predictive-back timeline (the release finishes whatever is left of it). */
+private const val BACK_MS = 260
+
 @Composable
 private fun AppNav(nav: NavHostController, start: String, importText: String?, onImportHandled: () -> Unit) {
     val enter = fadeIn(tween(220)) + slideInHorizontally(tween(260)) { it / 12 }
     val exit = fadeOut(tween(160))
-    NavHost(nav, startDestination = start, enterTransition = { enter }, exitTransition = { exit }, popEnterTransition = { fadeIn(tween(200)) }, popExitTransition = { fadeOut(tween(160)) + slideOutHorizontally(tween(220)) { it / 12 } }) {
+    NavHost(
+        nav, startDestination = start, enterTransition = { enter }, exitTransition = { exit },
+        popEnterTransition = { fadeIn(tween(200)) }, popExitTransition = { fadeOut(tween(160)) + slideOutHorizontally(tween(220)) { it / 12 } },
+        // Predictive back: while dragging, the page eases down a little; on release the same curve continues,
+        // shrinking and fading it all the way out (no pause at 90%). The gesture scrubs this timeline.
+        predictivePopEnterTransition = { _ -> fadeIn(keyframes { durationMillis = BACK_MS; 0.75f at BACK_MS / 2 }, initialAlpha = 0.45f) + scaleIn(keyframes { durationMillis = BACK_MS; 0.97f at BACK_MS / 2 }, initialScale = 0.94f) },
+        predictivePopExitTransition = { _ -> scaleOut(keyframes { durationMillis = BACK_MS; 0.86f at BACK_MS / 2 using FastOutLinearInEasing }, targetScale = 0f) + fadeOut(keyframes { durationMillis = BACK_MS; 0.92f at BACK_MS / 2 }) },
+    ) {
         composable(Routes.ONBOARDING) { OnboardingScreen(onDone = { nav.navigate(Routes.TODAY) { popUpTo(0) } }) }
         composable(Routes.TODAY) { TodayScreen(nav) }
         composable(Routes.PROGRESS) { ProgressScreen(nav) }

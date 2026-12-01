@@ -47,7 +47,7 @@ object CoachContext {
             if (p.likes.isNotEmpty()) appendLine("- Likes: ${p.likes.joinToString()}; dislikes: ${p.dislikes.joinToString()}")
             if (p.limitations.isNotEmpty()) appendLine("- Limitations: ${p.limitations.joinToString()}")
             if (p.lifestyleNotes.isNotBlank()) appendLine("- Lifestyle: ${p.lifestyleNotes}")
-            p.karting?.takeIf { it.enabled }?.let { appendLine("- Karting: keep body + gear (${it.equipmentKg} kg) under ${it.targetTotalKg} kg") }
+            p.karting?.takeIf { it.enabled }?.let { appendLine("- Weight limit (${it.kind.name.lowercase()}${it.label.takeIf { l -> l.isNotBlank() }?.let { l -> " - $l" } ?: ""}): keep body${if (it.equipmentKg > 0) " + gear (${it.equipmentKg} kg)" else ""} under ${it.targetTotalKg} kg") }
             val mem = c.reports.memoryEntries()
             if (mem.isNotEmpty()) { appendLine("COACH MEMORY"); mem.takeLast(25).forEach { appendLine("- ${it.key}: ${it.value}") } }
         }

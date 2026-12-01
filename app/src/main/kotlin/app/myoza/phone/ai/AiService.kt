@@ -43,7 +43,7 @@ class AiService(private val c: AppContainer) {
         return AiModels.modelFor(s.aiProvider, s.aiTier, task, c.models.lineup(s.aiProvider), overrides())
     }
 
-    suspend fun <T> run(task: AiTask, system: String, messages: List<AiMessage>, schema: JsonObject?, serializer: KSerializer<T>?, schemaName: String = "result"): AiOutcome<T> {
+    suspend fun <T> run(task: AiTask, system: String, messages: List<AiMessage>, schema: JsonObject?, serializer: KSerializer<T>?, schemaName: String = "result", images: List<ByteArray> = emptyList(), webSearch: Boolean = false): AiOutcome<T> {
         val s = c.settings.current()
         val provider = s.aiProvider
         val client = clientFor(provider) ?: return AiOutcome.Unavailable(AiOutcome.Reason.NO_PROVIDER)
@@ -53,7 +53,7 @@ class AiService(private val c: AppContainer) {
         if (c.reports.callsSince(hourAgo, task.name) >= task.hourlyLimit) return AiOutcome.Unavailable(AiOutcome.Reason.RATE_LIMITED_LOCALLY)
         s.aiMonthlyLimitUsd?.let { limit -> if (monthSpendUsd() >= limit) return AiOutcome.Unavailable(AiOutcome.Reason.BUDGET) }
 
-        val req = AiRequest(system, messages, schema, schemaName, task.maxOutputTokens, AiModels.effortFor(s.aiTier, task.complexity))
+        var req = AiRequest(system, messages, schema, schemaName, task.maxOutputTokens, AiModels.effortFor(s.aiTier, task.complexity), images, webSearch)
         var refreshedLineup = false
         var attempt = 0
         var lastError: Throwable? = null
@@ -62,7 +62,8 @@ class AiService(private val c: AppContainer) {
             val t0 = System.currentTimeMillis()
             try {
                 val r = client.complete(key, model, req)
-                val cost = AiModels.cost(r.model, r.inputTokens, r.outputTokens, r.cachedTokens)
+                // Web search is billed per search on top of tokens (~$0.01 each); count one per call as an estimate.
+                val cost = AiModels.cost(r.model, r.inputTokens, r.outputTokens, r.cachedTokens) + if (req.webSearch) 0.01 else 0.0
                 c.reports.recordUsage(AiUsageEntity(at = System.currentTimeMillis(), provider = provider.name, model = r.model, purpose = task.name, inputTokens = r.inputTokens, outputTokens = r.outputTokens, cachedTokens = r.cachedTokens, costUsd = cost, success = true, latencyMs = System.currentTimeMillis() - t0))
                 if (serializer == null) {
                     @Suppress("UNCHECKED_CAST")
@@ -83,6 +84,8 @@ class AiService(private val c: AppContainer) {
                     refreshedLineup = true
                     c.models.refresh(provider, key)?.let { l -> AiModels.modelFor(provider, s.aiTier, task, l, overrides())?.let { m -> if (m != model) { model = m; attempt--; continue } } }
                 }
+                // A model/account without the search tool (or search + strict schema): answer from the photos alone.
+                if (e.code == 400 && req.webSearch) { req = req.copy(webSearch = false); attempt--; continue }
                 if (!e.retryable) return AiOutcome.Unavailable(AiOutcome.Reason.PROVIDER_ERROR, e.message ?: "")
                 delay(1500L * attempt * attempt)
             } catch (e: java.io.IOException) {

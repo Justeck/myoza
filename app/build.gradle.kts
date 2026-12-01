@@ -17,10 +17,20 @@ android {
         applicationId = "app.myoza"
         minSdk = 30
         targetSdk = 37
-        versionCode = 3
-        versionName = "0.2.0"
+        versionCode = 4
+        versionName = "0.3.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         buildConfigField("String", "DEV_OPENAI_KEY", "\"\"")
+    }
+    // ML Kit pose detection ships ~20 MB of native code per CPU: build one APK per ABI
+    // (arm64-v8a for phones, x86_64 for the emulator) instead of one fat APK.
+    splits {
+        abi {
+            isEnable = true
+            reset()
+            include("arm64-v8a", "x86_64")
+            isUniversalApk = false
+        }
     }
     signingConfigs {
         create("release") {
@@ -82,6 +92,8 @@ dependencies {
     implementation(libs.work.runtime)
     implementation(libs.health.connect)
     implementation(libs.kotlinx.coroutines.play)
+    implementation(libs.mlkit.pose)
+    implementation(libs.mlkit.subject.segmentation)
     testImplementation(libs.junit)
     testImplementation(libs.truth)
     testImplementation(libs.okhttp.mockwebserver)

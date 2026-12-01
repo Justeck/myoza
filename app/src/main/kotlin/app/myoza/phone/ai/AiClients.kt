@@ -22,7 +22,13 @@ data class AiRequest(
     val schemaName: String = "result",
     val maxOutputTokens: Int = 2000,
     val effort: String = "low",
+    /** JPEG images attached to the last user message. */
+    val images: List<ByteArray> = emptyList(),
+    /** Let the model search the web (provider's built-in search tool). */
+    val webSearch: Boolean = false,
 )
+
+internal fun b64(bytes: ByteArray): String = android.util.Base64.encodeToString(bytes, android.util.Base64.NO_WRAP)
 
 data class AiResponse(val text: String, val model: String, val inputTokens: Int, val outputTokens: Int, val cachedTokens: Int)
 
@@ -73,8 +79,17 @@ class OpenAiClient : AiClient {
             put("model", model)
             put("instructions", req.system)
             putJsonArray("input") {
-                req.messages.forEach { m -> addJsonObject { put("role", m.role); put("content", m.text) } }
+                req.messages.forEachIndexed { i, m ->
+                    addJsonObject {
+                        put("role", m.role)
+                        if (i == req.messages.lastIndex && req.images.isNotEmpty() && m.role == "user") putJsonArray("content") {
+                            addJsonObject { put("type", "input_text"); put("text", m.text) }
+                            req.images.forEach { img -> addJsonObject { put("type", "input_image"); put("image_url", "data:image/jpeg;base64," + b64(img)); put("detail", "high") } }
+                        } else put("content", m.text)
+                    }
+                }
             }
+            if (req.webSearch) putJsonArray("tools") { addJsonObject { put("type", "web_search") } }
             put("max_output_tokens", req.maxOutputTokens)
             put("store", false)
             if (model.startsWith("gpt-5") || model.startsWith("gpt-6") || model.startsWith("o")) putJsonObject("reasoning") { put("effort", req.effort) }
@@ -109,29 +124,56 @@ class OpenAiClient : AiClient {
 /** Anthropic Messages API (anthropic-version 2026-10-21) with structured outputs via output_config.format. */
 class AnthropicClient : AiClient {
     override suspend fun complete(apiKey: String, model: String, req: AiRequest): AiResponse {
-        val body = buildJsonObject {
-            put("model", model)
-            put("max_tokens", req.maxOutputTokens.coerceAtLeast(1024))
-            put("system", req.system)
-            putJsonArray("messages") {
-                req.messages.forEach { m -> addJsonObject { put("role", if (m.role == "assistant") "assistant" else "user"); put("content", m.text) } }
+        val fallbacks = model.startsWith("claude-opus-5-5") || model.startsWith("claude-sonnet-5-5")
+        val messages = buildJsonArray {
+            req.messages.forEachIndexed { i, m ->
+                addJsonObject {
+                    put("role", if (m.role == "assistant") "assistant" else "user")
+                    if (i == req.messages.lastIndex && req.images.isNotEmpty() && m.role != "assistant") putJsonArray("content") {
+                        req.images.forEach { img -> addJsonObject { put("type", "image"); putJsonObject("source") { put("type", "base64"); put("media_type", "image/jpeg"); put("data", b64(img)) } } }
+                        addJsonObject { put("type", "text"); put("text", m.text) }
+                    } else put("content", m.text)
+                }
             }
-            putJsonObject("output_config") {
-                put("effort", req.effort)
-                req.schema?.let { s -> putJsonObject("format") { put("type", "json_schema"); put("schema", s) } }
+        }.toMutableList()
+        var inTok = 0; var outTok = 0; var cached = 0
+        var res: JsonObject
+        var turns = 0
+        while (true) {
+            val body = buildJsonObject {
+                put("model", model)
+                put("max_tokens", req.maxOutputTokens.coerceAtLeast(1024))
+                put("system", req.system)
+                put("messages", JsonArray(messages))
+                putJsonObject("output_config") {
+                    put("effort", req.effort)
+                    req.schema?.let { s -> putJsonObject("format") { put("type", "json_schema"); put("schema", s) } }
+                }
+                if (req.webSearch) putJsonArray("tools") {
+                    // Haiku keeps the basic search tool; newer Sonnet/Opus/Fable use the filtering version.
+                    addJsonObject { put("type", if (model.contains("haiku")) "web_search_20250305" else "web_search_20260209"); put("name", "web_search"); put("max_uses", 3) }
+                }
+                if (fallbacks) put("fallbacks", "default")
             }
-            if (model.startsWith("claude-opus-5-5") || model.startsWith("claude-sonnet-5-5")) put("fallbacks", "default")
+            val b = Request.Builder().url("https://api.anthropic.com/v1/messages")
+                .header("x-api-key", apiKey)
+                .header("anthropic-version", "2026-10-21")
+            if (fallbacks) b.header("anthropic-beta", "server-side-fallback-2026-07-01")
+            res = send(b.post(body.toString().toRequestBody(JSON_MT)).build())
+            inTok += res.int("usage", "input_tokens") + res.int("usage", "cache_read_input_tokens")
+            outTok += res.int("usage", "output_tokens"); cached += res.int("usage", "cache_read_input_tokens")
+            // Long server-side searches can pause the turn: send the partial answer back so it continues.
+            if (res["stop_reason"]?.jsonPrimitive?.contentOrNull == "pause_turn" && turns++ < 3) {
+                messages += buildJsonObject { put("role", "assistant"); put("content", res["content"] ?: JsonArray(emptyList())) }
+                continue
+            }
+            break
         }
-        val b = Request.Builder().url("https://api.anthropic.com/v1/messages")
-            .header("x-api-key", apiKey)
-            .header("anthropic-version", "2026-10-21")
-        if (model.startsWith("claude-opus-5-5") || model.startsWith("claude-sonnet-5-5")) b.header("anthropic-beta", "server-side-fallback-2026-07-01")
-        val res = send(b.post(body.toString().toRequestBody(JSON_MT)).build())
         if (res["stop_reason"]?.jsonPrimitive?.contentOrNull == "refusal") throw AiRefusalException("The model declined this request")
-        val text = res["content"]?.jsonArray.orEmpty()
-            .filter { it.jsonObject["type"]?.jsonPrimitive?.content == "text" }
-            .joinToString("") { it.jsonObject["text"]?.jsonPrimitive?.content ?: "" }
-        return AiResponse(text, res["model"]?.jsonPrimitive?.content ?: model, res.int("usage", "input_tokens") + res.int("usage", "cache_read_input_tokens"), res.int("usage", "output_tokens"), res.int("usage", "cache_read_input_tokens"))
+        val texts = res["content"]?.jsonArray.orEmpty().filter { it.jsonObject["type"]?.jsonPrimitive?.content == "text" }.map { it.jsonObject["text"]?.jsonPrimitive?.content ?: "" }
+        // With tools, narration can precede the answer; the structured answer is the last text block.
+        val text = if (req.webSearch && req.schema != null) texts.lastOrNull().orEmpty() else texts.joinToString("")
+        return AiResponse(text, res["model"]?.jsonPrimitive?.content ?: model, inTok, outTok, cached)
     }
 
     override suspend fun listModels(apiKey: String): List<String> {
@@ -158,8 +200,17 @@ class GeminiClient : AiClient {
         val body = buildJsonObject {
             putJsonObject("systemInstruction") { putJsonArray("parts") { addJsonObject { put("text", req.system) } } }
             putJsonArray("contents") {
-                req.messages.forEach { m -> addJsonObject { put("role", if (m.role == "assistant") "model" else "user"); putJsonArray("parts") { addJsonObject { put("text", m.text) } } } }
+                req.messages.forEachIndexed { i, m ->
+                    addJsonObject {
+                        put("role", if (m.role == "assistant") "model" else "user")
+                        putJsonArray("parts") {
+                            if (i == req.messages.lastIndex && m.role != "assistant") req.images.forEach { img -> addJsonObject { putJsonObject("inline_data") { put("mime_type", "image/jpeg"); put("data", b64(img)) } } }
+                            addJsonObject { put("text", m.text) }
+                        }
+                    }
+                }
             }
+            if (req.webSearch) putJsonArray("tools") { addJsonObject { putJsonObject("google_search") {} } }
             putJsonObject("generationConfig") {
                 put("maxOutputTokens", req.maxOutputTokens)
                 req.schema?.let { s -> put("responseMimeType", "application/json"); put("responseJsonSchema", s) }

@@ -312,8 +312,12 @@ private fun WeighCard(latest: MeasurementEntity?, karting: app.myoza.domain.mode
             if (latest != null && karting?.enabled == true) {
                 val r = karting.evaluate(latest.value)
                 Pill(
-                    if (karting.equipmentKg <= 0) stringResource(R.string.karting_set_gear) else stringResource(R.string.karting_margin, fmtKg(r.marginKg)),
-                    color = if (r.withinTarget) rm.success else rm.warning, background = rm.surfaceHigh, icon = Icons.Rounded.SportsMotorsports,
+                    when {
+                        karting.equipmentKg <= 0 && weightGoalUsesGear(karting.kind) -> stringResource(R.string.set_gear)
+                        r.withinTarget -> stringResource(R.string.karting_margin, fmtKg(r.marginKg))
+                        else -> stringResource(R.string.over_by_x, fmtKg(-r.marginKg))
+                    },
+                    color = if (r.withinTarget) rm.success else rm.warning, background = rm.surfaceHigh, icon = weightGoalIcon(karting.kind),
                 )
             } else if (!weighedToday) Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, null, tint = rm.textTertiary)
         }

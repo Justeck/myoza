@@ -16,6 +16,8 @@ enum class AiTask(val maxOutputTokens: Int, val hourlyLimit: Int, val complexity
     COACH_CHAT(1800, 60, Complexity.SIMPLE),
     ONBOARDING(2500, 60, Complexity.SIMPLE),
     DAILY_BRIEF(1200, 6, Complexity.SIMPLE),
+    /** Reading machine/scale photos (+ a quick web lookup of the model's specs). */
+    PHOTO_SCAN(3000, 20, Complexity.SIMPLE),
     MODEL_CLASSIFY(1500, 6, Complexity.SIMPLE),
 
     /** Interpretation with nuance: Economy → balanced model, Max → top model. */

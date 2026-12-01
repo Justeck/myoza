@@ -60,9 +60,13 @@ fun LibraryScreen(nav: NavHostController) {
     var query by remember { mutableStateOf("") }
     var region by remember { mutableStateOf<BodyRegion?>(null) }
     val settings by c.settings.settings.collectAsState(initial = null)
+    val collator = remember(lang) { java.text.Collator.getInstance(Locale.forLanguageTag(lang)).apply { strength = java.text.Collator.PRIMARY } }
     val list = ExerciseCatalog.liftingExercises.filter { e ->
         (region == null || e.primary.firstOrNull()?.region() == region) &&
             (query.isBlank() || c.texts.name(e.id, lang).contains(query, true) || (settings?.let { c.texts.machineName(e.id, lang, it.machineLanguage) } ?: "").contains(query, true))
+    }.let { l ->
+        // "All" is an A–Z index (locale-aware); the region tabs keep the curated movement order.
+        if (region == null) l.sortedWith(compareBy(collator) { c.texts.name(it.id, lang) }) else l
     }
     Column(Modifier.fillMaxSize().background(rm.background).statusBarsPadding()) {
         Row(Modifier.padding(start = 18.dp, end = 8.dp, top = 12.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -301,22 +305,80 @@ fun MachineEditScreen(nav: NavHostController, machineId: String?, exerciseId: St
         )
     }
     val cur = m ?: return
-    val photo = rememberLauncherForActivityResult(ActivityResultContracts.TakePicturePreview()) { bmp: Bitmap? ->
-        if (bmp != null) scope.launch {
-            val name = "machines/${cur.id}.jpg"
-            withContext(Dispatchers.IO) { File(ctx.filesDir, "machines").mkdirs(); File(ctx.filesDir, name).outputStream().use { bmp.compress(Bitmap.CompressFormat.JPEG, 88, it) } }
-            m = cur.copy(photoPath = name)
+    val defaultName = remember(exerciseId) { c.texts.name(exerciseId, lang) }
+    var shots by remember(cur.id) { mutableStateOf(machinePhotos(ctx, cur.id)) }
+    var scanning by remember { mutableStateOf(false) }
+    var scanMsg by remember { mutableStateOf<String?>(null) }
+    var aiOk by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) { aiOk = c.ai.available() }
+    val input = app.myoza.phone.photos.rememberPhotoInput(maxPick = 4) { uris ->
+        scanning = aiOk; scanMsg = null
+        c.scope.launch {
+            // Save the new photos (first one becomes the machine's cover photo).
+            val saved = withContext(Dispatchers.IO) {
+                uris.mapNotNull { u -> runCatching { app.myoza.phone.photos.Images.load(ctx, u, 1800) }.getOrNull() }.map { bmp ->
+                    val n = machinePhotos(ctx, cur.id).size
+                    val f = File(ctx.filesDir, if (n == 0) "machines/${cur.id}.jpg" else "machines/${cur.id}_${n + 1}.jpg")
+                    app.myoza.phone.photos.Images.save(bmp, f, 88); bmp
+                }
+            }
+            shots = machinePhotos(ctx, cur.id)
+            m = (m ?: cur).let { x -> if (x.photoPath == null && shots.isNotEmpty()) x.copy(photoPath = "machines/${cur.id}.jpg") else x }
+            if (!aiOk || saved.isEmpty()) { scanning = false; return@launch }
+            // Read all photos together (up to 4) and fill only empty fields, so nothing you typed is overwritten.
+            val imgs = withContext(Dispatchers.IO) { shots.takeLast(4).mapNotNull { app.myoza.phone.photos.Images.loadFile(it, 1600) }.map { app.myoza.phone.photos.Images.jpegForAi(it) } }
+            when (val out = app.myoza.phone.ai.PhotoScan.machine(c, exerciseId, imgs)) {
+                is app.myoza.phone.ai.AiOutcome.Ok -> {
+                    val r = out.value
+                    fun keep(cur: String, v: String?) = if (cur.isBlank() && !v.isNullOrBlank()) v.trim() else cur
+                    val anything = listOf(r.name, r.manufacturer, r.model, r.seatPosition, r.notes).any { !it.isNullOrBlank() } || r.incrementKg != null || r.weightStepKg != null
+                    m = (m ?: cur).let { x ->
+                        x.copy(
+                            name = if ((x.name.isBlank() || x.name == defaultName) && !r.name.isNullOrBlank()) r.name.trim() else x.name,
+                            manufacturer = keep(x.manufacturer, r.manufacturer), model = keep(x.model, r.model),
+                            seatPosition = keep(x.seatPosition, r.seatPosition), backrest = keep(x.backrest, r.backrest),
+                            padPosition = keep(x.padPosition, r.padPosition), grip = keep(x.grip, r.grip),
+                            incrementKg = r.incrementKg?.takeIf { it > 0 } ?: x.incrementKg,
+                            weightStepKg = x.weightStepKg ?: r.weightStepKg?.takeIf { it > 0 },
+                            minWeightKg = if (x.minWeightKg == 0.0) r.minWeightKg ?: 0.0 else x.minWeightKg,
+                            maxWeightKg = x.maxWeightKg ?: r.maxWeightKg?.takeIf { it > 0 },
+                            notes = if (x.notes.isBlank()) r.notes?.trim().orEmpty() else x.notes,
+                        )
+                    }
+                    scanMsg = ctx.getString(if (anything) R.string.scan_filled else R.string.scan_nothing)
+                }
+                is app.myoza.phone.ai.AiOutcome.Unavailable -> scanMsg = ctx.getString(R.string.ai_unavailable_x, out.reason.name.lowercase().replace('_', ' '))
+            }
+            scanning = false
         }
     }
-    val bmp = remember(cur.photoPath) { cur.photoPath?.let { runCatching { BitmapFactory.decodeFile(File(ctx.filesDir, it).path) }.getOrNull() } }
     Scaffold(containerColor = rm.background, topBar = { RmTopBar(stringResource(R.string.machine_settings), onBack = { nav.popBackStack() }) },
-        bottomBar = { Box(Modifier.navigationBarsPadding().padding(16.dp)) { PrimaryButton(stringResource(R.string.save), { scope.launch { c.machines.save(cur); nav.popBackStack() } }, Modifier.fillMaxWidth()) } }) { pad ->
+        bottomBar = { Box(Modifier.navigationBarsPadding().padding(16.dp)) { PrimaryButton(stringResource(R.string.save), { scope.launch { c.machines.save(m ?: cur); nav.popBackStack() } }, Modifier.fillMaxWidth()) } }) { pad ->
         LazyColumn(Modifier.padding(pad), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             item {
-                Box(Modifier.fillMaxWidth().height(180.dp).clip(RoundedCornerShape(22.dp)).background(rm.surface).clickable { photo.launch(null) }, contentAlignment = Alignment.Center) {
-                    if (bmp != null) Image(bmp.asImageBitmap(), null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
-                    else Column(horizontalAlignment = Alignment.CenterHorizontally) { Icon(Icons.Rounded.PhotoCamera, null, tint = rm.textTertiary); Text(stringResource(R.string.take_machine_photo), color = rm.textTertiary) }
+                if (shots.isEmpty()) {
+                    Box(Modifier.fillMaxWidth().height(160.dp).clip(RoundedCornerShape(22.dp)).background(rm.surface).clickable { input.takePhoto() }, contentAlignment = Alignment.Center) {
+                        Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.padding(16.dp)) {
+                            Icon(Icons.Rounded.PhotoCamera, null, tint = rm.textTertiary)
+                            Text(stringResource(R.string.take_machine_photo), color = rm.textTertiary)
+                            if (aiOk) Text(stringResource(R.string.machine_scan_hint), style = MaterialTheme.typography.bodySmall, color = rm.textTertiary, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+                        }
+                    }
+                } else Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    shots.forEach { f ->
+                        val b = remember(f.path, shots.size) { runCatching { BitmapFactory.decodeFile(f.path, BitmapFactory.Options().apply { inSampleSize = 4 }) }.getOrNull() }
+                        Box(Modifier.size(120.dp, 150.dp).clip(RoundedCornerShape(16.dp)).background(rm.surface)) { b?.let { Image(it.asImageBitmap(), null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize()) } }
+                    }
                 }
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(top = 8.dp)) {
+                    SecondaryButton(stringResource(R.string.take_photo), { input.takePhoto() }, Modifier.weight(1f), icon = Icons.Rounded.PhotoCamera, height = 44.dp)
+                    SecondaryButton(stringResource(R.string.choose_photos), { input.pickPhotos() }, Modifier.weight(1f), icon = Icons.Rounded.PhotoLibrary, height = 44.dp)
+                }
+                if (scanning) Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 8.dp)) {
+                    CircularProgressIndicator(Modifier.size(16.dp), color = rm.accent, strokeWidth = 2.dp); Spacer(Modifier.width(8.dp))
+                    Text(stringResource(R.string.reading_machine), style = MaterialTheme.typography.bodySmall, color = rm.textSecondary)
+                }
+                scanMsg?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = rm.accentBright, modifier = Modifier.padding(top = 6.dp)) }
                 Text(stringResource(R.string.machine_history_note), style = MaterialTheme.typography.bodySmall, color = rm.textTertiary, modifier = Modifier.padding(top = 6.dp))
             }
             item { Field(stringResource(R.string.name), cur.name) { m = cur.copy(name = it) } }
@@ -334,6 +396,12 @@ fun MachineEditScreen(nav: NavHostController, machineId: String?, exerciseId: St
             item { SettingRow(stringResource(R.string.default_for_exercise), trailing = { RmSwitch(cur.isDefault) { m = cur.copy(isDefault = it) } }) }
         }
     }
+}
+
+/** Photos of one machine: machines/<id>.jpg (cover) then machines/<id>_2.jpg … */
+private fun machinePhotos(ctx: android.content.Context, id: String): List<File> {
+    val dir = File(ctx.filesDir, "machines")
+    return (listOf(File(dir, "$id.jpg")) + (2..8).map { File(dir, "${id}_$it.jpg") }).filter { it.exists() }
 }
 
 @Composable

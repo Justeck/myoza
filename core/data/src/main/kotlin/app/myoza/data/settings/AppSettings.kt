@@ -52,4 +52,6 @@ data class AppSettings(
     val saunaMedicalAck: Boolean = false,
     val showWarmupSuggestions: Boolean = true,
     val reportsConsentHealthData: Boolean = true,
+    /** Opt-in: on-device background removal + pose/size/lighting alignment of progress photos. */
+    val photoAnalysis: Boolean = false,
 )
