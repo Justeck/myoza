@@ -10,6 +10,7 @@ android {
 }
 dependencies {
     api(project(":core:domain"))
+    api(project(":core:data"))
     api(libs.play.wearable)
     implementation(libs.kotlinx.coroutines.play)
     implementation(libs.kotlinx.coroutines.android)

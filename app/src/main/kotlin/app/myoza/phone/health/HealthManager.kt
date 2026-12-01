@@ -1,0 +1,142 @@
+package app.myoza.phone.health
+
+import android.util.Log
+import androidx.health.connect.client.HealthConnectClient
+import androidx.health.connect.client.permission.HealthPermission
+import androidx.health.connect.client.records.*
+import androidx.health.connect.client.records.metadata.Metadata
+import androidx.health.connect.client.request.AggregateRequest
+import androidx.health.connect.client.request.ReadRecordsRequest
+import androidx.health.connect.client.time.TimeRangeFilter
+import app.myoza.data.db.HealthMetricEntity
+import app.myoza.data.repo.HealthRepository
+import app.myoza.domain.readiness.ReadinessEstimate
+import app.myoza.domain.readiness.ReadinessInputs
+import app.myoza.domain.readiness.ReadinessModel
+import app.myoza.phone.AppContainer
+import java.time.Instant
+import java.time.LocalDate
+import java.time.ZoneId
+import java.time.ZoneOffset
+
+/**
+ * Health Connect integration (Samsung Health syncs into Health Connect on Galaxy devices).
+ * Capability detection first; every metric is optional. Only aggregated daily values are cached.
+ */
+class HealthManager(private val c: AppContainer) {
+
+    enum class Status { AVAILABLE, NEEDS_UPDATE, UNAVAILABLE }
+
+    val readPermissions: Set<String> = setOf(
+        HealthPermission.getReadPermission(SleepSessionRecord::class),
+        HealthPermission.getReadPermission(HeartRateVariabilityRmssdRecord::class),
+        HealthPermission.getReadPermission(RestingHeartRateRecord::class),
+        HealthPermission.getReadPermission(StepsRecord::class),
+        HealthPermission.getReadPermission(WeightRecord::class),
+        HealthPermission.getReadPermission(BodyFatRecord::class),
+        HealthPermission.getReadPermission(OxygenSaturationRecord::class),
+        HealthPermission.getReadPermission(ActiveCaloriesBurnedRecord::class),
+        HealthPermission.getReadPermission(HeartRateRecord::class),
+    )
+    val writePermissions: Set<String> = setOf(
+        HealthPermission.getWritePermission(ExerciseSessionRecord::class),
+        HealthPermission.getWritePermission(WeightRecord::class),
+    )
+    val allPermissions get() = readPermissions + writePermissions
+
+    fun status(): Status = when (HealthConnectClient.getSdkStatus(c.appContext)) {
+        HealthConnectClient.SDK_AVAILABLE -> Status.AVAILABLE
+        HealthConnectClient.SDK_UNAVAILABLE_PROVIDER_UPDATE_REQUIRED -> Status.NEEDS_UPDATE
+        else -> Status.UNAVAILABLE
+    }
+
+    private fun client(): HealthConnectClient? = if (status() == Status.AVAILABLE) HealthConnectClient.getOrCreate(c.appContext) else null
+
+    suspend fun granted(): Set<String> = runCatching { client()?.permissionController?.getGrantedPermissions() ?: emptySet() }.getOrDefault(emptySet())
+
+    /** Pulls the last [days] days of daily metrics into the local cache. */
+    suspend fun sync(days: Int = 14): Int {
+        if (!c.settings.current().healthConnect) return 0
+        val hc = client() ?: return 0
+        val granted = granted()
+        val zone = ZoneId.systemDefault()
+        val today = LocalDate.now()
+        val out = mutableListOf<HealthMetricEntity>()
+        val now = System.currentTimeMillis()
+        fun add(type: String, day: LocalDate, v: Double) { out += HealthMetricEntity(type = type, epochDay = day.toEpochDay(), value = v, source = "health_connect", updatedAt = now) }
+        val start = today.minusDays(days.toLong()).atStartOfDay(zone).toInstant()
+        val range = TimeRangeFilter.between(start, Instant.now())
+        try {
+            if (HealthPermission.getReadPermission(SleepSessionRecord::class) in granted) {
+                hc.readRecords(ReadRecordsRequest(SleepSessionRecord::class, range)).records.groupBy { it.endTime.atZone(zone).toLocalDate() }.forEach { (day, list) ->
+                    val asleepMin = list.sumOf { s ->
+                        if (s.stages.isEmpty()) java.time.Duration.between(s.startTime, s.endTime).toMinutes()
+                        else s.stages.filter { it.stage !in setOf(SleepSessionRecord.STAGE_TYPE_AWAKE, SleepSessionRecord.STAGE_TYPE_OUT_OF_BED, SleepSessionRecord.STAGE_TYPE_AWAKE_IN_BED) }
+                            .sumOf { java.time.Duration.between(it.startTime, it.endTime).toMinutes() }
+                    }
+                    add(HealthRepository.SLEEP_HOURS, day, asleepMin / 60.0)
+                    val deep = list.flatMap { it.stages }.filter { it.stage == SleepSessionRecord.STAGE_TYPE_DEEP }.sumOf { java.time.Duration.between(it.startTime, it.endTime).toMinutes() }
+                    val rem = list.flatMap { it.stages }.filter { it.stage == SleepSessionRecord.STAGE_TYPE_REM }.sumOf { java.time.Duration.between(it.startTime, it.endTime).toMinutes() }
+                    if (deep > 0) add(HealthRepository.SLEEP_DEEP_MIN, day, deep.toDouble())
+                    if (rem > 0) add(HealthRepository.SLEEP_REM_MIN, day, rem.toDouble())
+                }
+            }
+            if (HealthPermission.getReadPermission(HeartRateVariabilityRmssdRecord::class) in granted) {
+                hc.readRecords(ReadRecordsRequest(HeartRateVariabilityRmssdRecord::class, range)).records.groupBy { it.time.atZone(zone).toLocalDate() }
+                    .forEach { (d, l) -> add(HealthRepository.HRV_MS, d, l.map { it.heartRateVariabilityMillis }.average()) }
+            }
+            if (HealthPermission.getReadPermission(RestingHeartRateRecord::class) in granted) {
+                hc.readRecords(ReadRecordsRequest(RestingHeartRateRecord::class, range)).records.groupBy { it.time.atZone(zone).toLocalDate() }
+                    .forEach { (d, l) -> add(HealthRepository.RESTING_HR, d, l.map { it.beatsPerMinute.toDouble() }.average()) }
+            }
+            if (HealthPermission.getReadPermission(OxygenSaturationRecord::class) in granted) {
+                hc.readRecords(ReadRecordsRequest(OxygenSaturationRecord::class, range)).records.groupBy { it.time.atZone(zone).toLocalDate() }
+                    .forEach { (d, l) -> add(HealthRepository.SPO2, d, l.map { it.percentage.value }.average()) }
+            }
+            if (HealthPermission.getReadPermission(StepsRecord::class) in granted) {
+                for (i in 0..days) {
+                    val d = today.minusDays(i.toLong())
+                    val agg = hc.aggregate(AggregateRequest(setOf(StepsRecord.COUNT_TOTAL), TimeRangeFilter.between(d.atStartOfDay(zone).toInstant(), d.plusDays(1).atStartOfDay(zone).toInstant())))
+                    agg[StepsRecord.COUNT_TOTAL]?.let { add(HealthRepository.STEPS, d, it.toDouble()) }
+                }
+            }
+        } catch (t: Throwable) {
+            Log.w("MyozaHealth", "sync failed: ${t.message}")
+        }
+        c.health.putAll(out)
+        return out.size
+    }
+
+    /** Writes a completed Myoza workout to Health Connect (if permitted). */
+    suspend fun writeWorkout(startMs: Long, endMs: Long, title: String) {
+        val hc = client() ?: return
+        if (HealthPermission.getWritePermission(ExerciseSessionRecord::class) !in granted()) return
+        runCatching {
+            hc.insertRecords(listOf(ExerciseSessionRecord(
+                startTime = Instant.ofEpochMilli(startMs), startZoneOffset = ZoneOffset.systemDefault().rules.getOffset(Instant.ofEpochMilli(startMs)),
+                endTime = Instant.ofEpochMilli(endMs), endZoneOffset = ZoneOffset.systemDefault().rules.getOffset(Instant.ofEpochMilli(endMs)),
+                exerciseType = ExerciseSessionRecord.EXERCISE_TYPE_STRENGTH_TRAINING, title = title,
+                metadata = Metadata.manualEntry(),
+            )))
+        }
+    }
+
+    suspend fun readinessToday(): ReadinessEstimate? {
+        val today = LocalDate.now().toEpochDay()
+        val sleep = c.health.range(HealthRepository.SLEEP_HOURS, today, today).firstOrNull()?.value
+        val hrv = c.health.range(HealthRepository.HRV_MS, today - 1, today).lastOrNull()?.value
+        val rhr = c.health.range(HealthRepository.RESTING_HR, today - 1, today).lastOrNull()?.value
+        val sessions = c.sessions.completed()
+        val lastTwo = sessions.take(2).flatMap { c.sessions.setsForSession(it.sessionId) }.mapNotNull { it.difficulty }
+        val daysSince = sessions.firstOrNull()?.let { (today - LocalDate.parse(it.date).toEpochDay()).toInt() }
+        val discomfort = sessions.filter { LocalDate.parse(it.date).toEpochDay() >= today - 7 }.flatMap { c.sessions.setsForSession(it.sessionId) }.count { it.discomfort != "NONE" }
+        val inputs = ReadinessInputs(
+            sleepHours = sleep, sleepTargetHours = c.profiles.current().sleepTargetHours ?: 8.0,
+            hrvMs = hrv, hrvBaselineMs = c.health.baseline(HealthRepository.HRV_MS, today),
+            restingHr = rhr, restingHrBaseline = c.health.baseline(HealthRepository.RESTING_HR, today),
+            recentDifficulty = lastTwo.takeIf { it.isNotEmpty() }?.average(), daysSinceLastSession = daysSince, recentDiscomfortReports = discomfort,
+        )
+        val est = ReadinessModel.estimate(inputs)
+        return if (est.coverage == 0.0) null else est
+    }
+}

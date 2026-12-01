@@ -1,0 +1,370 @@
+{
+  "incline_chest_press_machine": {
+    "name": "Incline Chest Press Machine", "shortName": "Incline Press", "machineName": "Incline chest press",
+    "setup": ["Set the seat so the handles line up with your upper chest, just below the collarbones.", "Sit with your back and head flat on the pad and feet planted.", "Grip the handles with wrists straight, stacked over your elbows."],
+    "execution": ["Press up and forward until your arms are long without locking the elbows.", "Pause briefly, then lower under control for about two seconds.", "Stop when you feel a comfortable stretch across the chest; keep the shoulders down and back."],
+    "commonMistake": "Shoulders rolling forward off the pad at the top — keep your shoulder blades pinned back.",
+    "cues": ["Chest up", "Elbows about 45° from the body", "Slow on the way down"],
+    "tutorial": "The incline press biases the upper (clavicular) chest, which gives the chest a fuller look near the collarbones. Seat height matters most: too low and it turns into a shoulder press, too high and it becomes a flat press. Keep a slight arch in the upper back, keep your shoulder blades back against the pad and let the elbows travel slightly below the torso at the bottom. Breathe out as you press. If you feel it mostly in the front of the shoulders, lower the seat one notch and keep the chest higher."
+  },
+  "chest_press_machine": {
+    "name": "Chest Press Machine", "shortName": "Chest Press", "machineName": "Chest press",
+    "setup": ["Adjust the seat so the handles are level with mid-chest.", "Sit tall with your back on the pad and feet flat.", "Take a neutral or horizontal grip, wrists straight."],
+    "execution": ["Press the handles forward until the arms are almost straight.", "Return slowly until the hands are beside the chest with a light stretch.", "Keep your shoulder blades back and down throughout."],
+    "commonMistake": "Letting the elbows flare straight out to the sides — keep them at roughly 45° to protect the shoulders.",
+    "cues": ["Push yourself into the pad", "Soft elbows at the top", "Control the return"],
+    "tutorial": "The horizontal chest press trains the whole chest with support for the back, which makes it easy to push close to failure safely. Set the seat so the handles start at mid-chest height. Think about squeezing your arms towards each other as you press, not only forwards. Do not let the weight stack touch down between reps — keep tension on the muscle."
+  },
+  "pec_deck": {
+    "name": "Pec Deck", "shortName": "Pec Deck", "machineName": "Pec deck / butterfly",
+    "setup": ["Set the seat so your elbows sit just below shoulder height.", "Place forearms on the pads or hold the handles with a slight elbow bend.", "Sit tall with your back on the pad."],
+    "execution": ["Bring the arms together in an arc in front of the chest.", "Squeeze for a moment, then open slowly until you feel a stretch.", "Keep the elbow angle fixed throughout."],
+    "commonMistake": "Opening too far behind the body — stop at a comfortable stretch to protect the shoulder joint.",
+    "cues": ["Hug a tree", "Chest proud", "Slow stretch"],
+    "tutorial": "The pec deck isolates the chest through horizontal adduction. Keep the movement an arc, not a press. Choose a load you can control at full stretch."
+  },
+  "cable_fly": {
+    "name": "Cable Fly", "shortName": "Cable Fly", "machineName": "Cable crossover",
+    "setup": ["Set both pulleys around shoulder height.", "Take a handle in each hand and step forward into a staggered stance.", "Lean slightly forward with a soft bend in the elbows."],
+    "execution": ["Bring the hands together in front of the chest in a wide arc.", "Return slowly until you feel a stretch across the chest."],
+    "commonMistake": "Turning the fly into a press by bending the elbows more as you push.",
+    "cues": ["Fixed elbows", "Wide arc", "Squeeze in the middle"],
+    "tutorial": "Cables keep tension through the full range. Keep the shoulders down and move only at the shoulder joint."
+  },
+  "incline_dumbbell_press": {
+    "name": "Incline Dumbbell Press", "shortName": "Incline DB Press", "machineName": "Incline dumbbell bench press",
+    "setup": ["Set the bench to about 30°.", "Sit back with the dumbbells on your thighs, then lie back bringing them to the chest.", "Shoulder blades back, feet planted."],
+    "execution": ["Press the dumbbells up over the upper chest.", "Lower slowly until the elbows are slightly below the bench line."],
+    "commonMistake": "Setting the bench too steep, which turns it into a shoulder press.",
+    "cues": ["30° bench", "Wrists over elbows", "Controlled descent"],
+    "tutorial": "Dumbbells allow a natural path and a deeper stretch. Bring them to the chest only as far as is comfortable."
+  },
+  "dumbbell_bench_press": {
+    "name": "Dumbbell Bench Press", "shortName": "DB Bench", "machineName": "Flat dumbbell bench press",
+    "setup": ["Lie on a flat bench with dumbbells at chest level.", "Feet flat, shoulder blades squeezed together."],
+    "execution": ["Press the dumbbells up until the arms are almost straight.", "Lower slowly to chest level."],
+    "commonMistake": "Bouncing the dumbbells off the bottom of the movement.",
+    "cues": ["Tight upper back", "Elbows 45°", "Pause at the bottom"],
+    "tutorial": "A free-weight alternative to the chest press machine. Start light to learn the balance."
+  },
+  "smith_incline_press": {
+    "name": "Smith Machine Incline Press", "shortName": "Smith Incline", "machineName": "Smith machine incline bench",
+    "setup": ["Place an incline bench at about 30° under the bar so it touches the upper chest.", "Set the safety stops just above chest height."],
+    "execution": ["Unrack the bar, lower to the upper chest, then press back up."],
+    "commonMistake": "Bench placed too far forward so the bar lands on the neck or mid-chest.",
+    "cues": ["Bar to upper chest", "Safeties set", "Even grip"],
+    "tutorial": "A stable way to load the incline press heavily. Always set the safety stops."
+  },
+  "lat_pulldown": {
+    "name": "Lat Pulldown", "shortName": "Lat Pulldown", "machineName": "Lat pulldown",
+    "setup": ["Set the knee pad so your thighs are locked under it.", "Grip the bar slightly wider than shoulder width.", "Sit tall with a slight lean back of about 10°."],
+    "execution": ["Pull the bar down to the upper chest by driving your elbows down and back.", "Squeeze the back briefly at the bottom.", "Let the bar rise slowly until the arms are long and you feel a stretch in the lats."],
+    "commonMistake": "Leaning far back and yanking with momentum — stay mostly upright and pull with the elbows.",
+    "cues": ["Elbows to back pockets", "Chest up to the bar", "Full stretch at the top"],
+    "tutorial": "The pulldown builds the lats, which give the upper body its V-shape. Think of your hands as hooks and pull with the elbows. Keep the ribcage up rather than crunching forward. Avoid pulling behind the neck. If your biceps tire first, use a slightly wider grip and focus on the elbows travelling towards your hips."
+  },
+  "machine_pulldown": {
+    "name": "Machine Pulldown", "shortName": "Machine Pulldown", "machineName": "Pulldown machine",
+    "setup": ["Adjust the seat and thigh pad so you are locked in.", "Take the handles with arms fully extended."],
+    "execution": ["Pull the handles down to shoulder level, elbows towards the hips.", "Return slowly to a full stretch."],
+    "commonMistake": "Shrugging the shoulders up at the top and losing lat tension.",
+    "cues": ["Shoulders down first", "Elbows to hips"],
+    "tutorial": "A lever pulldown with a fixed path, great for learning the movement."
+  },
+  "assisted_pull_up": {
+    "name": "Assisted Pull-up", "shortName": "Assisted Pull-up", "machineName": "Assisted pull-up machine",
+    "setup": ["Select the assistance weight (more weight = easier).", "Kneel or stand on the platform and grip the handles."],
+    "execution": ["Pull your chest towards the bar by driving the elbows down.", "Lower slowly to full arm extension."],
+    "commonMistake": "Kicking or swinging to get up — move under control.",
+    "cues": ["Chest to bar", "Slow negatives"],
+    "tutorial": "Assistance is subtracted from your body weight; progress by reducing it."
+  },
+  "single_arm_cable_pulldown": {
+    "name": "Single-arm Cable Pulldown", "shortName": "1-Arm Pulldown", "machineName": "Single-arm high cable pulldown",
+    "setup": ["Set a cable to the top position with a single handle.", "Kneel or sit facing the pulley."],
+    "execution": ["Pull the elbow down to your side.", "Return slowly to a full stretch."],
+    "commonMistake": "Rotating the torso to finish the rep.",
+    "cues": ["Elbow to hip", "Stay square"],
+    "tutorial": "Unilateral work helps fix side-to-side imbalances."
+  },
+  "seated_cable_row": {
+    "name": "Seated Cable Row", "shortName": "Cable Row", "machineName": "Seated cable row",
+    "setup": ["Sit with feet on the platform and knees slightly bent.", "Grip the handle and sit tall with arms extended."],
+    "execution": ["Row the handle to your lower ribs, driving the elbows back.", "Squeeze the shoulder blades together briefly.", "Extend the arms slowly, letting the shoulders reach forward slightly."],
+    "commonMistake": "Rocking the torso back and forth to move the weight — keep the torso nearly still.",
+    "cues": ["Tall chest", "Elbows back", "Pause and squeeze"],
+    "tutorial": "Rows thicken the mid-back and help posture. Lead with the elbows and keep the neck neutral. A small forward reach at the end of each rep is fine; a big swing is not."
+  },
+  "seated_row_machine": {
+    "name": "Seated Row Machine", "shortName": "Machine Row", "machineName": "Seated row machine",
+    "setup": ["Adjust the chest pad so your arms are fully extended when holding the handles.", "Sit tall with your chest on the pad."],
+    "execution": ["Pull the handles back, driving the elbows behind you.", "Return slowly to full extension."],
+    "commonMistake": "Lifting the chest off the pad to cheat the last reps.",
+    "cues": ["Chest on pad", "Elbows back", "Squeeze"],
+    "tutorial": "The chest pad removes lower-back strain, so you can focus entirely on the upper back."
+  },
+  "chest_supported_row_machine": {
+    "name": "Chest-supported Row", "shortName": "Supported Row", "machineName": "Chest-supported T-bar / row machine",
+    "setup": ["Lie with your chest on the pad and grab the handles."],
+    "execution": ["Row the handles up towards your ribs, then lower slowly."],
+    "commonMistake": "Shrugging the weight up with the traps instead of rowing with the elbows.",
+    "cues": ["Chest down", "Elbows back"],
+    "tutorial": "A plate-loaded row that allows heavy loading without lower-back fatigue."
+  },
+  "lateral_raise_machine": {
+    "name": "Lateral Raise Machine", "shortName": "Lateral Raise", "machineName": "Lateral raise machine",
+    "setup": ["Set the seat so your shoulders line up with the machine's pivot points.", "Place the pads against the outside of your upper arms, just above the elbows.", "Sit tall with your chest against the pad if there is one."],
+    "execution": ["Raise the arms out to the sides until they are about level with the shoulders.", "Pause briefly at the top.", "Lower slowly for about two seconds."],
+    "commonMistake": "Shrugging the shoulders up towards the ears — keep them down so the side delts do the work.",
+    "cues": ["Lead with the elbows", "Shoulders down", "Stop at shoulder height"],
+    "tutorial": "Side delts create shoulder width, one of the most visible parts of an aesthetic physique. The pivot of the machine must be aligned with your shoulder joint; otherwise the pads slide along the arm. Use moderate loads and higher reps, and avoid swinging. Stop at shoulder height — going higher mostly works the traps."
+  },
+  "cable_lateral_raise": {
+    "name": "Cable Lateral Raise", "shortName": "Cable Lateral", "machineName": "Cable lateral raise",
+    "setup": ["Set a pulley at the lowest position.", "Stand side-on and hold the handle with the far hand."],
+    "execution": ["Raise the arm out to the side to shoulder height.", "Lower slowly."],
+    "commonMistake": "Leaning away and using the body to swing the weight.",
+    "cues": ["Elbow leads", "Slow lowering"],
+    "tutorial": "Cables keep the side delts loaded at the bottom where dumbbells feel light."
+  },
+  "dumbbell_lateral_raise": {
+    "name": "Dumbbell Lateral Raise", "shortName": "DB Lateral", "machineName": "Dumbbell lateral raise",
+    "setup": ["Stand tall holding light dumbbells at your sides."],
+    "execution": ["Raise the arms out to the sides to shoulder height with a soft elbow bend.", "Lower slowly."],
+    "commonMistake": "Using momentum from the legs and back.",
+    "cues": ["Pour the jug", "Shoulders down"],
+    "tutorial": "Start light; side delts respond well to strict higher-rep sets."
+  },
+  "shoulder_press_machine": {
+    "name": "Shoulder Press Machine", "shortName": "Shoulder Press", "machineName": "Shoulder press machine",
+    "setup": ["Set the seat so the handles start at shoulder height.", "Sit with your back flat on the pad."],
+    "execution": ["Press overhead until the arms are almost straight.", "Lower slowly back to shoulder height."],
+    "commonMistake": "Arching the lower back off the pad to press more weight.",
+    "cues": ["Ribs down", "Press up and slightly back"],
+    "tutorial": "Builds the front delts and triceps. Keep the core braced."
+  },
+  "dumbbell_shoulder_press": {
+    "name": "Dumbbell Shoulder Press", "shortName": "DB Shoulder Press", "machineName": "Seated dumbbell press",
+    "setup": ["Sit on a bench with an upright back support.", "Bring dumbbells to shoulder height."],
+    "execution": ["Press overhead, then lower to shoulder height."],
+    "commonMistake": "Letting the dumbbells drift forward away from the shoulders.",
+    "cues": ["Wrists over elbows", "Back against pad"],
+    "tutorial": "A free-weight alternative to the machine press."
+  },
+  "reverse_pec_deck": {
+    "name": "Reverse Pec Deck", "shortName": "Reverse Pec Deck", "machineName": "Reverse pec deck / rear delt fly",
+    "setup": ["Sit facing the machine with your chest against the pad.", "Set the handles so your arms are straight in front at shoulder height.", "Use a neutral grip with a slight elbow bend."],
+    "execution": ["Sweep the arms out and back in a wide arc until they are in line with the body.", "Pause briefly.", "Return slowly to the start without letting the weights touch."],
+    "commonMistake": "Squeezing the shoulder blades hard and turning it into a row — keep the movement at the shoulders to hit the rear delts.",
+    "cues": ["Push the handles away", "Wide arc", "Stop in line with the body"],
+    "tutorial": "Rear delts complete the 3D shoulder look and balance all the pressing work. Think about pushing the handles out to the walls rather than pulling them back. Use light weights and full control. Keep your chest on the pad and your neck neutral."
+  },
+  "face_pull": {
+    "name": "Face Pull", "shortName": "Face Pull", "machineName": "Cable face pull (rope)",
+    "setup": ["Set a rope at upper-chest to face height.", "Grip the rope with thumbs pointing back."],
+    "execution": ["Pull the rope towards your face, separating the hands.", "Return slowly."],
+    "commonMistake": "Pulling too low towards the chest.",
+    "cues": ["Hands to ears", "Elbows high"],
+    "tutorial": "Great for rear delts and shoulder health."
+  },
+  "cable_rear_delt_fly": {
+    "name": "Cable Rear Delt Fly", "shortName": "Cable Rear Fly", "machineName": "Cable reverse fly",
+    "setup": ["Set two pulleys at shoulder height and cross the cables."],
+    "execution": ["Open the arms out wide to the sides, then return slowly."],
+    "commonMistake": "Bending the elbows more as you pull.",
+    "cues": ["Fixed elbows", "Wide arc"],
+    "tutorial": "Constant tension version of the reverse pec deck."
+  },
+  "preacher_curl_machine": {
+    "name": "Preacher Curl Machine", "shortName": "Preacher Curl", "machineName": "Preacher curl machine",
+    "setup": ["Set the seat so your armpits rest on the top of the pad.", "Line up your elbows with the machine's pivot.", "Grip the handles with an underhand grip."],
+    "execution": ["Curl the handles up until the forearms are near vertical.", "Squeeze the biceps briefly.", "Lower slowly until the arms are almost straight."],
+    "commonMistake": "Lifting the elbows or shoulders off the pad to finish the rep — keep the upper arms glued to the pad.",
+    "cues": ["Elbows on the pad", "Full stretch", "Slow lowering"],
+    "tutorial": "The preacher curl stabilises the upper arm so the biceps do all the work, especially in the stretched position. Do not fully lock the elbows at the bottom under heavy load; stop just short of straight. Keep the wrists neutral."
+  },
+  "cable_curl": {
+    "name": "Cable Curl", "shortName": "Cable Curl", "machineName": "Cable biceps curl",
+    "setup": ["Set the pulley at the lowest position with a straight or EZ bar.", "Stand tall with elbows at your sides."],
+    "execution": ["Curl the bar up to shoulder height.", "Lower slowly."],
+    "commonMistake": "Letting the elbows drift forward.",
+    "cues": ["Elbows pinned", "No swinging"],
+    "tutorial": "Cables keep the biceps under tension at the bottom of the curl."
+  },
+  "dumbbell_curl": {
+    "name": "Dumbbell Curl", "shortName": "DB Curl", "machineName": "Dumbbell curl",
+    "setup": ["Stand tall with dumbbells at your sides, palms forward."],
+    "execution": ["Curl the dumbbells up, then lower slowly."],
+    "commonMistake": "Swinging the torso to lift the weight.",
+    "cues": ["Elbows still", "Squeeze at the top"],
+    "tutorial": "A simple, effective biceps builder."
+  },
+  "cable_triceps_pushdown": {
+    "name": "Cable Triceps Pushdown", "shortName": "Pushdown", "machineName": "Cable triceps pushdown",
+    "setup": ["Set the pulley at the top with a rope or straight bar.", "Stand close with a slight forward lean.", "Pin your elbows to your sides."],
+    "execution": ["Push the handle down until the arms are straight.", "Squeeze the triceps at the bottom.", "Let the handle rise slowly until the forearms pass parallel to the floor."],
+    "commonMistake": "Letting the elbows drift forward and using the shoulders and body weight to push.",
+    "cues": ["Elbows locked to your sides", "Only the forearms move", "Full lockout"],
+    "tutorial": "The triceps make up most of the upper-arm size. Keep the upper arms still and move only at the elbow. With a rope, spread the ends apart at the bottom for a stronger contraction."
+  },
+  "overhead_cable_triceps_extension": {
+    "name": "Overhead Cable Triceps Extension", "shortName": "Overhead Ext.", "machineName": "Overhead cable extension",
+    "setup": ["Set a rope at the low or mid pulley and face away from the machine.", "Hold the rope behind your head with elbows pointing forward."],
+    "execution": ["Extend the arms overhead, then return slowly to a deep stretch."],
+    "commonMistake": "Elbows flaring wide to the sides.",
+    "cues": ["Elbows forward", "Deep stretch"],
+    "tutorial": "Trains the long head of the triceps in a stretched position."
+  },
+  "triceps_extension_machine": {
+    "name": "Triceps Extension Machine", "shortName": "Triceps Machine", "machineName": "Triceps extension machine",
+    "setup": ["Set the seat so your elbows line up with the pivot."],
+    "execution": ["Extend the arms fully, then return slowly."],
+    "commonMistake": "Lifting the elbows off the pad.",
+    "cues": ["Elbows down", "Full extension"],
+    "tutorial": "A guided triceps isolation exercise."
+  },
+  "leg_press": {
+    "name": "Leg Press", "shortName": "Leg Press", "machineName": "45° leg press",
+    "setup": ["Sit with your back and hips flat against the pad.", "Place feet shoulder-width apart in the middle of the platform.", "Release the safety handles."],
+    "execution": ["Lower the platform until the knees reach about 90° or as deep as you can keep the lower back on the pad.", "Press back up through the whole foot.", "Stop just short of locking the knees."],
+    "commonMistake": "Letting the hips and lower back peel off the seat at the bottom — reduce the depth instead.",
+    "cues": ["Back flat", "Knees track over toes", "Never lock the knees"],
+    "tutorial": "The leg press trains quads and glutes with a stable back. Since your legs are a maintenance priority, keep sets controlled with two reps in reserve. Always re-engage the safety handles before getting out."
+  },
+  "leg_press_selectorized": {
+    "name": "Seated Leg Press", "shortName": "Seated Leg Press", "machineName": "Seated leg press (selectorized)",
+    "setup": ["Adjust the seat so your knees are bent about 90° with feet on the platform."],
+    "execution": ["Push the platform away until the legs are almost straight, then return slowly."],
+    "commonMistake": "Locking the knees out hard at the top.",
+    "cues": ["Whole foot", "Soft knees"],
+    "tutorial": "A selectorized version of the leg press."
+  },
+  "hack_squat": {
+    "name": "Hack Squat", "shortName": "Hack Squat", "machineName": "Hack squat machine",
+    "setup": ["Shoulders under the pads, back flat on the sled, feet mid-platform."],
+    "execution": ["Squat down under control, then drive back up."],
+    "commonMistake": "Heels lifting off the platform.",
+    "cues": ["Heels down", "Chest up"],
+    "tutorial": "A quad-focused machine squat."
+  },
+  "leg_extension": {
+    "name": "Leg Extension", "shortName": "Leg Extension", "machineName": "Leg extension",
+    "setup": ["Align your knees with the machine's pivot.", "Place the roller pad just above your ankles."],
+    "execution": ["Extend the legs until straight, squeeze, then lower slowly."],
+    "commonMistake": "Kicking the weight up with momentum.",
+    "cues": ["Pause at the top", "Slow lowering"],
+    "tutorial": "Isolates the quadriceps."
+  },
+  "seated_leg_curl": {
+    "name": "Seated Leg Curl", "shortName": "Seated Leg Curl", "machineName": "Seated leg curl",
+    "setup": ["Align your knees with the machine's pivot.", "Place the lower pad just above the back of your ankles.", "Lower the thigh pad so your legs are held firmly."],
+    "execution": ["Curl your heels down and back as far as possible.", "Squeeze the hamstrings briefly.", "Return slowly to straight legs."],
+    "commonMistake": "Lifting the hips off the seat to curl more weight — keep the thigh pad tight.",
+    "cues": ["Hips down", "Heels to glutes", "Slow return"],
+    "tutorial": "The seated leg curl trains the hamstrings in a lengthened position, which is very effective. Lean the torso slightly forward to increase the stretch. Keep the feet relaxed or slightly flexed."
+  },
+  "lying_leg_curl": {
+    "name": "Lying Leg Curl", "shortName": "Lying Leg Curl", "machineName": "Lying leg curl",
+    "setup": ["Lie face down with knees just past the bench and the pad above your heels."],
+    "execution": ["Curl the heels towards your glutes, then lower slowly."],
+    "commonMistake": "Hips lifting off the bench.",
+    "cues": ["Hips down", "Full range"],
+    "tutorial": "A prone alternative to the seated leg curl."
+  },
+  "hip_thrust_machine": {
+    "name": "Hip Thrust Machine", "shortName": "Hip Thrust", "machineName": "Hip thrust machine",
+    "setup": ["Rest your upper back on the pad with the belt or pad across your hips.", "Feet flat, shoulder-width apart, shins vertical at the top.", "Chin slightly tucked."],
+    "execution": ["Drive through your heels and lift the hips until your body is straight from shoulders to knees.", "Squeeze the glutes for a second.", "Lower under control."],
+    "commonMistake": "Over-arching the lower back at the top — finish with the glutes and keep the ribs down.",
+    "cues": ["Ribs down", "Heels drive", "Squeeze at the top"],
+    "tutorial": "Hip thrusts build the glutes with little lower-back stress. Shins should be vertical at the top; move your feet if they are not. Keep your gaze forward rather than at the ceiling."
+  },
+  "glute_kickback_machine": {
+    "name": "Glute Kickback Machine", "shortName": "Glute Kickback", "machineName": "Glute kickback machine",
+    "setup": ["Position your torso on the pad and one foot on the platform."],
+    "execution": ["Push the platform back by extending the hip, then return slowly."],
+    "commonMistake": "Arching the lower back to finish the rep.",
+    "cues": ["Hip, not back", "Slow return"],
+    "tutorial": "A unilateral glute isolation exercise."
+  },
+  "calf_raise_machine": {
+    "name": "Calf Raise Machine", "shortName": "Calf Raise", "machineName": "Standing calf raise",
+    "setup": ["Place the balls of your feet on the edge of the step.", "Set the shoulder pads so you stand tall under them with straight knees."],
+    "execution": ["Lower your heels slowly into a deep stretch.", "Pause for a second at the bottom.", "Rise as high as possible onto your toes and squeeze."],
+    "commonMistake": "Bouncing quickly at the bottom — pause in the stretch so the calves do the work.",
+    "cues": ["Pause at the bottom", "Full height", "Knees straight"],
+    "tutorial": "Calves respond to full range of motion and control. The pause in the stretched position removes the stretch reflex bounce. Keep the knees straight but not locked."
+  },
+  "seated_calf_raise": {
+    "name": "Seated Calf Raise", "shortName": "Seated Calf", "machineName": "Seated calf raise",
+    "setup": ["Sit with the pad on your lower thighs and the balls of your feet on the step."],
+    "execution": ["Lower the heels into a stretch, then rise as high as possible."],
+    "commonMistake": "Using a tiny range of motion.",
+    "cues": ["Full stretch", "Full squeeze"],
+    "tutorial": "Bent-knee calf raises emphasise the soleus."
+  },
+  "leg_press_calf_raise": {
+    "name": "Leg Press Calf Raise", "shortName": "LP Calf Raise", "machineName": "Calf raise on leg press",
+    "setup": ["Sit in the leg press with the balls of your feet on the bottom edge of the platform.", "Keep the safety handles engaged."],
+    "execution": ["Push the platform with your toes, then lower into a stretch."],
+    "commonMistake": "Bending the knees to help.",
+    "cues": ["Knees straight", "Pause in stretch"],
+    "tutorial": "A convenient calf alternative when the calf machine is busy."
+  },
+  "ab_crunch_machine": {
+    "name": "Ab Crunch Machine", "shortName": "Ab Crunch", "machineName": "Ab crunch machine",
+    "setup": ["Adjust the seat so the pads sit on your upper chest or the handles are by your shoulders.", "Hook your feet under the rollers."],
+    "execution": ["Curl your torso down by bringing your ribs towards your pelvis.", "Squeeze the abs for a moment.", "Return slowly without letting the weights rest."],
+    "commonMistake": "Pulling with the arms or hinging at the hips — the movement should be a spine curl driven by the abs.",
+    "cues": ["Ribs to hips", "Exhale as you crunch", "Round, don't hinge"],
+    "tutorial": "Visible abs need both low body fat and well-developed muscle. Loaded crunches build the rectus abdominis. Exhale fully at the bottom of each rep and keep the hips still."
+  },
+  "cable_crunch": {
+    "name": "Cable Crunch", "shortName": "Cable Crunch", "machineName": "Kneeling cable crunch",
+    "setup": ["Kneel below a high pulley holding a rope beside your head."],
+    "execution": ["Crunch down by curling the spine, then return slowly."],
+    "commonMistake": "Sitting back with the hips instead of curling the spine.",
+    "cues": ["Hips still", "Elbows to knees"],
+    "tutorial": "A loadable alternative to the crunch machine."
+  },
+  "reverse_crunch": {
+    "name": "Reverse Crunch", "shortName": "Reverse Crunch", "machineName": "Reverse crunch (bench or mat)",
+    "setup": ["Lie on your back on a mat or flat bench, holding the bench behind your head or with arms by your sides.", "Lift your legs so the hips and knees are bent at 90°."],
+    "execution": ["Curl your hips up off the bench, bringing the knees towards your chest.", "Pause briefly.", "Lower the hips slowly without letting the legs drop."],
+    "commonMistake": "Swinging the legs instead of curling the pelvis — the hips must lift off the bench.",
+    "cues": ["Curl the pelvis", "Slow down", "No swinging"],
+    "tutorial": "The reverse crunch emphasises the lower part of the abs. The key is to lift the hips by rolling the pelvis towards the ribs rather than kicking the legs. Make it harder by slowing the lowering phase."
+  },
+  "hanging_knee_raise": {
+    "name": "Hanging Knee Raise", "shortName": "Hanging Knee Raise", "machineName": "Hanging knee raise",
+    "setup": ["Hang from a bar with a firm grip and shoulders engaged."],
+    "execution": ["Raise the knees towards your chest by curling the pelvis, then lower slowly."],
+    "commonMistake": "Swinging the body.",
+    "cues": ["Curl, don't swing"],
+    "tutorial": "A more demanding progression of the reverse crunch."
+  },
+  "captains_chair_knee_raise": {
+    "name": "Captain's Chair Knee Raise", "shortName": "Knee Raise", "machineName": "Captain's chair (vertical knee raise)",
+    "setup": ["Rest your forearms on the pads with your back against the support."],
+    "execution": ["Raise your knees towards your chest, curling the pelvis, then lower slowly."],
+    "commonMistake": "Letting the legs drop quickly.",
+    "cues": ["Back on pad", "Slow lowering"],
+    "tutorial": "A supported knee raise that is easier to control than hanging."
+  },
+  "upright_bike": {
+    "name": "Upright Bike", "shortName": "Cycling", "machineName": "Exercise bike",
+    "setup": ["Set the saddle so your knee is slightly bent at the bottom of the pedal stroke.", "Adjust the handlebars so you can sit tall comfortably."],
+    "execution": ["Pedal smoothly at 75–90 RPM.", "Keep a conversational intensity in the moderate section."],
+    "commonMistake": "Saddle too low, which strains the knees.",
+    "cues": ["Smooth circles", "Relaxed shoulders", "You can still talk"],
+    "tutorial": "Steady cycling improves cardiovascular fitness and helps recovery without interfering with your lifting. Conversational intensity means you could speak in full sentences."
+  },
+  "sauna": {
+    "name": "Sauna", "shortName": "Sauna", "machineName": "Sauna",
+    "setup": ["Hydrate before entering.", "Sit on a towel on a lower bench if it is your first time."],
+    "execution": ["Relax for up to 15 minutes.", "Leave immediately if you feel dizzy or unwell.", "Cool down gradually and drink water afterwards."],
+    "commonMistake": "Using the sauna to 'sweat off' weight — it only loses water, not fat.",
+    "cues": ["Breathe slowly", "Listen to your body", "Rehydrate"],
+    "tutorial": "The sauna is a relaxation stage, not a fat-loss or muscle-building tool. Do not use it if you have cardiovascular conditions, are unwell, have consumed alcohol or are dehydrated. Respect the facility's temperature limits and posted rules."
+  }
+}

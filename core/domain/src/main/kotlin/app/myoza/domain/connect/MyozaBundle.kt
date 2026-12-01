@@ -91,7 +91,7 @@ object MyozaConnect {
     }
 
     fun extractJson(raw: String): String? {
-        val fence = Regex("```(?:json|myoza)?\\s*(\\{[\\s\\S]*?})\\s*```").find(raw)
+        val fence = Regex("```(?:json|myoza)?\\s*(\\{[\\s\\S]*?\\})\\s*```").find(raw)
         if (fence != null) return fence.groupValues[1]
         val start = raw.indexOf('{')
         if (start < 0) return null

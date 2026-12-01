@@ -1,0 +1,155 @@
+package app.myoza.phone.ui
+
+import androidx.compose.animation.*
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.*
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+import androidx.navigation.NavHostController
+import androidx.navigation.NavType
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
+import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
+import app.myoza.data.settings.AppSettings
+import app.myoza.phone.AppContainer
+import app.myoza.phone.R
+import app.myoza.phone.ui.body.BodyScreen
+import app.myoza.phone.ui.body.WeighInScreen
+import app.myoza.phone.ui.coach.*
+import app.myoza.phone.ui.library.ExerciseDetailScreen
+import app.myoza.phone.ui.library.LibraryScreen
+import app.myoza.phone.ui.library.MachineEditScreen
+import app.myoza.phone.ui.onboarding.OnboardingScreen
+import app.myoza.phone.ui.progress.ExerciseHistoryScreen
+import app.myoza.phone.ui.progress.ProgressScreen
+import app.myoza.phone.ui.progress.SessionDetailScreen
+import app.myoza.phone.ui.settings.*
+import app.myoza.phone.ui.theme.rm
+import app.myoza.phone.ui.today.TodayScreen
+import app.myoza.phone.ui.workout.PreWorkoutScreen
+import app.myoza.phone.ui.workout.WorkoutScreen
+
+val LocalContainer = staticCompositionLocalOf<AppContainer> { error("No container") }
+
+object Routes {
+    const val TODAY = "today"; const val PROGRESS = "progress"; const val LIBRARY = "library"; const val COACH = "coach"
+    const val SETTINGS = "settings"; const val WORKOUT = "workout"; const val ONBOARDING = "onboarding"
+    const val BODY = "body"; const val WEIGH_IN = "weighin?session={session}"; const val PROGRAMME = "programme"; const val CONNECT = "connect"
+    const val AI = "settings/ai"; const val APPEARANCE = "settings/appearance"; const val DATA = "settings/data"; const val HEALTH = "settings/health"
+    const val REMINDERS = "settings/reminders"; const val ABOUT = "settings/about"; const val DEV = "settings/dev"; const val GYM = "gym"
+    fun preWorkout(date: String, workoutId: String) = "prework/$date/$workoutId"
+    fun report(id: String) = "report/$id"
+    fun exercise(id: String) = "exercise/$id"
+    fun machine(id: String?, exerciseId: String) = "machine?id=${id ?: ""}&exercise=$exerciseId"
+    fun session(id: String) = "session/$id"
+    fun history(exerciseId: String) = "history/$exerciseId"
+    fun chat(thread: String) = "chat/$thread"
+    fun weighIn(sessionId: String? = null) = "weighin?session=${sessionId ?: ""}"
+}
+
+private data class Tab(val route: String, val label: Int, val icon: ImageVector)
+private val tabs = listOf(
+    Tab(Routes.TODAY, R.string.tab_today, Icons.Rounded.Today),
+    Tab(Routes.PROGRESS, R.string.tab_progress, Icons.Rounded.Insights),
+    Tab(Routes.LIBRARY, R.string.tab_library, Icons.Rounded.FitnessCenter),
+    Tab(Routes.COACH, R.string.tab_coach, Icons.Rounded.AutoAwesome),
+)
+
+@Composable
+fun MyozaRoot(settings: AppSettings, openReportId: String?, onReportOpened: () -> Unit, importText: String?, onImportHandled: () -> Unit) {
+    val nav = rememberNavController()
+    val c = LocalContainer.current
+    val active by c.workout.active.collectAsState(initial = null)
+    val entry by nav.currentBackStackEntryAsState()
+    val route = entry?.destination?.route
+    val start = if (settings.onboardingComplete) Routes.TODAY else Routes.ONBOARDING
+
+    LaunchedEffect(openReportId) { openReportId?.let { nav.navigate(Routes.report(it)); onReportOpened() } }
+    LaunchedEffect(importText) { if (importText != null) nav.navigate(Routes.CONNECT) }
+
+    Scaffold(
+        containerColor = rm.background,
+        bottomBar = {
+            if (route in tabs.map { it.route }) {
+                NavigationBar(containerColor = rm.surface, tonalElevation = 0.dp) {
+                    tabs.forEach { t ->
+                        NavigationBarItem(
+                            selected = route == t.route,
+                            onClick = { nav.navigate(t.route) { popUpTo(Routes.TODAY) { saveState = true }; launchSingleTop = true; restoreState = true } },
+                            icon = { Icon(t.icon, null) }, label = { Text(stringResource(t.label)) },
+                            colors = NavigationBarItemDefaults.colors(selectedIconColor = rm.accent, selectedTextColor = rm.textPrimary, indicatorColor = rm.accentDim, unselectedIconColor = rm.textTertiary, unselectedTextColor = rm.textTertiary),
+                        )
+                    }
+                }
+            }
+        },
+    ) { pad ->
+        Box(Modifier.fillMaxSize().background(rm.background).padding(bottom = pad.calculateBottomPadding())) {
+            AppNav(nav, start, importText, onImportHandled)
+            // A live workout always takes priority: one tap brings you back.
+            if (active != null && route != Routes.WORKOUT && route != null && !route.startsWith("prework")) {
+                ResumeWorkoutBar(onClick = { nav.navigate(Routes.WORKOUT) { launchSingleTop = true } }, modifier = Modifier.align(androidx.compose.ui.Alignment.BottomCenter).padding(12.dp))
+            }
+        }
+    }
+}
+
+@Composable
+private fun AppNav(nav: NavHostController, start: String, importText: String?, onImportHandled: () -> Unit) {
+    val enter = fadeIn(tween(220)) + slideInHorizontally(tween(260)) { it / 12 }
+    val exit = fadeOut(tween(160))
+    NavHost(nav, startDestination = start, enterTransition = { enter }, exitTransition = { exit }, popEnterTransition = { fadeIn(tween(200)) }, popExitTransition = { fadeOut(tween(160)) + slideOutHorizontally(tween(220)) { it / 12 } }) {
+        composable(Routes.ONBOARDING) { OnboardingScreen(onDone = { nav.navigate(Routes.TODAY) { popUpTo(0) } }) }
+        composable(Routes.TODAY) { TodayScreen(nav) }
+        composable(Routes.PROGRESS) { ProgressScreen(nav) }
+        composable(Routes.LIBRARY) { LibraryScreen(nav) }
+        composable(Routes.COACH) { CoachScreen(nav) }
+        composable(Routes.SETTINGS) { SettingsScreen(nav) }
+        composable(Routes.WORKOUT) { WorkoutScreen(nav) }
+        composable("prework/{date}/{workoutId}") { e -> PreWorkoutScreen(nav, e.arguments?.getString("date")!!, e.arguments?.getString("workoutId")!!) }
+        composable("report/{id}") { e -> ReportScreen(nav, e.arguments?.getString("id")!!) }
+        composable("exercise/{id}") { e -> ExerciseDetailScreen(nav, e.arguments?.getString("id")!!) }
+        composable("machine?id={id}&exercise={exercise}", arguments = listOf(navArgument("id") { type = NavType.StringType; defaultValue = "" }, navArgument("exercise") { type = NavType.StringType; defaultValue = "" })) { e ->
+            MachineEditScreen(nav, e.arguments?.getString("id")?.ifBlank { null }, e.arguments?.getString("exercise") ?: "")
+        }
+        composable("session/{id}") { e -> SessionDetailScreen(nav, e.arguments?.getString("id")!!) }
+        composable("history/{id}") { e -> ExerciseHistoryScreen(nav, e.arguments?.getString("id")!!) }
+        composable("chat/{thread}") { e -> ChatScreen(nav, e.arguments?.getString("thread")!!) }
+        composable(Routes.BODY) { BodyScreen(nav) }
+        composable(Routes.WEIGH_IN, arguments = listOf(navArgument("session") { type = NavType.StringType; defaultValue = "" })) { e -> WeighInScreen(nav, e.arguments?.getString("session")?.ifBlank { null }) }
+        composable(Routes.PROGRAMME) { ProgrammeScreen(nav) }
+        composable(Routes.CONNECT) { ConnectScreen(nav, importText, onImportHandled) }
+        composable(Routes.AI) { AiSettingsScreen(nav) }
+        composable(Routes.APPEARANCE) { AppearanceScreen(nav) }
+        composable(Routes.DATA) { DataScreen(nav) }
+        composable(Routes.HEALTH) { HealthScreen(nav) }
+        composable(Routes.REMINDERS) { RemindersScreen(nav) }
+        composable(Routes.ABOUT) { AboutScreen(nav) }
+        composable(Routes.DEV) { DeveloperScreen(nav) }
+        composable(Routes.GYM) { app.myoza.phone.ui.library.GymScreen(nav) }
+    }
+}
+
+@Composable
+private fun ResumeWorkoutBar(onClick: () -> Unit, modifier: Modifier = Modifier) {
+    val c = LocalContainer.current
+    val s by c.workout.active.collectAsState(initial = null)
+    val st = s ?: return
+    Surface(onClick = onClick, color = rm.accent, contentColor = rm.onAccent, shape = MaterialTheme.shapes.extraLarge, modifier = modifier.fillMaxWidth().height(56.dp)) {
+        Row(Modifier.padding(horizontal = 20.dp), verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+            Icon(Icons.Rounded.PlayArrow, null)
+            Spacer(Modifier.width(10.dp))
+            Text(stringResource(R.string.resume_workout, st.plan.workoutName), style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
+            Text("${st.totalCompletedWorkingSets}/${st.totalPlannedWorkingSets}", style = MaterialTheme.typography.titleMedium)
+        }
+    }
+}
