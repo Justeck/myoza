@@ -20,6 +20,7 @@ class MyozaApp : Application() {
             runCatching { container.workout.reconcile() }
             container.today.publishToday()
             ReminderScheduler.scheduleAll(this@MyozaApp)
+            container.models.refreshIfStale()
             container.reportService.retryPending()
         }
         // Keep the watch's "today" card current when a session starts or ends on either device.

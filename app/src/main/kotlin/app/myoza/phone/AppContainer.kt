@@ -42,6 +42,7 @@ class AppContainer(context: Context) {
     val texts = ExerciseTexts(appContext)
     val keyStore = KeyStore(appContext, kv)
     val ai = AiService(this)
+    val models = app.myoza.phone.ai.ModelCatalog(this)
     val reportService = ReportService(this)
     val healthManager = HealthManager(this)
     val today = TodayPlanner(this)

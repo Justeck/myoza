@@ -78,7 +78,10 @@ object DailyReminders {
         val s = c.settings.current()
         val (title, body) = when (kind) {
             ReminderScheduler.Kind.PREP -> applicationContext.getString(R.string.notif_prep_title, workout.name) to
-                applicationContext.getString(R.string.notif_prep_body, s.reminders.bagChecklist.take(4).joinToString(" · "))
+                listOfNotNull(
+                    app.myoza.phone.ai.QuickAi.cachedBrief(c)?.takeIf { it.workoutId == workout.id }?.text,
+                    applicationContext.getString(R.string.notif_prep_body, s.reminders.bagChecklist.take(4).joinToString(" · ")),
+                ).joinToString(" — ")
             ReminderScheduler.Kind.DEPART -> applicationContext.getString(R.string.notif_depart_title) to
                 applicationContext.getString(if (s.weighInBeforeWorkout) R.string.notif_depart_body_weigh else R.string.notif_depart_body)
         }
@@ -96,9 +99,13 @@ class DailyWorker(ctx: Context, params: WorkerParameters) : CoroutineWorker(ctx,
         val c = (applicationContext as MyozaApp).container
         val kind = inputData.getString("kind")?.let { ReminderScheduler.Kind.valueOf(it) } ?: return Result.success()
         try {
+            if (kind == ReminderScheduler.Kind.PREP) {
+                // Fresh recovery data first, then the (cheap, once-a-day) AI brief so the notification can include it.
+                runCatching { c.healthManager.sync(3) }
+                runCatching { kotlinx.coroutines.withTimeoutOrNull(30_000) { app.myoza.phone.ai.QuickAi.ensureBrief(c) } }
+            }
             DailyReminders.post(applicationContext, kind)
             if (kind == ReminderScheduler.Kind.PREP) {
-                runCatching { c.healthManager.sync(3) }
                 runCatching { c.reportService.ensureMondayReport() }
                 c.today.publishToday()
             }
@@ -115,6 +122,7 @@ class MaintenanceWorker(ctx: Context, params: WorkerParameters) : CoroutineWorke
         runCatching { c.healthManager.sync(7) }
         runCatching { c.reportService.retryPending() }
         runCatching { c.workout.reconcile() }
+        runCatching { c.models.refreshIfStale() }
         return Result.success()
     }
 }

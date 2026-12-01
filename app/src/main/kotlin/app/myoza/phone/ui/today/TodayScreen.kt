@@ -36,6 +36,7 @@ import app.myoza.phone.ui.Routes
 import app.myoza.phone.ui.components.*
 import app.myoza.phone.ui.theme.rm
 import app.myoza.phone.workout.TodayInfo
+import kotlinx.coroutines.async
 import kotlinx.coroutines.launch
 import kotlinx.serialization.builtins.SetSerializer
 import kotlinx.serialization.builtins.serializer
@@ -67,6 +68,13 @@ fun TodayScreen(nav: NavHostController) {
         proposal = c.reportService.pendingProposal()
         runCatching { c.reportService.ensureMondayReport() }
     }
+    var brief by remember { mutableStateOf<app.myoza.phone.ai.QuickAi.Brief?>(null) }
+    LaunchedEffect(info?.workout?.id, info?.doneToday) {
+        val inf = info ?: return@LaunchedEffect
+        brief = app.myoza.phone.ai.QuickAi.cachedBrief(c, today)?.takeIf { it.workoutId == inf.workout?.id }
+        // Generated at most once a day on the cheapest model; runs on the app scope so leaving the screen doesn't waste the call.
+        if (brief == null && inf.workout != null && !inf.doneToday) brief = runCatching { c.scope.async { app.myoza.phone.ai.QuickAi.ensureBrief(c, today) }.await() }.getOrNull()
+    }
     val lang = ExerciseTexts.normalize(Locale.getDefault().toLanguageTag())
 
     LazyColumn(
@@ -96,6 +104,20 @@ fun TodayScreen(nav: NavHostController) {
                 }, onReport = { completed.firstOrNull { it.date == today.toString() }?.let { s -> reports.firstOrNull { r -> r.refId == s.sessionId }?.let { nav.navigate(Routes.report(it.id)) } ?: nav.navigate(Routes.session(s.sessionId)) } })
             } else {
                 RestDayCard(i, onTrainAnyway = { w -> nav.navigate(Routes.preWorkout(today.toString(), w)) })
+            }
+        }
+        brief?.takeIf { active == null && info?.doneToday == false }?.let { b ->
+            item {
+                RmCard {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Icon(Icons.Rounded.AutoAwesome, null, tint = rm.accent, modifier = Modifier.size(18.dp))
+                        Spacer(Modifier.width(8.dp))
+                        Overline(stringResource(R.string.coach_brief), color = rm.accent)
+                    }
+                    Spacer(Modifier.height(6.dp))
+                    Text(b.text, style = MaterialTheme.typography.bodyLarge, color = rm.textPrimary)
+                    b.focus.forEach { f -> Text("• $f", style = MaterialTheme.typography.bodyMedium, color = rm.textSecondary, modifier = Modifier.padding(top = 4.dp)) }
+                }
             }
         }
         proposal?.let { p ->

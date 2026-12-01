@@ -47,6 +47,7 @@ import app.myoza.phone.ui.components.*
 import app.myoza.phone.ui.progress.regionLabel
 import app.myoza.phone.ui.theme.rm
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.async
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
@@ -152,6 +153,7 @@ fun ExerciseDetailScreen(nav: NavHostController, exerciseId: String) {
                     }
                 }
             }
+            item { ExerciseAskCard(exerciseId) }
             item {
                 SectionHeader(stringResource(R.string.my_machines), action = stringResource(R.string.add), onAction = { nav.navigate(Routes.machine(null, exerciseId)) })
                 if (machines.isEmpty()) Text(stringResource(R.string.no_machine_yet), style = MaterialTheme.typography.bodySmall, color = rm.textTertiary)
@@ -170,6 +172,52 @@ fun ExerciseDetailScreen(nav: NavHostController, exerciseId: String) {
                 }
             }
         }
+    }
+}
+
+/** Quick AI help for one exercise (cheapest model): personal setup (cached) or a free question. Hidden without a key. */
+@Composable
+private fun ExerciseAskCard(exerciseId: String) {
+    val c = LocalContainer.current
+    val scope = rememberCoroutineScope()
+    val ctx = androidx.compose.ui.platform.LocalContext.current
+    var aiOk by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) { aiOk = c.ai.available() }
+    if (!aiOk) return
+    var question by remember(exerciseId) { mutableStateOf("") }
+    var answer by remember(exerciseId) { mutableStateOf<String?>(null) }
+    var busy by remember { mutableStateOf(false) }
+    fun show(o: app.myoza.phone.ai.AiOutcome<String>) {
+        answer = when (o) {
+            is app.myoza.phone.ai.AiOutcome.Ok -> o.value
+            is app.myoza.phone.ai.AiOutcome.Unavailable -> ctx.getString(R.string.ai_unavailable_x, o.reason.name.lowercase().replace('_', ' '))
+        }
+    }
+    fun ask(block: suspend () -> app.myoza.phone.ai.AiOutcome<String>) {
+        if (busy) return
+        busy = true
+        scope.launch { show(c.scope.async { block() }.await()); busy = false }
+    }
+    RmCard {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Icon(Icons.Rounded.AutoAwesome, null, tint = rm.accent, modifier = Modifier.size(18.dp))
+            Spacer(Modifier.width(8.dp))
+            Text(stringResource(R.string.ask_coach_exercise), style = MaterialTheme.typography.titleMedium, color = rm.textPrimary)
+        }
+        Spacer(Modifier.height(8.dp))
+        SecondaryButton(stringResource(R.string.setup_for_me), { ask { app.myoza.phone.ai.QuickAi.exerciseSetup(c, exerciseId) } }, height = 42.dp, icon = Icons.Rounded.Tune)
+        Spacer(Modifier.height(8.dp))
+        OutlinedTextField(
+            question, { question = it.take(500) }, modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(14.dp),
+            placeholder = { Text(stringResource(R.string.ask_exercise_hint), color = rm.textTertiary) },
+            trailingIcon = {
+                IconButton(onClick = { val q = question.trim(); if (q.isNotEmpty()) { question = ""; ask { app.myoza.phone.ai.QuickAi.exerciseQuestion(c, exerciseId, q) } } }, enabled = !busy) {
+                    Icon(Icons.AutoMirrored.Rounded.Send, stringResource(R.string.send), tint = rm.accent)
+                }
+            },
+        )
+        if (busy) LinearProgressIndicator(Modifier.fillMaxWidth().padding(top = 10.dp), color = rm.accent)
+        answer?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = rm.textPrimary, modifier = Modifier.padding(top = 10.dp)) }
     }
 }
 

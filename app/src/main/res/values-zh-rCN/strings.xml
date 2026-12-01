@@ -582,6 +582,18 @@
     <string name="refine_with_ai">让 AI 教练优化</string>
     <string name="refined_by_ai">已由 AI 教练优化，并通过校验。</string>
     <string name="start_with_this">采用此计划</string>
+    <string name="tier_economy_desc">简单任务使用当前费用最低的模型；报告、分析和训练计划制定使用均衡型模型。</string>
+    <string name="tier_max_desc">简单任务仍使用费用最低的模型；报告、分析和训练计划制定使用服务商最强的模型。</string>
+    <string name="models_line_x">简单任务：%1$s · 分析：%2$s</string>
+    <string name="models_checked_x">上次检查模型：%1$s</string>
+    <string name="models_not_checked">正在使用内置模型列表。保存并测试密钥即可检查是否有新模型。</string>
+    <string name="check_models">检查新模型</string>
+    <string name="checking">检查中…</string>
+    <string name="estimate_basis_v2">估算按每周训练 4 次（每次含晨间简报和练后报告）、每周一份周报及每月约 30 条聊天消息计算。有实际用量数据后，将按实测 Token 用量估算。</string>
+    <string name="coach_brief">教练简报</string>
+    <string name="ask_coach_exercise">问教练</string>
+    <string name="setup_for_me">按我的体型调整</string>
+    <string name="ask_exercise_hint">例如：做这个动作时，下背部有感觉</string>
     <plurals name="n_sets">
         <item quantity="other">%d 组</item>
     </plurals>

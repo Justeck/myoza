@@ -303,7 +303,15 @@ object CoachChat {
         val context = CoachContext.athlete(c) + "\n" + CoachContext.programme(c) + "\n" + CoachContext.recentSessions(c, 6) + "\n" + CoachContext.health(c, 5) +
             "\nValid exercise ids: ${CoachContext.exerciseIds()}\nIf the user asks for a programme change, return it in 'proposal' (validated before applying); otherwise proposal = null."
         val msgs = listOf(AiMessage("user", "CONTEXT (not from the user):\n$context")) + listOf(AiMessage("assistant", "Understood.")) + history
-        return when (val out = c.ai.run(AiTask.COACH_CHAT, CoachContext.system(c, "You are chatting with the athlete in the app.", lang), msgs, AiSchemas.coachReply, CoachReply.serializer(), "coach_reply")) {
+        val system = CoachContext.system(c, "You are chatting with the athlete in the app.", lang)
+        // The cheapest model answers first; it hands over to the stronger model (balanced on Economy, top on Max)
+        // only when the question needs real judgement.
+        var outcome = c.ai.run(AiTask.COACH_CHAT, system, msgs, AiSchemas.coachReply, CoachReply.serializer(), "coach_reply")
+        if (outcome is AiOutcome.Ok && outcome.value.escalate) {
+            val deep = c.ai.run(AiTask.COACH_CHAT_DEEP, system, msgs, AiSchemas.coachReply, CoachReply.serializer(), "coach_reply")
+            if (deep is AiOutcome.Ok) outcome = deep
+        }
+        return when (val out = outcome) {
             is AiOutcome.Ok -> {
                 c.reports.addMessage(thread, "assistant", out.value.reply)
                 out.value.memoryUpdates.take(3).forEach { c.reports.putMemory(it.key.take(40), it.value.take(200)) }

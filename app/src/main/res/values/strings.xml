@@ -610,4 +610,16 @@
     <string name="refine_with_ai">Refine with AI coach</string>
     <string name="refined_by_ai">Refined by the AI coach and validated.</string>
     <string name="start_with_this">Start with this</string>
+    <string name="tier_economy_desc">Quick tasks use the cheapest current model; reports, analysis and programme design use the balanced model.</string>
+    <string name="tier_max_desc">Quick tasks still use the cheapest model; reports, analysis and programme design use the provider\'s top model.</string>
+    <string name="models_line_x">Quick: %1$s · Analysis: %2$s</string>
+    <string name="models_checked_x">Latest models checked %1$s</string>
+    <string name="models_not_checked">Using the built-in model list. Save &amp; test your key to check for newer models.</string>
+    <string name="check_models">Check for new models</string>
+    <string name="checking">Checking…</string>
+    <string name="estimate_basis_v2">Estimates assume 4 workouts a week (a morning brief and a post-workout report each), weekly reports and about 30 chat messages a month, using your measured token usage once available.</string>
+    <string name="coach_brief">Coach\'s brief</string>
+    <string name="ask_coach_exercise">Ask the coach</string>
+    <string name="setup_for_me">Set it up for my body</string>
+    <string name="ask_exercise_hint">e.g. I feel it in my lower back</string>
 </resources>

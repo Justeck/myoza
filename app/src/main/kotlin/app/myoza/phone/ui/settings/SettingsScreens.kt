@@ -147,7 +147,9 @@ fun AiSettingsScreen(nav: NavHostController) {
     var devKey by remember(st.aiProvider) { mutableStateOf(false) }
     var status by remember(st.aiProvider) { mutableStateOf<String?>(null) }
     var testing by remember { mutableStateOf(false) }
-    LaunchedEffect(st.aiProvider, status) { masked = c.keyStore.masked(st.aiProvider); devKey = c.keyStore.isDevKey(st.aiProvider) }
+    var lineup by remember(st.aiProvider) { mutableStateOf<app.myoza.domain.ai.Lineup?>(null) }
+    var checking by remember { mutableStateOf(false) }
+    LaunchedEffect(st.aiProvider, status) { masked = c.keyStore.masked(st.aiProvider); devKey = c.keyStore.isDevKey(st.aiProvider); lineup = c.models.lineup(st.aiProvider) }
     Scaffold(containerColor = rm.background, topBar = { RmTopBar(stringResource(R.string.ai_coach), onBack = { nav.popBackStack() }) }) { pad ->
         LazyColumn(Modifier.padding(pad), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             item { Text(stringResource(R.string.ai_intro), style = MaterialTheme.typography.bodyMedium, color = rm.textSecondary) }
@@ -187,18 +189,28 @@ fun AiSettingsScreen(nav: NavHostController) {
                 Overline(stringResource(R.string.model_tier))
                 Spacer(Modifier.height(6.dp))
                 listOf(AiTier.ECONOMY, AiTier.MAX).forEach { tier ->
-                    val est = monthlyEstimate(st.aiProvider, tier, usage)
-                    val line = AiModels.lineup(st.aiProvider, tier)
+                    val est = monthlyEstimate(st.aiProvider, tier, usage, lineup)
                     RmCard(Modifier.padding(bottom = 8.dp), highlight = st.aiTier == tier, onClick = { scope.launch { update { it.copy(aiTier = tier) } } }) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Text(stringResource(if (tier == AiTier.ECONOMY) R.string.tier_economy else R.string.tier_max), style = MaterialTheme.typography.titleMedium, color = rm.textPrimary, modifier = Modifier.weight(1f))
                             Text("≈ $" + String.format(Locale.US, "%.2f", est) + stringResource(R.string.per_month), style = MaterialTheme.typography.titleSmall, color = rm.accent)
                         }
-                        Text(stringResource(if (tier == AiTier.ECONOMY) R.string.tier_economy_sub else R.string.tier_max_sub), style = MaterialTheme.typography.bodySmall, color = rm.textSecondary)
-                        line?.let { Text("${it.standard} · ${it.heavy}", style = MaterialTheme.typography.labelSmall, color = rm.textTertiary, modifier = Modifier.padding(top = 4.dp)) }
+                        Text(stringResource(if (tier == AiTier.ECONOMY) R.string.tier_economy_desc else R.string.tier_max_desc), style = MaterialTheme.typography.bodySmall, color = rm.textSecondary)
+                        lineup?.let { l -> Text(stringResource(R.string.models_line_x, l.cheap, if (tier == AiTier.MAX) l.top else l.mid), style = MaterialTheme.typography.labelSmall, color = rm.textTertiary, modifier = Modifier.padding(top = 4.dp)) }
                     }
                 }
-                Text(stringResource(R.string.estimate_basis), style = MaterialTheme.typography.bodySmall, color = rm.textTertiary)
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    val l = lineup
+                    Text(
+                        if (l != null && l.source == "live") stringResource(R.string.models_checked_x, java.time.Instant.ofEpochMilli(l.checkedAt).atZone(java.time.ZoneId.systemDefault()).format(java.time.format.DateTimeFormatter.ofLocalizedDateTime(java.time.format.FormatStyle.SHORT)))
+                        else stringResource(R.string.models_not_checked),
+                        style = MaterialTheme.typography.bodySmall, color = rm.textTertiary, modifier = Modifier.weight(1f),
+                    )
+                    if (masked != null || devKey) TextButton(onClick = { checking = true; scope.launch { lineup = c.models.refresh(st.aiProvider) ?: lineup; checking = false } }, enabled = !checking) {
+                        Text(stringResource(if (checking) R.string.checking else R.string.check_models), color = rm.accent)
+                    }
+                }
+                Text(stringResource(R.string.estimate_basis_v2), style = MaterialTheme.typography.bodySmall, color = rm.textTertiary)
             }
             item {
                 Overline(stringResource(R.string.coach_autonomy))
@@ -225,13 +237,15 @@ fun AiSettingsScreen(nav: NavHostController) {
 }
 
 /** Monthly estimate from measured token usage per task (fallback to typical sizes before any data). */
-private fun monthlyEstimate(provider: AiProvider, tier: AiTier, usage: List<app.myoza.data.db.AiUsageEntity>): Double {
-    val perMonth = mapOf(AiTask.WORKOUT_REPORT to 17, AiTask.WEEKLY_REPORT to 9, AiTask.COACH_CHAT to 30, AiTask.PROGRAMME_ADAPTATION to 1)
-    val typical = mapOf(AiTask.WORKOUT_REPORT to (2000 to 880), AiTask.WEEKLY_REPORT to (2340 to 900), AiTask.COACH_CHAT to (1690 to 310), AiTask.PROGRAMME_ADAPTATION to (5000 to 2500)) // measured 2026-12-01
+private fun monthlyEstimate(provider: AiProvider, tier: AiTier, usage: List<app.myoza.data.db.AiUsageEntity>, lineup: app.myoza.domain.ai.Lineup?): Double {
+    // ~17 training days/month: a post-workout report and a morning brief each; Friday + Monday reports;
+    // ~30 chat messages of which ~1 in 5 is handed to the stronger model; one programme review.
+    val perMonth = mapOf(AiTask.WORKOUT_REPORT to 17, AiTask.DAILY_BRIEF to 17, AiTask.WEEKLY_REPORT to 9, AiTask.COACH_CHAT to 30, AiTask.COACH_CHAT_DEEP to 6, AiTask.PROGRAMME_ADAPTATION to 1)
+    val typical = mapOf(AiTask.WORKOUT_REPORT to (2000 to 880), AiTask.DAILY_BRIEF to (1500 to 150), AiTask.WEEKLY_REPORT to (2340 to 900), AiTask.COACH_CHAT to (1690 to 310), AiTask.COACH_CHAT_DEEP to (1690 to 450), AiTask.PROGRAMME_ADAPTATION to (5000 to 2500)) // measured 2026-12-01
     return perMonth.entries.sumOf { (task, n) ->
         val measured = usage.filter { it.purpose == task.name && it.success && it.inputTokens > 0 }
         val (inTok, outTok) = if (measured.size >= 2) measured.map { it.inputTokens }.average().toInt() to measured.map { it.outputTokens }.average().toInt() else typical[task]!!
-        val model = AiModels.modelFor(provider, tier, task) ?: return@sumOf 0.0
+        val model = AiModels.modelFor(provider, tier, task, lineup ?: app.myoza.domain.ai.ModelRules.defaults[provider.name]) ?: return@sumOf 0.0
         n * AiModels.cost(model, inTok, outTok)
     }
 }

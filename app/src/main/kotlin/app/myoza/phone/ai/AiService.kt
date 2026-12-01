@@ -40,7 +40,7 @@ class AiService(private val c: AppContainer) {
 
     suspend fun modelFor(task: AiTask): String? {
         val s = c.settings.current()
-        return AiModels.modelFor(s.aiProvider, s.aiTier, task, overrides())
+        return AiModels.modelFor(s.aiProvider, s.aiTier, task, c.models.lineup(s.aiProvider), overrides())
     }
 
     suspend fun <T> run(task: AiTask, system: String, messages: List<AiMessage>, schema: JsonObject?, serializer: KSerializer<T>?, schemaName: String = "result"): AiOutcome<T> {
@@ -48,13 +48,13 @@ class AiService(private val c: AppContainer) {
         val provider = s.aiProvider
         val client = clientFor(provider) ?: return AiOutcome.Unavailable(AiOutcome.Reason.NO_PROVIDER)
         val key = c.keyStore.get(provider) ?: return AiOutcome.Unavailable(AiOutcome.Reason.NO_KEY)
-        val model = AiModels.modelFor(provider, s.aiTier, task, overrides()) ?: return AiOutcome.Unavailable(AiOutcome.Reason.NO_PROVIDER)
+        var model = AiModels.modelFor(provider, s.aiTier, task, c.models.lineup(provider), overrides()) ?: return AiOutcome.Unavailable(AiOutcome.Reason.NO_PROVIDER)
         val hourAgo = System.currentTimeMillis() - 3_600_000
         if (c.reports.callsSince(hourAgo, task.name) >= task.hourlyLimit) return AiOutcome.Unavailable(AiOutcome.Reason.RATE_LIMITED_LOCALLY)
         s.aiMonthlyLimitUsd?.let { limit -> if (monthSpendUsd() >= limit) return AiOutcome.Unavailable(AiOutcome.Reason.BUDGET) }
 
-        val effort = when (task) { AiTask.PROGRAMME_GENERATION, AiTask.PROGRAMME_ADAPTATION -> "medium"; else -> "low" }
-        val req = AiRequest(system, messages, schema, schemaName, task.maxOutputTokens, effort)
+        val req = AiRequest(system, messages, schema, schemaName, task.maxOutputTokens, AiModels.effortFor(s.aiTier, task.complexity))
+        var refreshedLineup = false
         var attempt = 0
         var lastError: Throwable? = null
         while (attempt < 3) {
@@ -78,6 +78,11 @@ class AiService(private val c: AppContainer) {
             } catch (e: AiHttpException) {
                 lastError = e
                 c.reports.recordUsage(AiUsageEntity(at = System.currentTimeMillis(), provider = provider.name, model = model, purpose = task.name, inputTokens = 0, outputTokens = 0, costUsd = 0.0, success = false))
+                // A retired/unknown model id: re-read the provider's model list once and retry with the new lineup.
+                if (e.code == 404 && !refreshedLineup) {
+                    refreshedLineup = true
+                    c.models.refresh(provider, key)?.let { l -> AiModels.modelFor(provider, s.aiTier, task, l, overrides())?.let { m -> if (m != model) { model = m; attempt--; continue } } }
+                }
                 if (!e.retryable) return AiOutcome.Unavailable(AiOutcome.Reason.PROVIDER_ERROR, e.message ?: "")
                 delay(1500L * attempt * attempt)
             } catch (e: java.io.IOException) {
@@ -89,23 +94,14 @@ class AiService(private val c: AppContainer) {
         return AiOutcome.Unavailable(AiOutcome.Reason.PROVIDER_ERROR, lastError?.message ?: "")
     }
 
-    /** Verifies a key with the cheapest possible call. */
+    /** Verifies a key with the cheapest possible call and refreshes the provider's model lineup from its live list. */
     suspend fun testConnection(provider: AiProvider, key: String): Result<String> = runCatching {
         val client = clientFor(provider) ?: error("No provider")
-        val models = runCatching { client.listModels(key) }.getOrDefault(emptyList())
-        val model = AiModels.modelFor(provider, app.myoza.data.settings.AiTier.ECONOMY, AiTask.CONNECTION_TEST) ?: error("No model")
-        val chosen = if (models.isEmpty() || model in models) model else bestMatch(provider, models) ?: model
-        val r = client.complete(key, chosen, AiRequest("Reply with OK.", listOf(AiMessage("user", "ping")), maxOutputTokens = 60))
+        val ids = runCatching { client.listModels(key) }.getOrDefault(emptyList())
+        val lineup = (if (ids.isNotEmpty()) c.models.refresh(provider, key, ids) else null) ?: c.models.lineup(provider) ?: error("No model")
+        val r = client.complete(key, lineup.cheap, AiRequest("Reply with OK.", listOf(AiMessage("user", "ping")), maxOutputTokens = 60))
         c.reports.recordUsage(AiUsageEntity(at = System.currentTimeMillis(), provider = provider.name, model = r.model, purpose = AiTask.CONNECTION_TEST.name, inputTokens = r.inputTokens, outputTokens = r.outputTokens, costUsd = AiModels.cost(r.model, r.inputTokens, r.outputTokens), success = true))
         r.model
-    }
-
-    /** When a default model id is not offered by the provider, pick the closest available one. */
-    private fun bestMatch(provider: AiProvider, models: List<String>): String? = when (provider) {
-        AiProvider.GEMINI -> models.filter { it.contains("flash") && !it.contains("image") && !it.contains("tts") }.maxOrNull()
-        AiProvider.ANTHROPIC -> models.firstOrNull { it.contains("haiku") }
-        AiProvider.OPENAI -> models.firstOrNull { it.contains("mini") || it.contains("luna") }
-        AiProvider.NONE -> null
     }
 
     companion object { const val TAG = "MyozaAI" }

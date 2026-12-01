@@ -134,14 +134,27 @@ class AnthropicClient : AiClient {
         return AiResponse(text, res["model"]?.jsonPrimitive?.content ?: model, res.int("usage", "input_tokens") + res.int("usage", "cache_read_input_tokens"), res.int("usage", "output_tokens"), res.int("usage", "cache_read_input_tokens"))
     }
 
-    override suspend fun listModels(apiKey: String): List<String> =
-        send(Request.Builder().url("https://api.anthropic.com/v1/models").header("x-api-key", apiKey).header("anthropic-version", "2026-10-21").build())["data"]?.jsonArray.orEmpty()
-            .mapNotNull { it.jsonObject["id"]?.jsonPrimitive?.content }
+    override suspend fun listModels(apiKey: String): List<String> {
+        val out = mutableListOf<String>()
+        var after: String? = null
+        repeat(10) {
+            val url = "https://api.anthropic.com/v1/models?limit=1000" + (after?.let { "&after_id=$it" } ?: "")
+            val res = send(Request.Builder().url(url).header("x-api-key", apiKey).header("anthropic-version", "2026-10-21").build())
+            out += res["data"]?.jsonArray.orEmpty().mapNotNull { it.jsonObject["id"]?.jsonPrimitive?.content }
+            if (res["has_more"]?.jsonPrimitive?.booleanOrNull != true) return out
+            after = res["last_id"]?.jsonPrimitive?.contentOrNull ?: return out
+        }
+        return out
+    }
 }
 
 /** Google Gemini generateContent with responseJsonSchema. */
 class GeminiClient : AiClient {
-    override suspend fun complete(apiKey: String, model: String, req: AiRequest): AiResponse {
+    private fun thinks(model: String) = Regex("""^gemini-(\d+)""").find(model)?.groupValues?.get(1)?.toIntOrNull()?.let { it >= 3 } == true
+
+    override suspend fun complete(apiKey: String, model: String, req: AiRequest): AiResponse = complete(apiKey, model, req, withThinking = true)
+
+    private suspend fun complete(apiKey: String, model: String, req: AiRequest, withThinking: Boolean): AiResponse {
         val body = buildJsonObject {
             putJsonObject("systemInstruction") { putJsonArray("parts") { addJsonObject { put("text", req.system) } } }
             putJsonArray("contents") {
@@ -150,22 +163,38 @@ class GeminiClient : AiClient {
             putJsonObject("generationConfig") {
                 put("maxOutputTokens", req.maxOutputTokens)
                 req.schema?.let { s -> put("responseMimeType", "application/json"); put("responseJsonSchema", s) }
+                // Gemini 3+ think by default (Hydrogen/Neon default to "high"); cap it to what the task needs.
+                if (withThinking && thinks(model)) putJsonObject("thinkingConfig") { put("thinkingLevel", req.effort) }
             }
         }
-        val res = send(
+        val res = try { send(
             Request.Builder().url("https://generativelanguage.googleapis.com/v1beta/models/$model:generateContent")
                 .header("x-goog-api-key", apiKey)
                 .post(body.toString().toRequestBody(JSON_MT)).build(),
-        )
+        ) } catch (e: AiHttpException) {
+            // Older/other models may reject the thinking level: retry once without it.
+            if (e.code == 400 && withThinking && thinks(model)) return complete(apiKey, model, req, withThinking = false) else throw e
+        }
         val cand = res["candidates"]?.jsonArray?.firstOrNull()?.jsonObject
         if (cand?.get("finishReason")?.jsonPrimitive?.contentOrNull in setOf("SAFETY", "PROHIBITED_CONTENT")) throw AiRefusalException("Blocked by safety filters")
         val text = cand?.get("content")?.jsonObject?.get("parts")?.jsonArray.orEmpty().joinToString("") { it.jsonObject["text"]?.jsonPrimitive?.content ?: "" }
         return AiResponse(text, model, res.int("usageMetadata", "promptTokenCount"), res.int("usageMetadata", "candidatesTokenCount") + res.int("usageMetadata", "thoughtsTokenCount"), res.int("usageMetadata", "cachedContentTokenCount"))
     }
 
-    override suspend fun listModels(apiKey: String): List<String> =
-        send(Request.Builder().url("https://generativelanguage.googleapis.com/v1beta/models?pageSize=200").header("x-goog-api-key", apiKey).build())["models"]?.jsonArray.orEmpty()
-            .mapNotNull { it.jsonObject["name"]?.jsonPrimitive?.content?.removePrefix("models/") }
+    /** Text models that support generateContent (all pages). */
+    override suspend fun listModels(apiKey: String): List<String> {
+        val out = mutableListOf<String>()
+        var token: String? = null
+        repeat(10) {
+            val url = "https://generativelanguage.googleapis.com/v1beta/models?pageSize=1000" + (token?.let { "&pageToken=$it" } ?: "")
+            val res = send(Request.Builder().url(url).header("x-goog-api-key", apiKey).build())
+            out += res["models"]?.jsonArray.orEmpty().map { it.jsonObject }
+                .filter { m -> m["supportedGenerationMethods"]?.jsonArray?.any { it.jsonPrimitive.content == "generateContent" } ?: true }
+                .mapNotNull { it["name"]?.jsonPrimitive?.content?.removePrefix("models/") }
+            token = res["nextPageToken"]?.jsonPrimitive?.contentOrNull?.takeIf { it.isNotEmpty() } ?: return out
+        }
+        return out
+    }
 }
 
 fun clientFor(p: AiProvider): AiClient? = when (p) {

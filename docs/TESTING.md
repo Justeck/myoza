@@ -3,7 +3,7 @@
 ## Automated
 | Suite | Command | Result (1 Dec 2026) |
 |---|---|---|
-| Domain unit tests (session engine, sync convergence, progression, readiness, rep counter, validator, generator, Connect parser) | `./gradlew :core:domain:test` | 38 passed |
+| Domain unit tests (model discovery rules, session engine, sync convergence, progression, readiness, rep counter, validator, generator, Connect parser) | `./gradlew :core:domain:test` | 44 passed |
 | Data instrumentation (schema v1 migration validation, event dedup/projection, backup round-trip + idempotent restore) | `ANDROID_SERIAL=emulator-5554 ./gradlew :core:data:connectedDebugAndroidTest` | 3 passed |
 | MCP bridge (tools, shared validator, schema) | `cd mcp && node test.mjs` | PASS |
 | MCP → phone delivery | `MYOZA_ADB=1 ANDROID_SERIAL=emulator-5554 node mcp/test-deliver.mjs` | delivered, preview shown |
@@ -37,6 +37,8 @@ UI automation helpers: `scripts/drive.py` (UI Automator dump + taps) and `script
 | Release: Progress, Library, Coach ("AI coach not connected"), Settings › AI coach (no key), Body — no crashes | ✅ |
 | Release sync latency (watch→phone / phone→watch) | 2.2–2.5 s |
 | In-place upgrade (`adb install -r`) keeps an active session | ✅ |
+| AI routing (debug, real OpenAI calls): brief, exercise setup and simple chat on gpt-6-luna; nuanced chat escalates to gpt-6.2-sol (Economy) / gpt-6.2-astra (Max) | ✅ |
+| Gemini 4 / Claude live discovery | unit-tested with realistic model lists; no Gemini/Anthropic key available to call live |
 
 ## Physical devices (S24 Ultra SM-S928B + Galaxy Watch Ultra SM-L715F, Android 17, 1 Dec 2026)
 | Area | Result |
@@ -47,6 +49,7 @@ UI automation helpers: `scripts/drive.py` (UI Automator dump + taps) and `script
 | Start on watch → phone workout service starts; discard on phone → watch back to Start in ~3.4 s | ✅ |
 | In-place upgrade 0.1.0 → 0.1.1 keeps the active session and saved AI key | ✅ |
 | Watch hardware: Samsung heart-rate sensor + STMicro lsm6dsv accelerometer/gyroscope present; heart-rate and notification permissions granted | ✅ |
+| 0.2.0: live model check on the phone (ChatGPT key) → luna / sol / astra; Check for new models; morning brief on Today (no invented weights) | ✅ |
 | Real heart rate, rep counting, haptics, Health Connect data, reminders, battery, tile | ⏳ needs the watch worn / a real session |
 
 Wireless-debugging tips: the watch's Wi-Fi sleeps with the screen off — keep it on the charger with *stay awake while charging* (`adb shell svc power stayon true`); if the router blocks device-to-device traffic, connect watch + PC to the PC's Mobile hotspot (2.4 GHz). `adb reconnect offline` revives a dropped watch.

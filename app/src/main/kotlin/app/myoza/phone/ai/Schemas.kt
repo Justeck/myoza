@@ -92,7 +92,7 @@ data class WeeklyAiReport(
 )
 
 @Serializable
-data class CoachReply(val reply: String, val proposal: WireProposal? = null, val memoryUpdates: List<MemoryUpdate> = emptyList())
+data class CoachReply(val reply: String, val proposal: WireProposal? = null, val memoryUpdates: List<MemoryUpdate> = emptyList(), val escalate: Boolean = false)
 
 object AiSchemas {
     private val memory = S.arr(S.obj("key" to S.str("short snake_case key"), "value" to S.str("one concise fact")), "Durable coaching facts worth remembering (0-3 items)")
@@ -121,5 +121,6 @@ object AiSchemas {
         "wins" to S.arr(S.str()), "concerns" to S.arr(S.str()), "trends" to S.arr(S.str()), "nextWeekFocus" to S.arr(S.str()),
         "deeperAnalysis" to S.str("Markdown, ~250-450 words"), "proposal" to proposal, "memoryUpdates" to memory,
     )
-    val coachReply = S.obj("reply" to S.str("Conversational answer, concise"), "proposal" to proposal, "memoryUpdates" to memory)
+    val coachReply = S.obj("reply" to S.str("Conversational answer, concise"), "proposal" to proposal, "memoryUpdates" to memory,
+        "escalate" to S.bool("true only if a careful answer needs deeper judgement (programme changes, pain or injury, plateaus, conflicting data, weight strategy); false for greetings, quick facts, form cues"))
 }
