@@ -42,6 +42,7 @@ class MyozaApp : Application() {
                 }
             }
             runCatching { app.myoza.phone.content.PersonalContent.reloadExercises(container) }
+            app.myoza.phone.content.ContributionWorker.schedule(this@MyozaApp)
             // Recover anything the watch recorded while we were not running, then refresh the watch.
             runCatching { container.workout.reconcile() }
             container.today.publishToday()

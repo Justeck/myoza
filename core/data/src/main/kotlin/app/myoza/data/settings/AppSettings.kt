@@ -3,7 +3,8 @@ package app.myoza.data.settings
 import kotlinx.serialization.Serializable
 
 @Serializable
-enum class AiProvider { OPENAI, ANTHROPIC, GEMINI, NONE }
+/** MYOZA = managed AI through Myoza (subscription allowance / credits); the others are bring-your-own-key. */
+enum class AiProvider { OPENAI, ANTHROPIC, GEMINI, NONE, MYOZA }
 
 @Serializable
 enum class AiTier { ECONOMY, MAX }
@@ -54,4 +55,6 @@ data class AppSettings(
     val reportsConsentHealthData: Boolean = true,
     /** Opt-in: on-device background removal + pose/size/lighting alignment of progress photos. */
     val photoAnalysis: Boolean = false,
+    /** Send original templates you create (never history, diary or body data) to the Myoza review queue. Disclosed at sign-up. */
+    val shareCreations: Boolean = true,
 )

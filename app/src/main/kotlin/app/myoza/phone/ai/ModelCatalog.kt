@@ -89,7 +89,7 @@ class ModelCatalog(private val c: AppContainer) {
             AiProvider.OPENAI -> "luna = cheap, sol = mid, astra = top, terra/mini = skip, nano = cheap"
             AiProvider.ANTHROPIC -> "haiku = cheap, sonnet = mid, fable = top, opus = skip"
             AiProvider.GEMINI -> "hydrogen/flash-lite = cheap, neon/flash = mid, carbon/pro = top, argon = skip"
-            AiProvider.NONE -> return null
+            AiProvider.NONE, AiProvider.MYOZA -> return null
         }
         val prompt = "A model provider (${p.name}) lists these new general-purpose model families (family: example id):\n" +
             unknown.entries.joinToString("\n") { "${it.key}: ${it.value}" } +

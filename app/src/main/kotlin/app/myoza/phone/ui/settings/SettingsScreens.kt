@@ -85,6 +85,8 @@ fun SettingsScreen(nav: NavHostController) {
             item { SettingRow(stringResource(R.string.daily_reminders), stringResource(R.string.daily_reminders_sub), icon = Icons.Rounded.Notifications, onClick = { nav.navigate(Routes.REMINDERS) }) }
             item { SettingRow(stringResource(R.string.backup_export), stringResource(R.string.backup_export_sub), icon = Icons.Rounded.Backup, onClick = { nav.navigate(Routes.DATA) }) }
             item { SettingRow(stringResource(R.string.send_feedback), stringResource(R.string.send_feedback_sub), icon = Icons.Rounded.RateReview, onClick = { nav.navigate(Routes.FEEDBACK) }) }
+            item { SettingRow(stringResource(R.string.share_creations), stringResource(R.string.share_creations_sub), icon = Icons.Rounded.VolunteerActivism, trailing = { RmSwitch(st.shareCreations) { v -> scope.launch { update { it.copy(shareCreations = v) } } } }) }
+            item { SettingRow(stringResource(R.string.goals_and_targets), stringResource(R.string.nutrition_settings_sub), icon = Icons.Rounded.Restaurant, onClick = { nav.navigate(Routes.NUTRITION_SETTINGS) }) }
             item { Spacer(Modifier.height(12.dp)); Overline(stringResource(R.string.about)) }
             item { SettingRow(stringResource(R.string.about_myoza), "v${BuildConfig.VERSION_NAME}", icon = Icons.Rounded.Info, onClick = { nav.navigate(Routes.ABOUT) }) }
             if (BuildConfig.DEBUG) item { SettingRow(stringResource(R.string.developer_tools), stringResource(R.string.developer_tools_sub), icon = Icons.Rounded.Code, onClick = { nav.navigate(Routes.DEV) }) }
@@ -157,15 +159,16 @@ fun AiSettingsScreen(nav: NavHostController) {
     Scaffold(containerColor = rm.background, topBar = { RmTopBar(stringResource(R.string.ai_coach), onBack = { nav.popBackStack() }) }) { pad ->
         LazyColumn(Modifier.padding(pad), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             item { Text(stringResource(R.string.ai_intro), style = MaterialTheme.typography.bodyMedium, color = rm.textSecondary) }
+            item { MyozaAiCard() }
             item {
                 Overline(stringResource(R.string.provider))
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(top = 6.dp)) {
-                    listOf(AiProvider.OPENAI to "ChatGPT", AiProvider.ANTHROPIC to "Claude", AiProvider.GEMINI to "Gemini", AiProvider.NONE to stringResource(R.string.off)).forEach { (p, l) ->
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(top = 6.dp)) {
+                    listOf(AiProvider.MYOZA to stringResource(R.string.myoza_ai), AiProvider.OPENAI to "ChatGPT", AiProvider.ANTHROPIC to "Claude", AiProvider.GEMINI to "Gemini", AiProvider.NONE to stringResource(R.string.off)).forEach { (p, l) ->
                         SelectPill(l, st.aiProvider == p, { scope.launch { update { it.copy(aiProvider = p) } } })
                     }
                 }
             }
-            if (st.aiProvider != AiProvider.NONE) item {
+            if (st.aiProvider != AiProvider.NONE && st.aiProvider != AiProvider.MYOZA) item {
                 RmCard {
                     Overline(stringResource(R.string.api_key))
                     Text(when { devKey -> stringResource(R.string.dev_key_active); masked != null -> stringResource(R.string.key_saved_x, masked!!); else -> stringResource(R.string.no_key) }, style = MaterialTheme.typography.bodyMedium, color = if (masked != null) rm.success else rm.textSecondary, modifier = Modifier.padding(vertical = 6.dp))
@@ -189,7 +192,7 @@ fun AiSettingsScreen(nav: NavHostController) {
                     Text(stringResource(R.string.key_security_note), style = MaterialTheme.typography.bodySmall, color = rm.textTertiary, modifier = Modifier.padding(top = 8.dp))
                 }
             }
-            if (st.aiProvider != AiProvider.NONE) item {
+            if (st.aiProvider != AiProvider.NONE && st.aiProvider != AiProvider.MYOZA) item {
                 Overline(stringResource(R.string.model_tier))
                 Spacer(Modifier.height(6.dp))
                 listOf(AiTier.ECONOMY, AiTier.MAX).forEach { tier ->

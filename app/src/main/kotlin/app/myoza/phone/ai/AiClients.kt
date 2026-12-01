@@ -248,7 +248,46 @@ class GeminiClient : AiClient {
     }
 }
 
+/**
+ * Managed AI through the Myoza gateway. "apiKey" is the user's Firebase ID token and "model" is a quality slot
+ * (cheap/mid/top): the server chooses the actual model, enforces allowance and caps, and bills the ledger.
+ */
+class MyozaGatewayClient : AiClient {
+    override suspend fun complete(apiKey: String, model: String, req: AiRequest): AiResponse {
+        val content = buildJsonArray {
+            req.messages.forEachIndexed { i, m ->
+                add(buildJsonObject {
+                    put("role", if (m.role == "assistant") "assistant" else "user")
+                    if (i == req.messages.lastIndex && req.images.isNotEmpty() && m.role != "assistant") {
+                        put("content", buildJsonArray {
+                            add(buildJsonObject { put("type", "input_text"); put("text", m.text) })
+                            req.images.forEach { img -> add(buildJsonObject { put("type", "input_image"); put("image_url", "data:image/jpeg;base64," + b64(img)) }) }
+                        })
+                    } else put("content", m.text)
+                })
+            }
+        }
+        val body = buildJsonObject {
+            put("task", req.schemaName.take(40)); put("slot", model); put("effort", req.effort); put("instructions", req.system)
+            put("input", content); put("maxOutputTokens", req.maxOutputTokens); put("webSearch", req.webSearch)
+            req.schema?.let { put("schema", it); put("schemaName", req.schemaName) }
+            put("pillar", if (req.schemaName.contains("food", true) || req.schemaName.contains("meal", true) || req.schemaName.contains("nutri", true)) "NUTRITION" else "FITNESS")
+        }
+        val res = try {
+            app.myoza.phone.account.MyozaApi.call("POST", "/v1/ai/respond", body.toString())
+        } catch (e: app.myoza.phone.account.MyozaApi.ApiException) {
+            throw AiHttpException(e.code, e.error)
+        }
+        val usage = res["usage"]?.jsonObject
+        return AiResponse(res["text"]?.jsonPrimitive?.content ?: "", res["model"]?.jsonPrimitive?.content ?: model,
+            usage?.get("input")?.jsonPrimitive?.intOrNull ?: 0, usage?.get("output")?.jsonPrimitive?.intOrNull ?: 0, 0)
+    }
+
+    override suspend fun listModels(apiKey: String): List<String> = listOf("cheap", "mid", "top")
+}
+
 fun clientFor(p: AiProvider): AiClient? = when (p) {
+    AiProvider.MYOZA -> MyozaGatewayClient()
     AiProvider.OPENAI -> OpenAiClient()
     AiProvider.ANTHROPIC -> AnthropicClient()
     AiProvider.GEMINI -> GeminiClient()

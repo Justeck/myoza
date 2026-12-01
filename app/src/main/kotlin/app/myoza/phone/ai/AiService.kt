@@ -28,7 +28,13 @@ class AiService(private val c: AppContainer) {
 
     suspend fun available(): Boolean {
         val s = c.settings.current()
+        if (s.aiProvider == AiProvider.MYOZA) return c.accounts.active?.cloud == true
         return s.aiProvider != AiProvider.NONE && c.keyStore.has(s.aiProvider)
+    }
+
+    /** Managed AI: the slot the gateway should use for this task (the server maps slots to models). */
+    private fun slotFor(tier: app.myoza.data.settings.AiTier, task: AiTask): String = when (AiModels.slotFor(tier, task.complexity)) {
+        app.myoza.domain.ai.ModelSlot.CHEAP -> "cheap"; app.myoza.domain.ai.ModelSlot.MID -> "mid"; app.myoza.domain.ai.ModelSlot.TOP -> "top"
     }
 
     suspend fun monthSpendUsd(): Double {
@@ -47,9 +53,10 @@ class AiService(private val c: AppContainer) {
         val s = c.settings.current()
         val provider = s.aiProvider
         val client = clientFor(provider) ?: return AiOutcome.Unavailable(AiOutcome.Reason.NO_PROVIDER)
-        val key = c.keyStore.get(provider) ?: return AiOutcome.Unavailable(AiOutcome.Reason.NO_KEY)
         if (!Net.online(c.appContext)) return AiOutcome.Unavailable(AiOutcome.Reason.OFFLINE)
-        var model = AiModels.modelFor(provider, s.aiTier, task, c.models.lineup(provider), overrides()) ?: return AiOutcome.Unavailable(AiOutcome.Reason.NO_PROVIDER)
+        val managed = provider == AiProvider.MYOZA
+        val key = (if (managed) app.myoza.phone.account.MyozaApi.token() else c.keyStore.get(provider)) ?: return AiOutcome.Unavailable(AiOutcome.Reason.NO_KEY)
+        var model = (if (managed) slotFor(s.aiTier, task) else AiModels.modelFor(provider, s.aiTier, task, c.models.lineup(provider), overrides())) ?: return AiOutcome.Unavailable(AiOutcome.Reason.NO_PROVIDER)
         val hourAgo = System.currentTimeMillis() - 3_600_000
         if (c.reports.callsSince(hourAgo, task.name) >= task.hourlyLimit) return AiOutcome.Unavailable(AiOutcome.Reason.RATE_LIMITED_LOCALLY)
         s.aiMonthlyLimitUsd?.let { limit -> if (monthSpendUsd() >= limit) return AiOutcome.Unavailable(AiOutcome.Reason.BUDGET) }
@@ -80,8 +87,11 @@ class AiService(private val c: AppContainer) {
             } catch (e: AiHttpException) {
                 lastError = e
                 c.reports.recordUsage(AiUsageEntity(at = System.currentTimeMillis(), provider = provider.name, model = model, purpose = task.name, inputTokens = 0, outputTokens = 0, costUsd = 0.0, success = false))
+                // Managed AI: allowance used up / caps reached are answers, not errors to retry.
+                if (managed && e.code == 402) return AiOutcome.Unavailable(AiOutcome.Reason.BUDGET, "no_allowance")
+                if (managed && (e.code == 429 || e.code == 503)) return AiOutcome.Unavailable(AiOutcome.Reason.RATE_LIMITED_LOCALLY, e.message ?: "")
                 // A retired/unknown model id: re-read the provider's model list once and retry with the new lineup.
-                if (e.code == 404 && !refreshedLineup) {
+                if (!managed && e.code == 404 && !refreshedLineup) {
                     refreshedLineup = true
                     c.models.refresh(provider, key)?.let { l -> AiModels.modelFor(provider, s.aiTier, task, l, overrides())?.let { m -> if (m != model) { model = m; attempt--; continue } } }
                 }

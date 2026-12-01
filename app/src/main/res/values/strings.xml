@@ -991,4 +991,19 @@
     <string name="kind_meal_plans">Meal plans</string>
     <string name="kind_supplements">Supplements</string>
     <string name="kind_medications">Medications</string>
+    <!-- Myoza 0.5: managed AI, contributions -->
+    <string name="myoza_ai">Myoza AI</string>
+    <string name="plan_active">Active</string>
+    <string name="plan_free">Not subscribed</string>
+    <string name="myoza_ai_needs_account">Sign in with a Myoza account to use Myoza AI. Your own API key works without one.</string>
+    <string name="myoza_ai_desc">AI coaching for training and food, with no API key to manage.</string>
+    <string name="myoza_ai_offer_x">%1$s per month includes a monthly AI allowance for coaching, meal photos, plans and reports. Extra credits are sold at cost. Nothing is ever charged automatically.</string>
+    <string name="allowance_left_x">%1$d%% of your allowance left · about %2$d meal photos</string>
+    <string name="renews_x">Renews on %1$s</string>
+    <string name="allowance_low_options">Running low: buy extra credits, switch to your own API key, or wait for renewal. Everything else keeps working for free.</string>
+    <string name="store_billing_soon">Subscriptions and credits are bought through Google Play or the App Store.</string>
+    <string name="sandbox_purchases">Developer sandbox (no real payment)</string>
+    <string name="share_creations">Share my creations with Myoza</string>
+    <string name="share_creations_sub">Exercises, recipes, foods and workouts you create help improve Myoza. Never your history, diary or body data.</string>
+    <string name="nutrition_settings_sub">Calories, protein, allergies and diet</string>
 </resources>
