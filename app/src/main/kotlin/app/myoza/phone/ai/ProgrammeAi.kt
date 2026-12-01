@@ -16,7 +16,7 @@ import java.util.Locale
 
 /** AI programme design with schema-constrained output, local validation and one self-correction round. */
 object ProgrammeAi {
-    private val schema = S.obj(
+    val schema = S.obj(
         "name" to S.str(), "description" to S.str(),
         "workouts" to S.arr(S.obj(
             "id" to S.str("Short id like A, B, C"), "name" to S.str(), "focus" to S.str(),
@@ -27,7 +27,7 @@ object ProgrammeAi {
         "rationale" to S.str("2-4 sentences explaining the design"),
     )
 
-    private fun WireProgramme.toDefinition(base: ProgrammeDefinition): ProgrammeDefinition = base.copy(
+    fun WireProgramme.toDefinition(base: ProgrammeDefinition): ProgrammeDefinition = base.copy(
         name = name, description = description,
         workouts = workouts.map { w ->
             WorkoutTemplate(w.id, w.name, w.focus, w.exercises.mapIndexed { i, e -> ProgrammeExercise(e.key.ifBlank { "${w.id.lowercase()}${i + 1}" }, e.exerciseId, e.sets, e.repMin, e.repMax, e.restSec, e.targetRir) },

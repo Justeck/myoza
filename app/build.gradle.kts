@@ -9,6 +9,11 @@ apply(from = rootProject.file("signing.gradle.kts"))
 val signingProps = extra["myozaSigning"] as Properties
 val secrets = extra["myozaSecrets"] as Properties
 val myozaHome = extra["myozaHome"] as File
+// Cloud accounts (Firebase Auth + Firestore). The real project's values live in ~/.myoza/firebase.properties
+// (projectId, apiKey, appId). Without it: debug builds talk to the local Firebase emulator (demo project);
+// release builds run in local-account mode (everything works on the device, nothing is synced).
+val firebaseProps = Properties().apply { File(myozaHome, "firebase.properties").takeIf { it.exists() }?.inputStream()?.use { load(it) } }
+fun fb(key: String) = firebaseProps.getProperty(key, "")
 
 android {
     namespace = "app.myoza.phone"
@@ -17,10 +22,14 @@ android {
         applicationId = "app.myoza"
         minSdk = 30
         targetSdk = 37
-        versionCode = 4
-        versionName = "0.3.0"
+        versionCode = 5
+        versionName = "0.4.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         buildConfigField("String", "DEV_OPENAI_KEY", "\"\"")
+        buildConfigField("String", "FIREBASE_PROJECT_ID", "\"${fb("projectId")}\"")
+        buildConfigField("String", "FIREBASE_API_KEY", "\"${fb("apiKey")}\"")
+        buildConfigField("String", "FIREBASE_APP_ID", "\"${fb("appId")}\"")
+        buildConfigField("String", "FIREBASE_EMULATOR_HOST", "\"\"")
     }
     // ML Kit pose detection ships ~20 MB of native code per CPU: build one APK per ABI
     // (arm64-v8a for phones, x86_64 for the emulator) instead of one fat APK.
@@ -47,6 +56,13 @@ android {
         debug {
             // Developer-only key for emulator testing; never present in release builds.
             buildConfigField("String", "DEV_OPENAI_KEY", "\"${secrets.getProperty("OPENAI_API_KEY", "")}\"")
+            // No real project configured: use the Firebase Local Emulator Suite (10.0.2.2 = host PC from the emulator).
+            if (fb("projectId").isBlank()) {
+                buildConfigField("String", "FIREBASE_PROJECT_ID", "\"demo-myoza\"")
+                buildConfigField("String", "FIREBASE_API_KEY", "\"demo-api-key\"")
+                buildConfigField("String", "FIREBASE_APP_ID", "\"1:000000000000:android:0000000000000000\"")
+                buildConfigField("String", "FIREBASE_EMULATOR_HOST", "\"${fb("emulatorHost").ifBlank { "10.0.2.2" }}\"")
+            }
         }
         release {
             isMinifyEnabled = true
@@ -92,6 +108,9 @@ dependencies {
     implementation(libs.work.runtime)
     implementation(libs.health.connect)
     implementation(libs.kotlinx.coroutines.play)
+    implementation(platform(libs.firebase.bom))
+    implementation(libs.firebase.auth)
+    implementation(libs.firebase.firestore)
     implementation(libs.mlkit.pose)
     implementation(libs.mlkit.subject.segmentation)
     testImplementation(libs.junit)

@@ -26,6 +26,9 @@ junit = "4.13.2"
 truth = "1.4.4"
 
 [libraries]
+firebase-bom = { module = "com.google.firebase:firebase-bom", version = "35.2.0" }
+firebase-auth = { module = "com.google.firebase:firebase-auth" }
+firebase-firestore = { module = "com.google.firebase:firebase-firestore" }
 mlkit-pose = { module = "com.google.mlkit:pose-detection", version = "18.0.0-beta5" }
 mlkit-subject-segmentation = { module = "com.google.android.gms:play-services-mlkit-subject-segmentation", version = "16.0.0-beta1" }
 androidx-core-ktx = { module = "androidx.core:core-ktx", version.ref = "coreKtx" }

@@ -48,6 +48,7 @@ class AiService(private val c: AppContainer) {
         val provider = s.aiProvider
         val client = clientFor(provider) ?: return AiOutcome.Unavailable(AiOutcome.Reason.NO_PROVIDER)
         val key = c.keyStore.get(provider) ?: return AiOutcome.Unavailable(AiOutcome.Reason.NO_KEY)
+        if (!Net.online(c.appContext)) return AiOutcome.Unavailable(AiOutcome.Reason.OFFLINE)
         var model = AiModels.modelFor(provider, s.aiTier, task, c.models.lineup(provider), overrides()) ?: return AiOutcome.Unavailable(AiOutcome.Reason.NO_PROVIDER)
         val hourAgo = System.currentTimeMillis() - 3_600_000
         if (c.reports.callsSince(hourAgo, task.name) >= task.hourlyLimit) return AiOutcome.Unavailable(AiOutcome.Reason.RATE_LIMITED_LOCALLY)

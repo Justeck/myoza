@@ -25,7 +25,9 @@ class AppContainer(context: Context) {
     val appContext: Context = context.applicationContext
     val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
-    val db: MyozaDatabase = MyozaDatabase.build(appContext)
+    /** Signed-in account; decides which database file this process uses (one per account). */
+    val accounts = app.myoza.phone.account.Accounts(appContext)
+    val db: MyozaDatabase = MyozaDatabase.build(appContext, accounts.databaseName())
     val kv = KvStore(db.kv())
     val settings = SettingsRepository(kv)
     val profiles = ProfileRepository(kv)

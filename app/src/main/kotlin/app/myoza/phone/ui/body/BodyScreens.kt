@@ -310,10 +310,16 @@ private fun ScaleDialog(onDismiss: () -> Unit, onSave: (ScaleProfile) -> Unit) {
     var aiOk by remember { mutableStateOf(false) }
     LaunchedEffect(Unit) { aiOk = c.ai.available() }
     val options = MetricKind.entries.filter { it.isComposition || it == MetricKind.WEIGHT || it == MetricKind.BMI }.filter { it != MetricKind.CUSTOM }
+    val scaleId = remember { UUID.randomUUID().toString() }
+    var queued by remember { mutableStateOf(false) }
     val input = app.myoza.phone.photos.rememberPhotoInput(maxPick = 4) { uris ->
         scanning = true; scanMsg = null
         c.scope.launch {
-            val imgs = withContext(Dispatchers.IO) { uris.mapNotNull { u -> runCatching { app.myoza.phone.photos.Images.jpegForAi(app.myoza.phone.photos.Images.load(ctx, u, 1600)) }.getOrNull() } }
+            // Keep the photos with the profile so the scan can also run later (offline).
+            val bmps = withContext(Dispatchers.IO) { uris.mapNotNull { u -> runCatching { app.myoza.phone.photos.Images.load(ctx, u, 1600) }.getOrNull() } }
+            withContext(Dispatchers.IO) { bmps.forEachIndexed { i, b -> app.myoza.phone.photos.Images.save(b, java.io.File(ctx.filesDir, "scales/${scaleId}_${i + 1}.jpg"), 85) } }
+            if (!app.myoza.phone.ai.Net.online(ctx)) { queued = true; scanMsg = ctx.getString(R.string.scan_queued_scale); scanning = false; return@launch }
+            val imgs = bmps.map { app.myoza.phone.photos.Images.jpegForAi(it) }
             when (val out = app.myoza.phone.ai.PhotoScan.scale(c, imgs)) {
                 is app.myoza.phone.ai.AiOutcome.Ok -> {
                     val r = out.value
@@ -325,7 +331,8 @@ private fun ScaleDialog(onDismiss: () -> Unit, onSave: (ScaleProfile) -> Unit) {
                     if (notes.isBlank()) notes = r.notes?.trim().orEmpty()
                     scanMsg = ctx.getString(if (guess.isEmpty() && kinds.isEmpty()) R.string.scan_nothing else R.string.scan_filled)
                 }
-                is app.myoza.phone.ai.AiOutcome.Unavailable -> scanMsg = ctx.getString(R.string.ai_unavailable_x, out.reason.name.lowercase().replace('_', ' '))
+                is app.myoza.phone.ai.AiOutcome.Unavailable -> if (out.reason == app.myoza.phone.ai.AiOutcome.Reason.OFFLINE) { queued = true; scanMsg = ctx.getString(R.string.scan_queued_scale) }
+                    else scanMsg = ctx.getString(R.string.ai_unavailable_x, out.reason.name.lowercase().replace('_', ' '))
             }
             scanning = false
         }
@@ -359,6 +366,9 @@ private fun ScaleDialog(onDismiss: () -> Unit, onSave: (ScaleProfile) -> Unit) {
                 item { OutlinedTextField(notes, { notes = it.take(400) }, label = { Text(stringResource(R.string.notes)) }, modifier = Modifier.fillMaxWidth().padding(top = 6.dp)) }
             }
         },
-        confirmButton = { TextButton(enabled = name.isNotBlank(), onClick = { onSave(ScaleProfile(UUID.randomUUID().toString(), name.trim(), chosen.toList().sortedBy { it.ordinal }, custom.split(',').map { it.trim() }.filter { it.isNotEmpty() }, notes.trim())) }) { Text(stringResource(R.string.save), color = rm.accent) } },
+        confirmButton = { TextButton(enabled = name.isNotBlank(), onClick = {
+            onSave(ScaleProfile(scaleId, name.trim(), chosen.toList().sortedBy { it.ordinal }, custom.split(',').map { it.trim() }.filter { it.isNotEmpty() }, notes.trim()))
+            if (queued) c.scope.launch { app.myoza.phone.ai.AiQueue.enqueue(c, app.myoza.phone.ai.AiQueue.SCALE_SCAN, scaleId) }
+        }) { Text(stringResource(R.string.save), color = rm.accent) } },
         dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) } })
 }

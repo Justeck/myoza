@@ -14,8 +14,18 @@ class MyozaApp : Application() {
     override fun onCreate() {
         super.onCreate()
         container = AppContainer(this)
+        app.myoza.phone.account.Cloud.init(this)
         Notifications.createChannels(this)
+        if (container.accounts.active?.cloud == true) app.myoza.phone.account.CloudSyncWorker.request(this, delaySec = 5)
         container.scope.launch {
+            // A local account was just moved to a cloud account: bring its data into the new account's database.
+            val pending = java.io.File(filesDir, app.myoza.phone.account.Accounts.PENDING_IMPORT)
+            if (pending.exists()) runCatching {
+                val (_, sessions) = container.backup.import(pending.readText())
+                sessions.forEach { container.sessions.refresh(it) }
+                pending.delete()
+                app.myoza.phone.account.CloudSyncWorker.request(this@MyozaApp, 0)
+            }
             // Recover anything the watch recorded while we were not running, then refresh the watch.
             runCatching { container.workout.reconcile() }
             container.today.publishToday()
@@ -27,6 +37,7 @@ class MyozaApp : Application() {
         container.scope.launch {
             container.sessions.newEvents.collect { evs ->
                 if (evs.any { it is SessionEvent.Ended || it is SessionEvent.Started }) runCatching { container.today.publishToday() }
+                if (evs.any { it is SessionEvent.Ended || it is SessionEvent.Discarded } && container.accounts.active?.cloud == true) app.myoza.phone.account.CloudSyncWorker.request(this@MyozaApp)
             }
         }
     }

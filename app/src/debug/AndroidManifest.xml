@@ -5,4 +5,7 @@
     <uses-permission android:name="android.permission.health.WRITE_HEART_RATE_VARIABILITY" />
     <uses-permission android:name="android.permission.health.WRITE_RESTING_HEART_RATE" />
     <uses-permission android:name="android.permission.health.WRITE_STEPS" />
+    <!-- Debug only: Android 17 blocks LAN/host addresses unless granted; needed to reach the local Firebase emulator. -->
+    <uses-permission android:name="android.permission.ACCESS_LOCAL_NETWORK" />
+    <application android:networkSecurityConfig="@xml/network_security_config" />
 </manifest>

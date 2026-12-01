@@ -61,56 +61,39 @@ fun OnboardingScreen(onDone: () -> Unit) {
     val scope = rememberCoroutineScope()
     var step by remember { mutableIntStateOf(0) }
     var draft by remember { mutableStateOf(OnboardingDraft()) }
-    var mode by remember { mutableStateOf("welcome") }
+    // basics → ai → plan → (import | chat | guided → generate)
+    var mode by remember { mutableStateOf("basics") }
+    var weight by remember { mutableStateOf("") }
+    var aiOn by remember { mutableStateOf(false) }
     val seed = remember { c.today.personalSeed() }
     // Completing setup may recreate the activity (language change); react to the persisted flag.
     val settings by c.settings.settings.collectAsState(initial = null)
     LaunchedEffect(settings?.onboardingComplete) { if (settings?.onboardingComplete == true) onDone() }
-    LaunchedEffect(Unit) { c.kv.get(DRAFT_KEY, OnboardingDraft.serializer())?.let { draft = it } }
+    LaunchedEffect(Unit) {
+        val saved = c.kv.get(DRAFT_KEY, OnboardingDraft.serializer())
+        draft = saved ?: OnboardingDraft(profile = c.profiles.current().let { p -> p.copy(displayName = p.displayName.ifBlank { c.accounts.active?.displayName.orEmpty() }) })
+    }
+    LaunchedEffect(mode) { aiOn = c.ai.available() }
     fun save(d: OnboardingDraft) { draft = d; scope.launch { c.kv.put(DRAFT_KEY, OnboardingDraft.serializer(), d) } }
 
     Box(Modifier.fillMaxSize().background(rm.background).statusBarsPadding().navigationBarsPadding()) {
         when (mode) {
-            "welcome" -> Welcome(
-                seedName = seed?.profile?.displayName,
+            "basics" -> BasicsStep(draft, weight, onWeight = { weight = it }, onChange = ::save, onNext = {
+                scope.launch { c.scope.async { saveBasics(c, draft, weight) }.await(); mode = "ai" }
+            })
+            "ai" -> AiSetupStep(onBack = { mode = "basics" }, onDone = { mode = "plan" })
+            "plan" -> PlanChoiceStep(
+                seedName = seed?.profile?.displayName, aiOn = aiOn,
                 onSeed = { scope.launch { c.scope.async { c.today.applyPersonalSeed() }.await(); onDone() } },
-                onGuided = { mode = "guided" }, onChat = { mode = "chat" },
+                onImport = { mode = "import" }, onChat = { mode = "chat" }, onGuided = { mode = "guided" }, onBack = { mode = "ai" },
+            )
+            "import" -> app.myoza.phone.ui.plan.PlanImportScreen(
+                onDone = { scope.launch { if (c.programmes.current() != null) { c.scope.async { c.settings.update { it.copy(onboardingComplete = true) } }.await(); onDone() } else mode = "plan" } },
+                onSkip = { mode = "plan" },
             )
             "guided" -> Guided(step, draft, onStep = { step = it }, onChange = ::save, onChat = { mode = "chat" }, onGenerate = { mode = "generate" })
             "chat" -> ConversationalOnboarding(draft, onChange = ::save, onGuided = { mode = "guided" }, onGenerate = { mode = "generate" })
             "generate" -> Generate(draft, onBack = { mode = "guided" }, onDone = onDone)
-        }
-    }
-}
-
-@Composable
-private fun Welcome(seedName: String?, onSeed: () -> Unit, onGuided: () -> Unit, onChat: () -> Unit) {
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(24.dp), verticalArrangement = Arrangement.Center) {
-        Image(painterResource(R.drawable.ic_myoza_mark), null, Modifier.size(72.dp))
-        Spacer(Modifier.height(20.dp))
-        Text("Myoza", style = MaterialTheme.typography.displayMedium, color = rm.textPrimary)
-        Text(stringResource(R.string.tagline), style = MaterialTheme.typography.titleMedium, color = rm.textSecondary)
-        Spacer(Modifier.height(36.dp))
-        if (seedName != null) {
-            RmCard(highlight = true, onClick = onSeed) {
-                Overline(stringResource(R.string.personal_setup_found), color = rm.accent)
-                Text(stringResource(R.string.use_my_setup_x, seedName), style = MaterialTheme.typography.titleLarge, color = rm.textPrimary)
-                Text(stringResource(R.string.use_my_setup_body), style = MaterialTheme.typography.bodySmall, color = rm.textSecondary)
-            }
-            Spacer(Modifier.height(12.dp))
-        }
-        RmCard(onClick = onGuided) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(Icons.Rounded.Tune, null, tint = rm.accent); Spacer(Modifier.width(12.dp))
-                Column { Text(stringResource(R.string.guided_consultation), style = MaterialTheme.typography.titleMedium, color = rm.textPrimary); Text(stringResource(R.string.guided_consultation_sub), style = MaterialTheme.typography.bodySmall, color = rm.textSecondary) }
-            }
-        }
-        Spacer(Modifier.height(12.dp))
-        RmCard(onClick = onChat) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(Icons.Rounded.Forum, null, tint = rm.accent); Spacer(Modifier.width(12.dp))
-                Column { Text(stringResource(R.string.talk_to_coach), style = MaterialTheme.typography.titleMedium, color = rm.textPrimary); Text(stringResource(R.string.talk_to_coach_sub), style = MaterialTheme.typography.bodySmall, color = rm.textSecondary) }
-            }
         }
     }
 }

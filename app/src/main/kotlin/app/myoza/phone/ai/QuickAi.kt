@@ -64,15 +64,37 @@ object QuickAi {
     @Serializable private data class Answer(val answer: String)
     @Serializable private data class BriefOut(val brief: String, val focus: List<String> = emptyList())
 
-    /** Personal setup advice for one exercise (machine + the athlete's body). Cached per exercise and language. */
-    suspend fun exerciseSetup(c: AppContainer, exerciseId: String): AiOutcome<String> {
-        val language = lang(c)
-        val cacheKey = "ai.setup.$exerciseId.$language"
-        c.kv.get(cacheKey, Answer.serializer())?.let { return AiOutcome.Ok(it.answer, "cache", 0.0) }
-        val q = "Give my personal setup for this exercise on the machine: seat/pad/handle positions relative to my body, range of motion, and what I should feel. Max 90 words, short lines."
-        val r = exerciseQuestion(c, exerciseId, q)
-        if (r is AiOutcome.Ok) c.kv.put(cacheKey, Answer.serializer(), Answer(r.value))
-        return r
+    /** Thread that holds the questions and answers about one exercise (shown on its Library page). */
+    fun exerciseThread(exerciseId: String) = "ex-$exerciseId"
+
+    const val SETUP_QUESTION = "Give my personal setup for this exercise on the machine: seat/pad/handle positions relative to my body, range of motion, and what I should feel. Max 90 words, short lines."
+
+    enum class AskResult { ANSWERED, QUEUED, FAILED }
+
+    /** Asks about an exercise; offline questions are queued and answered automatically later. */
+    suspend fun askExercise(c: AppContainer, exerciseId: String, question: String, display: String = question): AskResult {
+        val thread = exerciseThread(exerciseId)
+        c.reports.addMessage(thread, "user", display)
+        if (!Net.online(c.appContext)) { AiQueue.enqueue(c, AiQueue.EXERCISE_Q, exerciseId, question); return AskResult.QUEUED }
+        return when (val r = exerciseQuestion(c, exerciseId, question)) {
+            is AiOutcome.Ok -> { c.reports.addMessage(thread, "assistant", r.value); AskResult.ANSWERED }
+            is AiOutcome.Unavailable -> if (r.reason == AiOutcome.Reason.OFFLINE) { AiQueue.enqueue(c, AiQueue.EXERCISE_Q, exerciseId, question); AskResult.QUEUED } else {
+                c.reports.addMessage(thread, "assistant", c.appContext.getString(app.myoza.phone.R.string.ai_unavailable_x, r.reason.name.lowercase().replace('_', ' '))); AskResult.FAILED
+            }
+        }
+    }
+
+    /** Queue handler: answers the last question asked about [exerciseId]. */
+    suspend fun answerExerciseThread(c: AppContainer, exerciseId: String): Boolean {
+        val thread = exerciseThread(exerciseId)
+        val last = c.reports.threadMessages(thread).lastOrNull() ?: return true
+        if (last.role != "user") return true
+        val job = AiQueue.all(c).firstOrNull { it.kind == AiQueue.EXERCISE_Q && it.ref == exerciseId }
+        val q = job?.extra?.ifBlank { null } ?: last.content
+        return when (val r = exerciseQuestion(c, exerciseId, q)) {
+            is AiOutcome.Ok -> { c.reports.addMessage(thread, "assistant", r.value); true }
+            is AiOutcome.Unavailable -> r.reason != AiOutcome.Reason.OFFLINE
+        }
     }
 
     /** Free question about one exercise, answered with the athlete's own history in context. */

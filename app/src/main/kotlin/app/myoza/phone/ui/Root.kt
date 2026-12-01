@@ -45,9 +45,10 @@ val LocalContainer = staticCompositionLocalOf<AppContainer> { error("No containe
 object Routes {
     const val TODAY = "today"; const val PROGRESS = "progress"; const val LIBRARY = "library"; const val COACH = "coach"
     const val SETTINGS = "settings"; const val WORKOUT = "workout"; const val ONBOARDING = "onboarding"
-    const val BODY = "body"; const val WEIGH_IN = "weighin?session={session}"; const val PROGRAMME = "programme"; const val CONNECT = "connect"
+    const val BODY = "body"; const val WEIGH_IN = "weighin?session={session}"; const val PROGRAMME = "programme"
     const val AI = "settings/ai"; const val APPEARANCE = "settings/appearance"; const val DATA = "settings/data"; const val HEALTH = "settings/health"
     const val REMINDERS = "settings/reminders"; const val ABOUT = "settings/about"; const val DEV = "settings/dev"; const val GYM = "gym"
+    const val ACCOUNT = "settings/account"; const val FEEDBACK = "feedback"; const val PLAN_IMPORT = "plan/import"
     fun preWorkout(date: String, workoutId: String) = "prework/$date/$workoutId"
     fun report(id: String) = "report/$id"
     fun exercise(id: String) = "exercise/$id"
@@ -67,7 +68,7 @@ private val tabs = listOf(
 )
 
 @Composable
-fun MyozaRoot(settings: AppSettings, openReportId: String?, onReportOpened: () -> Unit, importText: String?, onImportHandled: () -> Unit) {
+fun MyozaRoot(settings: AppSettings, openReportId: String?, onReportOpened: () -> Unit, openChat: String? = null, onChatOpened: () -> Unit = {}) {
     val nav = rememberNavController()
     val c = LocalContainer.current
     val active by c.workout.active.collectAsState(initial = null)
@@ -76,7 +77,7 @@ fun MyozaRoot(settings: AppSettings, openReportId: String?, onReportOpened: () -
     val start = if (settings.onboardingComplete) Routes.TODAY else Routes.ONBOARDING
 
     LaunchedEffect(openReportId) { openReportId?.let { nav.navigate(Routes.report(it)); onReportOpened() } }
-    LaunchedEffect(importText) { if (importText != null) nav.navigate(Routes.CONNECT) }
+    LaunchedEffect(openChat) { openChat?.let { nav.navigate(Routes.chat(it)); onChatOpened() } }
 
     Scaffold(
         containerColor = rm.background,
@@ -96,7 +97,7 @@ fun MyozaRoot(settings: AppSettings, openReportId: String?, onReportOpened: () -
         },
     ) { pad ->
         Box(Modifier.fillMaxSize().background(rm.background).padding(bottom = pad.calculateBottomPadding())) {
-            AppNav(nav, start, importText, onImportHandled)
+            AppNav(nav, start)
             // A live workout always takes priority: one tap brings you back.
             if (active != null && route in tabs.map { it.route } && route != Routes.TODAY) {
                 ResumeWorkoutBar(onClick = { nav.navigate(Routes.WORKOUT) { launchSingleTop = true } }, modifier = Modifier.align(androidx.compose.ui.Alignment.BottomCenter).padding(12.dp))
@@ -109,7 +110,7 @@ fun MyozaRoot(settings: AppSettings, openReportId: String?, onReportOpened: () -
 private const val BACK_MS = 260
 
 @Composable
-private fun AppNav(nav: NavHostController, start: String, importText: String?, onImportHandled: () -> Unit) {
+private fun AppNav(nav: NavHostController, start: String) {
     val enter = fadeIn(tween(220)) + slideInHorizontally(tween(260)) { it / 12 }
     val exit = fadeOut(tween(160))
     NavHost(
@@ -139,8 +140,10 @@ private fun AppNav(nav: NavHostController, start: String, importText: String?, o
         composable(Routes.BODY) { BodyScreen(nav) }
         composable(Routes.WEIGH_IN, arguments = listOf(navArgument("session") { type = NavType.StringType; defaultValue = "" })) { e -> WeighInScreen(nav, e.arguments?.getString("session")?.ifBlank { null }) }
         composable(Routes.PROGRAMME) { ProgrammeScreen(nav) }
-        composable(Routes.CONNECT) { ConnectScreen(nav, importText, onImportHandled) }
         composable(Routes.AI) { AiSettingsScreen(nav) }
+        composable(Routes.ACCOUNT) { app.myoza.phone.ui.account.AccountScreen(nav) }
+        composable(Routes.FEEDBACK) { app.myoza.phone.ui.feedback.FeedbackScreen(nav) }
+        composable(Routes.PLAN_IMPORT) { app.myoza.phone.ui.plan.PlanImportScreen(onDone = { nav.popBackStack() }) }
         composable(Routes.APPEARANCE) { AppearanceScreen(nav) }
         composable(Routes.DATA) { DataScreen(nav) }
         composable(Routes.HEALTH) { HealthScreen(nav) }

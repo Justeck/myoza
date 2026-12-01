@@ -3,10 +3,8 @@
 ## Automated
 | Suite | Command | Result (1 Dec 2026) |
 |---|---|---|
-| Domain unit tests (model discovery rules, session engine, sync convergence, progression, readiness, rep counter, validator, generator, Connect parser) | `./gradlew :core:domain:test` | 44 passed |
+| Domain unit tests (model discovery rules, session engine, sync convergence, progression, readiness, rep counter, validator, generator, bundle parser) | `./gradlew :core:domain:test` | 44 passed |
 | Data instrumentation (schema v1 migration validation, event dedup/projection, backup round-trip + idempotent restore) | `ANDROID_SERIAL=emulator-5554 ./gradlew :core:data:connectedDebugAndroidTest` | 3 passed |
-| MCP bridge (tools, shared validator, schema) | `cd mcp && node test.mjs` | PASS |
-| MCP → phone delivery | `MYOZA_ADB=1 ANDROID_SERIAL=emulator-5554 node mcp/test-deliver.mjs` | delivered, preview shown |
 
 UI automation helpers: `scripts/drive.py` (UI Automator dump + taps) and `scripts/dev.sh`. Screenshots: `qa/screens/` (not committed).
 
@@ -27,7 +25,7 @@ UI automation helpers: `scripts/drive.py` (UI Automator dump + taps) and `script
 | Heart rate (Health Services synthetic) displayed and attached to sets | ✅ (synthetic) |
 | Health Connect permissions, read sleep/HRV/RHR/steps (simulated records), readiness 79 on Today | ✅ (simulated data) |
 | Morning prep + departure notifications | ✅ |
-| Myoza Connect: MCP plan → preview → Apply → new version; Restore previous version | ✅ |
+| Programme versions: apply → new version; restore previous version | ✅ |
 | Programme version history | ✅ |
 | Demo gallery: all 20 scenes reviewed at start/mid/finish; 4 poses corrected | ✅ |
 | Translations (9 languages): Italian, Chinese, Arabic screens checked; Arabic RTL layout with correctly ordered numeric ranges (2 × 10–12) | ✅ |
@@ -42,6 +40,10 @@ UI automation helpers: `scripts/drive.py` (UI Automator dump + taps) and `script
 | 0.3.0: weight goal type (karting → fight → karting) changes title + icon on Body and Today; "Add a weight goal" when none | ✅ |
 | 0.3.0: progress photo analysis — two photos (daylight bedroom vs warm-lamp hallway, different distance/tilt) → cut out, same size/position, matched colour; model auto-download handled | ✅ |
 | 0.3.0: machine scan (2 photos) → Technogym / Selection 900 - Leg Press / seat 7 / 5 kg steps; scale scan → Withings Body Smart + 9 metrics + specs (web search) | ✅ |
+| 0.4.0 accounts (debug ↔ Firebase Local Emulator Suite): sign-up/sign-in; existing install adopted into the account's database; Sync now → Firestore backup; sign out; wiped app + sign-in → restore (plan + history back) | ✅ |
+| 0.4.0 offline queue: coach question in airplane mode → "saved" → answer arrives ~40 s after reconnect | ✅ |
+| 0.4.0 gym-plan import: photo of an Italian scheda → transcription, critique, suggested plan with reasons (74 s); chat request "add squat back" updates the plan; apply → active programme | ✅ |
+| 0.4.0 feedback: Italian suggestion → Firestore with original + English implementation prompt; `scripts/feedback_digest.py --emulator` writes the themed digest | ✅ |
 | Gemini 4 / Claude live discovery | unit-tested with realistic model lists; no Gemini/Anthropic key available to call live |
 
 ## Physical devices (S24 Ultra SM-S928B + Galaxy Watch Ultra SM-L715F, Android 17, 1 Dec 2026)

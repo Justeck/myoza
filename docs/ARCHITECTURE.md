@@ -4,7 +4,7 @@
             ┌──────────── core/domain (pure Kotlin, unit-tested) ────────────┐
             │ model · session (events/reducer/planner) · progression ·       │
             │ readiness · sensors.RepCounter · programme (validator, changes, │
-            │ generator, templates) · summary · connect (.myoza format)      │
+            │ generator, templates) · summary · bundle (seed format)        │
             └───────────────▲───────────────────────────▲────────────────────┘
                             │                           │
      core/data (Room, repos, backup)      core/designsystem (themes, fonts, demo rig)

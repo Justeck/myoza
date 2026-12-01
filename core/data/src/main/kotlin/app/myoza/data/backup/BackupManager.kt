@@ -71,13 +71,14 @@ class BackupManager(private val db: MyozaDatabase, private val appVersion: Strin
      * Restores a backup. Existing data is kept; rows with the same ids are overwritten by the backup.
      * Session projections are rebuilt afterwards by the caller via SessionRepository.refresh.
      */
-    suspend fun import(json: String): Pair<ImportResult, List<String>> {
+    suspend fun import(json: String, preferNewer: Boolean = false): Pair<ImportResult, List<String>> {
         val b = MyozaJson.decodeFromString(BackupV1.serializer(), json)
         require(b.format == "myoza-backup") { "Not a Myoza backup" }
         require(b.formatVersion <= 1) { "Backup was created by a newer Myoza version" }
         var sessions = emptyList<String>()
         db.withTransaction {
-            b.kv.forEach { db.kv().put(KvEntity(it.key, it.value, it.updatedAt)) }
+            // preferNewer (cloud merge): keep whichever side changed a setting last.
+            b.kv.forEach { r -> if (!preferNewer || (db.kv().get(r.key)?.updatedAt ?: 0L) < r.updatedAt) db.kv().put(KvEntity(r.key, r.value, r.updatedAt)) }
             val existingProgrammes = db.programmes().all().map { it.programmeId to it.version }.toSet()
             val newProgrammes = b.programmeVersions.filter { (it.programmeId to it.version) !in existingProgrammes }
             if (newProgrammes.any { it.active }) db.programmes().deactivateAll()

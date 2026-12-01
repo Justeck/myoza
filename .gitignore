@@ -14,7 +14,9 @@ secrets.properties
 signing.properties
 personal/
 *.myoza-backup
-mcp/node_modules/
-mcp/dist/
 qa/screens/
 dist/
+
+# Firebase emulator logs
+backend/firebase/*.log
+.kotlin/

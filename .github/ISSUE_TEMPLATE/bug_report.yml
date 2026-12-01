@@ -1,0 +1,17 @@
+name: Bug report
+description: Something isn't working as expected
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes: { label: What happened?, description: Steps to reproduce and what you expected instead. }
+    validations: { required: true }
+  - type: input
+    id: version
+    attributes: { label: App version, placeholder: "0.4.0" }
+  - type: dropdown
+    id: device
+    attributes: { label: Device, options: [Phone, Watch, Both] }
+  - type: textarea
+    id: logs
+    attributes: { label: Logs or screenshots, render: shell }

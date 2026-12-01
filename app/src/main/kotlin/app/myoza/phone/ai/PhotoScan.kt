@@ -60,6 +60,62 @@ object PhotoScan {
         "notes" to S.str("Key specs in at most 3 short lines: capacity, graduation, electrodes/BIA type, connectivity/app, source website", nullable = true),
     )
 
+    /** Photos of one machine: machines/<id>.jpg (cover) then machines/<id>_2.jpg … */
+    fun machinePhotos(ctx: android.content.Context, id: String): List<java.io.File> {
+        val dir = java.io.File(ctx.filesDir, "machines")
+        return (listOf(java.io.File(dir, "$id.jpg")) + (2..8).map { java.io.File(dir, "${id}_$it.jpg") }).filter { it.exists() }
+    }
+
+    fun scalePhotos(ctx: android.content.Context, id: String): List<java.io.File> =
+        (1..4).map { java.io.File(ctx.filesDir, "scales/${id}_$it.jpg") }.filter { it.exists() }
+
+    private fun aiJpegs(files: List<java.io.File>) = files.takeLast(4).mapNotNull { app.myoza.phone.photos.Images.loadFile(it, 1600) }.map { app.myoza.phone.photos.Images.jpegForAi(it) }
+
+    /** Fills only empty fields of [x] (the default exercise name counts as empty). */
+    fun merge(x: app.myoza.data.db.MachineEntity, r: Machine, defaultName: String): app.myoza.data.db.MachineEntity {
+        fun keep(cur: String, v: String?) = if (cur.isBlank() && !v.isNullOrBlank()) v.trim() else cur
+        return x.copy(
+            name = if ((x.name.isBlank() || x.name == defaultName) && !r.name.isNullOrBlank()) r.name.trim() else x.name,
+            manufacturer = keep(x.manufacturer, r.manufacturer), model = keep(x.model, r.model),
+            seatPosition = keep(x.seatPosition, r.seatPosition), backrest = keep(x.backrest, r.backrest),
+            padPosition = keep(x.padPosition, r.padPosition), grip = keep(x.grip, r.grip),
+            incrementKg = r.incrementKg?.takeIf { it > 0 } ?: x.incrementKg,
+            weightStepKg = x.weightStepKg ?: r.weightStepKg?.takeIf { it > 0 },
+            minWeightKg = if (x.minWeightKg == 0.0) r.minWeightKg ?: 0.0 else x.minWeightKg,
+            maxWeightKg = x.maxWeightKg ?: r.maxWeightKg?.takeIf { it > 0 },
+            notes = if (x.notes.isBlank()) r.notes?.trim().orEmpty() else x.notes,
+        )
+    }
+
+    /** Queue handler for a machine photographed while offline. */
+    suspend fun applyQueuedMachine(c: AppContainer, machineId: String, exerciseId: String): Boolean {
+        val m = c.machines.byId(machineId) ?: return true // never saved: nothing to fill
+        val imgs = aiJpegs(machinePhotos(c.appContext, machineId)).ifEmpty { return true }
+        return when (val r = machine(c, exerciseId, imgs)) {
+            is AiOutcome.Ok -> { c.machines.save(merge(m, r.value, c.texts.name(exerciseId, "en"))); true }
+            is AiOutcome.Unavailable -> r.reason != AiOutcome.Reason.OFFLINE
+        }
+    }
+
+    /** Queue handler for a scale photographed while offline. */
+    suspend fun applyQueuedScale(c: AppContainer, scaleId: String): Boolean {
+        val sp = c.body.scaleList().firstOrNull { it.id == scaleId } ?: return true
+        val imgs = aiJpegs(scalePhotos(c.appContext, scaleId)).ifEmpty { return true }
+        return when (val r = scale(c, imgs)) {
+            is AiOutcome.Ok -> {
+                val v = r.value
+                val kinds = v.metrics.mapNotNull { k -> runCatching { MetricKind.valueOf(k) }.getOrNull() }
+                c.body.saveScale(sp.copy(
+                    metrics = (sp.metrics + kinds).distinct().sortedBy { it.ordinal },
+                    customLabels = (sp.customLabels + v.otherMetrics.take(6)).distinct(),
+                    notes = sp.notes.ifBlank { v.notes?.trim().orEmpty() },
+                ))
+                true
+            }
+            is AiOutcome.Unavailable -> r.reason != AiOutcome.Reason.OFFLINE
+        }
+    }
+
     suspend fun machine(c: AppContainer, exerciseId: String, images: List<ByteArray>): AiOutcome<Machine> {
         val s = c.settings.current()
         val exercise = c.texts.name(exerciseId, "en")

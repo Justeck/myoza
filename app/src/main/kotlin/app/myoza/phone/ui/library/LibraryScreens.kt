@@ -179,7 +179,7 @@ fun ExerciseDetailScreen(nav: NavHostController, exerciseId: String) {
     }
 }
 
-/** Quick AI help for one exercise (cheapest model): personal setup (cached) or a free question. Hidden without a key. */
+/** Quick AI help for one exercise (cheapest model). Works offline too: questions are queued. Hidden without a key. */
 @Composable
 private fun ExerciseAskCard(exerciseId: String) {
     val c = LocalContainer.current
@@ -188,19 +188,19 @@ private fun ExerciseAskCard(exerciseId: String) {
     var aiOk by remember { mutableStateOf(false) }
     LaunchedEffect(Unit) { aiOk = c.ai.available() }
     if (!aiOk) return
+    val thread = remember(exerciseId) { app.myoza.phone.ai.QuickAi.exerciseThread(exerciseId) }
+    val messages by c.reports.thread(thread).collectAsState(initial = emptyList())
     var question by remember(exerciseId) { mutableStateOf("") }
-    var answer by remember(exerciseId) { mutableStateOf<String?>(null) }
     var busy by remember { mutableStateOf(false) }
-    fun show(o: app.myoza.phone.ai.AiOutcome<String>) {
-        answer = when (o) {
-            is app.myoza.phone.ai.AiOutcome.Ok -> o.value
-            is app.myoza.phone.ai.AiOutcome.Unavailable -> ctx.getString(R.string.ai_unavailable_x, o.reason.name.lowercase().replace('_', ' '))
-        }
-    }
-    fun ask(block: suspend () -> app.myoza.phone.ai.AiOutcome<String>) {
+    var note by remember { mutableStateOf<String?>(null) }
+    fun ask(q: String, display: String = q) {
         if (busy) return
-        busy = true
-        scope.launch { show(c.scope.async { block() }.await()); busy = false }
+        busy = true; note = null
+        scope.launch {
+            val r = c.scope.async { app.myoza.phone.ai.QuickAi.askExercise(c, exerciseId, q, display) }.await()
+            if (r == app.myoza.phone.ai.QuickAi.AskResult.QUEUED) note = ctx.getString(R.string.queued_offline)
+            busy = false
+        }
     }
     RmCard {
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -208,20 +208,24 @@ private fun ExerciseAskCard(exerciseId: String) {
             Spacer(Modifier.width(8.dp))
             Text(stringResource(R.string.ask_coach_exercise), style = MaterialTheme.typography.titleMedium, color = rm.textPrimary)
         }
+        messages.takeLast(4).forEach { m ->
+            Text(m.content, style = if (m.role == "user") MaterialTheme.typography.labelLarge else MaterialTheme.typography.bodyMedium,
+                color = if (m.role == "user") rm.accentBright else rm.textPrimary, modifier = Modifier.padding(top = 8.dp))
+        }
         Spacer(Modifier.height(8.dp))
-        SecondaryButton(stringResource(R.string.setup_for_me), { ask { app.myoza.phone.ai.QuickAi.exerciseSetup(c, exerciseId) } }, height = 42.dp, icon = Icons.Rounded.Tune)
+        SecondaryButton(stringResource(R.string.setup_for_me), { ask(app.myoza.phone.ai.QuickAi.SETUP_QUESTION, ctx.getString(R.string.setup_for_me)) }, height = 42.dp, icon = Icons.Rounded.Tune)
         Spacer(Modifier.height(8.dp))
         OutlinedTextField(
             question, { question = it.take(500) }, modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(14.dp),
             placeholder = { Text(stringResource(R.string.ask_exercise_hint), color = rm.textTertiary) },
             trailingIcon = {
-                IconButton(onClick = { val q = question.trim(); if (q.isNotEmpty()) { question = ""; ask { app.myoza.phone.ai.QuickAi.exerciseQuestion(c, exerciseId, q) } } }, enabled = !busy) {
+                IconButton(onClick = { val q = question.trim(); if (q.isNotEmpty()) { question = ""; ask(q) } }, enabled = !busy) {
                     Icon(Icons.AutoMirrored.Rounded.Send, stringResource(R.string.send), tint = rm.accent)
                 }
             },
         )
         if (busy) LinearProgressIndicator(Modifier.fillMaxWidth().padding(top = 10.dp), color = rm.accent)
-        answer?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = rm.textPrimary, modifier = Modifier.padding(top = 10.dp)) }
+        note?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = rm.textSecondary, modifier = Modifier.padding(top = 6.dp)) }
     }
 }
 
@@ -306,7 +310,7 @@ fun MachineEditScreen(nav: NavHostController, machineId: String?, exerciseId: St
     }
     val cur = m ?: return
     val defaultName = remember(exerciseId) { c.texts.name(exerciseId, lang) }
-    var shots by remember(cur.id) { mutableStateOf(machinePhotos(ctx, cur.id)) }
+    var shots by remember(cur.id) { mutableStateOf(app.myoza.phone.ai.PhotoScan.machinePhotos(ctx, cur.id)) }
     var scanning by remember { mutableStateOf(false) }
     var scanMsg by remember { mutableStateOf<String?>(null) }
     var aiOk by remember { mutableStateOf(false) }
@@ -317,37 +321,31 @@ fun MachineEditScreen(nav: NavHostController, machineId: String?, exerciseId: St
             // Save the new photos (first one becomes the machine's cover photo).
             val saved = withContext(Dispatchers.IO) {
                 uris.mapNotNull { u -> runCatching { app.myoza.phone.photos.Images.load(ctx, u, 1800) }.getOrNull() }.map { bmp ->
-                    val n = machinePhotos(ctx, cur.id).size
+                    val n = app.myoza.phone.ai.PhotoScan.machinePhotos(ctx, cur.id).size
                     val f = File(ctx.filesDir, if (n == 0) "machines/${cur.id}.jpg" else "machines/${cur.id}_${n + 1}.jpg")
                     app.myoza.phone.photos.Images.save(bmp, f, 88); bmp
                 }
             }
-            shots = machinePhotos(ctx, cur.id)
+            shots = app.myoza.phone.ai.PhotoScan.machinePhotos(ctx, cur.id)
             m = (m ?: cur).let { x -> if (x.photoPath == null && shots.isNotEmpty()) x.copy(photoPath = "machines/${cur.id}.jpg") else x }
             if (!aiOk || saved.isEmpty()) { scanning = false; return@launch }
+            // Offline (gym basement): keep the photos, fill the fields automatically once there is a connection.
+            if (!app.myoza.phone.ai.Net.online(ctx)) {
+                app.myoza.phone.ai.AiQueue.enqueue(c, app.myoza.phone.ai.AiQueue.MACHINE_SCAN, cur.id, exerciseId)
+                scanMsg = ctx.getString(R.string.scan_queued_machine); scanning = false; return@launch
+            }
             // Read all photos together (up to 4) and fill only empty fields, so nothing you typed is overwritten.
             val imgs = withContext(Dispatchers.IO) { shots.takeLast(4).mapNotNull { app.myoza.phone.photos.Images.loadFile(it, 1600) }.map { app.myoza.phone.photos.Images.jpegForAi(it) } }
             when (val out = app.myoza.phone.ai.PhotoScan.machine(c, exerciseId, imgs)) {
                 is app.myoza.phone.ai.AiOutcome.Ok -> {
                     val r = out.value
-                    fun keep(cur: String, v: String?) = if (cur.isBlank() && !v.isNullOrBlank()) v.trim() else cur
                     val anything = listOf(r.name, r.manufacturer, r.model, r.seatPosition, r.notes).any { !it.isNullOrBlank() } || r.incrementKg != null || r.weightStepKg != null
-                    m = (m ?: cur).let { x ->
-                        x.copy(
-                            name = if ((x.name.isBlank() || x.name == defaultName) && !r.name.isNullOrBlank()) r.name.trim() else x.name,
-                            manufacturer = keep(x.manufacturer, r.manufacturer), model = keep(x.model, r.model),
-                            seatPosition = keep(x.seatPosition, r.seatPosition), backrest = keep(x.backrest, r.backrest),
-                            padPosition = keep(x.padPosition, r.padPosition), grip = keep(x.grip, r.grip),
-                            incrementKg = r.incrementKg?.takeIf { it > 0 } ?: x.incrementKg,
-                            weightStepKg = x.weightStepKg ?: r.weightStepKg?.takeIf { it > 0 },
-                            minWeightKg = if (x.minWeightKg == 0.0) r.minWeightKg ?: 0.0 else x.minWeightKg,
-                            maxWeightKg = x.maxWeightKg ?: r.maxWeightKg?.takeIf { it > 0 },
-                            notes = if (x.notes.isBlank()) r.notes?.trim().orEmpty() else x.notes,
-                        )
-                    }
+                    m = app.myoza.phone.ai.PhotoScan.merge(m ?: cur, r, defaultName)
                     scanMsg = ctx.getString(if (anything) R.string.scan_filled else R.string.scan_nothing)
                 }
-                is app.myoza.phone.ai.AiOutcome.Unavailable -> scanMsg = ctx.getString(R.string.ai_unavailable_x, out.reason.name.lowercase().replace('_', ' '))
+                is app.myoza.phone.ai.AiOutcome.Unavailable -> if (out.reason == app.myoza.phone.ai.AiOutcome.Reason.OFFLINE) {
+                    app.myoza.phone.ai.AiQueue.enqueue(c, app.myoza.phone.ai.AiQueue.MACHINE_SCAN, cur.id, exerciseId); scanMsg = ctx.getString(R.string.scan_queued_machine)
+                } else scanMsg = ctx.getString(R.string.ai_unavailable_x, out.reason.name.lowercase().replace('_', ' '))
             }
             scanning = false
         }
@@ -396,12 +394,6 @@ fun MachineEditScreen(nav: NavHostController, machineId: String?, exerciseId: St
             item { SettingRow(stringResource(R.string.default_for_exercise), trailing = { RmSwitch(cur.isDefault) { m = cur.copy(isDefault = it) } }) }
         }
     }
-}
-
-/** Photos of one machine: machines/<id>.jpg (cover) then machines/<id>_2.jpg … */
-private fun machinePhotos(ctx: android.content.Context, id: String): List<File> {
-    val dir = File(ctx.filesDir, "machines")
-    return (listOf(File(dir, "$id.jpg")) + (2..8).map { File(dir, "${id}_$it.jpg") }).filter { it.exists() }
 }
 
 @Composable

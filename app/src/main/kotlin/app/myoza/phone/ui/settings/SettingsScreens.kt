@@ -63,7 +63,11 @@ fun SettingsScreen(nav: NavHostController) {
     val st = s ?: return
     Scaffold(containerColor = rm.background, topBar = { RmTopBar(stringResource(R.string.settings_title), onBack = { nav.popBackStack() }) }) { pad ->
         LazyColumn(Modifier.padding(pad), contentPadding = PaddingValues(16.dp)) {
-            item { Overline(stringResource(R.string.general)) }
+            item {
+                val acct = LocalContainer.current.accounts.active
+                SettingRow(acct?.displayName?.ifBlank { null } ?: stringResource(R.string.account), acct?.email?.ifBlank { null } ?: stringResource(R.string.local_account), icon = Icons.Rounded.AccountCircle, onClick = { nav.navigate(Routes.ACCOUNT) })
+            }
+            item { Spacer(Modifier.height(12.dp)); Overline(stringResource(R.string.general)) }
             item { SettingRow(stringResource(R.string.appearance_language), stringResource(R.string.appearance_language_sub), icon = Icons.Rounded.Palette, onClick = { nav.navigate(Routes.APPEARANCE) }) }
             item { SettingRow(stringResource(R.string.ai_coach), stringResource(R.string.ai_coach_sub), icon = Icons.Rounded.AutoAwesome, onClick = { nav.navigate(Routes.AI) }) }
             item { SettingRow(stringResource(R.string.programme), null, icon = Icons.Rounded.ViewTimeline, onClick = { nav.navigate(Routes.PROGRAMME) }) }
@@ -80,7 +84,7 @@ fun SettingsScreen(nav: NavHostController) {
             item { SettingRow(stringResource(R.string.health_connect), stringResource(R.string.health_connect_sub), icon = Icons.Rounded.Favorite, onClick = { nav.navigate(Routes.HEALTH) }) }
             item { SettingRow(stringResource(R.string.daily_reminders), stringResource(R.string.daily_reminders_sub), icon = Icons.Rounded.Notifications, onClick = { nav.navigate(Routes.REMINDERS) }) }
             item { SettingRow(stringResource(R.string.backup_export), stringResource(R.string.backup_export_sub), icon = Icons.Rounded.Backup, onClick = { nav.navigate(Routes.DATA) }) }
-            item { SettingRow(stringResource(R.string.myoza_connect), stringResource(R.string.myoza_connect_body), icon = Icons.Rounded.Hub, onClick = { nav.navigate(Routes.CONNECT) }) }
+            item { SettingRow(stringResource(R.string.send_feedback), stringResource(R.string.send_feedback_sub), icon = Icons.Rounded.RateReview, onClick = { nav.navigate(Routes.FEEDBACK) }) }
             item { Spacer(Modifier.height(12.dp)); Overline(stringResource(R.string.about)) }
             item { SettingRow(stringResource(R.string.about_myoza), "v${BuildConfig.VERSION_NAME}", icon = Icons.Rounded.Info, onClick = { nav.navigate(Routes.ABOUT) }) }
             if (BuildConfig.DEBUG) item { SettingRow(stringResource(R.string.developer_tools), stringResource(R.string.developer_tools_sub), icon = Icons.Rounded.Code, onClick = { nav.navigate(Routes.DEV) }) }
@@ -236,19 +240,7 @@ fun AiSettingsScreen(nav: NavHostController) {
     }
 }
 
-/** Monthly estimate from measured token usage per task (fallback to typical sizes before any data). */
-private fun monthlyEstimate(provider: AiProvider, tier: AiTier, usage: List<app.myoza.data.db.AiUsageEntity>, lineup: app.myoza.domain.ai.Lineup?): Double {
-    // ~17 training days/month: a post-workout report and a morning brief each; Friday + Monday reports;
-    // ~30 chat messages of which ~1 in 5 is handed to the stronger model; one programme review.
-    val perMonth = mapOf(AiTask.WORKOUT_REPORT to 17, AiTask.DAILY_BRIEF to 17, AiTask.WEEKLY_REPORT to 9, AiTask.COACH_CHAT to 30, AiTask.COACH_CHAT_DEEP to 6, AiTask.PROGRAMME_ADAPTATION to 1)
-    val typical = mapOf(AiTask.WORKOUT_REPORT to (2000 to 880), AiTask.DAILY_BRIEF to (1500 to 150), AiTask.WEEKLY_REPORT to (2340 to 900), AiTask.COACH_CHAT to (1690 to 310), AiTask.COACH_CHAT_DEEP to (1690 to 450), AiTask.PROGRAMME_ADAPTATION to (5000 to 2500)) // measured 2026-12-01
-    return perMonth.entries.sumOf { (task, n) ->
-        val measured = usage.filter { it.purpose == task.name && it.success && it.inputTokens > 0 }
-        val (inTok, outTok) = if (measured.size >= 2) measured.map { it.inputTokens }.average().toInt() to measured.map { it.outputTokens }.average().toInt() else typical[task]!!
-        val model = AiModels.modelFor(provider, tier, task, lineup ?: app.myoza.domain.ai.ModelRules.defaults[provider.name]) ?: return@sumOf 0.0
-        n * AiModels.cost(model, inTok, outTok)
-    }
-}
+private fun monthlyEstimate(provider: AiProvider, tier: AiTier, usage: List<app.myoza.data.db.AiUsageEntity>, lineup: app.myoza.domain.ai.Lineup?) = AiModels.monthlyEstimate(provider, tier, usage, lineup)
 
 @Composable
 fun HealthScreen(nav: NavHostController) {

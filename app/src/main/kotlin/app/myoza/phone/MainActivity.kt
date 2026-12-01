@@ -28,7 +28,7 @@ import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
     private val pendingReport = MutableStateFlow<String?>(null)
-    private val pendingImport = MutableStateFlow<String?>(null)
+    private val pendingChat = MutableStateFlow<String?>(null)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         val splash = installSplashScreen()
@@ -54,13 +54,19 @@ class MainActivity : ComponentActivity() {
             LaunchedEffect(s.uiLanguage) { applyLocale(s) }
             CompositionLocalProvider(LocalContainer provides container) {
                 MyozaTheme(palette) {
-                    val report by pendingReport.collectAsState()
-                    val import by pendingImport.collectAsState()
-                    MyozaRoot(
-                        settings = s,
-                        openReportId = report, onReportOpened = { pendingReport.value = null },
-                        importText = import, onImportHandled = { pendingImport.value = null },
-                    )
+                    val account = container.accounts.active
+                    var restoring by remember { mutableStateOf(account?.cloud == true && container.accounts.needsRestore) }
+                    when {
+                        // Nobody signed in on this phone: sign up / sign in first.
+                        account == null -> app.myoza.phone.ui.account.AuthFlow()
+                        // Signed in to an existing account on a new phone: bring its data down once.
+                        restoring -> app.myoza.phone.ui.account.RestoreScreen(onDone = { restoring = false })
+                        else -> {
+                            val report by pendingReport.collectAsState()
+                            val chat by pendingChat.collectAsState()
+                            MyozaRoot(settings = s, openReportId = report, onReportOpened = { pendingReport.value = null }, openChat = chat, onChatOpened = { pendingChat.value = null })
+                        }
+                    }
                 }
             }
         }
@@ -73,27 +79,16 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun handleIntent(intent: Intent?) {
-        intent ?: return
-        intent.getStringExtra(EXTRA_REPORT_ID)?.let { pendingReport.value = it }
-        // Myoza Connect: shared text or opened .myoza/.json file
-        when (intent.action) {
-            Intent.ACTION_SEND -> {
-                intent.getStringExtra(Intent.EXTRA_TEXT)?.let { pendingImport.value = it }
-                (if (Build.VERSION.SDK_INT >= 33) intent.getParcelableExtra(Intent.EXTRA_STREAM, android.net.Uri::class.java) else @Suppress("DEPRECATION") intent.getParcelableExtra(Intent.EXTRA_STREAM))
-                    ?.let { uri -> readUri(uri)?.let { pendingImport.value = it } }
-            }
-            Intent.ACTION_VIEW -> intent.data?.let { uri -> readUri(uri)?.let { pendingImport.value = it } }
-            ACTION_IMPORT -> intent.getStringExtra("file")?.let { name ->
-                // Files dropped by the local MCP bridge / adb into the app's own inbox folder.
-                val f = java.io.File(getExternalFilesDir("inbox"), java.io.File(name).name)
-                if (f.exists() && f.length() < 2_000_000) pendingImport.value = f.readText()
-            }
-        }
+        intent?.getStringExtra(EXTRA_REPORT_ID)?.let { pendingReport.value = it }
+        intent?.getStringExtra(EXTRA_CHAT_THREAD)?.let { pendingChat.value = it }
     }
 
-    private fun readUri(uri: android.net.Uri): String? = runCatching {
-        contentResolver.openInputStream(uri)?.use { it.readBytes().take(2_000_000).toByteArray().toString(Charsets.UTF_8) }
-    }.getOrNull()
+    override fun onStop() {
+        super.onStop()
+        // Leaving the app is a natural moment to back up; WorkManager waits for a connection.
+        val c = (application as MyozaApp).container
+        if (c.accounts.active?.cloud == true) app.myoza.phone.account.CloudSyncWorker.request(this, 10)
+    }
 
     private fun applyLocale(s: AppSettings) {
         if (Build.VERSION.SDK_INT >= 33) {
@@ -105,6 +100,6 @@ class MainActivity : ComponentActivity() {
 
     companion object {
         const val EXTRA_REPORT_ID = "report_id"
-        const val ACTION_IMPORT = "app.myoza.IMPORT"
+        const val EXTRA_CHAT_THREAD = "chat_thread"
     }
 }

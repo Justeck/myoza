@@ -69,10 +69,10 @@ fun CoachScreen(nav: NavHostController) {
             }
         }
         item {
-            RmCard(onClick = { nav.navigate(Routes.CONNECT) }) {
+            RmCard(onClick = { nav.navigate(Routes.PLAN_IMPORT) }) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Icon(Icons.Rounded.Hub, null, tint = rm.accent); Spacer(Modifier.width(12.dp))
-                    Column(Modifier.weight(1f)) { Text(stringResource(R.string.myoza_connect), style = MaterialTheme.typography.titleMedium, color = rm.textPrimary); Text(stringResource(R.string.myoza_connect_body), style = MaterialTheme.typography.bodySmall, color = rm.textSecondary) }
+                    Icon(Icons.Rounded.DocumentScanner, null, tint = rm.accent); Spacer(Modifier.width(12.dp))
+                    Column(Modifier.weight(1f)) { Text(stringResource(R.string.import_gym_plan), style = MaterialTheme.typography.titleMedium, color = rm.textPrimary); Text(stringResource(R.string.import_gym_plan_sub), style = MaterialTheme.typography.bodySmall, color = rm.textSecondary) }
                     Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, null, tint = rm.textTertiary)
                 }
             }
@@ -264,7 +264,10 @@ fun ChatScreen(nav: NavHostController, thread: String) {
     var busy by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf<String?>(null) }
     val listState = rememberLazyListState()
-    LaunchedEffect(messages.size) { if (messages.isNotEmpty()) listState.animateScrollToItem(messages.size - 1) }
+    LaunchedEffect(messages.size) {
+        if (messages.isNotEmpty()) listState.animateScrollToItem(messages.size - 1)
+        if (messages.lastOrNull()?.role == "assistant") error = null // a queued answer arrived
+    }
     Scaffold(containerColor = rm.background, topBar = { RmTopBar(stringResource(R.string.ask_coach), onBack = { nav.popBackStack() }) },
         bottomBar = {
             Row(Modifier.fillMaxWidth().background(rm.surface).navigationBarsPadding().imePadding().padding(10.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -297,6 +300,23 @@ fun ChatScreen(nav: NavHostController, thread: String) {
 object CoachChat {
     suspend fun send(c: app.myoza.phone.AppContainer, thread: String, text: String): String? {
         c.reports.addMessage(thread, "user", text)
+        // No signal in the gym: keep the question and answer it automatically once back online.
+        if (c.ai.available() && !app.myoza.phone.ai.Net.online(c.appContext)) {
+            app.myoza.phone.ai.AiQueue.enqueue(c, app.myoza.phone.ai.AiQueue.COACH_CHAT, thread)
+            return c.appContext.getString(R.string.queued_offline)
+        }
+        val err = answer(c, thread)
+        if (err == OFFLINE) {
+            app.myoza.phone.ai.AiQueue.enqueue(c, app.myoza.phone.ai.AiQueue.COACH_CHAT, thread)
+            return c.appContext.getString(R.string.queued_offline)
+        }
+        return err
+    }
+
+    private const val OFFLINE = "<offline>"
+
+    /** Answers the latest user message in [thread]. Returns null on success, otherwise a message (or [OFFLINE]). */
+    suspend fun answer(c: app.myoza.phone.AppContainer, thread: String): String? {
         val s = c.settings.current()
         val lang = ExerciseTexts.normalize(if (s.uiLanguage == "system") Locale.getDefault().toLanguageTag() else s.uiLanguage)
         val history = c.reports.threadMessages(thread).takeLast(12).map { AiMessage(it.role, it.content) }
@@ -318,7 +338,7 @@ object CoachChat {
                 out.value.proposal?.let { p -> c.reportService.handleProposal(p.toProposal(), "chat", c.profiles.current().coachAutonomy) }
                 null
             }
-            is AiOutcome.Unavailable -> c.appContext.getString(R.string.ai_unavailable_x, out.reason.name.lowercase().replace('_', ' '))
+            is AiOutcome.Unavailable -> if (out.reason == AiOutcome.Reason.OFFLINE) OFFLINE else c.appContext.getString(R.string.ai_unavailable_x, out.reason.name.lowercase().replace('_', ' '))
         }
     }
 }

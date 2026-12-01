@@ -22,12 +22,18 @@ enum class AiTask(val maxOutputTokens: Int, val hourlyLimit: Int, val complexity
 
     /** Interpretation with nuance: Economy → balanced model, Max → top model. */
     COACH_CHAT_DEEP(2500, 30, Complexity.NUANCED),
+    /** Questions about an imported plan; may return an updated plan. */
+    PLAN_CHAT(9000, 30, Complexity.NUANCED),
+    /** Turns a user's suggestion into a clean, implementation-ready prompt for the developer. */
+    FEEDBACK_SYNTH(1500, 20, Complexity.SIMPLE),
     WORKOUT_REPORT(2500, 12, Complexity.NUANCED),
     WEEKLY_REPORT(4000, 6, Complexity.NUANCED),
 
     /** Programme design: Economy → balanced model with more thinking, Max → top model with high effort. */
     PROGRAMME_GENERATION(9000, 8, Complexity.COMPLEX),
     PROGRAMME_ADAPTATION(5000, 8, Complexity.COMPLEX),
+    /** Reading + critiquing a gym's plan (photos/PDF/text) and proposing an improved version. */
+    PLAN_REVIEW(12000, 8, Complexity.COMPLEX),
 }
 
 data class Price(val inputPerM: Double, val outputPerM: Double, val cachedPerM: Double = inputPerM / 10)
@@ -92,5 +98,19 @@ object AiModels {
     fun cost(model: String, input: Int, output: Int, cached: Int = 0): Double {
         val p = price(model)
         return ((input - cached).coerceAtLeast(0) * p.inputPerM + cached * p.cachedPerM + output * p.outputPerM) / 1_000_000.0
+    }
+
+    /** Monthly estimate from measured token usage per task (fallback to typical sizes before any data). */
+    fun monthlyEstimate(provider: AiProvider, tier: AiTier, usage: List<app.myoza.data.db.AiUsageEntity>, lineup: app.myoza.domain.ai.Lineup?): Double {
+        // ~17 training days/month: a post-workout report and a morning brief each; Friday + Monday reports;
+        // ~30 chat messages of which ~1 in 5 is handed to the stronger model; one programme review.
+        val perMonth = mapOf(AiTask.WORKOUT_REPORT to 17, AiTask.DAILY_BRIEF to 17, AiTask.WEEKLY_REPORT to 9, AiTask.COACH_CHAT to 30, AiTask.COACH_CHAT_DEEP to 6, AiTask.PROGRAMME_ADAPTATION to 1)
+        val typical = mapOf(AiTask.WORKOUT_REPORT to (2000 to 880), AiTask.DAILY_BRIEF to (1500 to 150), AiTask.WEEKLY_REPORT to (2340 to 900), AiTask.COACH_CHAT to (1690 to 310), AiTask.COACH_CHAT_DEEP to (1690 to 450), AiTask.PROGRAMME_ADAPTATION to (5000 to 2500)) // measured 2026-12-01
+        return perMonth.entries.sumOf { (task, n) ->
+            val measured = usage.filter { it.purpose == task.name && it.success && it.inputTokens > 0 }
+            val (inTok, outTok) = if (measured.size >= 2) measured.map { it.inputTokens }.average().toInt() to measured.map { it.outputTokens }.average().toInt() else typical[task]!!
+            val model = AiModels.modelFor(provider, tier, task, lineup ?: app.myoza.domain.ai.ModelRules.defaults[provider.name]) ?: return@sumOf 0.0
+            n * AiModels.cost(model, inTok, outTok)
+        }
     }
 }
