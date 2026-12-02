@@ -27,3 +27,6 @@ Approved items move to `docs/BACKLOG.md` with an `R-` id.
 | R-MED2 | Notification actions Taken/Skip/Snooze, repeat until confirmed, alarm option | MedTimer (D) | Pending gate | — |
 | R-MED3 | Adherence calendar + export for a doctor | MedTimer (D) | Pending gate | — |
 | R-MED4 | Stock count, running-low and expiry reminders (meds + supplements) | MedTimer (D) | Pending gate | — |
+| R-HC2 | Write HR samples + calories with each workout to Health Connect | Hevy HC permissions (O) | Pending gate: high value, local | — |
+| R-ONB1 | Ask notification permission in context, with a reason | Hevy onboarding (O) | Pending gate | — |
+| R-ONB2 | Default units from device locale | Hevy onboarding (O) | Pending gate | — |
