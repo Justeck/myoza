@@ -57,6 +57,11 @@ Status: **implementation paused** (owner's instruction, 2026-12-01) until the nu
   modules (drinks, fasting, eating out, cycle); Make it mine for workouts; food names in 9 languages complete;
   recipe packs rebuilding with 888 Myoza originals (source macros used where our estimate deviates >35%).
 
+- 2026-12-02 (later) · Recipe packs live (1,861; African pack added; content_pipeline.py grows to ~2,500 within the daily cap);
+  foods named in 9 languages; week plan + shopping list; saved meals; meal photo from gallery; Myoza Connect import/export
+  incl. nutrition; Google sign-in code (hidden until enabled); official content releases; account deletion reaches the
+  server; privacy policy + delete-account page; STORE.md; AI_COSTS.md; several sync/coach/triage bug fixes (see STATUS).
+
 ## Outstanding work (all preserved)
 
 1. Rename + brand identity (premium), package migration, Firebase app for `app.myoza`.
