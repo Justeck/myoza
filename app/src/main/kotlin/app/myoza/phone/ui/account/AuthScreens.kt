@@ -182,9 +182,15 @@ fun RestoreScreen(onDone: () -> Unit) {
     val c = LocalContainer.current
     var state by remember { mutableStateOf("working") }
     var attempt by remember { mutableIntStateOf(0) }
+    var detail by remember { mutableStateOf<String?>(null) }
     LaunchedEffect(attempt) {
         state = "working"
-        state = runCatching { Cloud.sync(c) }.fold({ c.accounts.needsRestore = false; "done" }, { "failed" })
+        state = runCatching { Cloud.sync(c) }.fold({ c.accounts.needsRestore = false; "done" }, { e ->
+            if (e is kotlinx.coroutines.CancellationException) throw e // screen left or recomposed: not a failure
+            android.util.Log.w(Cloud.TAG, "Restore failed", e)
+            detail = e.javaClass.simpleName + (e.message?.let { ": " + it.take(160) } ?: "")
+            "failed"
+        })
         if (state == "done") onDone()
     }
     Column(Modifier.fillMaxSize().background(rm.background).padding(32.dp), verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
@@ -196,6 +202,7 @@ fun RestoreScreen(onDone: () -> Unit) {
             Icon(Icons.Rounded.CloudOff, null, tint = rm.warning, modifier = Modifier.size(40.dp))
             Spacer(Modifier.height(12.dp))
             Text(stringResource(R.string.restore_failed), style = MaterialTheme.typography.bodyLarge, color = rm.textPrimary)
+            detail?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = rm.textTertiary, modifier = Modifier.padding(top = 6.dp)) }
             Spacer(Modifier.height(16.dp))
             PrimaryButton(stringResource(R.string.try_again), { attempt++ }, Modifier.fillMaxWidth())
             SecondaryButton(stringResource(R.string.continue_offline), { c.accounts.needsRestore = false; onDone() }, Modifier.fillMaxWidth().padding(top = 8.dp))

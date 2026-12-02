@@ -83,7 +83,9 @@ class BackupManager(private val db: MyozaDatabase, private val appVersion: Strin
      */
     suspend fun import(json: String, preferNewer: Boolean = false): Pair<ImportResult, List<String>> {
         val b = MyozaJson.decodeFromString(BackupV1.serializer(), json)
-        require(b.format == "myoza-backup") { "Not a Myoza backup" }
+        // Backups made before the product was renamed use the same schema under the former product name
+        // ("<name>-backup", version 1); accept them so older cloud and file backups still restore.
+        require(b.format == "myoza-backup" || (b.formatVersion == 1 && Regex("[a-z]+-backup").matches(b.format))) { "Not a Myoza backup" }
         require(b.formatVersion <= 1) { "Backup was created by a newer Myoza version" }
         var sessions = emptyList<String>()
         db.withTransaction {
