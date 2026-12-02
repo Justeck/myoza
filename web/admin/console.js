@@ -130,7 +130,7 @@ $("relCreate").onclick = async () => {
 const PRICING_FIELDS = [
   ["subscriptionPriceEur", "Subscription price (€ incl. VAT)"], ["storeFeeRate", "Store commission (0.15 = 15%)"], ["defaultVatRate", "Default VAT rate"],
   ["opCostEur", "Operating cost per subscriber (€)"], ["targetContributionEur", "Target contribution per subscriber (€)"], ["usdToEur", "USD → EUR rate"],
-  ["dailyGlobalCapEur", "Global AI spend cap per day (€)"], ["dailyUserCapEur", "Per-user AI cap per day (€)"], ["perMinute", "Per-user requests per minute"],
+  ["dailyGlobalCapEur", "Global AI spend cap per day (€)"], ["dailyUserCapEur", "Per-user AI cap per day (€)"], ["dailyAdminCapEur", "Contribution triage AI per day (€)"], ["perMinute", "Per-user requests per minute"],
 ];
 async function pricing() {
   const { pricing: p } = await api("GET", "/v1/admin/pricing");
