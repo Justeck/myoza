@@ -45,3 +45,7 @@ Approved items move to `docs/BACKLOG.md` with an `R-` id.
 | R-PLT1 | Available bars/plates + plate calculator (merge with R-EQP1) | Strong (O), Liftosaur (D) | Pending gate | — |
 | R-1RM1 | Selectable e1RM formula | Strong (O) | Pending gate: low | — |
 | R-ONB4 | "Just log a workout" zero-question start; profile questions later, in context | Strong (O) vs Hevy (O) | Pending gate | — |
+| R-GOAL1 | Goal-rate picker (% body weight/week, capped) with live tiered supportive review + forecast date | Cronometer onboarding (O) | Pending gate | — |
+| R-ACT1 | Activity-level cards with concrete examples + "custom fixed burn"; later replaced by adaptive TDEE | Cronometer onboarding (O) | Pending gate: low cost | — |
+| R-PRG3 | Pregnancy / breastfeeding profile states adjusting targets and pausing deficits | Cronometer onboarding (O) | Pending gate: needs clinical source review | — |
+| R-HC3 | Read more Health Connect types (BP, glucose, respiratory rate, body temperature, hydration) | Cronometer HC permissions (O) | Pending gate | — |
