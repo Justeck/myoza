@@ -16,7 +16,7 @@ Approved items move to `docs/BACKLOG.md` with an `R-` id.
 |---|---|---|---|---|
 | R-HC1 | Derive resting HR / nightly HR trend from raw heart-rate samples when Samsung Health doesn't write RestingHeartRate/HRV | Real S24 check, 2 Dec (O) | Pass: improves readiness for all Samsung users, local, no cost | Queued in backlog |
 | R-AUTH1 | Help text when Google sign-in replaces an unverified password account | Firebase docs (D) | Pass: small | Queued in backlog |
-| R-IMP1 | Import workout history from Strong / Hevy / FitNotes / Liftosaur exports with local name matching | Liftosaur comparison of 12 loggers (D), Reddit asks it cites | Pending gate: high value (switching barrier), local | — |
+| R-IMP1 | Import workout history from Strong / Hevy / FitNotes / Liftosaur exports with local name matching (Hevy itself imports only Strong, once) | Liftosaur comparison (D); Hevy import/export screens (O) | Pending gate: high value (switching barrier), local | — |
 | R-PRG1 | Extra progression types: linear with failure decrease, sum of reps, AMRAP top set | Liftosaur docs (D) | Pending gate | — |
 | R-EQP1 | Per-gym equipment profile + load solver (plates, dumbbells, stacks) | Liftosaur equipmentLoadSolver (D) | Pending gate | — |
 | R-TXT1 | Optional plain-text programme format (local parser) | Liftoscript (D) | Pending gate: low priority | — |
@@ -30,3 +30,6 @@ Approved items move to `docs/BACKLOG.md` with an `R-` id.
 | R-HC2 | Write HR samples + calories with each workout to Health Connect | Hevy HC permissions (O) | Pending gate: high value, local | — |
 | R-ONB1 | Ask notification permission in context, with a reason | Hevy onboarding (O) | Pending gate | — |
 | R-ONB2 | Default units from device locale | Hevy onboarding (O) | Pending gate | — |
+| R-BLE1 | Bluetooth heart-rate straps during workouts (standard HR profile) | Hevy "Wearable Sensor" (O); strategy B | Pending gate | — |
+| R-SHR1 | Lightweight post-workout share card (image + copy text), private by default | Hevy completion screen (O) | Pending gate | — |
+| R-LOG2 | Ghost-fill repeat sets + custom numeric keypad with ± increments | Hevy logger (O) | Pending gate: compare with Myoza guided flow | — |
