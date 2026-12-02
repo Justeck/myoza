@@ -343,7 +343,7 @@
     <string name="myoza_connect_body">Importa planos do ChatGPT, do Claude ou de ficheiros, ou exporta o teu.</string>
     <string name="ai_usage_30d">IA: %1$d pedidos em 30 dias · $%2$s</string>
     <string name="message_coach">Falar com o treinador</string>
-    <string name="coach_chat_intro">Faz perguntas sobre o treino, a recuperação ou o teu plano. Se pedires uma alteração, o treinador faz uma proposta e o Myoza verifica primeiro se cumpre as tuas regras.</string>
+    <string name="coach_chat_intro">Pergunta o que quiseres sobre o teu treino, alimentação, recuperação ou plano. Se pedires uma alteração, o coach propõe uma mudança e a Myoza verifica primeiro se respeita as tuas regras.</string>
     <string name="ai_unavailable_x">Treinador indisponível (%1$s). As funcionalidades locais continuam a funcionar.</string>
     <string name="version_x">Versão %1$d</string>
     <string name="est_minutes_x">~%1$d min de musculação</string>

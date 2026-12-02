@@ -343,7 +343,7 @@
     <string name="myoza_connect_body">استورد برامج من ChatGPT أو Claude أو من ملفات، أو صدّر برنامجك.</string>
     <string name="ai_usage_30d">الذكاء الاصطناعي: %1$d طلبًا خلال ٣٠ يومًا · $%2$s</string>
     <string name="message_coach">راسل مدربك</string>
-    <string name="coach_chat_intro">اسأل عن التمرين أو التعافي أو برنامجك. إذا طلبت تعديلًا، يقترحه المدرب ويتحقق Myoza من توافقه مع قواعدك أولًا.</string>
+    <string name="coach_chat_intro">اسأل عن أي شيء يخص تمارينك أو تغذيتك أو تعافيك أو برنامجك التدريبي. إذا طلبت تعديلًا، يقترحه المدرب، ويتأكد Myoza أولًا من توافقه مع قواعدك.</string>
     <string name="ai_unavailable_x">المدرب غير متاح (%1$s). الميزات المحلية لا تزال تعمل.</string>
     <string name="version_x">الإصدار %1$d</string>
     <string name="est_minutes_x">حوالي %1$d د لتمارين الأوزان</string>

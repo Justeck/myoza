@@ -57,7 +57,11 @@ object CoachContext {
             if (byDay.isEmpty()) appendLine("- No food logged in the last $days days")
             else byDay.entries.sortedByDescending { it.key }.forEach { (d, l) ->
                 val tot = n.totals(l)
-                appendLine("- $d: ${tot.nutrients.kcal?.toInt() ?: 0} kcal, P ${tot.nutrients.protein?.toInt() ?: 0} g, water ${fmt(tot.waterMl / 1000)} L (${l.count { it.kind != "WATER" }} items)")
+                val caffeine = l.sumOf { c.food.nutrientsOf(it)[app.myoza.domain.nutrition.N.CAFFEINE] ?: 0.0 }
+                val alcohol = l.sumOf { c.food.nutrientsOf(it)[app.myoza.domain.nutrition.N.ALCOHOL] ?: 0.0 }
+                appendLine("- $d: ${tot.nutrients.kcal?.toInt() ?: 0} kcal, P ${tot.nutrients.protein?.toInt() ?: 0} g, water ${fmt(tot.waterMl / 1000)} L" +
+                    (if (caffeine > 0) ", caffeine ${caffeine.toInt()} mg" else "") + (if (alcohol > 0) ", alcohol ${alcohol.toInt()} g" else "") +
+                    " (${l.count { it.kind != "WATER" }} items)")
             }
             runCatching { c.foodModules.coachLines() }.getOrDefault(emptyList()).forEach { appendLine("- $it") }
             val mine = runCatching { c.supplements.mine() }.getOrDefault(emptyList()).map { it.second }

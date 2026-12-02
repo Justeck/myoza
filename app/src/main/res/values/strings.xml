@@ -365,7 +365,7 @@
     <string name="myoza_connect_body">Import plans from ChatGPT, Claude or files; export yours.</string>
     <string name="ai_usage_30d">AI: %1$d calls in 30 days · $%2$s</string>
     <string name="message_coach">Message your coach</string>
-    <string name="coach_chat_intro">Ask anything about your training, recovery or programme. If you ask for a change, the coach proposes it and Myoza checks it against your rules first.</string>
+    <string name="coach_chat_intro">Ask anything about your training, food, recovery or programme. If you ask for a change, the coach proposes it and Myoza checks it against your rules first.</string>
     <string name="ai_unavailable_x">Coach unavailable (%1$s). Local features keep working.</string>
     <string name="version_x">Version %1$d</string>
     <string name="est_minutes_x">~%1$d min of weights</string>

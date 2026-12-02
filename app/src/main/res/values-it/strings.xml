@@ -343,7 +343,7 @@
     <string name="myoza_connect_body">Importa programmi da ChatGPT, Claude o da file, oppure esporta il tuo.</string>
     <string name="ai_usage_30d">IA: %1$d richieste in 30 giorni · $%2$s</string>
     <string name="message_coach">Scrivi al coach</string>
-    <string name="coach_chat_intro">Chiedi al coach quello che vuoi su allenamento, recupero o programma. Se chiedi una modifica, il coach la propone e Myoza verifica che rispetti le tue regole prima di applicarla.</string>
+    <string name="coach_chat_intro">Chiedi quello che vuoi su allenamento, alimentazione, recupero o scheda. Se chiedi una modifica, il coach la propone e Myoza verifica prima che rispetti le tue regole.</string>
     <string name="ai_unavailable_x">Coach non disponibile (%1$s). Le funzioni offline restano disponibili.</string>
     <string name="version_x">Versione %1$d</string>
     <string name="est_minutes_x">~%1$d min di pesi</string>

@@ -343,7 +343,7 @@
     <string name="myoza_connect_body">Importiere Pläne aus ChatGPT, Claude oder Dateien – oder exportiere deinen Plan.</string>
     <string name="ai_usage_30d">KI: %1$d Anfragen in 30 Tagen · $%2$s</string>
     <string name="message_coach">Coach anschreiben</string>
-    <string name="coach_chat_intro">Frag deinen Coach zu Training, Regeneration oder deinem Plan. Wenn du um eine Änderung bittest, macht der Coach einen Vorschlag. Myoza prüft zuerst, ob er zu deinen Regeln passt.</string>
+    <string name="coach_chat_intro">Frag alles rund um Training, Ernährung, Regeneration oder deinen Trainingsplan. Wenn du etwas ändern möchtest, macht dir der Coach einen Vorschlag. Myoza prüft ihn zuerst anhand deiner Regeln.</string>
     <string name="ai_unavailable_x">Coach nicht verfügbar (%1$s). Lokale Funktionen bleiben verfügbar.</string>
     <string name="version_x">Version %1$d</string>
     <string name="est_minutes_x">~%1$d Min. Krafttraining</string>

@@ -343,7 +343,7 @@
     <string name="myoza_connect_body">从 ChatGPT、Claude 或文件导入计划，也可导出自己的计划。</string>
     <string name="ai_usage_30d">AI：近 30 天调用 %1$d 次 · $%2$s</string>
     <string name="message_coach">给教练发消息</string>
-    <string name="coach_chat_intro">训练、恢复或计划方面的问题都可以问。如果你想调整计划，教练会先提出建议，再由 Myoza 检查是否符合你的规则。</string>
+    <string name="coach_chat_intro">训练、饮食、恢复或训练计划，有什么问题都可以问。想做调整？教练会提出建议，Myoza 会先检查建议是否符合你设定的规则。</string>
     <string name="ai_unavailable_x">教练暂不可用（%1$s）。本地功能仍可正常使用。</string>
     <string name="version_x">版本 %1$d</string>
     <string name="est_minutes_x">力量训练约 %1$d 分钟</string>
