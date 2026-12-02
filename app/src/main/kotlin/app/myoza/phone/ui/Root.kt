@@ -59,7 +59,7 @@ object Routes {
     fun logFood(meal: String = "", day: String = "") = "food/log?meal=$meal&day=$day"
     const val RECIPES = "recipes"; const val SUPPLEMENTS = "supplements"
     /** Routes a notification may open (never taken from outside input). */
-    val DEEP_LINKABLE = setOf(NUTRITION_SETTINGS, FOOD, SUPPLEMENTS, RECIPES)
+    val DEEP_LINKABLE = setOf(NUTRITION_SETTINGS, FOOD, SUPPLEMENTS, RECIPES, MEAL_PLAN)
     const val SHARED = "shared/{token}"
     const val LIBRARY_ITEM = "mine/{id}"
     const val MEAL_PLAN = "plan"

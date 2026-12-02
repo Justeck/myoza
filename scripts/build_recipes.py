@@ -264,7 +264,7 @@ def main():
     index["packs"].sort(key=lambda p: (p["id"] == "world", -p["recipes"]))
     json.dump(index, open(os.path.join(OUT, "index.json"), "w", encoding="utf-8"), ensure_ascii=False)
     print("packs:", {p["id"]: p["recipes"] for p in index["packs"]})
-    print(f"nutrition deviates >35% from source on {len(flagged)} recipes (kept ours; listed for review):", flagged[:10])
+    print(f"nutrition deviates >35% from source on {len(flagged)} recipes (source macros used; listed for review):", flagged[:10])
     print(f"spent today {ai_budget.spent_today():.2f} USD")
 
 
