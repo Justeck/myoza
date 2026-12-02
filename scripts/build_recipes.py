@@ -30,8 +30,9 @@ PACKS = {
     "mediterranean": ("Mediterranean & Middle East", {"greek", "spanish", "middle_eastern", "moroccan", "turkish", "lebanese", "french", "portuguese", "west_african", "north_african"}),
     "americas": ("The Americas", {"american", "mexican", "canadian", "colombian", "peruvian", "brazilian", "argentine", "venezuelan", "puerto_rican", "ecuadorian",
                                    "chilean", "cuban", "dominican", "bolivian", "costa_rican", "jamaican", "guatemalan", "salvadoran", "paraguayan", "honduran",
-                                   "uruguayan", "nicaraguan", "panamanian", "trinidadian", "haitian"}),
-    "asian": ("Asian", {"japanese", "chinese", "indian", "korean", "vietnamese", "thai", "indonesian", "filipino"}),
+                                   "uruguayan", "nicaraguan", "panamanian", "trinidadian", "haitian", "caribbean"}),
+    "asian": ("Asian", {"japanese", "chinese", "indian", "korean", "vietnamese", "thai", "indonesian", "filipino", "pakistani", "malaysian", "sri_lankan", "bangladeshi"}),
+    "african": ("African", {"west_african", "east_african", "south_african", "north_african", "moroccan", "ethiopian", "nigerian"}),
     "european": ("European", {"french", "german", "british", "irish", "polish", "nordic", "dutch", "belgian", "austrian", "swiss", "hungarian", "russian", "ukrainian"}),
 }
 PACK_TITLES = {
@@ -40,6 +41,7 @@ PACK_TITLES = {
     "americas": {"it": "Le Americhe", "fr": "Les Amériques", "es": "Las Américas", "de": "Amerika", "pt": "As Américas", "ru": "Америка", "zh": "美洲", "ar": "الأمريكتان"},
     "asian": {"it": "Asiatica", "fr": "Asiatique", "es": "Asiática", "de": "Asiatisch", "pt": "Asiática", "ru": "Азиатская", "zh": "亚洲菜", "ar": "آسيوي"},
     "european": {"it": "Europea", "fr": "Européenne", "es": "Europea", "de": "Europäisch", "pt": "Europeia", "ru": "Европейская", "zh": "欧洲菜", "ar": "أوروبي"},
+    "african": {"it": "Africana", "fr": "Africaine", "es": "Africana", "de": "Afrikanisch", "pt": "Africana", "ru": "Африканская", "zh": "非洲菜", "ar": "أفريقي"},
     "world": {"it": "Mondo (tutte)", "fr": "Monde (toutes)", "es": "Mundo (todas)", "de": "Welt (alle)", "pt": "Mundo (todas)", "ru": "Весь мир (все)", "zh": "全世界（全部）", "ar": "العالم (الكل)"},
 }
 MEALS = {"breakfast": "BREAKFAST", "lunch": "LUNCH", "dinner": "DINNER", "snacks": "SNACK", "desserts": "DESSERT", "shakes": "SNACK"}
