@@ -59,5 +59,9 @@ See strategy A §6. In short:
   Welltory).
 - **Wave 3:** brief checks.
 
+**Wave 1 progress (2 Dec 2026):**
+- **Done:** Hevy, Strong, MyFitnessPal (free tiers); Cronometer (onboarding only; its account needs a password, see the app file); Liftosaur, wger, OpenNutriTracker, Waistline, MedTimer, Loop, recipe-scrapers + ingredient-parser (code); Samsung Health (data path).
+- **Left:** Mealie / Tandoor (brief), Open Food Facts app (brief), and Cronometer's diary once the owner creates its account.
+
 Apps from Wave 1 that also have premium tiers (Hevy Pro, Strong Pro, Cronometer Gold, MyFitnessPal Premium) are
 revisited with premium during Wave 2.
