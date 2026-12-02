@@ -15,6 +15,7 @@ Format: problem · cause · attempts · alternatives · needed from owner · aff
 - **Cause:** Needs the watch worn during a real session. Install, phone↔watch sync and sensor presence were verified on the real devices on 1 Dec 2026.
 - **Attempts:** Health Services synthetic HR on the watch emulator (HR 120 shown and attached to sets); rep counter validated with synthetic signals in unit tests; Health Connect read path verified with simulated records written through Health Connect.
 - **Needed from owner:** Run the physical-device checklist in `docs/TESTING.md` and report results.
+- **Update 2 Dec (real S24, owner account):** Samsung Health → Health Connect delivers sleep hours, deep/REM minutes, SpO₂ and steps (69 daily values in 7 days). It does **not** deliver HRV or resting heart rate on this phone, so readiness runs on sleep only for Samsung users — improvement queued: derive resting HR from raw heart-rate samples.
 - **Affected:** Accuracy of rep estimates, HR quality, Samsung Health data availability (HRV/sleep stages vary by device and settings).
 
 ## B3 — Samsung Health Data SDK not integrated
@@ -36,12 +37,6 @@ Format: problem · cause · attempts · alternatives · needed from owner · aff
 - **Needed from owner:** Create the developer accounts when ready; then products (subscription €3.99, credit packs) and service credentials for server-side verification.
 - **Affected:** Real purchases. Everything else in Managed AI works against the dev gateway.
 
-## B7 — Google / Apple sign-in not enabled
-- **Problem:** Only email sign-in exists.
-- **Cause:** Google sign-in needs the Google provider enabled in the Firebase console plus the app's SHA-1 (debug and release) registered; Apple needs an Apple developer account.
-- **Needed from owner:** OK to enable the Google provider in Firebase project `myoza-app` (free) — the agent can do the console steps.
-- **Affected:** Sign-in convenience only.
-
 ## B8 — Share links open via chooser, not verified App Links
 - **Problem:** `https://myoza.app/s/…` opens the app after the user picks it (or via the web page's Open button).
 - **Cause:** Verified App Links need the **release** signing certificate fingerprint in `https://myoza.app/.well-known/assetlinks.json`.
@@ -59,6 +54,7 @@ Format: problem · cause · attempts · alternatives · needed from owner · aff
 - **Needed from owner:** the scripted ~20–30 min home session (docs/TESTING.md), then a gym session.
 
 ## Resolved
+- B7 Google sign-in — provider enabled in Firebase `myoza-app` (public name "Myoza", support email set), debug + release SHA-1/SHA-256 registered, web client id in `~/.myoza/firebase.properties`; "Continue with Google" verified on the emulator (account picker "continue to Myoza" → consent → Firebase user with google.com provider), 2 Dec 2026. Note: a user whose email/password account is unverified and who later uses Google with the same address gets the Google provider instead of the password (Firebase behaviour) — mention in help text.
 - B10 @myoza.app email — Cloudflare Email Routing: support@ and privacy@myoza.app forward to the owner's personal inbox (verified destination), 2 Dec 2026.
 - B5 Firebase project — `myoza-app` (recreated 2 Dec 2026 under the Myoza name; accounts and data migrated with the same user ids) (Spark/free, no Analytics), Android app `app.myoza`, Firestore in `eur3`, Email/Password auth, rules deployed. Config in `~/.myoza/firebase.properties` (not in git).
 - Android 17 blocks apps from reaching local-network addresses (the Firebase emulator host) unless `ACCESS_LOCAL_NETWORK` is granted — debug-only permission added.

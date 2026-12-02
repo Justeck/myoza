@@ -127,3 +127,7 @@ Details, research and defaults: [NUTRITION_PLAN.md](NUTRITION_PLAN.md). Items ma
 
 ## Acceptance journeys (to be tested end-to-end)
 Free user gets useful meal recommendations without managed AI · photo meal → correct → log · recipe import → calculated nutrition · new meal created and saved · fork recipe → edit → recalculated · fork workout → change → complete · submit recipe/workout → owner reviews → staged → released · official update keeps personal versions · unified fitness + nutrition assessment · allowance exhausted → buy credits / BYOK / wait · lapsed subscriber keeps all records · gateway refuses a request that would exceed caps · duplicate purchase event → no duplicate credits · disconnected watch keeps completed sets · website + contributions secure on dev infrastructure.
+
+## Queued improvements from real-device checks (2026-12-02)
+- R-HC1 Derive resting heart rate (and a nightly HR trend) from raw Health Connect heart-rate samples when the source app (Samsung Health) does not write RestingHeartRate/HRV records; readiness must stay meaningful with sleep-only data.
+- R-AUTH1 Help text for Google sign-in when an email/password account with the same address exists (Firebase replaces an unverified password provider).
