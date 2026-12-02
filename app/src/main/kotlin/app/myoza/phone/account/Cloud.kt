@@ -66,7 +66,7 @@ object Cloud {
     private fun auth(ctx: Context) = FirebaseAuth.getInstance(init(ctx)!!)
     private fun db(ctx: Context) = FirebaseFirestore.getInstance(init(ctx)!!)
 
-    class AuthError(val kind: Kind, message: String) : Exception(message) { enum class Kind { OFFLINE, BAD_CREDENTIALS, EMAIL_IN_USE, WEAK_PASSWORD, INVALID_EMAIL, OTHER } }
+    class AuthError(val kind: Kind, message: String) : Exception(message) { enum class Kind { OFFLINE, BAD_CREDENTIALS, EMAIL_IN_USE, WEAK_PASSWORD, INVALID_EMAIL, CANCELLED, OTHER } }
 
     private fun mapError(e: Throwable): AuthError {
         val code = (e as? FirebaseAuthException)?.errorCode.orEmpty()
@@ -93,6 +93,25 @@ object Cloud {
         val u = withTimeout(30_000) { auth(ctx).signInWithEmailAndPassword(email.trim(), password).await() }.user!!
         Accounts.Account(u.uid, u.email.orEmpty(), u.displayName.orEmpty(), cloud = true)
     } catch (e: Exception) { throw if (e is kotlinx.coroutines.TimeoutCancellationException) AuthError(AuthError.Kind.OFFLINE, "timeout") else mapError(e) }
+
+    val googleAvailable get() = configured && BuildConfig.GOOGLE_WEB_CLIENT_ID.isNotBlank()
+
+    /**
+     * Sign in (or up) with Google through Android's Credential Manager; Firebase verifies the Google ID token.
+     * Returns the account and whether it was created just now.
+     */
+    suspend fun signInWithGoogle(activity: android.app.Activity): Pair<Accounts.Account, Boolean> = try {
+        val option = com.google.android.libraries.identity.googleid.GetSignInWithGoogleOption.Builder(BuildConfig.GOOGLE_WEB_CLIENT_ID).build()
+        val res = androidx.credentials.CredentialManager.create(activity).getCredential(activity, androidx.credentials.GetCredentialRequest(listOf(option)))
+        val token = com.google.android.libraries.identity.googleid.GoogleIdTokenCredential.createFrom(res.credential.data).idToken
+        val r = withTimeout(30_000) { auth(activity).signInWithCredential(com.google.firebase.auth.GoogleAuthProvider.getCredential(token, null)).await() }
+        val u = r.user!!
+        val isNew = r.additionalUserInfo?.isNewUser == true
+        if (isNew) runCatching { db(activity).collection("users").document(u.uid).set(mapOf("email" to u.email, "name" to u.displayName, "createdAt" to FieldValue.serverTimestamp())).await() }
+        Accounts.Account(u.uid, u.email.orEmpty(), u.displayName.orEmpty(), cloud = true) to isNew
+    } catch (e: androidx.credentials.exceptions.GetCredentialCancellationException) {
+        throw AuthError(AuthError.Kind.CANCELLED, "cancelled")
+    } catch (e: Exception) { throw if (e is kotlinx.coroutines.TimeoutCancellationException) AuthError(AuthError.Kind.OFFLINE, "timeout") else if (e is AuthError) e else mapError(e) }
 
     suspend fun sendPasswordReset(ctx: Context, email: String) = try { withTimeout(30_000) { auth(ctx).sendPasswordResetEmail(email.trim()).await() }; Unit } catch (e: Exception) { throw mapError(e) }
 

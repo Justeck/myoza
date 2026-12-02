@@ -1182,4 +1182,6 @@
     <string name="start_this_workout">Start this workout</string>
     <string name="workout_needs_programme">Set up a programme first; library workouts use its progression and machines.</string>
     <string name="delete_from_library">Delete from my library</string>
+    <string name="continue_with_google">Continue with Google</string>
+    <string name="google_sign_in_failed">Google sign-in did not complete. Try again or use email.</string>
 </resources>

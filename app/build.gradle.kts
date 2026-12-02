@@ -30,6 +30,8 @@ android {
         buildConfigField("String", "FIREBASE_API_KEY", "\"${fb("apiKey")}\"")
         buildConfigField("String", "FIREBASE_APP_ID", "\"${fb("appId")}\"")
         buildConfigField("String", "FIREBASE_EMULATOR_HOST", "\"\"")
+        // Google sign-in: the OAuth web client id of the Firebase project (blank = button hidden).
+        buildConfigField("String", "GOOGLE_WEB_CLIENT_ID", "\"${fb("googleWebClientId")}\"")
     }
     // ML Kit pose detection ships ~20 MB of native code per CPU: build one APK per ABI
     // (arm64-v8a for phones, x86_64 for the emulator) instead of one fat APK.
@@ -116,6 +118,9 @@ dependencies {
     implementation(libs.kotlinx.coroutines.play)
     implementation(platform(libs.firebase.bom))
     implementation(libs.firebase.auth)
+    implementation(libs.androidx.credentials)
+    implementation(libs.androidx.credentials.play)
+    implementation(libs.googleid)
     implementation(libs.firebase.firestore)
     implementation(libs.mlkit.pose)
     implementation(libs.mlkit.subject.segmentation)

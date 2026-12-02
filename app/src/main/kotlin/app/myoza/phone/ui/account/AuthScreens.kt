@@ -70,10 +70,31 @@ private fun Welcome(onCreate: () -> Unit, onSignIn: () -> Unit) {
             Spacer(Modifier.height(10.dp))
             PrimaryButton(stringResource(R.string.create_account), onCreate, Modifier.fillMaxWidth())
             SecondaryButton(stringResource(R.string.have_account), onSignIn, Modifier.fillMaxWidth())
+            if (Cloud.googleAvailable) GoogleButton()
             if (!Cloud.configured) Text(stringResource(R.string.auth_local_mode_note), style = MaterialTheme.typography.bodySmall, color = rm.textTertiary)
             Spacer(Modifier.height(24.dp))
         }
     }
+}
+
+/** "Continue with Google": one tap for new and existing accounts (Credential Manager → Firebase). */
+@Composable
+private fun GoogleButton() {
+    val c = LocalContainer.current
+    val ctx = androidx.compose.ui.platform.LocalContext.current
+    val scope = rememberCoroutineScope()
+    var busy by remember { mutableStateOf(false) }
+    var error by remember { mutableStateOf<String?>(null) }
+    SecondaryButton(stringResource(R.string.continue_with_google), {
+        busy = true; error = null
+        scope.launch {
+            runCatching { Cloud.signInWithGoogle(ctx as Activity) }
+                .onSuccess { (a, isNew) -> c.accounts.activate(a, isNewAccount = isNew); Accounts.restartApp(ctx as Activity) }
+                .onFailure { e -> busy = false; if ((e as? Cloud.AuthError)?.kind != Cloud.AuthError.Kind.CANCELLED) error = ctx.getString(R.string.google_sign_in_failed) }
+        }
+    }, Modifier.fillMaxWidth(), enabled = !busy)
+    error?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = rm.warning) }
+    Text(stringResource(R.string.sharing_disclosure), style = MaterialTheme.typography.bodySmall, color = rm.textTertiary)
 }
 
 @Composable
