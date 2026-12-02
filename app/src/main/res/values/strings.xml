@@ -1130,4 +1130,11 @@
     <string name="share_sign_in">Sign in to open shared items.</string>
     <string name="share_offline">You seem to be offline. Try again when connected.</string>
     <string name="share_invalid">This link could not be opened.</string>
+    <!-- Myoza 0.5: recipe import -->
+    <string name="import_recipe">Import a recipe</string>
+    <string name="import_recipe_body">Paste a link to a recipe page. Myoza reads the recipe and makes an editable copy for you; check the matched ingredients before saving. Photos are not copied.</string>
+    <string name="recipe_link">Recipe link</string>
+    <string name="import_action">Import</string>
+    <string name="import_no_recipe">No recipe data found on that page. You can still create the recipe by hand.</string>
+    <string name="import_failed">Could not open that page. Check the link and your connection.</string>
 </resources>

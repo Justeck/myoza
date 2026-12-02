@@ -93,11 +93,14 @@ fun RecipesScreen(nav: NavHostController) {
         recipes.filter { r -> (meal == null || meal in r.mealTypes) && (q.isBlank() || foldQ(r.titles[lang] ?: r.title).contains(q) || foldQ(r.title).contains(q) || r.ingredients.any { foldQ(it.text).contains(q) }) }
             .sortedBy { it.titles[lang] ?: it.title }
     }
+    var importing by remember { mutableStateOf(false) }
     Scaffold(containerColor = rm.background, topBar = {
         RmTopBar(stringResource(R.string.recipes), onBack = { nav.popBackStack() }, actions = {
+            IconButton(onClick = { importing = true }) { Icon(Icons.Rounded.AddLink, stringResource(R.string.import_recipe)) }
             IconButton(onClick = { showPacks = !showPacks }) { Icon(Icons.Rounded.Download, stringResource(R.string.recipe_packs)) }
         })
     }) { pad ->
+        if (importing) ImportRecipeDialog(onDismiss = { importing = false }, onSaved = { id -> importing = false; nav.navigate(Routes.editRecipe(id)) })
         LazyColumn(Modifier.padding(pad), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             if (showPacks) {
                 item {
@@ -273,4 +276,38 @@ fun RecipeDetailScreen(nav: NavHostController, id: String, suggestedServings: Do
             item { Text(stringResource(R.string.recipe_nutrition_note), style = MaterialTheme.typography.bodySmall, color = rm.textTertiary) }
         }
     }
+}
+
+/** Paste a link to a recipe page; Myoza reads its recipe data and creates an editable personal copy. */
+@Composable
+private fun ImportRecipeDialog(onDismiss: () -> Unit, onSaved: (String) -> Unit) {
+    val c = LocalContainer.current
+    val scope = rememberCoroutineScope()
+    var url by remember { mutableStateOf("") }
+    var busy by remember { mutableStateOf(false) }
+    var msg by remember { mutableStateOf<Int?>(null) }
+    AlertDialog(onDismissRequest = { if (!busy) onDismiss() }, containerColor = rm.surfaceRaised,
+        title = { Text(stringResource(R.string.import_recipe)) },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(stringResource(R.string.import_recipe_body), style = MaterialTheme.typography.bodySmall, color = rm.textSecondary)
+                OutlinedTextField(url, { url = it.trim(); msg = null }, singleLine = true, label = { Text(stringResource(R.string.recipe_link)) }, modifier = Modifier.fillMaxWidth())
+                if (busy) LinearProgressIndicator(Modifier.fillMaxWidth())
+                msg?.let { Text(stringResource(it), style = MaterialTheme.typography.bodySmall, color = rm.warning) }
+            }
+        },
+        confirmButton = {
+            TextButton(enabled = !busy && url.length > 8, onClick = {
+                busy = true
+                scope.launch {
+                    when (val r = c.recipeImport.import(url)) {
+                        is app.myoza.phone.nutrition.RecipeImport.Outcome.Saved -> onSaved(r.id)
+                        app.myoza.phone.nutrition.RecipeImport.Outcome.NoRecipe -> msg = R.string.import_no_recipe
+                        app.myoza.phone.nutrition.RecipeImport.Outcome.Failed -> msg = R.string.import_failed
+                    }
+                    busy = false
+                }
+            }) { Text(stringResource(R.string.import_action), color = rm.accent) }
+        },
+        dismissButton = { TextButton(onClick = onDismiss, enabled = !busy) { Text(stringResource(R.string.cancel)) } })
 }

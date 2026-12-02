@@ -1,5 +1,6 @@
 package app.myoza.phone.ui
 
+import kotlinx.coroutines.flow.first
 import androidx.compose.animation.*
 import androidx.compose.animation.core.FastOutLinearInEasing
 import androidx.compose.animation.core.keyframes
@@ -89,9 +90,11 @@ fun MyozaRoot(settings: AppSettings, openReportId: String?, onReportOpened: () -
     val route = entry?.destination?.route
     val start = if (settings.onboardingComplete) Routes.TODAY else Routes.ONBOARDING
 
-    LaunchedEffect(openReportId) { openReportId?.let { nav.navigate(Routes.report(it)); onReportOpened() } }
-    LaunchedEffect(openChat) { openChat?.let { nav.navigate(Routes.chat(it)); onChatOpened() } }
-    LaunchedEffect(openRoute) { openRoute?.takeIf { Routes.isDeepLinkable(it) }?.let { nav.navigate(it) }; if (openRoute != null) onRouteOpened() }
+    // Deep links can arrive before the NavHost has its graph (cold start from a notification or share link): wait for it.
+    suspend fun graphReady() { snapshotFlow { entry }.first { it != null } }
+    LaunchedEffect(openReportId) { openReportId?.let { graphReady(); nav.navigate(Routes.report(it)); onReportOpened() } }
+    LaunchedEffect(openChat) { openChat?.let { graphReady(); nav.navigate(Routes.chat(it)); onChatOpened() } }
+    LaunchedEffect(openRoute) { openRoute?.let { r -> graphReady(); if (Routes.isDeepLinkable(r)) nav.navigate(r); onRouteOpened() } }
 
     Scaffold(
         containerColor = rm.background,
