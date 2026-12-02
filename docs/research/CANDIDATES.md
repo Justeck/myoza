@@ -23,3 +23,7 @@ Approved items move to `docs/BACKLOG.md` with an `R-` id.
 | R-LOG1 | Measure taps per set vs Strong (7); show last time's actual sets inline | Liftosaur comparison (D) | Pending: measure first | — |
 | R-PRG2 | Per-parameter weekly progression rules (weight/reps/RIR/rest/sets, repeat, "only if targets met") | wger config models (D) | Pending gate: merge with R-PRG1 | — |
 | R-ACH1 | Light achievements | wger trophies (D) | Pending gate: low priority | — |
+| R-MED1 | Medication/supplement schedules: cycles with breaks, interval chains, weekend shift | MedTimer (D) | Pending gate | — |
+| R-MED2 | Notification actions Taken/Skip/Snooze, repeat until confirmed, alarm option | MedTimer (D) | Pending gate | — |
+| R-MED3 | Adherence calendar + export for a doctor | MedTimer (D) | Pending gate | — |
+| R-MED4 | Stock count, running-low and expiry reminders (meds + supplements) | MedTimer (D) | Pending gate | — |

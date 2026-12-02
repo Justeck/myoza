@@ -19,3 +19,8 @@ Every repository or dataset gets a verdict before any reuse. Verdicts:
 | Oura API | AI processing restricted (2026 agreement) | Avoid for coach | 2026-12-02 (secondary sources) | Use hub data instead |
 
 The remaining resources from strategy A §9 are added here as each one is verified.
+| Liftosaur | AGPL-3.0 | Study | 2026-12-02 | |
+| wger (server + Flutter app) | AGPL-3.0 | Study | 2026-12-02 | Exercise images have per-image licences |
+| OpenNutriTracker | GPL-3.0 | Study | 2026-12-02 | |
+| Waistline | GPL-3.0 | Study | 2026-12-02 | |
+| MedTimer | MIT | Use (with attribution) | 2026-12-02 | Check dependency licences |
