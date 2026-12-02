@@ -8,6 +8,8 @@ Placeholders (%1$s, %d, …) are validated; failing items fall back to English a
 """
 import json, os, re, sys, time, urllib.request
 import xml.etree.ElementTree as ET
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import ai_budget  # noqa: E402  shared daily cap + spend ledger
 from xml.sax.saxutils import escape
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -38,6 +40,7 @@ def ask(system, payload, schema_name="out"):
         "reasoning": {"effort": "low"},
         "text": {"format": {"type": "json_object"}},
     }
+    ai_budget.check(0.05)
     for attempt in range(4):
         try:
             req = urllib.request.Request("https://api.openai.com/v1/responses", data=json.dumps(body).encode(),
@@ -45,6 +48,7 @@ def ask(system, payload, schema_name="out"):
             with urllib.request.urlopen(req, timeout=300) as r:
                 d = json.load(r)
             USAGE["in"] += d["usage"]["input_tokens"]; USAGE["out"] += d["usage"]["output_tokens"]
+            ai_budget.record(MODEL, "ui-translate", d["usage"]["input_tokens"], d["usage"]["output_tokens"])
             text = "".join(c.get("text", "") for o in d["output"] if o.get("type") == "message" for c in o["content"])
             return json.loads(text)
         except Exception as e:  # noqa

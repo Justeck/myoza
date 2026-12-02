@@ -29,6 +29,41 @@ object CoachContext {
             if (strict.isNotEmpty()) appendLine("STRICT constraints (never violate): " + strict.joinToString("; ") { it.description.ifBlank { "${it.kind} ${it.value}" } })
             if (flexible.isNotEmpty()) appendLine("Flexible preferences: " + flexible.joinToString("; ") { it.description.ifBlank { "${it.kind} ${it.value}" } })
             appendLine("Coaching autonomy: ${p.coachAutonomy}.")
+            appendLine("Nutrition: you are also the athlete's nutrition coach. Calorie and macro numbers come from the app's deterministic engine; never invent them. Food allergies and required diets are strict.")
+            appendLine("Supplements: lead with well-established evidence; you may mention promising low-risk options, clearly labelled as not fully established.")
+            appendLine("Medications the athlete logs (including performance-enhancing drugs) are their own decision: factor them into recovery, progress and nutrition expectations matter-of-factly. Do not moralise or repeatedly suggest doctors or bloodwork; never suggest doses, cycles or sources.")
+        }
+    }
+
+    /**
+     * Nutrition summary: targets, the last [days] days of intake (complete days only for averages), strict food rules and
+     * the athlete's supplements/medications. Compact by design.
+     */
+    suspend fun nutrition(c: AppContainer, days: Int = 7, includeMedications: Boolean = true): String {
+        val n = c.nutrition
+        val t = runCatching { n.targets() }.getOrNull() ?: return "NUTRITION: not set up"
+        val prefs = n.prefs()
+        val today = LocalDate.now()
+        val entries = c.food.range(today.minusDays(days.toLong()).toString(), today.toString()).filter { it.deletedAt == null }
+        val byDay = entries.groupBy { it.day }
+        return buildString {
+            appendLine("NUTRITION (targets from the app; ${t.basis.lowercase()} estimate, expenditure ~${t.expenditure.toInt()} kcal)")
+            appendLine("- Daily targets: ${t.kcal.toInt()} kcal, protein ${t.protein.toInt()} g, carbs ${t.carbs.toInt()} g, fat ${t.fat.toInt()} g, water ${(t.waterMl / 1000).let(::fmt)} L" +
+                (t.reason.takeIf { it.isNotBlank() }?.let { "; last change: $it" } ?: ""))
+            if (prefs.allergies.isNotEmpty()) appendLine("- STRICT allergies: ${prefs.allergies.joinToString()}")
+            if (prefs.diets.isNotEmpty()) appendLine("- STRICT diet: ${prefs.diets.joinToString()}")
+            if (prefs.excludeWords.isNotEmpty()) appendLine("- Never: ${prefs.excludeWords.joinToString()}")
+            if (prefs.dislikes.isNotEmpty()) appendLine("- Dislikes: ${prefs.dislikes.joinToString()}")
+            if (byDay.isEmpty()) appendLine("- No food logged in the last $days days")
+            else byDay.entries.sortedByDescending { it.key }.forEach { (d, l) ->
+                val tot = n.totals(l)
+                appendLine("- $d: ${tot.nutrients.kcal?.toInt() ?: 0} kcal, P ${tot.nutrients.protein?.toInt() ?: 0} g, water ${fmt(tot.waterMl / 1000)} L (${l.count { it.kind != "WATER" }} items)")
+            }
+            val mine = runCatching { c.supplements.mine() }.getOrDefault(emptyList()).map { it.second }
+                .filter { includeMedications || it.kind != "MEDICATION" }
+            if (mine.isNotEmpty()) appendLine("- Takes: " + mine.joinToString("; ") {
+                "${if (it.kind == "MEDICATION") "medication " else ""}${it.name} ${fmt(it.dose)} ${it.doseUnit} ${it.schedule.lowercase().replace('_', ' ')}${it.note.takeIf { n -> n.isNotBlank() }?.let { n -> " ($n)" } ?: ""}"
+            })
         }
     }
 

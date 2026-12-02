@@ -55,4 +55,12 @@
     <string name="set_weight">Definir carga</string>
     <string name="tile_label">Treino de hoje</string>
     <string name="done_today">Feito por hoje</string>
+    <string name="food">ALIMENTAÇÃO</string>
+    <string name="food_on_phone">Registre suas refeições no celular para vê-las aqui.</string>
+    <string name="protein_short">proteína</string>
+    <string name="water">água</string>
+    <string name="your_usual">De sempre</string>
+    <string name="supplements">Suplementos</string>
+    <string name="mark_taken">Toque após tomar</string>
+    <string name="logged_x">Registrado: %1$s</string>
 </resources>

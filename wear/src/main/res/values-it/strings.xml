@@ -55,4 +55,12 @@
     <string name="set_weight">Imposta peso</string>
     <string name="tile_label">Allenamento di oggi</string>
     <string name="done_today">Fatto per oggi</string>
+    <string name="food">ALIMENTAZIONE</string>
+    <string name="food_on_phone">Registra i pasti sul telefono per vederli qui.</string>
+    <string name="protein_short">proteine</string>
+    <string name="water">acqua</string>
+    <string name="your_usual">I tuoi abituali</string>
+    <string name="supplements">Integratori</string>
+    <string name="mark_taken">Tocca dopo l’assunzione</string>
+    <string name="logged_x">Registrato: %1$s</string>
 </resources>

@@ -320,7 +320,7 @@ object CoachChat {
         val s = c.settings.current()
         val lang = ExerciseTexts.normalize(if (s.uiLanguage == "system") Locale.getDefault().toLanguageTag() else s.uiLanguage)
         val history = c.reports.threadMessages(thread).takeLast(12).map { AiMessage(it.role, it.content) }
-        val context = CoachContext.athlete(c) + "\n" + CoachContext.programme(c) + "\n" + CoachContext.recentSessions(c, 6) + "\n" + CoachContext.health(c, 5) +
+        val context = CoachContext.athlete(c) + "\n" + CoachContext.programme(c) + "\n" + CoachContext.recentSessions(c, 6) + "\n" + CoachContext.health(c, 5) + "\n" + CoachContext.nutrition(c, 7) +
             "\nValid exercise ids: ${CoachContext.exerciseIds()}\nIf the user asks for a programme change, return it in 'proposal' (validated before applying); otherwise proposal = null."
         val msgs = listOf(AiMessage("user", "CONTEXT (not from the user):\n$context")) + listOf(AiMessage("assistant", "Understood.")) + history
         val system = CoachContext.system(c, "You are chatting with the athlete in the app.", lang)

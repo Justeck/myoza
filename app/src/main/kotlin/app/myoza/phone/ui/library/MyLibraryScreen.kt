@@ -74,6 +74,7 @@ private fun LibraryRow(item: LibraryItemEntity, onOpen: () -> Unit, onToggleFav:
             Text(listOfNotNull(kind?.let { kindLabel(it) }, if (item.originId != null) stringResource(R.string.my_version) else null,
                 if (item.keepPrivate) stringResource(R.string.private_label) else null).joinToString(" · "), style = MaterialTheme.typography.bodySmall, color = rm.textTertiary)
         }
+        ContentKind.entries.firstOrNull { it.name == item.kind }?.let { k -> ShareAction(k, item.title) { item.payload } }
         IconButton(onClick = onToggleFav) { Icon(if (item.favorite) Icons.Rounded.Star else Icons.Rounded.StarBorder, stringResource(R.string.favourite), tint = if (item.favorite) rm.accent else rm.textTertiary) }
     }
 }

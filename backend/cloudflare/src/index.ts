@@ -5,6 +5,7 @@ import { me, redeem, verify } from "./billing";
 import { feedback, submit, triage } from "./contrib";
 import * as admin from "./admin";
 import { sweep } from "./ledger";
+import * as share from "./share";
 
 /** Myoza API (Cloudflare Worker). Every route is authenticated with the user's Firebase ID token unless noted. */
 export default {
@@ -33,6 +34,11 @@ export default {
       if (path === "/v1/billing/verify" && m === "POST") return await verify(req, env, c);
       if (path === "/v1/promotions/redeem" && m === "POST") return await redeem(req, env, c);
       if (path === "/v1/contributions" && m === "POST") return await submit(req, env, c);
+      if (path === "/v1/shares" && m === "POST") return await share.create(req, env, c);
+      if (path === "/v1/shares" && m === "GET") return await share.mine(env, c);
+      const sh = path.match(/^\/v1\/shares\/([A-Za-z0-9_-]+)$/);
+      if (sh && m === "GET") return await share.open(env, c, sh[1]);
+      if (sh && m === "DELETE") return await share.revoke(env, c, sh[1]);
 
       if (path.startsWith("/v1/admin/")) {
         const o = requireOwner(c);
@@ -65,6 +71,7 @@ export default {
 
   async scheduled(_event: ScheduledEvent, env: Env): Promise<void> {
     await sweep(env);
+    await share.purgeExpired(env);
     await triage(env, 8);
   },
 };

@@ -57,6 +57,11 @@ object Routes {
     const val FOOD = "food"; const val NUTRITION_SETTINGS = "food/settings"; const val MY_LIBRARY = "mine"
     fun logFood(meal: String = "", day: String = "") = "food/log?meal=$meal&day=$day"
     const val RECIPES = "recipes"; const val SUPPLEMENTS = "supplements"
+    /** Routes a notification may open (never taken from outside input). */
+    val DEEP_LINKABLE = setOf(NUTRITION_SETTINGS, FOOD, SUPPLEMENTS, RECIPES)
+    const val SHARED = "shared/{token}"
+    fun shared(token: String) = "shared/$token"
+    fun isDeepLinkable(route: String) = route in DEEP_LINKABLE || Regex("shared/[A-Za-z0-9_-]{22}").matches(route)
     fun recipe(id: String, servings: Double? = null) = "recipe/$id?servings=${servings ?: ""}"
     fun editRecipe(id: String = "") = "recipe-edit?id=$id"
     fun machine(id: String?, exerciseId: String) = "machine?id=${id ?: ""}&exercise=$exerciseId"
@@ -76,7 +81,7 @@ private val tabs = listOf(
 )
 
 @Composable
-fun MyozaRoot(settings: AppSettings, openReportId: String?, onReportOpened: () -> Unit, openChat: String? = null, onChatOpened: () -> Unit = {}) {
+fun MyozaRoot(settings: AppSettings, openReportId: String?, onReportOpened: () -> Unit, openChat: String? = null, onChatOpened: () -> Unit = {}, openRoute: String? = null, onRouteOpened: () -> Unit = {}) {
     val nav = rememberNavController()
     val c = LocalContainer.current
     val active by c.workout.active.collectAsState(initial = null)
@@ -86,6 +91,7 @@ fun MyozaRoot(settings: AppSettings, openReportId: String?, onReportOpened: () -
 
     LaunchedEffect(openReportId) { openReportId?.let { nav.navigate(Routes.report(it)); onReportOpened() } }
     LaunchedEffect(openChat) { openChat?.let { nav.navigate(Routes.chat(it)); onChatOpened() } }
+    LaunchedEffect(openRoute) { openRoute?.takeIf { Routes.isDeepLinkable(it) }?.let { nav.navigate(it) }; if (openRoute != null) onRouteOpened() }
 
     Scaffold(
         containerColor = rm.background,
@@ -154,6 +160,7 @@ private fun AppNav(nav: NavHostController, start: String) {
         }
         composable(Routes.NUTRITION_SETTINGS) { app.myoza.phone.ui.food.NutritionSettingsScreen(nav) }
         composable(Routes.MY_LIBRARY) { app.myoza.phone.ui.library.MyLibraryScreen(nav) }
+        composable(Routes.SHARED) { b -> app.myoza.phone.ui.library.SharedItemScreen(nav, b.arguments?.getString("token").orEmpty()) }
         composable("food/log?meal={meal}&day={day}", arguments = listOf(navArgument("meal") { type = NavType.StringType; defaultValue = "" }, navArgument("day") { type = NavType.StringType; defaultValue = "" })) { e ->
             app.myoza.phone.ui.food.LogFoodScreen(nav, e.arguments?.getString("meal")?.ifBlank { null }, e.arguments?.getString("day"))
         }

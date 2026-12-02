@@ -101,5 +101,18 @@ s, r = call("POST", "/v1/promotions/redeem", {"promoId": pid, "deviceHash": "dev
 s, r = call("GET", "/v1/admin/overview", who=OWNER); check("owner overview", s == 200 and "contribution" in r, r)
 print(json.dumps({k: r.get(k) for k in ("revenue", "ai", "contribution", "unitEconomics")}, indent=1) if s == 200 else "")
 s, r = call("GET", "/v1/admin/audit", who=OWNER); check("audit trail records admin actions", s == 200 and any(a["action"] == "release.publish" for a in r["items"]), "")
+# Private share links
+s, r = call("POST", "/v1/shares", {"kind": "RECIPE", "title": "Protein pancakes", "payload": {"id": "r1", "title": "Protein pancakes"}}, U)
+check("create share link", s == 200 and r["url"].startswith("https://myoza.app/s/") and len(r["token"]) == 22, (s, r))
+tok_s = r.get("token", "x" * 22)
+s, r = call("GET", f"/v1/shares/{tok_s}", who=U2); check("recipient opens share", s == 200 and r["payload"]["id"] == "r1" and r["mine"] is False, (s, r))
+s, r = call("GET", f"/v1/shares/{tok_s}"); check("share needs sign-in", s == 401, s)
+s, r = call("POST", "/v1/shares", {"kind": "MEDICATION", "title": "x", "payload": {}}, U); check("medications cannot be shared", s == 400, s)
+s, r = call("DELETE", f"/v1/shares/{tok_s}", who=U2); check("only the owner can revoke", s == 404, s)
+s, r = call("GET", "/v1/shares", who=U); check("owner lists own links", s == 200 and any(x["token"] == tok_s and x["opens"] == 1 for x in r["shares"]), r)
+s, r = call("DELETE", f"/v1/shares/{tok_s}", who=U); check("owner revokes", s == 200, s)
+s, r = call("GET", f"/v1/shares/{tok_s}", who=U2); check("revoked link is gone", s == 404, s)
+s, r = call("GET", "/v1/shares/AAAAAAAAAAAAAAAAAAAAAA", who=U2); check("unknown token 404", s == 404, s)
+
 print(f"\n{'ALL PASSED' if fails == 0 else str(fails) + ' FAILED'}")
 sys.exit(1 if fails else 0)

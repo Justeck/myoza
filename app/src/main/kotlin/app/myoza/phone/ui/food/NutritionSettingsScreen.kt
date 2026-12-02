@@ -73,6 +73,11 @@ fun NutritionSettingsScreen(nav: NavHostController) {
                 Overline(stringResource(R.string.protein_per_kg))
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) { listOf(1.6, 1.8, 2.0, 2.2).forEach { g -> SelectPill("$g g/kg", prof.proteinGPerKg == g, { save(prof.copy(proteinGPerKg = g)) }) } }
             }
+            item {
+                val st by c.settings.settings.collectAsState(initial = null)
+                SettingRow(stringResource(R.string.count_calories), stringResource(R.string.count_calories_sub),
+                    trailing = { RmSwitch(st?.nutritionNumbers ?: true) { v -> scope.launch { c.settings.update { it.copy(nutritionNumbers = v) } } } })
+            }
             item { SettingRow(stringResource(R.string.training_day_cycling), stringResource(R.string.training_day_cycling_body), trailing = { RmSwitch(prof.trainingDayCycling) { save(prof.copy(trainingDayCycling = it)) } }) }
             item {
                 Overline(stringResource(R.string.allergies_strict))

@@ -37,20 +37,21 @@ class ContributionWorker(ctx: Context, params: WorkerParameters) : CoroutineWork
         return if (failures > 0) Result.retry() else Result.success()
     }
 
-    /** Re-serialises only the template fields of each type (drops anything personal that might have crept in). */
-    private fun sanitize(kind: ContentKind, json: String): JsonElement = when (kind) {
-        ContentKind.EXERCISE -> MyozaJson.encodeToJsonElement(app.myoza.domain.content.CustomExercise.serializer(), Payloads.exercise(json))
-        ContentKind.WORKOUT -> MyozaJson.encodeToJsonElement(app.myoza.domain.model.WorkoutTemplate.serializer(), Payloads.workout(json))
-        ContentKind.PROGRAMME -> MyozaJson.encodeToJsonElement(app.myoza.domain.model.ProgrammeDefinition.serializer(), Payloads.programme(json).copy(constraints = emptyList()))
-        ContentKind.FOOD -> MyozaJson.encodeToJsonElement(app.myoza.domain.nutrition.Food.serializer(), Payloads.food(json))
-        ContentKind.RECIPE -> MyozaJson.encodeToJsonElement(app.myoza.domain.nutrition.Recipe.serializer(), Payloads.recipe(json))
-        ContentKind.MEAL -> MyozaJson.encodeToJsonElement(app.myoza.domain.nutrition.SavedMeal.serializer(), Payloads.meal(json))
-        ContentKind.MEAL_PLAN -> MyozaJson.encodeToJsonElement(app.myoza.domain.nutrition.MealPlan.serializer(), Payloads.mealPlan(json))
-        ContentKind.SUPPLEMENT -> MyozaJson.encodeToJsonElement(app.myoza.domain.nutrition.Supplement.serializer(), Payloads.supplement(json).copy(reminders = false, times = emptyList(), note = ""))
-        ContentKind.MEDICATION -> error("never shared")
-    }
-
+    /** sanitize(): re-serialises only the template fields of each type (drops anything personal that might have crept in). */
     companion object {
+        /** Template-only payload (shared by contributions and share links). */
+        fun sanitize(kind: ContentKind, json: String): JsonElement = when (kind) {
+            ContentKind.EXERCISE -> MyozaJson.encodeToJsonElement(app.myoza.domain.content.CustomExercise.serializer(), Payloads.exercise(json))
+            ContentKind.WORKOUT -> MyozaJson.encodeToJsonElement(app.myoza.domain.model.WorkoutTemplate.serializer(), Payloads.workout(json))
+            ContentKind.PROGRAMME -> MyozaJson.encodeToJsonElement(app.myoza.domain.model.ProgrammeDefinition.serializer(), Payloads.programme(json).copy(constraints = emptyList()))
+            ContentKind.FOOD -> MyozaJson.encodeToJsonElement(app.myoza.domain.nutrition.Food.serializer(), Payloads.food(json))
+            ContentKind.RECIPE -> MyozaJson.encodeToJsonElement(app.myoza.domain.nutrition.Recipe.serializer(), Payloads.recipe(json))
+            ContentKind.MEAL -> MyozaJson.encodeToJsonElement(app.myoza.domain.nutrition.SavedMeal.serializer(), Payloads.meal(json))
+            ContentKind.MEAL_PLAN -> MyozaJson.encodeToJsonElement(app.myoza.domain.nutrition.MealPlan.serializer(), Payloads.mealPlan(json))
+            ContentKind.SUPPLEMENT -> MyozaJson.encodeToJsonElement(app.myoza.domain.nutrition.Supplement.serializer(), Payloads.supplement(json).copy(reminders = false, times = emptyList(), note = ""))
+            ContentKind.MEDICATION -> error("never shared")
+        }
+
         fun schedule(ctx: Context) {
             val req = PeriodicWorkRequestBuilder<ContributionWorker>(6, TimeUnit.HOURS)
                 .setConstraints(Constraints.Builder().setRequiredNetworkType(NetworkType.UNMETERED).build())

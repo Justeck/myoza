@@ -1099,4 +1099,35 @@
     <string name="use_own_key">Use my own AI key instead</string>
     <string name="hide_own_key">Hide own-key options</string>
     <string name="sharing_disclosure">Exercises, recipes, foods and workouts you create are shared with the Myoza team to improve the app (never your history, diary or body data). You can turn this off or keep items private anytime.</string>
+    <!-- Myoza 0.5: weekly targets check-in -->
+    <string name="notif_targets_title">Weekly check-in: targets updated</string>
+    <string name="notif_targets_body">New daily target %1$d kcal (%2$s) based on your weight trend and logged meals. Tap to review or undo.</string>
+    <string name="notif_targets_body_up">Your weight trend suggests eating a little more. Tap to review or undo.</string>
+    <string name="notif_targets_body_down">Your weight trend suggests eating a little less. Tap to review or undo.</string>
+    <!-- Myoza 0.5: no-numbers food mode -->
+    <string name="today_so_far">Today so far</string>
+    <string name="nn_energy_none">Nothing logged yet. Start with what you have eaten so far.</string>
+    <string name="nn_energy_room">Plenty of room left today. Make your next meal a proper one.</string>
+    <string name="nn_energy_on_track">Right on track. Keep meals similar to what you have had.</string>
+    <string name="nn_energy_done">You have eaten about what you need today. A light snack at most.</string>
+    <string name="nn_energy_over">A bit above your usual amount today. No problem; tomorrow is a normal day.</string>
+    <string name="nn_protein_good">Protein: well covered.</string>
+    <string name="nn_protein_on_track">Protein: on track.</string>
+    <string name="nn_protein_low">Protein is running low. Add a protein source to your next meal.</string>
+    <plurals name="nn_meals_logged">
+        <item quantity="one">%d meal logged</item>
+        <item quantity="other">%d meals logged</item>
+    </plurals>
+    <!-- Myoza 0.5: private share links -->
+    <string name="share_text">%1$s, shared from Myoza: %2$s</string>
+    <string name="share_failed">Could not create the link. Check your connection and that you are signed in.</string>
+    <string name="shared_with_you">Shared with you</string>
+    <string name="save_to_my_library">Save to my library</string>
+    <string name="use_as_my_programme">Use as my programme</string>
+    <string name="shared_programme_invalid">This programme does not fit your profile or equipment. It was saved to your library so you can adjust it.</string>
+    <string name="shared_note">You get your own copy; changes you make never affect the sender\'s version.</string>
+    <string name="share_gone">This link has expired or was removed by the sender.</string>
+    <string name="share_sign_in">Sign in to open shared items.</string>
+    <string name="share_offline">You seem to be offline. Try again when connected.</string>
+    <string name="share_invalid">This link could not be opened.</string>
 </resources>

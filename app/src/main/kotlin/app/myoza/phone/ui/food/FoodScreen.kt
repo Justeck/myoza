@@ -19,6 +19,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -54,6 +55,8 @@ fun FoodScreen(nav: NavHostController) {
     var details by remember { mutableStateOf(false) }
     var editing by remember { mutableStateOf<FoodLogEntity?>(null) }
     val date = LocalDate.parse(day)
+    val settings by c.settings.settings.collectAsState(initial = null)
+    val numbers = settings?.nutritionNumbers ?: true
 
     LazyColumn(Modifier.fillMaxSize().background(rm.background).statusBarsPadding(), contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 110.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         item {
@@ -64,7 +67,8 @@ fun FoodScreen(nav: NavHostController) {
                 IconButton(onClick = { day = date.plusDays(1).toString() }, enabled = date.isBefore(LocalDate.now())) { Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, stringResource(R.string.next_day)) }
             }
         }
-        item {
+        if (!numbers) item { targets?.let { NoNumbersSummary(totals, it, entries) } }
+        if (numbers) item {
             val t = targets
             RmCard(onClick = { details = !details }, modifier = Modifier.animateContentSize()) {
                 val kcal = totals.nutrients.kcal ?: 0.0
@@ -112,7 +116,7 @@ fun FoodScreen(nav: NavHostController) {
         item { SupplementsCard(nav, day) }
         Meal.entries.forEach { meal ->
             item(meal.name) {
-                MealSection(meal, entries.filter { it.meal == meal.name && it.kind != "WATER" }, day,
+                MealSection(meal, entries.filter { it.meal == meal.name && it.kind != "WATER" }, day, numbers,
                     onAdd = { nav.navigate(Routes.logFood(meal.name, day)) }, onEdit = { editing = it })
             }
         }
@@ -130,7 +134,7 @@ fun FoodScreen(nav: NavHostController) {
 }
 
 @Composable
-private fun MealSection(meal: Meal, items: List<FoodLogEntity>, day: String, onAdd: () -> Unit, onEdit: (FoodLogEntity) -> Unit) {
+private fun MealSection(meal: Meal, items: List<FoodLogEntity>, day: String, numbers: Boolean, onAdd: () -> Unit, onEdit: (FoodLogEntity) -> Unit) {
     val c = LocalContainer.current
     val scope = rememberCoroutineScope()
     var usual by remember(meal, day) { mutableStateOf<List<FoodLogEntity>>(emptyList()) }
@@ -139,7 +143,7 @@ private fun MealSection(meal: Meal, items: List<FoodLogEntity>, day: String, onA
     RmCard {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(mealLabel(meal), style = MaterialTheme.typography.titleMedium, color = rm.textPrimary, modifier = Modifier.weight(1f))
-            if (items.isNotEmpty()) Text("${kcal.roundToInt()} kcal", style = MaterialTheme.typography.labelLarge, color = rm.textSecondary)
+            if (numbers && items.isNotEmpty()) Text("${kcal.roundToInt()} kcal", style = MaterialTheme.typography.labelLarge, color = rm.textSecondary)
             IconButton(onClick = onAdd) { Icon(Icons.Rounded.AddCircle, stringResource(R.string.add_food), tint = rm.accent) }
         }
         items.forEach { e ->
@@ -149,7 +153,7 @@ private fun MealSection(meal: Meal, items: List<FoodLogEntity>, day: String, onA
                     Text(e.name, style = MaterialTheme.typography.bodyLarge, color = rm.textPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     Text(amountLabel(e) + if (e.confidence != "EXACT") " · ${stringResource(R.string.estimate)}" else "", style = MaterialTheme.typography.bodySmall, color = rm.textTertiary)
                 }
-                Text("${(n.kcal ?: 0.0).roundToInt()}", style = MaterialTheme.typography.bodyMedium, color = rm.textSecondary)
+                if (numbers) Text("${(n.kcal ?: 0.0).roundToInt()}", style = MaterialTheme.typography.bodyMedium, color = rm.textSecondary)
             }
         }
         if (usual.isNotEmpty()) {
@@ -258,4 +262,36 @@ private fun dayLabel(d: LocalDate): String = when (d) {
     LocalDate.now() -> stringResource(R.string.today)
     LocalDate.now().minusDays(1) -> stringResource(R.string.yesterday)
     else -> d.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM))
+}
+
+/**
+ * "No numbers" mode: the same guidance without calorie or gram figures — how the day is going in words, so people who
+ * prefer not to count still get direction. Water stays visible (it is not a calorie number).
+ */
+@Composable
+private fun NoNumbersSummary(totals: app.myoza.phone.nutrition.NutritionService.DayTotals, t: NutritionTargets, entries: List<FoodLogEntity>) {
+    val kcalShare = (totals.nutrients.kcal ?: 0.0) / t.kcal.coerceAtLeast(1.0)
+    val proteinShare = (totals.nutrients.protein ?: 0.0) / t.protein.coerceAtLeast(1.0)
+    val meals = entries.filter { it.kind != "WATER" && it.kind != "SUPPLEMENT" && it.kind != "MEDICATION" }.map { it.meal }.toSet().size
+    RmCard {
+        Text(stringResource(R.string.today_so_far), style = MaterialTheme.typography.titleMedium, color = rm.textPrimary)
+        Spacer(Modifier.height(8.dp))
+        val energy = when {
+            entries.none { it.kind != "WATER" } -> R.string.nn_energy_none
+            kcalShare < 0.45 -> R.string.nn_energy_room
+            kcalShare < 0.9 -> R.string.nn_energy_on_track
+            kcalShare <= 1.08 -> R.string.nn_energy_done
+            else -> R.string.nn_energy_over
+        }
+        val protein = when {
+            proteinShare >= 0.9 -> R.string.nn_protein_good
+            proteinShare >= kcalShare * 0.8 -> R.string.nn_protein_on_track
+            else -> R.string.nn_protein_low
+        }
+        Text(stringResource(energy), style = MaterialTheme.typography.bodyLarge, color = rm.textPrimary)
+        Spacer(Modifier.height(4.dp))
+        Text(stringResource(protein), style = MaterialTheme.typography.bodyMedium, color = rm.textSecondary)
+        Spacer(Modifier.height(4.dp))
+        Text(pluralStringResource(R.plurals.nn_meals_logged, meals, meals), style = MaterialTheme.typography.bodySmall, color = rm.textTertiary)
+    }
 }

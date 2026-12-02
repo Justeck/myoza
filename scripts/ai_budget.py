@@ -76,5 +76,22 @@ def call(model, system, user, schema=None, schema_name="out", effort="low", rese
             _reserved -= reserve_usd
 
 
+def check(reserve_usd=0.05):
+    """For scripts that call the API themselves: raise before a call that would exceed the daily cap."""
+    if spent_today() + _reserved + reserve_usd > CAP:
+        raise BudgetExceeded(f"daily cap {CAP} USD reached")
+
+
+def record(model, purpose, tokens_in, tokens_out):
+    """Append a completed call to the shared ledger; returns its USD cost."""
+    pin, pout = PRICES.get(model, (5.0, 25.0))
+    usd = tokens_in * pin / 1e6 + tokens_out * pout / 1e6
+    with _lock:
+        with open(LEDGER, "a", encoding="utf-8") as f:
+            f.write(json.dumps({"ts": datetime.datetime.now(datetime.timezone.utc).isoformat(), "model": model, "purpose": purpose,
+                                "in": tokens_in, "out": tokens_out, "usd": round(usd, 6)}) + "\n")
+    return usd
+
+
 if __name__ == "__main__":
     print(f"spent today: {spent_today():.4f} USD of {CAP} USD cap")

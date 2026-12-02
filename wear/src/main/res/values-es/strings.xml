@@ -55,4 +55,12 @@
     <string name="set_weight">Ajustar peso</string>
     <string name="tile_label">Entreno de hoy</string>
     <string name="done_today">Hecho por hoy</string>
+    <string name="food">COMIDA</string>
+    <string name="food_on_phone">Registra tus comidas en el móvil para verlas aquí.</string>
+    <string name="protein_short">proteína</string>
+    <string name="water">agua</string>
+    <string name="your_usual">Lo de siempre</string>
+    <string name="supplements">Suplementos</string>
+    <string name="mark_taken">Toca tras tomarlo</string>
+    <string name="logged_x">Registrado: %1$s</string>
 </resources>

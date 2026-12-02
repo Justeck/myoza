@@ -205,9 +205,19 @@ def to_recipe(res, pack):
         "ingredients": res["ingredients"], "steps": r["steps"], "stepsByLang": steps, "prepMin": r.get("prepMin"), "cookMin": r.get("cookMin"),
         "cuisine": r.get("cuisine"), "mealTypes": r.get("mealTypes", []), "diets": sorted(diets), "tags": r.get("tags", []),
         "imageRef": ("img/" + r["id"] + ".webp") if has_img else None, "pack": pack,
-        "perServing": {"values": res["perServing"], "incomplete": ["kcal", "protein", "carbs", "fat"] if res["unresolved"] else []},
+        "perServing": serving_nutrition(res),
         "allergens": res["allergens"], "allergensKnown": True,
     }
+
+
+def serving_nutrition(res):
+    """Our engine's per-serving nutrients, unless they disagree strongly (>35% kcal) with the source's published macros:
+    then the source's kcal/protein/carbs/fat are used and everything else is marked incomplete (missing != zero)."""
+    src = res["r"].get("source_macros")
+    if src and res["deviation"] is not None and res["deviation"] > 0.35:
+        vals = {"kcal": float(src["kcal"]), "protein": float(src["protein"]), "carbs": float(src["carbs"]), "fat": float(src["fat"])}
+        return {"values": vals, "incomplete": sorted(k for k in res["perServing"] if k not in vals)}
+    return {"values": res["perServing"], "incomplete": ["kcal", "protein", "carbs", "fat"] if res["unresolved"] else []}
 
 
 def main():

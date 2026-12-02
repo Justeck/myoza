@@ -164,7 +164,7 @@ class ReportService(private val c: AppContainer) {
         val autonomy = c.profiles.current().coachAutonomy
         val role = if (r.type == TYPE_FRIDAY) "You write the Friday end-of-week review before the rest days." else "You write the Monday pre-week briefing after the weekend rest, building on Friday's review rather than repeating it."
         val user = buildString {
-            appendLine(CoachContext.athlete(c)); appendLine(CoachContext.programme(c)); appendLine(CoachContext.recentSessions(c, 10)); appendLine(CoachContext.health(c, if (r.type == TYPE_MONDAY) 4 else 7))
+            appendLine(CoachContext.athlete(c)); appendLine(CoachContext.programme(c)); appendLine(CoachContext.recentSessions(c, 10)); appendLine(CoachContext.health(c, if (r.type == TYPE_MONDAY) 4 else 7)); appendLine(CoachContext.nutrition(c, 7))
             appendLine("WEEKLY NUMBERS (computed locally):"); appendLine(r.localJson)
             friday?.let { appendLine("FRIDAY REVIEW (already delivered):"); appendLine(it.take(2500)) }
             appendLine("Valid exercise ids: ${CoachContext.exerciseIds()}")

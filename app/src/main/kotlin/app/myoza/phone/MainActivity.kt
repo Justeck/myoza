@@ -29,6 +29,7 @@ import kotlinx.coroutines.launch
 class MainActivity : ComponentActivity() {
     private val pendingReport = MutableStateFlow<String?>(null)
     private val pendingChat = MutableStateFlow<String?>(null)
+    private val pendingRoute = MutableStateFlow<String?>(null)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         val splash = installSplashScreen()
@@ -64,7 +65,8 @@ class MainActivity : ComponentActivity() {
                         else -> {
                             val report by pendingReport.collectAsState()
                             val chat by pendingChat.collectAsState()
-                            MyozaRoot(settings = s, openReportId = report, onReportOpened = { pendingReport.value = null }, openChat = chat, onChatOpened = { pendingChat.value = null })
+                            val route by pendingRoute.collectAsState()
+                            MyozaRoot(settings = s, openReportId = report, onReportOpened = { pendingReport.value = null }, openChat = chat, onChatOpened = { pendingChat.value = null }, openRoute = route, onRouteOpened = { pendingRoute.value = null })
                         }
                     }
                 }
@@ -81,6 +83,10 @@ class MainActivity : ComponentActivity() {
     private fun handleIntent(intent: Intent?) {
         intent?.getStringExtra(EXTRA_REPORT_ID)?.let { pendingReport.value = it }
         intent?.getStringExtra(EXTRA_CHAT_THREAD)?.let { pendingChat.value = it }
+        intent?.getStringExtra(EXTRA_ROUTE)?.let { pendingRoute.value = it }
+        // Share links: only the token is taken from the URL, and only if it has the exact expected shape.
+        intent?.data?.takeIf { it.scheme == "https" && it.host == "myoza.app" }?.path?.removePrefix("/s/")?.trim('/')
+            ?.takeIf { app.myoza.phone.content.Sharing.TOKEN.matches(it) }?.let { pendingRoute.value = app.myoza.phone.ui.Routes.shared(it) }
     }
 
     override fun onStop() {
@@ -101,5 +107,7 @@ class MainActivity : ComponentActivity() {
     companion object {
         const val EXTRA_REPORT_ID = "report_id"
         const val EXTRA_CHAT_THREAD = "chat_thread"
+        /** Only internal, fixed routes (notifications built by the app itself). */
+        const val EXTRA_ROUTE = "route"
     }
 }

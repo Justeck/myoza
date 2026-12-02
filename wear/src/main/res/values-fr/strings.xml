@@ -55,4 +55,12 @@
     <string name="set_weight">Régler la charge</string>
     <string name="tile_label">Séance du jour</string>
     <string name="done_today">Terminé pour aujourd’hui</string>
+    <string name="food">ALIMENTATION</string>
+    <string name="food_on_phone">Notez vos repas sur votre téléphone pour les voir ici.</string>
+    <string name="protein_short">protéines</string>
+    <string name="water">eau</string>
+    <string name="your_usual">Vos habitudes</string>
+    <string name="supplements">Compléments</string>
+    <string name="mark_taken">Touchez après la prise</string>
+    <string name="logged_x">Enregistré : %1$s</string>
 </resources>

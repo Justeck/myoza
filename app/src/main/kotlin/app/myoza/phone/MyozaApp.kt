@@ -73,6 +73,7 @@ object Notifications {
     const val WORKOUT_ID = 1001
     const val DAILY_ID = 2001
     const val REPORT_ID = 3001
+    const val TARGETS_ID = 4001
 
     fun createChannels(app: Application) {
         val nm = app.getSystemService(NotificationManager::class.java)

@@ -61,6 +61,14 @@
             <intent-filter>
                 <action android:name="androidx.health.ACTION_SHOW_PERMISSIONS_RATIONALE" />
             </intent-filter>
+            <!-- Private share links (https://myoza.app/s/<token>). Verified App Links need the release signing
+                 certificate in https://myoza.app/.well-known/assetlinks.json (see docs/BLOCKERS.md). -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" android:host="myoza.app" android:pathPrefix="/s/" />
+            </intent-filter>
         </activity>
 
         <activity-alias

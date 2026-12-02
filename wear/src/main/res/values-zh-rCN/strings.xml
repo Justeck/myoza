@@ -55,4 +55,12 @@
     <string name="set_weight">设置重量</string>
     <string name="tile_label">今日训练</string>
     <string name="done_today">今天已完成</string>
+    <string name="food">饮食</string>
+    <string name="food_on_phone">在手机上记录饮食，即可在这里查看。</string>
+    <string name="protein_short">蛋白质</string>
+    <string name="water">饮水</string>
+    <string name="your_usual">你的常选</string>
+    <string name="supplements">补剂</string>
+    <string name="mark_taken">服用后点一下</string>
+    <string name="logged_x">已记录：%1$s</string>
 </resources>

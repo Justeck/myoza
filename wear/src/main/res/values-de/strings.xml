@@ -55,4 +55,12 @@
     <string name="set_weight">Gewicht einstellen</string>
     <string name="tile_label">Heutiges Training</string>
     <string name="done_today">Für heute erledigt</string>
+    <string name="food">ERNÄHRUNG</string>
+    <string name="food_on_phone">Erfasse dein Essen auf dem Handy, damit es hier angezeigt wird.</string>
+    <string name="protein_short">Protein</string>
+    <string name="water">Wasser</string>
+    <string name="your_usual">Wie immer</string>
+    <string name="supplements">Supplements</string>
+    <string name="mark_taken">Einnahme bestätigen</string>
+    <string name="logged_x">Erfasst: %1$s</string>
 </resources>

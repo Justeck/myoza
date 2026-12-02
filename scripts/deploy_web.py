@@ -1,6 +1,6 @@
-"""Deploys the website (myoza.app) and owner console (admin.myoza.app) to Cloudflare Pages (free plan).
+"""Deploys the website (myoza.app), owner console (admin.myoza.app) and content packs (content.myoza.app) to Cloudflare Pages (free plan).
 
-    python -I scripts/deploy_web.py [site|admin|all]
+    python -I scripts/deploy_web.py [site|admin|content|all]
 
 Credentials: ~/.myoza/cloudflare.properties (scoped API token). The public Firebase web config (not a secret, but kept
 out of git) is read from ~/.myoza/web_firebase_config.json and injected into the console at build time.
@@ -9,7 +9,9 @@ import json, os, shutil, subprocess, sys, urllib.request
 
 HOME = os.path.expanduser("~/.myoza")
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PROJECTS = {"site": ("myoza-site", "web/site", ["myoza.app", "www.myoza.app"]), "admin": ("myoza-admin", "web/admin", ["admin.myoza.app"])}
+PROJECTS = {"site": ("myoza-site", "web/site", ["myoza.app", "www.myoza.app"]), "admin": ("myoza-admin", "web/admin", ["admin.myoza.app"]),
+            # Official downloadable content (recipe region packs + photos). Built by scripts/build_recipes.py outside git.
+            "content": ("myoza-content", os.path.join(HOME, "generated", "content"), ["content.myoza.app"])}
 
 
 def props():
@@ -36,6 +38,16 @@ def build(kind):
     name, src, _ = PROJECTS[kind]
     out = os.path.join(HOME, "generated", "web", kind)
     shutil.rmtree(out, ignore_errors=True)
+    if kind == "content":
+        out = os.path.join(HOME, "generated", "web", "content")
+        shutil.rmtree(out, ignore_errors=True)
+        shutil.copytree(src, out, ignore=shutil.ignore_patterns("*.tmp"))
+        # Packs are versioned via index.json; photos are immutable by id.
+        open(os.path.join(out, "_headers"), "w").write(
+            "/*\n  X-Content-Type-Options: nosniff\n  Access-Control-Allow-Origin: *\n"
+            "/packs/index.json\n  Cache-Control: public, max-age=300\n"
+            "/packs/img/*\n  Cache-Control: public, max-age=31536000, immutable\n")
+        return name, out
     shutil.copytree(os.path.join(ROOT, src), out)
     if kind == "admin":
         cfg = json.load(open(os.path.join(HOME, "web_firebase_config.json")))
@@ -72,5 +84,5 @@ def deploy(kind):
 
 if __name__ == "__main__":
     which = sys.argv[1] if len(sys.argv) > 1 else "all"
-    for k in (["site", "admin"] if which == "all" else [which]):
+    for k in (["site", "admin", "content"] if which == "all" else [which]):
         deploy(k)

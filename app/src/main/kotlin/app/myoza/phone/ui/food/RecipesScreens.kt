@@ -223,6 +223,7 @@ fun RecipeDetailScreen(nav: NavHostController, id: String, suggestedServings: Do
                     nav.navigate(Routes.editRecipe(newId))
                 }
             }) { Icon(Icons.Rounded.EditNote, stringResource(R.string.make_it_mine)) }
+            app.myoza.phone.ui.library.ShareAction(ContentKind.RECIPE, r.titles[lang] ?: r.title) { Payloads.encode(r) }
         })
     }) { pad ->
         LazyColumn(Modifier.padding(pad), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {

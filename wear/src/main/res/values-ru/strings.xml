@@ -55,4 +55,12 @@
     <string name="set_weight">Указать вес</string>
     <string name="tile_label">Тренировка на сегодня</string>
     <string name="done_today">На сегодня всё</string>
+    <string name="food">ПИТАНИЕ</string>
+    <string name="food_on_phone">Записывайте еду на телефоне — она появится здесь.</string>
+    <string name="protein_short">белок</string>
+    <string name="water">вода</string>
+    <string name="your_usual">Ваши привычные продукты</string>
+    <string name="supplements">Добавки</string>
+    <string name="mark_taken">Отметьте приём</string>
+    <string name="logged_x">Записано: %1$s</string>
 </resources>

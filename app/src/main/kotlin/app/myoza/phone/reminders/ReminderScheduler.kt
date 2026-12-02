@@ -123,7 +123,33 @@ class MaintenanceWorker(ctx: Context, params: WorkerParameters) : CoroutineWorke
         runCatching { c.reportService.retryPending() }
         runCatching { c.workout.reconcile() }
         runCatching { c.models.refreshIfStale() }
+        runCatching { NutritionCheckIn.run(applicationContext) }
         runCatching { if (c.accounts.active?.cloud == true) app.myoza.phone.account.CloudSyncWorker.request(applicationContext, 0) }
         return Result.success()
+    }
+}
+
+/**
+ * Weekly nutrition check-in: adaptive targets move at most one guarded step a week. The user is told what changed and why,
+ * with one tap to review or undo; nothing changes silently.
+ */
+object NutritionCheckIn {
+    suspend fun run(ctx: Context): Boolean {
+        val c = (ctx.applicationContext as MyozaApp).container
+        val before = c.nutrition.targets()
+        val after = c.nutrition.weeklyCheckIn() ?: return false
+        val diff = (after.kcal - before.kcal).toInt()
+        if (diff == 0) return false
+        val showNumbers = c.settings.current().nutritionNumbers
+        val title = ctx.getString(R.string.notif_targets_title)
+        val body = if (showNumbers) ctx.getString(R.string.notif_targets_body, after.kcal.toInt(), (if (diff > 0) "+" else "") + diff)
+            else ctx.getString(if (diff > 0) R.string.notif_targets_body_up else R.string.notif_targets_body_down)
+        val pi = PendingIntent.getActivity(ctx, 41, Intent(ctx, MainActivity::class.java).putExtra(MainActivity.EXTRA_ROUTE, app.myoza.phone.ui.Routes.NUTRITION_SETTINGS)
+            .addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
+        val n = NotificationCompat.Builder(ctx, Notifications.CHANNEL_DAILY)
+            .setSmallIcon(R.drawable.ic_stat_myoza).setContentTitle(title).setContentText(body)
+            .setStyle(NotificationCompat.BigTextStyle().bigText(body)).setAutoCancel(true).setContentIntent(pi).build()
+        runCatching { ctx.getSystemService(NotificationManager::class.java).notify(Notifications.TARGETS_ID, n) }
+        return true
     }
 }

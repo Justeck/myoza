@@ -56,7 +56,11 @@ fun ProgrammeScreen(nav: NavHostController) {
     val lang = ExerciseTexts.normalize(Locale.getDefault().toLanguageTag())
     var edit by remember { mutableStateOf<Pair<String, ProgrammeExercise>?>(null) }
     var message by remember { mutableStateOf<String?>(null) }
-    Scaffold(containerColor = rm.background, topBar = { RmTopBar(stringResource(R.string.programme), onBack = { nav.popBackStack() }) }) { pad ->
+    Scaffold(containerColor = rm.background, topBar = { RmTopBar(stringResource(R.string.programme), onBack = { nav.popBackStack() }, actions = {
+        if (p != null) app.myoza.phone.ui.library.ShareAction(app.myoza.domain.content.ContentKind.PROGRAMME, p!!.name) {
+            c.programmes.current()?.let { p -> app.myoza.domain.content.Payloads.encode(p) }
+        }
+    }) }) { pad ->
         val prog = p
         LazyColumn(Modifier.padding(pad), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             if (prog == null) { item { EmptyState(stringResource(R.string.no_programme_title), stringResource(R.string.no_programme_body), action = stringResource(R.string.set_up_now), onAction = { nav.navigate(Routes.ONBOARDING) }) }; return@LazyColumn }
