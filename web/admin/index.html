@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Myoza Console</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 108 108'%3E%3Crect width='108' height='108' rx='24' fill='%23000'/%3E%3Cpath fill='%23FF6B1F' d='M20,82 L20,26 L36.25,26 L54,48.4 L54,67.25 L33,50.7 L33,82 Z'/%3E%3Cpath fill='%23FFB15C' d='M54,48.4 L71.75,26 L88,26 L88,82 L75,82 L75,50.7 L54,67.25 Z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="console.css">
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+</head>
+<body>
+<header>
+  <div class="brand"><svg viewBox="0 0 108 108" width="28" height="28"><path fill="#FF6B1F" d="M20,82 L20,26 L36.25,26 L54,48.4 L54,67.25 L33,50.7 L33,82 Z"/><path fill="#FFB15C" d="M54,48.4 L71.75,26 L88,26 L88,82 L75,82 L75,50.7 L54,67.25 Z"/></svg><span>Myoza Console</span><em id="envBadge"></em></div>
+  <nav id="tabs" hidden>
+    <button data-tab="overview" class="on">Overview</button>
+    <button data-tab="submissions">Submissions</button>
+    <button data-tab="releases">Releases</button>
+    <button data-tab="pricing">Pricing</button>
+    <button data-tab="promotions">Promotions</button>
+    <button data-tab="costs">Costs</button>
+    <button data-tab="feedback">Feedback</button>
+    <button data-tab="audit">Audit</button>
+  </nav>
+  <div id="who"></div>
+</header>
+
+<main>
+  <section id="login" class="card narrow">
+    <h1>Owner sign-in</h1>
+    <p class="muted">Use your Myoza account. Only allow-listed, verified owner emails can open the console; every action is recorded in the audit log. No user diaries, health data or keys are stored on the server.</p>
+    <label>Email<input id="email" type="email" autocomplete="username"></label>
+    <label>Password<input id="password" type="password" autocomplete="current-password"></label>
+    <button id="signin" class="primary">Sign in</button>
+    <p id="loginMsg" class="muted"></p>
+  </section>
+
+  <section id="overview" class="tab" hidden></section>
+  <section id="submissions" class="tab" hidden>
+    <div class="toolbar">
+      <select id="subStatus"><option>TRIAGED</option><option>PENDING</option><option>IN_REVIEW</option><option>APPROVED</option><option>STAGED</option><option>PUBLISHED</option><option>REJECTED</option><option>ARCHIVED</option></select>
+      <select id="subKind"><option value="">All kinds</option><option>EXERCISE</option><option>WORKOUT</option><option>PROGRAMME</option><option>FOOD</option><option>RECIPE</option><option>MEAL</option><option>MEAL_PLAN</option><option>SUPPLEMENT</option></select>
+      <button id="subRefresh">Refresh</button>
+      <button id="runTriage">Run AI triage now</button>
+    </div>
+    <div id="subList"></div>
+  </section>
+  <section id="releases" class="tab" hidden>
+    <div class="card"><h2>New release from staged items</h2>
+      <label>Title<input id="relTitle" placeholder="e.g. Winter content update"></label>
+      <label>Notes / changelog<textarea id="relNotes" rows="3"></textarea></label>
+      <button id="relCreate" class="primary">Create draft</button> <span id="relMsg" class="muted"></span>
+    </div>
+    <div id="relList"></div>
+  </section>
+  <section id="pricing" class="tab" hidden></section>
+  <section id="promotions" class="tab" hidden>
+    <div class="card"><h2>New promotion</h2>
+      <div class="grid3">
+        <label>Name<input id="prName" placeholder="Managed-AI trial"></label>
+        <label>Kind<select id="prKind"><option>TRIAL_CREDIT</option><option>BONUS_CREDIT</option><option>INTRO_PRICE</option></select></label>
+        <label>AI credit (€ of provider cost)<input id="prEur" type="number" step="0.01" value="0.50"></label>
+        <label>Valid for (days)<input id="prDays" type="number" value="14"></label>
+        <label>Max redemptions<input id="prMax" type="number" placeholder="unlimited"></label>
+        <label class="row"><input id="prActive" type="checkbox"> Active</label>
+      </div>
+      <p class="muted" id="prImpact"></p>
+      <button id="prSave" class="primary">Save promotion</button>
+    </div>
+    <div id="prList"></div>
+  </section>
+  <section id="costs" class="tab" hidden>
+    <div class="card"><h2>Add operating cost</h2>
+      <div class="grid3"><label>Month<input id="coMonth" type="month"></label><label>Label<input id="coLabel" placeholder="Domain, hosting, …"></label><label>Amount (€)<input id="coEur" type="number" step="0.01"></label></div>
+      <button id="coAdd" class="primary">Add</button>
+    </div>
+    <div id="coList"></div>
+  </section>
+  <section id="feedback" class="tab" hidden></section>
+  <section id="audit" class="tab" hidden></section>
+</main>
+<script src="console.js"></script>
+</body>
+</html>
