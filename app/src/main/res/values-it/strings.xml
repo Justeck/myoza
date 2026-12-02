@@ -1269,6 +1269,16 @@
     <string name="notif_cycle_title">Promemoria ciclo</string>
     <string name="notif_cycle_today">Le prossime mestruazioni potrebbero iniziare oggi o nei giorni vicini.</string>
     <string name="notif_cycle_public">Promemoria Myoza</string>
+    <string name="cycle_hc_title">Samsung Health e Health Connect</string>
+    <string name="cycle_hc_body">Importa le mestruazioni e il flusso che hai registrato in Samsung Health o in un’altra app. Myoza legge questi dati senza modificarli nell’app di origine.</string>
+    <string name="cycle_hc_connected">Connessione attiva: le nuove mestruazioni vengono importate automaticamente. Le tue registrazioni hanno sempre la priorità e quelle importate che elimini non verranno importate di nuovo.</string>
+    <string name="cycle_hc_last">Ultima importazione: %1$s</string>
+    <string name="cycle_hc_import">Importa da Health Connect</string>
+    <string name="cycle_hc_import_again">Importa ora</string>
+    <string name="cycle_hc_nothing">Nessun nuovo dato da importare. Se monitori il ciclo in Samsung Health, verifica che l’app condivida i dati del ciclo con Health Connect (Samsung Health › Impostazioni › Health Connect).</string>
+    <string name="cycle_hc_denied">Autorizzazione non concessa. Puoi concederla in qualsiasi momento in Health Connect.</string>
+    <string name="cycle_from_hc">Health Connect</string>
+    <string name="cycle_hc_open">Apri Health Connect</string>
     <plurals name="n_sets">
         <item quantity="one">%d serie</item>
         <item quantity="other">%d serie</item>
@@ -1296,5 +1306,13 @@
     <plurals name="notif_cycle_body">
         <item quantity="one">Le prossime mestruazioni potrebbero iniziare tra circa %d giorno.</item>
         <item quantity="other">Le prossime mestruazioni potrebbero iniziare tra circa %d giorni.</item>
+    </plurals>
+    <plurals name="cycle_hc_imported">
+        <item quantity="one">Importato %d episodio di mestruazioni</item>
+        <item quantity="other">Importati %d episodi di mestruazioni</item>
+    </plurals>
+    <plurals name="cycle_hc_days">
+        <item quantity="one">Flusso aggiunto a %d giorno</item>
+        <item quantity="other">Flusso aggiunto a %d giorni</item>
     </plurals>
 </resources>

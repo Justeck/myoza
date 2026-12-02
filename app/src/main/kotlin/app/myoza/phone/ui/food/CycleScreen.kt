@@ -1,5 +1,6 @@
 package app.myoza.phone.ui.food
 
+import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -20,6 +21,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -28,7 +30,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import app.myoza.domain.cycle.*
+import androidx.health.connect.client.PermissionController
 import app.myoza.phone.R
+import app.myoza.phone.health.HealthManager
 import app.myoza.phone.nutrition.FoodModules
 import app.myoza.phone.ui.LocalContainer
 import app.myoza.phone.ui.Routes
@@ -226,6 +230,44 @@ fun CycleScreen(nav: NavHostController) {
     val msgStart = stringResource(R.string.cycle_logged_start)
     val msgEnd = stringResource(R.string.cycle_logged_end)
     val msgRemoved = stringResource(R.string.cycle_removed)
+    val ctx = LocalContext.current
+    val hcAvailable = remember { c.healthManager.status() == HealthManager.Status.AVAILABLE }
+    var hcConnected by remember { mutableStateOf(false) }
+    var hcPerms by remember { mutableStateOf<Set<String>>(emptySet()) }
+    var importing by remember { mutableStateOf(false) }
+    fun runImport(silent: Boolean) {
+        if (importing) return
+        importing = true
+        scope.launch {
+            val r = runCatching { c.foodModules.importCycleFromHealth() }.getOrNull()
+            importing = false
+            val res = ctx.resources
+            val text = when {
+                r == null -> res.getString(R.string.cycle_hc_denied)
+                r.periodsAdded + r.daysAdded == 0 -> res.getString(R.string.cycle_hc_nothing)
+                else -> listOfNotNull(
+                    r.periodsAdded.takeIf { it > 0 }?.let { res.getQuantityString(R.plurals.cycle_hc_imported, it, it) },
+                    r.daysAdded.takeIf { it > 0 }?.let { res.getQuantityString(R.plurals.cycle_hc_days, it, it) },
+                ).joinToString(" · ")
+            }
+            if (!silent || (r != null && r.periodsAdded + r.daysAdded > 0)) { snack.currentSnackbarData?.dismiss(); snack.showSnackbar(text, duration = SnackbarDuration.Long) }
+        }
+    }
+    val hcLauncher = rememberLauncherForActivityResult(PermissionController.createRequestPermissionResultContract()) { g ->
+        hcConnected = hcPerms.any { it in g }
+        if (hcConnected) runImport(false) else scope.launch {
+            snack.currentSnackbarData?.dismiss()
+            if (snack.showSnackbar(ctx.getString(R.string.cycle_hc_denied), ctx.getString(R.string.cycle_hc_open), duration = SnackbarDuration.Long) == SnackbarResult.ActionPerformed)
+                runCatching { ctx.startActivity(androidx.health.connect.client.HealthConnectClient.getHealthConnectManageDataIntent(ctx)) }
+        }
+    }
+    LaunchedEffect(Unit) {
+        if (hcAvailable) {
+            hcPerms = c.healthManager.cyclePermissions()
+            hcConnected = c.healthManager.hasCyclePermission()
+            if (hcConnected) runImport(true)
+        }
+    }
 
     fun save(new: CycleData, msg: String? = null) {
         val before = data
@@ -311,6 +353,20 @@ fun CycleScreen(nav: NavHostController) {
                     }
                 }
             }
+            // Health Connect import
+            if (hcAvailable) item("health") {
+                RmCard {
+                    Overline(stringResource(R.string.cycle_hc_title))
+                    Text(stringResource(if (hcConnected) R.string.cycle_hc_connected else R.string.cycle_hc_body), style = MaterialTheme.typography.bodyMedium,
+                        color = rm.textSecondary, modifier = Modifier.padding(top = 4.dp))
+                    data.lastImportAt?.let { at ->
+                        Text(stringResource(R.string.cycle_hc_last, Instant.ofEpochMilli(at).atZone(java.time.ZoneId.systemDefault()).format(DateTimeFormatter.ofLocalizedDateTime(FormatStyle.SHORT))),
+                            style = MaterialTheme.typography.bodySmall, color = rm.textTertiary, modifier = Modifier.padding(top = 4.dp))
+                    }
+                    if (hcConnected) SecondaryButton(stringResource(R.string.cycle_hc_import_again), { runImport(false) }, Modifier.fillMaxWidth().padding(top = 10.dp), enabled = !importing)
+                    else PrimaryButton(stringResource(R.string.cycle_hc_import), { if (hcPerms.isNotEmpty()) hcLauncher.launch(hcPerms) }, Modifier.fillMaxWidth().padding(top = 10.dp), height = 52.dp, enabled = !importing)
+                }
+            }
             // Settings
             item("settings") { CycleSettingsCard(data.settings, ::settings, onDeleteAll = { deleteAll = true }, onTurnOff = {
                 scope.launch { c.settings.update { it.copy(foodModules = it.foodModules - FoodModules.CYCLE) }; nav.popBackStack() }
@@ -358,7 +414,8 @@ private fun HistoryRow(p: Period, nextNewer: Period?, onEdit: () -> Unit, onDele
         Column(Modifier.weight(1f)) {
             Text(title, style = MaterialTheme.typography.bodyLarge, color = rm.textPrimary)
             val parts = listOfNotNull(len?.let { pluralStringResource(R.plurals.cycle_n_days, it, it) },
-                cycle?.let { stringResource(R.string.cycle_length_x, pluralStringResource(R.plurals.cycle_n_days, it, it)) })
+                cycle?.let { stringResource(R.string.cycle_length_x, pluralStringResource(R.plurals.cycle_n_days, it, it)) },
+                p.source?.let { stringResource(R.string.cycle_from_hc) })
             if (parts.isNotEmpty()) Text(parts.joinToString(" · "), style = MaterialTheme.typography.bodySmall, color = rm.textSecondary)
         }
         IconButton(onClick = onEdit) { Icon(Icons.Rounded.Edit, stringResource(R.string.cycle_edit), tint = rm.textSecondary) }

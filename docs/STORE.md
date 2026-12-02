@@ -23,6 +23,7 @@ checklist and the prepared answers, so publishing is a fill-in exercise._
 
 ## Health Connect
 - Read: heart rate, HRV, sleep, steps, resting HR, weight, body fat (training/recovery personalisation).
+- Read (optional, asked only from the Cycle screen): menstruation periods and flow, plus read-history access where available, to import cycle history into cycle tracking. Never written, never shared.
 - Write: nutrition and hydration (diary mirroring; deletions mirrored).
 - Permission rationale activity is declared (`ACTION_SHOW_PERMISSIONS_RATIONALE`); the Play Health Connect declaration form must list each type with the purpose above.
 

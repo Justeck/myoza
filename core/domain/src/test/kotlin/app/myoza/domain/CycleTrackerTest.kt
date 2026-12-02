@@ -101,4 +101,45 @@ class CycleTrackerTest {
         val m = CycleTracker.fromStarts(listOf(d("2026-11-02"), d("2026-10-01"), d("2026-11-02")))
         assertEquals(listOf(Period("2026-10-01"), Period("2026-11-02")), m.periods)
     }
+
+    // ---------------------------------------------------------------- Health Connect import
+
+    private val today = LocalDate.parse("2026-12-02")
+    private val imported = listOf(d("2026-09-10") to d("2026-09-14"), d("2026-10-08") to d("2026-10-12"), d("2026-11-06") to null)
+
+    @Test fun importsPeriodsAndIsIdempotent() {
+        val r = CycleTracker.mergeImport(CycleData(), imported, emptyMap(), today)
+        assertEquals(3, r.periodsAdded)
+        assertTrue(r.data.periods.all { it.source == SOURCE_HEALTH_CONNECT })
+        assertEquals(29, CycleTracker.stats(r.data).avgCycle) // 28 and 29 days: 28.5 rounds up
+        val again = CycleTracker.mergeImport(r.data, imported, emptyMap(), today)
+        assertEquals(0, again.periodsAdded)
+        assertEquals(r.data, again.data)
+    }
+
+    @Test fun ownEntriesWinAndRemovedImportsStayRemoved() {
+        val own = CycleData(periods = listOf(Period("2026-10-09", "2026-10-13")))
+        val r = CycleTracker.mergeImport(own, imported, emptyMap(), today)
+        assertEquals(listOf("2026-09-10", "2026-10-09", "2026-11-06"), r.data.periods.map { it.start })
+        assertNull(r.data.periods.first { it.start == "2026-10-09" }.source)
+        val removed = CycleTracker.deletePeriod(r.data, "2026-09-10")
+        assertTrue("2026-09-10" in removed.ignoredImports)
+        assertEquals(0, CycleTracker.mergeImport(removed, imported, emptyMap(), today).periodsAdded)
+    }
+
+    @Test fun flowOnlyDataBecomesPeriodsWithoutOverwritingOwnFlow() {
+        val flows = (0..4).associate { d("2026-11-03").plusDays(it.toLong()) to Flow.MEDIUM } +
+            mapOf(d("2026-11-05") to Flow.HEAVY, d("2026-10-05") to Flow.LIGHT, d("2026-10-06") to null)
+        val own = CycleTracker.setDay(CycleData(), DayLog("2026-11-04", flow = Flow.LIGHT))
+        val r = CycleTracker.mergeImport(own, emptyList(), flows, today)
+        assertEquals(listOf(Period("2026-10-05", "2026-10-06", SOURCE_HEALTH_CONNECT), Period("2026-11-03", "2026-11-07", SOURCE_HEALTH_CONNECT)), r.data.periods)
+        assertEquals(Flow.LIGHT, CycleTracker.day(r.data, d("2026-11-04")).flow) // the user's own entry is kept
+        assertEquals(Flow.HEAVY, CycleTracker.day(r.data, d("2026-11-05")).flow)
+    }
+
+    @Test fun importFillsMissingEndOfOpenPeriod() {
+        val own = CycleData(periods = listOf(Period("2026-11-06")))
+        val r = CycleTracker.mergeImport(own, listOf(d("2026-11-06") to d("2026-11-10")), emptyMap(), today)
+        assertEquals(Period("2026-11-06", "2026-11-10"), r.data.periods.single())
+    }
 }

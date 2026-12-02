@@ -111,6 +111,14 @@ class FoodModules(private val c: AppContainer) {
 
     suspend fun cycle(today: LocalDate = LocalDate.now()): CycleStatus? = CycleTracker.status(cycleData(), today)
 
+    /** Imports periods and flow from Health Connect (read only). Null when unavailable or not permitted. */
+    suspend fun importCycleFromHealth(): CycleTracker.ImportResult? {
+        val imp = c.healthManager.readCycle() ?: return null
+        val r = CycleTracker.mergeImport(cycleData(), imp.periods, imp.flowDays, LocalDate.now())
+        saveCycle(r.data.copy(lastImportAt = System.currentTimeMillis()))
+        return r
+    }
+
     /** Removes every cycle entry and resets cycle settings (the module switch is left as it is). */
     suspend fun deleteCycleData() = saveCycle(CycleData())
 

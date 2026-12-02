@@ -1269,60 +1269,86 @@
     <string name="notif_cycle_title">تذكير بالدورة الشهرية</string>
     <string name="notif_cycle_today">قد يبدأ الحيض القادم اليوم تقريبًا.</string>
     <string name="notif_cycle_public">تذكير من Myoza</string>
+    <string name="cycle_hc_title">Samsung Health وHealth Connect</string>
+    <string name="cycle_hc_body">استوردي مواعيد الدورة الشهرية وغزارة النزف التي سجّلتِها في Samsung Health أو أي تطبيق آخر. يقرأ Myoza هذه البيانات فقط ولا يعدّلها في التطبيق المصدر.</string>
+    <string name="cycle_hc_connected">تم الربط: تُستورد الدورات الجديدة تلقائيًا. الأولوية دائمًا لسجلاتكِ، وأي دورة مستوردة تحذفينها لن تُستورد مجددًا.</string>
+    <string name="cycle_hc_last">آخر استيراد: %1$s</string>
+    <string name="cycle_hc_import">استيراد من Health Connect</string>
+    <string name="cycle_hc_import_again">استيراد الآن</string>
+    <string name="cycle_hc_nothing">لا توجد بيانات جديدة للاستيراد. إذا كنتِ تتتبّعين دورتكِ في Samsung Health، فتأكدي من تفعيل مشاركة بيانات الدورة مع Health Connect ‏(Samsung Health › الإعدادات › Health Connect).</string>
+    <string name="cycle_hc_denied">لم يُمنح الإذن. يمكنكِ منحه في أي وقت من Health Connect.</string>
+    <string name="cycle_from_hc">Health Connect</string>
+    <string name="cycle_hc_open">فتح Health Connect</string>
     <plurals name="n_sets">
         <item quantity="zero">%d مجموعة</item>
-        <item quantity="one">مجموعة واحدة (%d)</item>
-        <item quantity="two">مجموعتان (%d)</item>
+        <item quantity="one">%d مجموعة</item>
+        <item quantity="two">%d مجموعتان</item>
         <item quantity="few">%d مجموعات</item>
         <item quantity="many">%d مجموعة</item>
         <item quantity="other">%d مجموعة</item>
     </plurals>
     <plurals name="n_exercises">
         <item quantity="zero">%d تمرين</item>
-        <item quantity="one">تمرين واحد (%d)</item>
-        <item quantity="two">تمرينان (%d)</item>
+        <item quantity="one">%d تمرين</item>
+        <item quantity="two">%d تمرينان</item>
         <item quantity="few">%d تمارين</item>
         <item quantity="many">%d تمرينًا</item>
         <item quantity="other">%d تمرين</item>
     </plurals>
     <plurals name="nn_meals_logged">
-        <item quantity="zero">%d وجبة مسجّلة</item>
-        <item quantity="one">وجبة واحدة مسجّلة (%d)</item>
-        <item quantity="two">وجبتان مسجّلتان (%d)</item>
-        <item quantity="few">%d وجبات مسجّلة</item>
-        <item quantity="many">%d وجبة مسجّلة</item>
-        <item quantity="other">%d وجبة مسجّلة</item>
+        <item quantity="zero">الوجبات المسجّلة: %d</item>
+        <item quantity="one">تم تسجيل %d وجبة</item>
+        <item quantity="two">الوجبات المسجّلة: %d</item>
+        <item quantity="few">تم تسجيل %d وجبات</item>
+        <item quantity="many">تم تسجيل %d وجبة</item>
+        <item quantity="other">تم تسجيل %d وجبة</item>
     </plurals>
     <plurals name="cycle_next_in">
-        <item quantity="zero">الدورة القادمة خلال %d يوم تقريبًا</item>
-        <item quantity="one">الدورة القادمة خلال يوم واحد (%d) تقريبًا</item>
-        <item quantity="two">الدورة القادمة خلال يومين (%d) تقريبًا</item>
-        <item quantity="few">الدورة القادمة خلال %d أيام تقريبًا</item>
-        <item quantity="many">الدورة القادمة خلال %d يومًا تقريبًا</item>
-        <item quantity="other">الدورة القادمة خلال %d يوم تقريبًا</item>
+        <item quantity="zero">الدورة القادمة بعد نحو %d يوم</item>
+        <item quantity="one">الدورة القادمة بعد نحو %d يوم</item>
+        <item quantity="two">الدورة القادمة بعد نحو %d يومين</item>
+        <item quantity="few">الدورة القادمة بعد نحو %d أيام</item>
+        <item quantity="many">الدورة القادمة بعد نحو %d يومًا</item>
+        <item quantity="other">الدورة القادمة بعد نحو %d يوم</item>
     </plurals>
     <plurals name="cycle_late">
-        <item quantity="zero">تأخر الدورة عن موعدها المعتاد: %d يوم</item>
-        <item quantity="one">تأخرت دورتك يومًا واحدًا (%d) عن موعدها المعتاد</item>
-        <item quantity="two">تأخرت دورتك يومين (%d) عن موعدها المعتاد</item>
-        <item quantity="few">تأخرت دورتك %d أيام عن موعدها المعتاد</item>
-        <item quantity="many">تأخرت دورتك %d يومًا عن موعدها المعتاد</item>
-        <item quantity="other">تأخرت دورتك %d يوم عن موعدها المعتاد</item>
+        <item quantity="zero">الدورة متأخرة عن معدلك بـ %d يوم</item>
+        <item quantity="one">الدورة متأخرة عن معدلك بـ %d يوم</item>
+        <item quantity="two">الدورة متأخرة عن معدلك بـ %d يومين</item>
+        <item quantity="few">الدورة متأخرة عن معدلك بـ %d أيام</item>
+        <item quantity="many">الدورة متأخرة عن معدلك بـ %d يومًا</item>
+        <item quantity="other">الدورة متأخرة عن معدلك بـ %d يوم</item>
     </plurals>
     <plurals name="cycle_n_days">
         <item quantity="zero">%d يوم</item>
-        <item quantity="one">يوم واحد (%d)</item>
-        <item quantity="two">يومان (%d)</item>
+        <item quantity="one">%d يوم</item>
+        <item quantity="two">%d يومان</item>
         <item quantity="few">%d أيام</item>
         <item quantity="many">%d يومًا</item>
         <item quantity="other">%d يوم</item>
     </plurals>
     <plurals name="notif_cycle_body">
-        <item quantity="zero">قد تبدأ دورتك القادمة خلال %d يوم تقريبًا.</item>
-        <item quantity="one">قد تبدأ دورتك القادمة خلال يوم واحد (%d) تقريبًا.</item>
-        <item quantity="two">قد تبدأ دورتك القادمة خلال يومين (%d) تقريبًا.</item>
-        <item quantity="few">قد تبدأ دورتك القادمة خلال %d أيام تقريبًا.</item>
-        <item quantity="many">قد تبدأ دورتك القادمة خلال %d يومًا تقريبًا.</item>
-        <item quantity="other">قد تبدأ دورتك القادمة خلال %d يوم تقريبًا.</item>
+        <item quantity="zero">قد تبدأ دورتك القادمة بعد نحو %d يوم.</item>
+        <item quantity="one">قد تبدأ دورتك القادمة بعد نحو %d يوم.</item>
+        <item quantity="two">قد تبدأ دورتك القادمة بعد نحو %d يومين.</item>
+        <item quantity="few">قد تبدأ دورتك القادمة بعد نحو %d أيام.</item>
+        <item quantity="many">قد تبدأ دورتك القادمة بعد نحو %d يومًا.</item>
+        <item quantity="other">قد تبدأ دورتك القادمة بعد نحو %d يوم.</item>
+    </plurals>
+    <plurals name="cycle_hc_imported">
+        <item quantity="zero">الدورات المستوردة: %d</item>
+        <item quantity="one">تم استيراد %d دورة</item>
+        <item quantity="two">الدورات المستوردة: %d</item>
+        <item quantity="few">تم استيراد %d دورات</item>
+        <item quantity="many">تم استيراد %d دورة</item>
+        <item quantity="other">تم استيراد %d دورة</item>
+    </plurals>
+    <plurals name="cycle_hc_days">
+        <item quantity="zero">أيام الحيض المضافة: %d</item>
+        <item quantity="one">أُضيف تسجيل الحيض لـ %d يوم</item>
+        <item quantity="two">أيام الحيض المضافة: %d</item>
+        <item quantity="few">أُضيف تسجيل الحيض لـ %d أيام</item>
+        <item quantity="many">أُضيف تسجيل الحيض لـ %d يومًا</item>
+        <item quantity="other">أُضيف تسجيل الحيض لـ %d يوم</item>
     </plurals>
 </resources>

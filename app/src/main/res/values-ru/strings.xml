@@ -1269,6 +1269,16 @@
     <string name="notif_cycle_title">Напоминание о цикле</string>
     <string name="notif_cycle_today">Следующие месячные могут начаться примерно сегодня.</string>
     <string name="notif_cycle_public">Напоминание от Myoza</string>
+    <string name="cycle_hc_title">Samsung Health и Health Connect</string>
+    <string name="cycle_hc_body">Импортируйте записи о менструациях и интенсивности выделений из Samsung Health или другого приложения. Myoza только считывает эти данные и не меняет их в других приложениях.</string>
+    <string name="cycle_hc_connected">Подключено: новые записи о менструациях импортируются автоматически. Ваши записи имеют приоритет, а удалённые не импортируются повторно.</string>
+    <string name="cycle_hc_last">Последний импорт: %1$s</string>
+    <string name="cycle_hc_import">Импорт из Health Connect</string>
+    <string name="cycle_hc_import_again">Импортировать</string>
+    <string name="cycle_hc_nothing">Нет новых записей для импорта. Если вы отслеживаете цикл в Samsung Health, проверьте, включена ли передача данных о цикле в Health Connect (Samsung Health › Настройки › Health Connect).</string>
+    <string name="cycle_hc_denied">Доступ не предоставлен. Его можно разрешить в Health Connect в любое время.</string>
+    <string name="cycle_from_hc">Health Connect</string>
+    <string name="cycle_hc_open">Открыть Health Connect</string>
     <plurals name="n_sets">
         <item quantity="one">%d подход</item>
         <item quantity="few">%d подхода</item>
@@ -1288,16 +1298,16 @@
         <item quantity="other">Записано %d приёма пищи</item>
     </plurals>
     <plurals name="cycle_next_in">
-        <item quantity="one">Следующие месячные — примерно через %d день</item>
-        <item quantity="few">Следующие месячные — примерно через %d дня</item>
-        <item quantity="many">Следующие месячные — примерно через %d дней</item>
-        <item quantity="other">Следующие месячные — примерно через %d дня</item>
+        <item quantity="one">Следующие месячные примерно через %d день</item>
+        <item quantity="few">Следующие месячные примерно через %d дня</item>
+        <item quantity="many">Следующие месячные примерно через %d дней</item>
+        <item quantity="other">Следующие месячные примерно через %d дня</item>
     </plurals>
     <plurals name="cycle_late">
-        <item quantity="one">Месячные на %d день позже, чем обычно</item>
-        <item quantity="few">Месячные на %d дня позже, чем обычно</item>
-        <item quantity="many">Месячные на %d дней позже, чем обычно</item>
-        <item quantity="other">Месячные на %d дня позже, чем обычно</item>
+        <item quantity="one">Месячные на %d день позже обычного</item>
+        <item quantity="few">Месячные на %d дня позже обычного</item>
+        <item quantity="many">Месячные на %d дней позже обычного</item>
+        <item quantity="other">Месячные на %d дня позже обычного</item>
     </plurals>
     <plurals name="cycle_n_days">
         <item quantity="one">%d день</item>
@@ -1310,5 +1320,17 @@
         <item quantity="few">Следующие месячные могут начаться примерно через %d дня.</item>
         <item quantity="many">Следующие месячные могут начаться примерно через %d дней.</item>
         <item quantity="other">Следующие месячные могут начаться примерно через %d дня.</item>
+    </plurals>
+    <plurals name="cycle_hc_imported">
+        <item quantity="one">Импортирован %d период менструации</item>
+        <item quantity="few">Импортировано %d периода менструации</item>
+        <item quantity="many">Импортировано %d периодов менструации</item>
+        <item quantity="other">Импортировано %d периода менструации</item>
+    </plurals>
+    <plurals name="cycle_hc_days">
+        <item quantity="one">Данные о выделениях добавлены за %d день</item>
+        <item quantity="few">Данные о выделениях добавлены за %d дня</item>
+        <item quantity="many">Данные о выделениях добавлены за %d дней</item>
+        <item quantity="other">Данные о выделениях добавлены за %d дня</item>
     </plurals>
 </resources>

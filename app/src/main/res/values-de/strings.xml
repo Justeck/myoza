@@ -1269,6 +1269,16 @@
     <string name="notif_cycle_title">Zykluserinnerung</string>
     <string name="notif_cycle_today">Deine nächste Periode könnte etwa heute beginnen.</string>
     <string name="notif_cycle_public">Myoza-Erinnerung</string>
+    <string name="cycle_hc_title">Samsung Health und Health Connect</string>
+    <string name="cycle_hc_body">Importiere deine Perioden und die Blutungsstärke aus Samsung Health oder einer anderen App. Myoza liest diese Daten nur und ändert sie dort nicht.</string>
+    <string name="cycle_hc_connected">Verbunden: Neue Perioden werden automatisch importiert. Deine eigenen Einträge haben Vorrang. Entfernte Perioden werden nicht erneut importiert.</string>
+    <string name="cycle_hc_last">Letzter Import: %1$s</string>
+    <string name="cycle_hc_import">Aus Health Connect importieren</string>
+    <string name="cycle_hc_import_again">Jetzt importieren</string>
+    <string name="cycle_hc_nothing">Keine neuen Daten zum Importieren. Wenn du deinen Zyklus in Samsung Health erfasst, prüfe, ob die App Zyklusdaten mit Health Connect teilt (Samsung Health › Einstellungen › Health Connect).</string>
+    <string name="cycle_hc_denied">Kein Zugriff. Du kannst ihn jederzeit in Health Connect erlauben.</string>
+    <string name="cycle_from_hc">Health Connect</string>
+    <string name="cycle_hc_open">Health Connect öffnen</string>
     <plurals name="n_sets">
         <item quantity="one">%d Satz</item>
         <item quantity="other">%d Sätze</item>
@@ -1296,5 +1306,13 @@
     <plurals name="notif_cycle_body">
         <item quantity="one">Deine nächste Periode könnte in etwa %d Tag beginnen.</item>
         <item quantity="other">Deine nächste Periode könnte in etwa %d Tagen beginnen.</item>
+    </plurals>
+    <plurals name="cycle_hc_imported">
+        <item quantity="one">%d Periode importiert</item>
+        <item quantity="other">%d Perioden importiert</item>
+    </plurals>
+    <plurals name="cycle_hc_days">
+        <item quantity="one">Blutungsstärke für %d Tag hinzugefügt</item>
+        <item quantity="other">Blutungsstärke für %d Tage hinzugefügt</item>
     </plurals>
 </resources>

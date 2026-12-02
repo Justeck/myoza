@@ -435,6 +435,9 @@ fun DeveloperScreen(nav: NavHostController) {
             item { SettingRow("Insert SIMULATED Health Connect data", "7 days of sleep, HRV, resting HR, steps", onClick = {
                 scope.launch { msg = runCatching { "inserted " + c.healthManager.insertSimulatedData() + ", synced " + c.healthManager.sync(14) }.getOrElse { "failed: ${it.message}" } }
             }) }
+            item { SettingRow("Insert SIMULATED cycle data (emulator only)", "3 past periods with flow into Health Connect", onClick = {
+                scope.launch { msg = runCatching { "inserted " + c.healthManager.insertSimulatedCycle() }.getOrElse { "failed: ${it.message}" } }
+            }) }
             item { SettingRow("Post morning reminders now", "Prep + departure notifications (forced)", onClick = {
                 c.scope.launch { val ctx = c.appContext; msg = "posted=" + app.myoza.phone.reminders.DailyReminders.post(ctx, app.myoza.phone.reminders.ReminderScheduler.Kind.PREP, true) + "/" + app.myoza.phone.reminders.DailyReminders.post(ctx, app.myoza.phone.reminders.ReminderScheduler.Kind.DEPART, true) }
             }) }

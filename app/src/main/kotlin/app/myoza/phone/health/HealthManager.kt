@@ -50,8 +50,80 @@ class HealthManager(private val c: AppContainer) {
         HealthPermission.getWritePermission(HeartRateVariabilityRmssdRecord::class),
         HealthPermission.getWritePermission(RestingHeartRateRecord::class),
         HealthPermission.getWritePermission(StepsRecord::class),
+        HealthPermission.getWritePermission(MenstruationPeriodRecord::class),
     )
     val allPermissions get() = readPermissions + writePermissions + if (app.myoza.phone.BuildConfig.DEBUG) debugWritePermissions else emptySet()
+
+    // ------------------------------------------------------------------ menstrual cycle (read only, opt-in)
+
+    /** Asked for separately, only from the Cycle screen. History lets the import reach further back than 30 days. */
+    suspend fun cyclePermissions(): Set<String> {
+        val base = setOf(HealthPermission.getReadPermission(MenstruationPeriodRecord::class), HealthPermission.getReadPermission(MenstruationFlowRecord::class))
+        val history = runCatching {
+            client()?.features?.getFeatureStatus(androidx.health.connect.client.HealthConnectFeatures.FEATURE_READ_HEALTH_DATA_HISTORY) ==
+                androidx.health.connect.client.HealthConnectFeatures.FEATURE_STATUS_AVAILABLE
+        }.getOrDefault(false)
+        return if (history) base + HealthPermission.PERMISSION_READ_HEALTH_DATA_HISTORY else base
+    }
+
+    suspend fun hasCyclePermission(): Boolean = HealthPermission.getReadPermission(MenstruationPeriodRecord::class) in granted()
+
+    data class CycleImport(val periods: List<Pair<LocalDate, LocalDate?>>, val flowDays: Map<LocalDate, app.myoza.domain.cycle.Flow?>)
+
+    /** Reads periods and flow from Health Connect (default: last two years). Null when unavailable or not permitted. */
+    suspend fun readCycle(days: Long = 730): CycleImport? {
+        val hc = client() ?: return null
+        if (!hasCyclePermission()) return null
+        val zone = ZoneId.systemDefault()
+        val range = TimeRangeFilter.between(Instant.now().minusSeconds(days * 86_400), Instant.now())
+        val periods = readAll(hc, MenstruationPeriodRecord::class, range).map { r ->
+            r.startTime.atZone(zone).toLocalDate() to r.endTime.minusMillis(1).atZone(zone).toLocalDate()
+        }.map { (s, e) -> s to (if (e.isBefore(s)) s else e) as LocalDate? }
+        val flows = HashMap<LocalDate, app.myoza.domain.cycle.Flow?>()
+        readAll(hc, MenstruationFlowRecord::class, range).forEach { r ->
+            val f = when (r.flow) {
+                MenstruationFlowRecord.FLOW_LIGHT -> app.myoza.domain.cycle.Flow.LIGHT
+                MenstruationFlowRecord.FLOW_MEDIUM -> app.myoza.domain.cycle.Flow.MEDIUM
+                MenstruationFlowRecord.FLOW_HEAVY -> app.myoza.domain.cycle.Flow.HEAVY
+                else -> null
+            }
+            val day = r.time.atZone(zone).toLocalDate()
+            val prev = flows[day]
+            flows[day] = if (prev == null || (f != null && f.ordinal > prev.ordinal)) f ?: prev else prev
+        }
+        Log.i("MyozaHealth", "cycle read: ${periods.size} periods, ${flows.size} flow days")
+        return CycleImport(periods, flows)
+    }
+
+    private suspend fun <T : Record> readAll(hc: HealthConnectClient, type: kotlin.reflect.KClass<T>, range: TimeRangeFilter): List<T> {
+        val out = mutableListOf<T>()
+        var token: String? = null
+        do {
+            val res = hc.readRecords(ReadRecordsRequest(type, range, pageSize = 1000, pageToken = token))
+            out += res.records
+            token = res.pageToken
+        } while (token != null && out.size < 20_000)
+        return out
+    }
+
+    /** Debug builds only: writes three clearly SIMULATED past periods (for emulator testing; never used on real devices). */
+    suspend fun insertSimulatedCycle(): Int {
+        val hc = client() ?: return 0
+        val zone = ZoneId.systemDefault()
+        val meta = Metadata.manualEntry()
+        val records = mutableListOf<Record>()
+        listOf(85L, 57L, 29L).forEach { ago ->
+            val start = LocalDate.now().minusDays(ago)
+            val s = start.atStartOfDay(zone).toInstant(); val e = start.plusDays(5).atStartOfDay(zone).toInstant()
+            records += MenstruationPeriodRecord(startTime = s, startZoneOffset = zone.rules.getOffset(s), endTime = e, endZoneOffset = zone.rules.getOffset(e), metadata = meta)
+            (0 until 5).forEach { d ->
+                val t = start.plusDays(d.toLong()).atTime(9, 0).atZone(zone).toInstant()
+                records += MenstruationFlowRecord(time = t, zoneOffset = zone.rules.getOffset(t), flow = listOf(2, 3, 2, 1, 1)[d], metadata = meta)
+            }
+        }
+        hc.insertRecords(records)
+        return records.size
+    }
 
     /** Inserts 7 days of clearly SIMULATED recovery data (debug builds) to exercise the real read path. */
     suspend fun insertSimulatedData(): Int {

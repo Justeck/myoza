@@ -124,6 +124,7 @@ class MaintenanceWorker(ctx: Context, params: WorkerParameters) : CoroutineWorke
         runCatching { c.workout.reconcile() }
         runCatching { c.models.refreshIfStale() }
         runCatching { NutritionCheckIn.run(applicationContext) }
+        runCatching { if (app.myoza.phone.nutrition.FoodModules.CYCLE in c.settings.current().foodModules) c.foodModules.importCycleFromHealth() }
         runCatching { CycleReminder.run(applicationContext) }
         runCatching { if (c.accounts.active?.cloud == true) app.myoza.phone.account.CloudSyncWorker.request(applicationContext, 0) }
         return Result.success()

@@ -1269,6 +1269,16 @@
     <string name="notif_cycle_title">Rappel de cycle</string>
     <string name="notif_cycle_today">Vos prochaines règles pourraient commencer aujourd’hui ou dans les jours qui viennent.</string>
     <string name="notif_cycle_public">Rappel Myoza</string>
+    <string name="cycle_hc_title">Samsung Health et Health Connect</string>
+    <string name="cycle_hc_body">Importez les règles et l’intensité du flux que vous avez notées dans Samsung Health ou une autre appli. Myoza lit ces données sans les modifier dans l’appli d’origine.</string>
+    <string name="cycle_hc_connected">Connecté : les nouvelles règles sont importées automatiquement. Vos propres saisies restent prioritaires. Les règles importées que vous supprimez ne seront pas réimportées.</string>
+    <string name="cycle_hc_last">Dernier import : %1$s</string>
+    <string name="cycle_hc_import">Importer depuis Health Connect</string>
+    <string name="cycle_hc_import_again">Importer</string>
+    <string name="cycle_hc_nothing">Rien de nouveau à importer. Si vous suivez votre cycle dans Samsung Health, vérifiez que l’appli partage vos données de cycle avec Health Connect (Samsung Health › Paramètres › Health Connect).</string>
+    <string name="cycle_hc_denied">Accès non autorisé. Vous pouvez l’autoriser à tout moment dans Health Connect.</string>
+    <string name="cycle_from_hc">Health Connect</string>
+    <string name="cycle_hc_open">Ouvrir Health Connect</string>
     <plurals name="n_sets">
         <item quantity="one">%d série</item>
         <item quantity="many">%d séries</item>
@@ -1290,9 +1300,9 @@
         <item quantity="other">Prochaines règles dans environ %d jours</item>
     </plurals>
     <plurals name="cycle_late">
-        <item quantity="one">Règles : %d jour de retard par rapport à ta moyenne</item>
-        <item quantity="many">Règles : %d jours de retard par rapport à ta moyenne</item>
-        <item quantity="other">Règles : %d jours de retard par rapport à ta moyenne</item>
+        <item quantity="one">Règles : %d jour de retard par rapport à votre moyenne</item>
+        <item quantity="many">Règles : %d jours de retard par rapport à votre moyenne</item>
+        <item quantity="other">Règles : %d jours de retard par rapport à votre moyenne</item>
     </plurals>
     <plurals name="cycle_n_days">
         <item quantity="one">%d jour</item>
@@ -1300,8 +1310,18 @@
         <item quantity="other">%d jours</item>
     </plurals>
     <plurals name="notif_cycle_body">
-        <item quantity="one">Tes prochaines règles pourraient commencer dans environ %d jour.</item>
-        <item quantity="many">Tes prochaines règles pourraient commencer dans environ %d jours.</item>
-        <item quantity="other">Tes prochaines règles pourraient commencer dans environ %d jours.</item>
+        <item quantity="one">Vos prochaines règles pourraient commencer dans environ %d jour.</item>
+        <item quantity="many">Vos prochaines règles pourraient commencer dans environ %d jours.</item>
+        <item quantity="other">Vos prochaines règles pourraient commencer dans environ %d jours.</item>
+    </plurals>
+    <plurals name="cycle_hc_imported">
+        <item quantity="one">%d épisode de règles importé</item>
+        <item quantity="many">%d épisodes de règles importés</item>
+        <item quantity="other">%d épisodes de règles importés</item>
+    </plurals>
+    <plurals name="cycle_hc_days">
+        <item quantity="one">Flux ajouté pour %d jour</item>
+        <item quantity="many">Flux ajouté pour %d jours</item>
+        <item quantity="other">Flux ajouté pour %d jours</item>
     </plurals>
 </resources>

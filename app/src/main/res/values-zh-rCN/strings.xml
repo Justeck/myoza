@@ -1269,6 +1269,16 @@
     <string name="notif_cycle_title">经期提醒</string>
     <string name="notif_cycle_today">你的下次月经可能在今天前后开始。</string>
     <string name="notif_cycle_public">Myoza 提醒</string>
+    <string name="cycle_hc_title">三星健康和 Health Connect</string>
+    <string name="cycle_hc_body">导入你在三星健康或其他应用中记录的经期和经量。Myoza 仅读取这些数据，不会修改原应用中的记录。</string>
+    <string name="cycle_hc_connected">已连接：新的经期记录会自动导入。以你手动添加的记录为准，已删除的导入记录不会再次导入。</string>
+    <string name="cycle_hc_last">上次导入：%1$s</string>
+    <string name="cycle_hc_import">从 Health Connect 导入</string>
+    <string name="cycle_hc_import_again">立即导入</string>
+    <string name="cycle_hc_nothing">没有新记录可导入。如果你用三星健康追踪月经周期，请确认它已向 Health Connect 共享月经周期数据（三星健康 › 设置 › Health Connect）。</string>
+    <string name="cycle_hc_denied">未授予权限。你可以随时在 Health Connect 中授权。</string>
+    <string name="cycle_from_hc">Health Connect</string>
+    <string name="cycle_hc_open">打开健康连接</string>
     <plurals name="n_sets">
         <item quantity="other">%d 组</item>
     </plurals>
@@ -1279,15 +1289,21 @@
         <item quantity="other">已记录 %d 餐</item>
     </plurals>
     <plurals name="cycle_next_in">
-        <item quantity="other">距离下次月经约 %d 天</item>
+        <item quantity="other">预计约 %d 天后来月经</item>
     </plurals>
     <plurals name="cycle_late">
-        <item quantity="other">本次月经比平时晚了 %d 天</item>
+        <item quantity="other">月经比平时晚了 %d 天</item>
     </plurals>
     <plurals name="cycle_n_days">
         <item quantity="other">%d 天</item>
     </plurals>
     <plurals name="notif_cycle_body">
         <item quantity="other">你的下次月经可能在约 %d 天后开始。</item>
+    </plurals>
+    <plurals name="cycle_hc_imported">
+        <item quantity="other">已导入 %d 次月经记录</item>
+    </plurals>
+    <plurals name="cycle_hc_days">
+        <item quantity="other">已补充 %d 天的经量记录</item>
     </plurals>
 </resources>

@@ -1269,6 +1269,16 @@
     <string name="notif_cycle_title">Lembrete do ciclo</string>
     <string name="notif_cycle_today">Sua próxima menstruação pode começar por estes dias.</string>
     <string name="notif_cycle_public">Lembrete da Myoza</string>
+    <string name="cycle_hc_title">Samsung Health e Health Connect</string>
+    <string name="cycle_hc_body">Importe os registros de menstruação e fluxo do Samsung Health ou de outro app. O Myoza só lê esses dados, sem alterá-los no app de origem.</string>
+    <string name="cycle_hc_connected">Conectado: novas menstruações são importadas automaticamente. Seus registros sempre têm prioridade, e as menstruações importadas que você remover não serão importadas novamente.</string>
+    <string name="cycle_hc_last">Última importação: %1$s</string>
+    <string name="cycle_hc_import">Importar do Health Connect</string>
+    <string name="cycle_hc_import_again">Importar agora</string>
+    <string name="cycle_hc_nothing">Nada novo para importar. Se você acompanha seu ciclo no Samsung Health, confira se o app compartilha os dados do ciclo com o Health Connect (Samsung Health › Configurações › Health Connect).</string>
+    <string name="cycle_hc_denied">Permissão não concedida. Você pode concedê-la a qualquer momento no Health Connect.</string>
+    <string name="cycle_from_hc">Health Connect</string>
+    <string name="cycle_hc_open">Abrir Health Connect</string>
     <plurals name="n_sets">
         <item quantity="one">%d série</item>
         <item quantity="many">%d séries</item>
@@ -1290,9 +1300,9 @@
         <item quantity="other">Próxima menstruação em cerca de %d dias</item>
     </plurals>
     <plurals name="cycle_late">
-        <item quantity="one">Menstruação %d dia além da sua média</item>
-        <item quantity="many">Menstruação %d dias além da sua média</item>
-        <item quantity="other">Menstruação %d dias além da sua média</item>
+        <item quantity="one">Menstruação %d dia depois da sua média</item>
+        <item quantity="many">Menstruação %d dias depois da sua média</item>
+        <item quantity="other">Menstruação %d dias depois da sua média</item>
     </plurals>
     <plurals name="cycle_n_days">
         <item quantity="one">%d dia</item>
@@ -1303,5 +1313,15 @@
         <item quantity="one">Sua próxima menstruação pode começar em cerca de %d dia.</item>
         <item quantity="many">Sua próxima menstruação pode começar em cerca de %d dias.</item>
         <item quantity="other">Sua próxima menstruação pode começar em cerca de %d dias.</item>
+    </plurals>
+    <plurals name="cycle_hc_imported">
+        <item quantity="one">%d menstruação importada</item>
+        <item quantity="many">%d menstruações importadas</item>
+        <item quantity="other">%d menstruações importadas</item>
+    </plurals>
+    <plurals name="cycle_hc_days">
+        <item quantity="one">fluxo registrado em %d dia</item>
+        <item quantity="many">fluxo registrado em %d dias</item>
+        <item quantity="other">fluxo registrado em %d dias</item>
     </plurals>
 </resources>

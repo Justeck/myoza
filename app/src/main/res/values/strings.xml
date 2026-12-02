@@ -1339,4 +1339,22 @@
     </plurals>
     <string name="notif_cycle_today">Your next period may start around today.</string>
     <string name="notif_cycle_public">Myoza reminder</string>
+    <string name="cycle_hc_title">Samsung Health and Health Connect</string>
+    <string name="cycle_hc_body">Import the periods and flow you have logged in Samsung Health or another app. Myoza only reads this data and never changes it there.</string>
+    <string name="cycle_hc_connected">Connected: new periods are imported automatically. Your own entries always win, and imported periods you remove stay removed.</string>
+    <string name="cycle_hc_last">Last import: %1$s</string>
+    <string name="cycle_hc_import">Import from Health Connect</string>
+    <string name="cycle_hc_import_again">Import now</string>
+    <plurals name="cycle_hc_imported">
+        <item quantity="one">Imported %d period</item>
+        <item quantity="other">Imported %d periods</item>
+    </plurals>
+    <plurals name="cycle_hc_days">
+        <item quantity="one">flow added to %d day</item>
+        <item quantity="other">flow added to %d days</item>
+    </plurals>
+    <string name="cycle_hc_nothing">Nothing new to import. If you track your cycle in Samsung Health, check that it shares cycle data with Health Connect (Samsung Health › Settings › Health Connect).</string>
+    <string name="cycle_hc_denied">Permission not granted. You can allow it any time in Health Connect.</string>
+    <string name="cycle_from_hc">Health Connect</string>
+    <string name="cycle_hc_open">Open Health Connect</string>
 </resources>

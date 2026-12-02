@@ -18,7 +18,12 @@ import java.time.temporal.ChronoUnit
 }
 
 /** A logged period. Dates are ISO (yyyy-mm-dd); [end] is inclusive and null while the period is ongoing. */
-@Serializable data class Period(val start: String, val end: String? = null) {
+@Serializable data class Period(
+    val start: String,
+    val end: String? = null,
+    /** Where it came from: null = logged in Myoza, [SOURCE_HEALTH_CONNECT] = imported. */
+    val source: String? = null,
+) {
     val startDate: LocalDate get() = LocalDate.parse(start)
     val endDate: LocalDate? get() = end?.let(LocalDate::parse)
 }
@@ -52,7 +57,13 @@ import java.time.temporal.ChronoUnit
     val settings: CycleSettings = CycleSettings(),
     /** Expected start date a reminder was already sent for. */
     val remindedFor: String? = null,
+    /** Start dates of imported periods the user removed or moved: never imported again. */
+    val ignoredImports: Set<String> = emptySet(),
+    /** Last successful Health Connect import (epoch ms). */
+    val lastImportAt: Long? = null,
 )
+
+const val SOURCE_HEALTH_CONNECT = "health_connect"
 
 enum class Phase { MENSTRUAL, FOLLICULAR, OVULATION, LUTEAL }
 
@@ -143,10 +154,14 @@ object CycleTracker {
         val newEnd = end ?: start.plusDays(OPEN_PERIOD_CAP - 1L)
         if (others.any { o -> !o.startDate.isAfter(newEnd) && !(o.endDate ?: o.startDate.plusDays(OPEN_PERIOD_CAP - 1L)).isBefore(start) })
             return Edit.Rejected(Edit.Reason.OVERLAP)
-        return Edit.Ok(data.copy(periods = sorted(others + Period(start.toString(), end?.toString()))))
+        val ignored = if (p.source != null && p.start != start.toString()) data.ignoredImports + p.start else data.ignoredImports
+        return Edit.Ok(data.copy(periods = sorted(others + Period(start.toString(), end?.toString(), p.source)), ignoredImports = ignored))
     }
 
-    fun deletePeriod(data: CycleData, start: String): CycleData = data.copy(periods = data.periods.filterNot { it.start == start })
+    fun deletePeriod(data: CycleData, start: String): CycleData {
+        val p = data.periods.firstOrNull { it.start == start } ?: return data
+        return data.copy(periods = data.periods - p, ignoredImports = if (p.source != null) data.ignoredImports + start else data.ignoredImports)
+    }
 
     fun setDay(data: CycleData, log: DayLog): CycleData {
         val rest = data.days.filterNot { it.date == log.date }
@@ -228,6 +243,55 @@ object CycleTracker {
             if (!date.isBefore(ov.minusDays(5)) && !date.isAfter(ov.plusDays(1))) return DayKind.FERTILE
         }
         return DayKind.NONE
+    }
+
+    // ------------------------------------------------------------------ import (Health Connect)
+
+    /** Groups days with flow into periods (a gap of one day without flow still counts as the same period). */
+    fun periodsFromFlowDays(days: Collection<LocalDate>): List<Pair<LocalDate, LocalDate>> {
+        val out = mutableListOf<Pair<LocalDate, LocalDate>>()
+        for (d in days.sorted().distinct()) {
+            val last = out.lastOrNull()
+            if (last != null && days(last.second, d) <= 2) out[out.lastIndex] = last.first to d else out += d to d
+        }
+        return out.filter { days(it.first, it.second) + 1 <= MAX_PERIOD_DAYS }
+    }
+
+    data class ImportResult(val data: CycleData, val periodsAdded: Int, val daysAdded: Int)
+
+    /**
+     * Merges imported periods and flow days into [data]. The user's own entries always win: overlapping imports are
+     * skipped, existing flow is never overwritten, and imports the user removed stay removed. Idempotent.
+     */
+    fun mergeImport(data: CycleData, periods: List<Pair<LocalDate, LocalDate?>>, flowDays: Map<LocalDate, Flow?>, today: LocalDate): ImportResult {
+        val fromFlow = periodsFromFlowDays(flowDays.keys.filter { !it.isAfter(today) })
+            .filter { (s, e) -> periods.none { (ps, pe) -> !s.isAfter(pe ?: ps.plusDays(OPEN_PERIOD_CAP - 1L)) && !(e).isBefore(ps) } }
+        var current = data
+        var added = 0
+        for ((s, rawEnd) in (periods + fromFlow).sortedBy { it.first }) {
+            if (s.isAfter(today) || s.toString() in current.ignoredImports) continue
+            val e = rawEnd?.let { minOf(it, s.plusDays(MAX_PERIOD_DAYS - 1L), today) }
+            val ps = sorted(current.periods)
+            val same = ps.firstOrNull { it.start == s.toString() }
+            if (same != null) {
+                if (same.end == null && e != null) current = current.copy(periods = sorted(ps - same + same.copy(end = e.toString())))
+                continue
+            }
+            val avg = stats(current).avgPeriod
+            val newEnd = e ?: s.plusDays(OPEN_PERIOD_CAP - 1L)
+            val overlaps = ps.any { o -> !o.startDate.isAfter(newEnd) && !(o.endDate ?: effectiveEnd(o, avg)).isBefore(s) }
+            // Starts closer than 10 days to a logged one are almost certainly the same period, recorded differently.
+            if (overlaps || ps.any { kotlin.math.abs(days(it.startDate, s)) < 10 }) continue
+            current = current.copy(periods = sorted(ps + Period(s.toString(), e?.toString(), SOURCE_HEALTH_CONNECT)))
+            added++
+        }
+        var daysAdded = 0
+        for ((d, f) in flowDays.entries.sortedBy { it.key }) {
+            if (f == null || d.isAfter(today)) continue
+            val log = day(current, d)
+            if (log.flow == null) { current = setDay(current, log.copy(flow = f)); daysAdded++ }
+        }
+        return ImportResult(current, added, daysAdded)
     }
 
     /** Symptoms logged most often in recent cycles (for insights). */
