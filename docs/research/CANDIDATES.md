@@ -49,3 +49,8 @@ Approved items move to `docs/BACKLOG.md` with an `R-` id.
 | R-ACT1 | Activity-level cards with concrete examples + "custom fixed burn"; later replaced by adaptive TDEE | Cronometer onboarding (O) | Pending gate: low cost | — |
 | R-PRG3 | Pregnancy / breastfeeding profile states adjusting targets and pausing deficits | Cronometer onboarding (O) | Pending gate: needs clinical source review | — |
 | R-HC3 | Read more Health Connect types (BP, glucose, respiratory rate, body temperature, hydration) | Cronometer HC permissions (O) | Pending gate | — |
+| R-GLP1 | GLP-1 medication mode: protein floor, fibre/hydration nudges, muscle-preservation emphasis, no aggressive deficits, injection logging via medications | MyFitnessPal onboarding (O) | Pending gate: needs clinical source review | — |
+| R-ONB5 | Optional "what got in the way before?" question that shapes coach tips | MyFitnessPal onboarding (O) | Pending gate: low | — |
+| R-PRO1 | Protein default from goal and body weight (g/kg), not a fixed % split, with the reason shown | MyFitnessPal defaults 99 g for a muscle goal (O) | Pending gate: check current Myoza targets | — |
+| R-INT1 | Partner integrations (Garmin, Withings, Strava) through Health Connect first | MyFitnessPal Apps & Devices (O) | Pending gate | — |
+| R-VOX1 | Voice food logging (dictation input only; no voice prompts) | MyFitnessPal Premium (O) | Needs owner decision (rule 6 scope) | — |
