@@ -38,7 +38,8 @@ data class AppSettings(
     val units: WeightUnit = WeightUnit.KG,
     val haptics: Boolean = true,
     val keepScreenOn: Boolean = true,
-    val aiProvider: AiProvider = AiProvider.OPENAI,
+    /** Managed Myoza AI is the default; bring-your-own-key providers remain available. */
+    val aiProvider: AiProvider = AiProvider.MYOZA,
     val aiTier: AiTier = AiTier.ECONOMY,
     val aiReports: Boolean = true,
     /** Optional monthly soft limit in USD; null = unlimited. */
@@ -57,4 +58,6 @@ data class AppSettings(
     val photoAnalysis: Boolean = false,
     /** Send original templates you create (never history, diary or body data) to the Myoza review queue. Disclosed at sign-up. */
     val shareCreations: Boolean = true,
+    /** false = "no-numbers" food mode: log meals and get guidance without calorie counts. */
+    val nutritionNumbers: Boolean = true,
 )

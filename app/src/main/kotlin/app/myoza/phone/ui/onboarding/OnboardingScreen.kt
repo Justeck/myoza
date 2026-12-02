@@ -79,9 +79,10 @@ fun OnboardingScreen(onDone: () -> Unit) {
     Box(Modifier.fillMaxSize().background(rm.background).statusBarsPadding().navigationBarsPadding()) {
         when (mode) {
             "basics" -> BasicsStep(draft, weight, onWeight = { weight = it }, onChange = ::save, onNext = {
-                scope.launch { c.scope.async { saveBasics(c, draft, weight) }.await(); mode = "ai" }
+                scope.launch { c.scope.async { saveBasics(c, draft, weight) }.await(); mode = "food" }
             })
-            "ai" -> AiSetupStep(onBack = { mode = "basics" }, onDone = { mode = "plan" })
+            "food" -> FoodStep(onBack = { mode = "basics" }, onNext = { mode = "ai" })
+            "ai" -> AiSetupStep(onBack = { mode = "food" }, onDone = { mode = "plan" })
             "plan" -> PlanChoiceStep(
                 seedName = seed?.profile?.displayName, aiOn = aiOn,
                 onSeed = { scope.launch { c.scope.async { c.today.applyPersonalSeed() }.await(); onDone() } },

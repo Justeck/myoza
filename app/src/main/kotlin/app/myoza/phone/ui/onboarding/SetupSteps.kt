@@ -77,7 +77,7 @@ private fun NumberField(label: String, value: String, modifier: Modifier, onChan
 
 @Composable
 internal fun StepHeader(n: Int, title: String, sub: String) {
-    Text(stringResource(R.string.step_x_of_y, n, 3), style = MaterialTheme.typography.labelLarge, color = rm.accent)
+    Text(stringResource(R.string.step_x_of_y, n, 4), style = MaterialTheme.typography.labelLarge, color = rm.accent)
     Text(title, style = MaterialTheme.typography.headlineMedium, color = rm.textPrimary)
     Text(sub, style = MaterialTheme.typography.bodyMedium, color = rm.textSecondary)
 }
@@ -113,14 +113,28 @@ internal fun AiSetupStep(onBack: () -> Unit, onDone: () -> Unit) {
     var connected by remember { mutableStateOf(false) }
     var showGuide by remember { mutableStateOf(true) }
     var skipDialog by remember { mutableStateOf(false) }
-    LaunchedEffect(settings?.aiProvider) { settings?.aiProvider?.takeIf { it != AiProvider.NONE }?.let { provider = it }; connected = c.ai.available() }
+    var byok by remember { mutableStateOf(false) }
+    LaunchedEffect(settings?.aiProvider) { settings?.aiProvider?.takeIf { it != AiProvider.NONE && it != AiProvider.MYOZA }?.let { provider = it }; connected = c.ai.available() }
     val info = providers.first { it.p == provider }
     fun open(url: String) = runCatching { ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) }
 
     Column(Modifier.fillMaxSize()) {
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(20.dp).animateContentSize(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            StepHeader(2, stringResource(R.string.ai_setup_title), stringResource(R.string.ai_setup_sub))
-            providers.forEach { pi ->
+            StepHeader(3, stringResource(R.string.ai_setup_title), stringResource(R.string.ai_setup_sub_myoza))
+            // Myoza AI first (no key to manage); own key is the smaller, still clearly available option.
+            val cloud = c.accounts.active?.cloud == true
+            RmCard(highlight = settings?.aiProvider == AiProvider.MYOZA, onClick = if (cloud) ({ scope.launch { c.settings.update { it.copy(aiProvider = AiProvider.MYOZA) }; connected = true } }) else null) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Icon(Icons.Rounded.AutoAwesome, null, tint = rm.accent); Spacer(Modifier.width(8.dp))
+                    Text(stringResource(R.string.myoza_ai), style = MaterialTheme.typography.titleMedium, color = rm.textPrimary, modifier = Modifier.weight(1f))
+                    Pill(stringResource(R.string.recommended), color = rm.accent)
+                }
+                Text(stringResource(R.string.myoza_ai_onboarding), style = MaterialTheme.typography.bodySmall, color = rm.textSecondary, modifier = Modifier.padding(top = 4.dp))
+                if (!cloud) Text(stringResource(R.string.myoza_ai_needs_account), style = MaterialTheme.typography.bodySmall, color = rm.warning, modifier = Modifier.padding(top = 4.dp))
+                else if (settings?.aiProvider == AiProvider.MYOZA) Text(stringResource(R.string.myoza_ai_selected), style = MaterialTheme.typography.bodySmall, color = rm.success, modifier = Modifier.padding(top = 4.dp))
+            }
+            TextButton(onClick = { byok = !byok }) { Text(stringResource(if (byok) R.string.hide_own_key else R.string.use_own_key), color = rm.textSecondary) }
+            if (byok) providers.forEach { pi ->
                 val eco = AiModels.monthlyEstimate(pi.p, AiTier.ECONOMY, emptyList(), ModelRules.defaults[pi.p.name])
                 val max = AiModels.monthlyEstimate(pi.p, AiTier.MAX, emptyList(), ModelRules.defaults[pi.p.name])
                 RmCard(highlight = provider == pi.p, onClick = { provider = pi.p; status = null; connected = false }, padding = 14.dp) {
@@ -131,7 +145,7 @@ internal fun AiSetupStep(onBack: () -> Unit, onDone: () -> Unit) {
                     Text(stringResource(R.string.ai_cost_line_x, String.format(Locale.US, "%.2f", eco), String.format(Locale.US, "%.2f", max)), style = MaterialTheme.typography.bodySmall, color = rm.textSecondary)
                 }
             }
-            RmCard {
+            if (byok) RmCard {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(Icons.Rounded.MenuBook, null, tint = rm.accent); Spacer(Modifier.width(8.dp))
                     Text(stringResource(R.string.ai_guide_title_x, info.name), style = MaterialTheme.typography.titleSmall, color = rm.textPrimary, modifier = Modifier.weight(1f))
@@ -146,9 +160,9 @@ internal fun AiSetupStep(onBack: () -> Unit, onDone: () -> Unit) {
                     Text(stringResource(R.string.ai_subscription_note), style = MaterialTheme.typography.bodySmall, color = rm.textTertiary, modifier = Modifier.padding(top = 8.dp))
                 }
             }
-            OutlinedTextField(key, { key = it.trim(); connected = false }, label = { Text(stringResource(R.string.paste_api_key)) }, singleLine = true, visualTransformation = PasswordVisualTransformation(),
+            if (byok) OutlinedTextField(key, { key = it.trim(); connected = false }, label = { Text(stringResource(R.string.paste_api_key)) }, singleLine = true, visualTransformation = PasswordVisualTransformation(),
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password), modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(14.dp))
-            SecondaryButton(if (testing) stringResource(R.string.thinking) else stringResource(R.string.save_and_test), {
+            if (byok) SecondaryButton(if (testing) stringResource(R.string.thinking) else stringResource(R.string.save_and_test), {
                 if (key.isBlank()) return@SecondaryButton
                 if (!Net.online(ctx)) { status = ctx.getString(R.string.auth_err_offline); return@SecondaryButton }
                 testing = true; status = null
@@ -163,13 +177,13 @@ internal fun AiSetupStep(onBack: () -> Unit, onDone: () -> Unit) {
                 }
             }, Modifier.fillMaxWidth(), enabled = !testing && key.isNotBlank(), icon = Icons.Rounded.Key)
             status?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = if (connected) rm.success else rm.warning) }
-            Text(stringResource(R.string.model_tier), style = MaterialTheme.typography.titleSmall, color = rm.textPrimary)
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            if (byok) Text(stringResource(R.string.model_tier), style = MaterialTheme.typography.titleSmall, color = rm.textPrimary)
+            if (byok) Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 SelectPill(stringResource(R.string.tier_economy), tier == AiTier.ECONOMY, { tier = AiTier.ECONOMY; scope.launch { c.settings.update { it.copy(aiTier = AiTier.ECONOMY) } } })
                 SelectPill(stringResource(R.string.tier_max), tier == AiTier.MAX, { tier = AiTier.MAX; scope.launch { c.settings.update { it.copy(aiTier = AiTier.MAX) } } })
             }
-            Text(stringResource(if (tier == AiTier.ECONOMY) R.string.tier_economy_desc else R.string.tier_max_desc), style = MaterialTheme.typography.bodySmall, color = rm.textSecondary)
-            Text(stringResource(R.string.key_security_note), style = MaterialTheme.typography.bodySmall, color = rm.textTertiary)
+            if (byok) Text(stringResource(if (tier == AiTier.ECONOMY) R.string.tier_economy_desc else R.string.tier_max_desc), style = MaterialTheme.typography.bodySmall, color = rm.textSecondary)
+            if (byok) Text(stringResource(R.string.key_security_note), style = MaterialTheme.typography.bodySmall, color = rm.textTertiary)
         }
         Row(Modifier.padding(16.dp), horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
             SecondaryButton(stringResource(R.string.back), onBack, Modifier.weight(1f))
@@ -201,7 +215,7 @@ internal fun AiSetupStep(onBack: () -> Unit, onDone: () -> Unit) {
 internal fun PlanChoiceStep(seedName: String?, aiOn: Boolean, onSeed: () -> Unit, onImport: () -> Unit, onChat: () -> Unit, onGuided: () -> Unit, onBack: () -> Unit) {
     Column(Modifier.fillMaxSize()) {
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            StepHeader(3, stringResource(R.string.plan_choice_title), stringResource(R.string.plan_choice_sub))
+            StepHeader(4, stringResource(R.string.plan_choice_title), stringResource(R.string.plan_choice_sub))
             if (seedName != null) RmCard(highlight = true, onClick = onSeed) {
                 Overline(stringResource(R.string.personal_setup_found), color = rm.accent)
                 Text(stringResource(R.string.use_my_setup_x, seedName), style = MaterialTheme.typography.titleLarge, color = rm.textPrimary)

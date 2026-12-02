@@ -77,15 +77,21 @@ class MealRecognition(private val c: AppContainer) {
     suspend fun fromText(text: String): Result {
         parseLocally(text)?.let { return it }
         if (!c.ai.available()) return Result.NeedsAi(null)
-        val out = c.ai.run(AiTask.MEAL_TEXT, SYSTEM_TEXT, listOf(AiMessage("user", text)), schema, AiMeal.serializer(), "meal_text")
+        val out = c.ai.run(AiTask.MEAL_TEXT, SYSTEM_TEXT + langNote(), listOf(AiMessage("user", text)), schema, AiMeal.serializer(), "meal_text")
         return toResult(out)
     }
 
     suspend fun fromPhoto(jpeg: ByteArray, hint: String = ""): Result {
         if (!c.ai.available()) return Result.NeedsAi(null)
-        val out = c.ai.run(AiTask.MEAL_PHOTO, SYSTEM_PHOTO, listOf(AiMessage("user", "Identify the foods in this meal photo." + if (hint.isNotBlank()) " User note: $hint" else "")),
+        val out = c.ai.run(AiTask.MEAL_PHOTO, SYSTEM_PHOTO + langNote(), listOf(AiMessage("user", "Identify the foods in this meal photo." + if (hint.isNotBlank()) " User note: $hint" else "")),
             schema, AiMeal.serializer(), "meal_photo", images = listOf(jpeg))
         return toResult(out)
+    }
+
+    private fun langNote(): String {
+        val tag = c.nutrition.lang()
+        val name = java.util.Locale.forLanguageTag(tag).getDisplayLanguage(java.util.Locale.ENGLISH).ifBlank { "English" }
+        return " Write 'comment' and 'note' in $name. Keep 'name' in English (database search)."
     }
 
     private suspend fun toResult(out: AiOutcome<AiMeal>): Result = when (out) {

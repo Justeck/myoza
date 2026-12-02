@@ -150,6 +150,7 @@ private fun AuthForm(signUp: Boolean, onSwitch: () -> Unit, onBack: () -> Unit) 
         if (!local) Row(verticalAlignment = Alignment.Top) {
             Icon(Icons.Rounded.WifiOff, null, tint = rm.textTertiary, modifier = Modifier.size(16.dp).padding(top = 2.dp)); Spacer(Modifier.width(8.dp))
             Text(stringResource(R.string.auth_once_online), style = MaterialTheme.typography.bodySmall, color = rm.textTertiary)
+            Text(stringResource(R.string.sharing_disclosure), style = MaterialTheme.typography.bodySmall, color = rm.textTertiary, modifier = Modifier.padding(top = 6.dp))
         }
     }
 }

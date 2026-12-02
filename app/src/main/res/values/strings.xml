@@ -1085,4 +1085,18 @@
     <string name="allowance_used_up">Your Myoza AI allowance is used up. Add credits, use your own key, or keep logging with search and barcode.</string>
     <string name="ai_try_again">AI is not available right now. Try again in a moment.</string>
     <string name="photo_failed">Could not read that photo.</string>
+    <!-- Myoza 0.5: onboarding -->
+    <string name="food_step_title">Food, your way</string>
+    <string name="food_step_sub">A few choices so suggestions fit you. Change anything later in Goals and targets.</string>
+    <string name="weekday_cooking_time">Cooking time on weekdays</string>
+    <string name="any">Any</string>
+    <string name="count_calories">Show calories and macros</string>
+    <string name="count_calories_sub">Turn off to log meals and get guidance without numbers.</string>
+    <string name="ai_setup_sub_myoza">AI adds coaching, meal photos, plan reviews and reports. Everything else in Myoza works without it.</string>
+    <string name="recommended">Recommended</string>
+    <string name="myoza_ai_onboarding">No API key needed. €3.99 a month with a monthly AI allowance, through Google Play or the App Store. Extra credits at cost, never charged automatically.</string>
+    <string name="myoza_ai_selected">Selected</string>
+    <string name="use_own_key">Use my own AI key instead</string>
+    <string name="hide_own_key">Hide own-key options</string>
+    <string name="sharing_disclosure">Exercises, recipes, foods and workouts you create are shared with the Myoza team to improve the app (never your history, diary or body data). You can turn this off or keep items private anytime.</string>
 </resources>
