@@ -20,3 +20,9 @@ dist/
 # Firebase emulator logs
 backend/firebase/*.log
 .kotlin/
+
+# local QA dumps and Python caches
+qa/db/
+__pycache__/
+*.pyc
+.wrangler/

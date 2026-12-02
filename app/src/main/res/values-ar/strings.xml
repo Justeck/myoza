@@ -1164,6 +1164,7 @@
     <string name="save_meal_hint">مثلاً: %1$s المعتاد</string>
     <string name="log_now">سجّل الآن</string>
     <string name="meal_from_gallery">صورة الوجبة من المعرض</string>
+    <string name="ingredients_for_one">مكونات حصة واحدة</string>
     <plurals name="n_sets">
         <item quantity="zero">%d مجموعة</item>
         <item quantity="one">%d مجموعة</item>
@@ -1177,7 +1178,7 @@
         <item quantity="one">%d تمرين</item>
         <item quantity="two">%d تمرينان</item>
         <item quantity="few">%d تمارين</item>
-        <item quantity="many">%d تمرين</item>
+        <item quantity="many">%d تمرينًا</item>
         <item quantity="other">%d تمرين</item>
     </plurals>
     <plurals name="nn_meals_logged">

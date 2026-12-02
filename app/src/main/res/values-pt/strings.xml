@@ -1164,6 +1164,7 @@
     <string name="save_meal_hint">Ex.: %1$s de sempre</string>
     <string name="log_now">Registrar agora</string>
     <string name="meal_from_gallery">Foto da refeição da galeria</string>
+    <string name="ingredients_for_one">Ingredientes para 1 porção</string>
     <plurals name="n_sets">
         <item quantity="one">%d série</item>
         <item quantity="many">%d séries</item>
@@ -1175,8 +1176,8 @@
         <item quantity="other">%d exercícios</item>
     </plurals>
     <plurals name="nn_meals_logged">
-        <item quantity="one">%d refeição registrada</item>
-        <item quantity="many">%d refeições registradas</item>
-        <item quantity="other">%d refeições registradas</item>
+        <item quantity="one">%d refeição registada</item>
+        <item quantity="many">%d refeições registadas</item>
+        <item quantity="other">%d refeições registadas</item>
     </plurals>
 </resources>

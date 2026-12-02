@@ -1,4 +1,4 @@
-# Backend — accounts, cloud backup, feedback
+# Backend — accounts, cloud backup, Myoza cloud
 
 Myoza is local-first: the phone's Room database is the source of truth and every feature works offline.
 The backend adds **accounts**, **cloud backup / restore across phones** and the **feedback pipeline**, on
@@ -65,6 +65,21 @@ grant it once with `adb shell pm grant app.myoza android.permission.ACCESS_LOCAL
 3. Copy `projectId`, `Web API key` (apiKey) and `App ID` (appId) into `~/.myoza/firebase.properties`.
 4. Deploy the rules (above), rebuild (`scripts/release.sh`).
 
-## Later (commercial)
-An AI proxy (Cloud Functions or a small server) holding provider keys with per-tier quotas, so users
-don't need their own key; the request/response contracts in `AiClients` stay the same.
+## Myoza cloud (Cloudflare, `backend/cloudflare/`)
+A Worker at `api.myoza.app` with a D1 database (`migrations/`), free plan, cron every 30 min.
+
+| Area | Endpoints / pieces |
+|---|---|
+| Auth | Firebase ID token (RS256, Google JWKS) on every route; owner = verified email in `OWNER_EMAILS` |
+| Managed AI | `POST /v1/ai/respond` — slot (cheap/mid/top) → model chosen server-side; reserve → call → settle in the `usage` ledger; per-minute, per-user-day and global caps |
+| Billing | `POST /v1/billing/verify` (store purchase tokens; SANDBOX only outside production; Play/App Store verification pending accounts), `GET /v1/me` (plan, buckets, allowance), promotions |
+| Contributions | `POST /v1/contributions` (templates only), cron AI triage on a separate admin budget (`reserveSystem`), owner review in the console |
+| Releases | `GET /v1/content/index`, `/manifest`, `/releases/{v}` — sha256-verified incremental packages; rollback removes a release from the index |
+| Shares | `POST/GET/DELETE /v1/shares` — 90-day private links, revocable, medications refused |
+| Account | `DELETE /v1/me` — share links deleted, usage/purchase/submission records unlinked |
+| Admin | `/v1/admin/*` — overview & finance, submissions, releases, pricing, promotions, costs, audit, feedback |
+
+Secrets (`wrangler secret`): `OWNER_EMAILS`, `OPENAI_API_KEY`. Local: `npx wrangler dev --local` with
+`~/.myoza/cloudflare.dev.vars`; tests: `python -I backend/cloudflare/test/api_test.py` (51 checks).
+Static sites on Cloudflare Pages via `scripts/deploy_web.py`: `myoza.app` (site), `admin.myoza.app` (owner console),
+`content.myoza.app` (recipe packs + photos).

@@ -1216,4 +1216,5 @@
     <string name="save_meal_hint">e.g. my usual %1$s</string>
     <string name="log_now">Log now</string>
     <string name="meal_from_gallery">Meal photo from gallery</string>
+    <string name="ingredients_for_one">Ingredients for 1 serving</string>
 </resources>

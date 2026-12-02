@@ -1164,6 +1164,7 @@
     <string name="save_meal_hint">Напр., мой обычный %1$s</string>
     <string name="log_now">Записать сейчас</string>
     <string name="meal_from_gallery">Фото еды из галереи</string>
+    <string name="ingredients_for_one">Ингредиенты на 1 порцию</string>
     <plurals name="n_sets">
         <item quantity="one">%d подход</item>
         <item quantity="few">%d подхода</item>

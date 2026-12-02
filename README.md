@@ -1,26 +1,27 @@
 <div align="center">
 
-<img src="docs/assets/hero.png" alt="Myoza — AI strength coach for Android and Wear OS" width="100%" />
+<img src="docs/assets/hero.png" alt="Myoza — training and nutrition coach for Android and Wear OS" width="100%" />
 
 <br/>
 
 # Myoza
 
-**The strength coach that lives on your wrist and in your pocket.**<br/>
-Guided workouts, honest progression and a personal AI coach — built for real gyms, including the ones without signal.
+**Your training and nutrition coach — on your phone and on your wrist.**<br/>
+Guided workouts with honest progression, food tracking that respects your time, thousands of recipes, and an AI coach that sees the whole picture. Built for real gyms, including the ones without signal.
 
 <br/>
 
 [![CI](https://github.com/Justeck/myoza/actions/workflows/ci.yml/badge.svg)](https://github.com/Justeck/myoza/actions/workflows/ci.yml)
+![Version](https://img.shields.io/badge/version-0.5.0-FF6B1F)
 ![Android](https://img.shields.io/badge/Android-11%2B-3DDC84?logo=android&logoColor=white)
 ![Wear OS](https://img.shields.io/badge/Wear%20OS-4%2B-4285F4?logo=wearos&logoColor=white)
 ![Kotlin](https://img.shields.io/badge/Kotlin-2.4-7F52FF?logo=kotlin&logoColor=white)
-![Jetpack Compose](https://img.shields.io/badge/Jetpack%20Compose-Material%203-4285F4?logo=jetpackcompose&logoColor=white)
-![Firebase](https://img.shields.io/badge/Firebase-Auth%20%7C%20Firestore-FFCA28?logo=firebase&logoColor=black)
-![Languages](https://img.shields.io/badge/i18n-9%20languages%20%2B%20RTL-FF6B2C)
+![Compose](https://img.shields.io/badge/Jetpack%20Compose-Material%203-4285F4?logo=jetpackcompose&logoColor=white)
+![Cloudflare](https://img.shields.io/badge/Cloudflare-Workers%20%7C%20D1%20%7C%20Pages-F38020?logo=cloudflare&logoColor=white)
+![Languages](https://img.shields.io/badge/i18n-9%20languages%20%2B%20RTL-FFB15C)
 ![License](https://img.shields.io/badge/license-proprietary-555)
 
-[Features](#-features) · [Screenshots](#-screenshots) · [How it works](#-how-it-works) · [AI](#-ai-coach) · [Offline](#-offline-first) · [Build](#-getting-started) · [Docs](#-documentation)
+[myoza.app](https://myoza.app) · [Features](#-features) · [Screenshots](#-screenshots) · [How it works](#-how-it-works) · [Myoza AI](#-myoza-ai) · [Build](#-getting-started) · [Docs](#-documentation)
 
 </div>
 
@@ -28,26 +29,26 @@ Guided workouts, honest progression and a personal AI coach — built for real g
 
 ## ✦ Why Myoza
 
-Most fitness apps are either a spreadsheet with buttons or a chatbot with a timer. Myoza is a **training system**: a deterministic engine that plans, guides and progresses every session, a watch that runs the set while your phone stays in your bag, and an AI coach — your choice of ChatGPT, Claude or Gemini — that explains, critiques and adapts. Everything works without a connection; the cloud and the AI catch up when you're back online.
+Most fitness apps are a spreadsheet with buttons, and most nutrition apps are a calorie counter with ads. Myoza is one **coaching system**: a deterministic engine that plans, guides and progresses every session; a food diary that is fast enough to actually use; a watch that runs your sets and your water while the phone stays in your bag; and an AI coach that reads your training, recovery and nutrition together. Everything that can run on the device does — the cloud and the AI catch up when you're back online.
 
 <table>
 <tr>
 <td width="33%" valign="top">
 
-### 🎯 Personal from minute one
-Sign up, tell Myoza about yourself, connect your AI and either **import the plan your gym gave you** (photo, PDF or text) or design one with the coach. No two programmes look alike.
+### 🏋️ Training that adapts
+Import the plan your gym gave you (photo, PDF or text) or design one with the coach. Double progression from your real numbers, per machine — Myoza never invents a starting weight.
+
+</td>
+<td width="33%" valign="top">
+
+### 🥗 Nutrition without the grind
+Search 16,000 foods in 9 languages, scan a barcode or a label, snap a meal, or tap "your usual". Targets adapt weekly to your weight trend — with guardrails and one-tap undo.
 
 </td>
 <td width="33%" valign="top">
 
 ### ⌚ Phone ⇄ watch, one workout
-Start a set on the watch, finish it on the phone. Both devices log the same event stream, so nothing is lost when Bluetooth drops — or when you're three floors underground.
-
-</td>
-<td width="33%" valign="top">
-
-### 📈 Progress you can trust
-Double progression from your real numbers, per machine. Myoza never invents a starting weight and never confuses a heavier pin with a stronger muscle.
+Start a set on the watch, finish it on the phone. Both log the same event stream, so nothing is lost when Bluetooth drops. Water and your usual meals are one swipe away on the wrist.
 
 </td>
 </tr>
@@ -55,95 +56,118 @@ Double progression from your real numbers, per machine. Myoza never invents a st
 
 ## ✨ Features
 
+**Training**
+
 | | |
 |---|---|
-| **Guided sessions** | Weigh-in, warm-up, sets with rest timers, optional cardio blocks, cooldown and wellness stages — assembled from *your* programme and preferences. |
-| **Discreet Set Mode** | Pure-black phone screen with a single dim *End set* button; haptics instead of sounds. |
-| **Complete set logging** | Weight, reps, difficulty (1–5 ↔ RIR), timing, discomfort, notes, watch rep estimate and heart rate. |
-| **Busy machine?** | Postpone, swap or substitute in two taps — alternatives come from a curated exercise graph. |
-| **Gym-plan review** | Photograph your *scheda*. The coach transcribes it, judges it against your goals, level, schedule and equipment, proposes an improved version with every change explained — and you choose. Ask follow-up questions and adjust either plan in chat. |
-| **Machine & scale scan** | Snap the name plate and weight stack; Myoza reads it, looks up the model's specs online and fills the form. Same for body-composition scales. |
-| **Progress photos, aligned** | Optional on-device analysis removes the background and normalises pose, scale and lighting so photos from different days are actually comparable. Photos never leave the phone. |
-| **Weight goals that fit you** | Karting class, fight weigh-in, lightweight rowing, a competition class or a simple limit — the calculator and its icon adapt to your goal. |
-| **Body & health** | Configurable scale profiles, circumferences, Health Connect (sleep, HRV, resting HR, steps) and a readiness estimate. |
-| **Library** | 45+ machine, cable and free-weight exercises with original animated demos, set-up steps, cues and the most common mistake — plus "Ask the coach" per exercise. |
-| **Feedback loop** | In-app suggestions reach the developer both verbatim and as an implementation-ready prompt. |
-| **Made for everyone** | 9 languages including Arabic (RTL), a separate language for gym terminology, 6 themes. |
+| **Guided sessions** | Weigh-in, warm-up, sets with rest timers, optional cardio, cooldown — assembled from *your* programme. Adaptation phase for new lifters. |
+| **Progression engine** | Double progression with reps-in-reserve, per-machine increments, readiness from sleep/HRV, plateau handling. Deterministic and unit-tested. |
+| **Exercise library** | 713 exercises with start/finish illustrations, common mistakes, variations and alternatives — searchable in 9 languages and by machine names. |
+| **Gym-plan import** | Photograph your gym's plan; Myoza transcribes, critiques and improves it, then you chat about changes before applying. |
+| **Programme versions** | Every change (yours, the coach's, an import) is validated against your strict rules and stored as a reversible version. |
+
+**Nutrition**
+
+| | |
+|---|---|
+| **Food diary** | Generic database (USDA + UK CoFID, 16,084 foods named in 9 languages), barcodes via Open Food Facts, on-device label OCR, meal photos and plain-language descriptions. Missing nutrients stay *unknown*, never zero. |
+| **Fast logging** | "Your usual" per meal, saved meals ("eggs on toast") in one tap, copy yesterday, quick add, water, Health Connect mirroring. |
+| **Adaptive targets** | Formula start, then weekly adjustments from your weight trend and logged intake; training-day carb cycling that keeps the weekly total. Optional *no-numbers* mode. |
+| **Recipes** | 1,800+ recipes in downloadable region packs (Americas, European, Mediterranean, Italian, Asian, African, World), nutrition calculated by the same engine, import from any recipe link. |
+| **Ideas & week plan** | Local suggestions that fit what's left today — no AI needed. Optional 7-day plan with a shopping list. Allergies and diets are strict filters. |
+| **Supplements & medications** | Evidence-graded supplement catalogue, your own schedule and reminders. Medications stay private and are never shared. |
+| **Optional modules** | Alcohol & caffeine, fasting window, eating out, cycle-aware coaching — off by default, one card each. |
+
+**Coach, content & platform**
+
+| | |
+|---|---|
+| **AI coach** | Chat, post-workout and weekly reports, plan reviews and programme design — with training, recovery and nutrition context. |
+| **My library** | "Make it mine" for exercises, workouts, recipes and programmes; your versions are never overwritten by official updates. |
+| **Private share links** | Send a recipe, workout or programme to a friend; links expire after 90 days and can be revoked. |
+| **Myoza Connect** | Import a `.myoza` file (or an AI assistant's reply) into your library; export everything you made. |
+| **Contributions** | Templates you create can be sent to the review queue (disclosed, switchable, per-item private) — AI triage, owner review, versioned content releases. |
+| **Offline-first** | Workouts, logging, recipes and the watch never need a connection; AI and backup requests queue and complete later. |
 
 ## 📱 Screenshots
 
-<div align="center">
 <table>
 <tr>
-<td align="center"><img src="docs/assets/screens/today.png" width="200"/><br/><sub><b>Today</b></sub></td>
+<td align="center"><img src="docs/assets/screens/food.png" width="200"/><br/><sub><b>Food</b></sub></td>
 <td align="center"><img src="docs/assets/screens/workout.png" width="200"/><br/><sub><b>Guided set</b></sub></td>
-<td align="center"><img src="docs/assets/screens/plan-review.png" width="200"/><br/><sub><b>Gym-plan review</b></sub></td>
-<td align="center"><img src="docs/assets/screens/library.png" width="200"/><br/><sub><b>Exercise library</b></sub></td>
+<td align="center"><img src="docs/assets/screens/recipe.png" width="200"/><br/><sub><b>Recipe</b></sub></td>
+<td align="center"><img src="docs/assets/screens/plan.png" width="200"/><br/><sub><b>Week plan</b></sub></td>
 </tr>
 <tr>
-<td align="center"><img src="docs/assets/screens/signin.png" width="200"/><br/><sub><b>Account</b></sub></td>
-<td align="center"><img src="docs/assets/screens/ai-setup.png" width="200"/><br/><sub><b>Connect your AI</b></sub></td>
-<td align="center"><img src="docs/assets/screens/body.png" width="200"/><br/><sub><b>Body & goals</b></sub></td>
-<td align="center"><img src="docs/assets/screens/watch.png" width="200"/><br/><sub><b>Wear OS</b></sub></td>
+<td align="center"><img src="docs/assets/screens/recipes.png" width="200"/><br/><sub><b>Recipe packs</b></sub></td>
+<td align="center"><img src="docs/assets/screens/exercise.png" width="200"/><br/><sub><b>Exercise guide</b></sub></td>
+<td align="center"><img src="docs/assets/screens/review.png" width="200"/><br/><sub><b>Review weights</b></sub></td>
+<td align="center"><img src="docs/assets/screens/coach.png" width="200"/><br/><sub><b>Coach</b></sub></td>
+</tr>
+<tr>
+<td align="center"><img src="docs/assets/screens/today.png" width="200"/><br/><sub><b>Today</b></sub></td>
+<td align="center"><img src="docs/assets/screens/library.png" width="200"/><br/><sub><b>Library</b></sub></td>
+<td align="center"><img src="docs/assets/screens/watch-food.png" width="170"/><br/><sub><b>Watch · food</b></sub></td>
+<td align="center"><img src="docs/assets/screens/watch-set.png" width="170"/><br/><sub><b>Watch · set</b></sub></td>
 </tr>
 </table>
-</div>
+
+<sub>Captured on a Galaxy S24 Ultra and Galaxy Watch Ultra (Myoza 0.5.0, test account).</sub>
 
 ## 🧠 How it works
 
 ```mermaid
 flowchart LR
     subgraph Watch["⌚ Wear OS app"]
-        WUI[Set & rest UI] --> WE[(Event log)]
-        HS[Health Services<br/>heart rate] --> WUI
-        ACC[Accelerometer<br/>rep counter] --> WUI
+        WUI[Sets · rest · food page] --> WE[(Event log)]
+        HS[Heart rate · rep counter] --> WUI
     end
     subgraph Phone["📱 Phone app"]
         UI[Compose UI] --> WC[WorkoutController]
-        WC --> PE[(Room · event log)]
-        PE --> ENG[Progression &<br/>planning engine]
+        WC --> DB[(Room · events · diary · library)]
+        DB --> ENG[Progression · targets ·<br/>recipe engine · recommender]
         ENG --> UI
-        AIQ[AI gateway<br/>+ offline queue] --> UI
-        SYNC[Cloud sync worker]
+        FOODS[(Bundled foods +<br/>exercise catalogue)] --> ENG
+        AIQ[AI client + offline queue] --> UI
     end
-    WE <-- "Wearable Data Layer<br/>(events, Lamport clock)" --> PE
-    AIQ <-- "your API key" --> LLM[(ChatGPT · Claude · Gemini)]
-    SYNC <-- "when online" --> FB[(Firebase Auth<br/>+ Firestore)]
+    subgraph Cloud["☁️ Myoza cloud"]
+        API[Worker api.myoza.app<br/>AI gateway · ledger · shares · contributions]
+        D1[(D1)]
+        PAGES[Pages · myoza.app · admin · content]
+        FB[(Firebase Auth + Firestore backup)]
+    end
+    WE <-- "Wearable Data Layer<br/>(events, Lamport clock)" --> DB
+    AIQ -- "Myoza AI (slot, ID token)" --> API --> LLM[(Model provider)]
+    AIQ -. "own key (BYOK)" .-> LLM
+    API --- D1
+    UI -- "recipe packs" --> PAGES
+    DB <-- "backup when online" --> FB
 ```
 
-- **Event-sourced workouts.** Every action is an immutable `SessionEvent` with a Lamport clock; both devices replay the same stream, so they converge after any disconnection.
-- **Deterministic core, AI on top.** Planning, progression, readiness and summaries run locally and are unit-tested. The AI explains and proposes; every programme change is validated against the athlete's strict rules and stored as a new, reversible version.
-- **Accounts without lock-in.** Each account has its own on-device database; signing out never mixes or deletes anyone's data, and the cloud copy restores everything on a new phone.
+- **Event-sourced workouts.** Every action is an immutable `SessionEvent` with a Lamport clock; phone and watch replay the same stream and converge after any disconnection.
+- **Deterministic core, AI on top.** Progression, targets, recipe nutrition, suggestions and the week plan run locally and are unit-tested. The AI names foods, estimates portions, explains and proposes — the numbers always come from the engine.
+- **One content model.** Official, licensed, imported, forked and personal content share one shape with provenance; personal versions are never overwritten.
+- **Accounts without lock-in.** Each account has its own on-device database; deleting an account removes the cloud backup and unlinks every server record.
 
-## 🤖 AI coach
+## 🤖 Myoza AI
 
-Bring your own key — Myoza calls the provider directly, so there's no middleman and no subscription.
-
-| | Cheapest (quick tasks) | Balanced (Economy analysis) | Top (Max analysis) |
+| | Free | Own key | Myoza AI |
 |---|---|---|---|
-| **OpenAI** | Luna | Sol | Astra |
-| **Anthropic** | Haiku | Sonnet | Fable |
-| **Google** | Gemini Hydrogen | Gemini Neon | Gemini Carbon |
+| Workouts, progression, watch | ✓ | ✓ | ✓ |
+| Food diary, barcode, label OCR, recipes, suggestions, week plan | ✓ | ✓ | ✓ |
+| Coach, reports, plan reviews, meal photos | — | ✓ your provider | ✓ monthly allowance |
+| Price | free | provider cost | €3.99/month via Google Play / App Store |
 
-- **Always the newest models.** Myoza reads each provider's live model list daily and picks the latest release of each line automatically — new generations are adopted without an app update.
-- **Smart routing.** Simple tasks (chat, briefs, Q&A, photo reading) always use the cheapest model; reports, plan reviews and programme design use the balanced model on *Economy* and the top model on *Max*. Chat starts cheap and escalates only when a question needs real judgement.
-- **Transparent cost.** Measured token usage drives a live monthly estimate (typically **$0.40–1.70 / month**) and a per-call ledger.
-- **Optional by design.** Without a key Myoza still guides every workout and progresses your weights.
-
-## 📶 Offline-first
-
-Gyms are often basements. Myoza treats the network as a bonus:
-
-- Sign in once; afterwards the app opens and works fully offline until you choose to sign out.
-- Workouts, logging, progression, the watch and the exercise library never need a connection.
-- Anything that does — coach replies, plan reviews, photo scans, feedback, cloud backup — is **queued on the device** and completed automatically when reception returns, with a notification.
+- **Server-side keys.** Myoza AI goes through the gateway at `api.myoza.app`: the app asks for a *slot* (cheap / balanced / top) and the server picks the model. Provider keys never ship in the app.
+- **Honest allowance.** Every request reserves its estimated cost and settles the real one in a ledger; the allowance is shown as "about N meal photos left". Credit packs are sold at cost and nothing is ever charged automatically. Typical use costs about **€0.60/month** ([benchmarks](docs/AI_COSTS.md)).
+- **Caps everywhere.** Per-minute, per-user-day and global daily caps; the owner console shows spend, revenue and contribution margin.
 
 ## 🔐 Privacy
 
-- API keys are encrypted with the Android Keystore, never logged and excluded from backups.
-- Progress photos and their analysis stay on the device.
-- Cloud data is isolated per user by Firestore security rules ([`backend/firebase/firestore.rules`](backend/firebase/firestore.rules)).
-- No ads, no third-party analytics, no location permissions.
+- Your diary, workouts, body data and photos live on your phone; cloud backup is per user and optional to restore.
+- AI requests send only what the request needs; the coach's context is documented in the [privacy policy](https://myoza.app/privacy).
+- Medications are never shared or contributed. Share links carry templates only.
+- No ads, no third-party analytics, no location permission. Account deletion: in the app or at [myoza.app/delete-account](https://myoza.app/delete-account).
 
 ## 🧱 Tech stack
 
@@ -151,46 +175,66 @@ Gyms are often basements. Myoza treats the network as a bonus:
 |---|---|
 | Language & build | Kotlin 2.4 · Gradle 9 · AGP 9 · KSP |
 | UI | Jetpack Compose · Material 3 · Compose for Wear OS (M3) · Tiles |
-| Data | Room (exported schemas, migration tests) · kotlinx.serialization |
-| Devices | Wearable Data Layer · Health Services · Health Connect · WorkManager |
-| On-device ML | ML Kit subject segmentation & pose detection |
-| Cloud | Firebase Authentication · Cloud Firestore (offline queue + background sync) |
-| AI | OpenAI Responses · Anthropic Messages · Gemini `generateContent` — strict JSON-schema outputs |
+| Data | Room (exported schemas, migration tests) · kotlinx.serialization · bundled SQLite food database |
+| Devices | Wearable Data Layer · Health Services · Health Connect (read + nutrition/hydration write) · WorkManager |
+| On-device ML | ML Kit text recognition (labels), barcode scanner, subject segmentation & pose (progress photos) |
+| Cloud | Cloudflare Workers + D1 (AI gateway, ledger, shares, contributions, releases) · Pages (site, console, content) · Firebase Auth + Firestore (accounts, backup) |
+| AI | OpenAI Responses (managed) · OpenAI / Anthropic / Gemini (own key) — strict JSON-schema outputs |
 
 <details>
-<summary><b>Project structure</b></summary>
+<summary><b>Repository layout</b></summary>
 
 ```
-core/domain        Pure Kotlin: exercise catalogue, programme model, event-sourced session engine,
-                   progression, readiness, rep counter, validator, model-discovery rules (unit-tested)
-core/data          Room database, repositories, backup/restore
+core/domain        Pure Kotlin: exercise catalogue, programmes, event-sourced sessions, progression,
+                   nutrition engine, targets, recommender, week planner, label parser, content model
+core/data          Room database (v2), repositories (sessions, library, food diary), backup/restore
 core/sync          Wearable Data Layer protocol and WorkoutController
 core/designsystem  Themes, typography, vector exercise-demo rig (shared by phone and watch)
-app                Phone app: UI, AI gateway & offline queue, accounts & cloud sync, Health Connect,
-                   reminders, plan review, photo tools
-wear               Watch app: set/rest UI, sensors, tile
+app                Phone app: training, food, recipes, coach, library, accounts, sync, Health Connect
+wear               Watch app: home, sets & rest, food page, sensors, tile
+backend/cloudflare Worker (TypeScript), D1 migrations, API tests
 backend/firebase   Firestore security rules and emulator configuration
-scripts            Release, translation, UI automation and feedback-digest tools
-docs               Architecture, sync, AI, data, testing and status documentation
+web/site           myoza.app (landing, privacy, terms, credits, share links, account deletion)
+web/admin          Owner console (overview, submissions, releases, pricing, promotions, costs, audit)
+scripts            Content pipeline (foods, recipes, translations), deploy, AI budget ledger, release
+docs               Architecture, sync, AI, nutrition, data, testing, store readiness, status
 ```
 </details>
 
 ## 🚀 Getting started
 
-**Requirements:** Android Studio (JBR 21), Android SDK 37, an Android 11+ phone or emulator and optionally a Wear OS 4+ watch.
+**Requirements:** Android Studio (JBR 21), Android SDK 37, an Android 11+ phone and optionally a Wear OS 4+ watch. Node 20+ and Python 3.12+ for the backend and content scripts.
 
 ```bash
-./gradlew :core:domain:test          # fast domain unit tests
+./gradlew :core:domain:test          # domain unit tests (progression, nutrition, planner, …)
 ./gradlew assembleDebug              # phone + watch debug APKs
 ```
 
-Debug builds talk to the **Firebase Local Emulator Suite** when no project is configured:
+Configuration and licensed assets live **outside the repository** in `~/.myoza/` (never committed):
+
+| Path | Contents |
+|---|---|
+| `~/.myoza/firebase.properties` | Firebase project id, API key, app id (without it, debug builds use the Firebase Local Emulator Suite) |
+| `~/.myoza/generated/repdb-assets`, `food-assets` | Exercise illustrations/texts and `foods.db`, built by `scripts/import_repdb.py` and `scripts/build_foods.py` |
+| `~/.myoza/cloudflare.properties` | Scoped Cloudflare token for `scripts/deploy_web.py` |
+| `~/.myoza/secrets.properties`, `signing.properties` | Debug-only AI key, release signing |
+
+Backend:
 
 ```bash
-cd backend/firebase && npx firebase-tools emulators:start --project demo-myoza --only auth,firestore
+cd backend/cloudflare && npx wrangler dev --local     # Worker + local D1
+python -I backend/cloudflare/test/api_test.py         # end-to-end API checks
+python -I scripts/deploy_web.py all                   # site, console and content packs (Cloudflare Pages)
 ```
 
-For a real backend, put `projectId`, `apiKey` and `appId` in `~/.myoza/firebase.properties`. Without it, release builds run in local-account mode. Release signing and installation are covered in [docs/INSTALL.md](docs/INSTALL.md).
+Release signing and installation on phone and watch: [docs/INSTALL.md](docs/INSTALL.md).
+
+## 🧪 Testing
+
+- **Unit:** 59 domain tests (session engine, progression, nutrition engine, targets, label parser, week planner, Connect format).
+- **Instrumented:** Room migrations and repositories on a real device.
+- **API:** 51 end-to-end checks against the Worker (ledger, caps, purchases, contributions, triage, releases, shares, deletion).
+- **Devices:** feature passes on a Galaxy S24 Ultra + Galaxy Watch Ultra; see [docs/TESTING.md](docs/TESTING.md) and [docs/STATUS.md](docs/STATUS.md).
 
 ## 📚 Documentation
 
@@ -198,23 +242,32 @@ For a real backend, put `projectId`, `apiKey` and `appId` in `~/.myoza/firebase.
 |---|---|
 | [Architecture](docs/ARCHITECTURE.md) | Modules, data flow and design decisions |
 | [Sync](docs/SYNC.md) | Phone ⇄ watch protocol and conflict handling |
-| [AI](docs/AI.md) | Providers, model discovery, routing, costs |
-| [Backend](docs/BACKEND.md) | Accounts, cloud sync, security rules, feedback pipeline |
+| [AI](docs/AI.md) · [AI costs](docs/AI_COSTS.md) | Providers, routing, managed AI, benchmarks |
+| [Nutrition plan](docs/NUTRITION_PLAN.md) | Food data, engine, targets, recipes, decisions |
+| [Backend](docs/BACKEND.md) | Worker, ledger, accounts, console, security |
 | [Data & migrations](docs/DATA_AND_MIGRATIONS.md) | Schema rules and how to evolve them safely |
-| [Testing](docs/TESTING.md) | Automated suites, emulator and device verification |
+| [Testing](docs/TESTING.md) | Automated suites and device verification |
+| [Store readiness](docs/STORE.md) | Listing, Data safety, Health Connect, subscriptions |
 | [Install](docs/INSTALL.md) | Installing signed builds on phone and watch |
-| [Status](docs/STATUS.md) · [Blockers](docs/BLOCKERS.md) | Where things stand |
+| [Status](docs/STATUS.md) · [Backlog](docs/BACKLOG.md) · [Blockers](docs/BLOCKERS.md) | Where things stand |
 | [AGENTS.md](AGENTS.md) | Rules for AI coding agents working on this repo |
 
 ## 🗺️ Roadmap
 
-- [x] Guided workouts with phone ⇄ watch control
-- [x] AI coach with live model discovery and cost-aware routing
-- [x] Accounts, cloud backup and offline request queue
-- [x] Gym-plan import, critique and improvement
-- [ ] Server-side AI option (no personal API key needed)
-- [ ] Shareable PDF plans
+- [x] Guided workouts with phone ⇄ watch control, progression engine
+- [x] AI coach, reports, gym-plan import and review
+- [x] Accounts, cloud backup, offline request queue
+- [x] Nutrition: diary, barcode/label/photo logging, adaptive targets, recipes, week plan, supplements
+- [x] Myoza AI (managed gateway, allowance ledger), owner console, contributions and content releases
+- [x] Personal library, Make it mine, private share links, Myoza Connect
+- [ ] Google / Apple sign-in enabled in production
+- [ ] Real store billing (Play / App Store accounts)
+- [ ] Physical gym validation of rep counting and heart rate
 - [ ] Play Store release
+
+## 🙏 Data credits
+
+Exercise data by **RepDB** (repdb.co) — used in-app under licence. Food composition: **USDA FoodData Central** (public domain) and **UK CoFID** (Open Government Licence v3.0). Packaged products: **Open Food Facts** (ODbL). Recipes include **Focus Recipes v1.0** (CC BY 4.0, adapted) alongside Myoza originals. Full list: [myoza.app/credits](https://myoza.app/credits).
 
 ---
 

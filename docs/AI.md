@@ -1,6 +1,10 @@
 # AI integration
 
-## Architecture (personal testing phase)
+## Architecture
+- **Myoza AI (default):** the app calls the Worker gateway (`api.myoza.app/v1/ai/respond`) with the user's Firebase ID token and a model *slot*; provider keys live only on the server, and every request is reserved and settled in the allowance ledger (see `docs/BACKEND.md`, costs in `docs/AI_COSTS.md`).
+- **Own key (BYOK, secondary):** the original on-device path below stays available for users who prefer their own provider account.
+
+### Own-key details
 - **On-device keys** (option agreed in the consultation): the app calls the official provider APIs directly — OpenAI Responses API, Anthropic Messages API (`anthropic-version: 2026-10-21`, `output_config.format` structured outputs, server-side fallbacks on Opus/Sonnet 5.5), Google Gemini `generateContent` with `responseJsonSchema`.
 - Keys are encrypted with an Android Keystore AES-GCM key (`ai/KeyStore.kt`), never logged, excluded from backups. Debug builds can read a developer key from `~/.myoza/secrets.properties`; **release builds never contain a key** — enter yours in Settings › AI coach.
 - `AiService` = single gateway: model routing by task and tier, retries with backoff (max 3), local hourly rate guards per task (prevents loops), optional monthly soft limit, usage + cost ledger (`ai_usage` table, visible in Settings › AI coach).
@@ -56,5 +60,5 @@ gpt-6-luna 0.10/0.50 · gpt-6.1-terra 1/5 · gpt-6.2-sol 2/10 · gpt-6.2-astra 8
 
 **Monthly estimate** (shown live in the app; 4 workouts/week, morning briefs, weekly reports, ~30 chat messages with ~6 escalations, 1 programme review): ChatGPT **Economy ≈ $0.44**, **Max ≈ $1.70**. Gemini 4 and Claude estimates appear in the app for the selected provider (Gemini 4 is pricier: even Hydrogen costs 15× Luna).
 
-## Future (commercial)
-Move keys server-side behind an authenticated AI proxy (see `docs/BACKEND.md`), with per-tier quotas; the request/response contracts stay the same.
+## Managed AI
+Done in 0.5.0: keys server-side behind the authenticated gateway with allowance, caps and ledger; the request/response contracts stayed the same (`AiProvider.MYOZA`).

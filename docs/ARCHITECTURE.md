@@ -4,15 +4,21 @@
             ┌──────────── core/domain (pure Kotlin, unit-tested) ────────────┐
             │ model · session (events/reducer/planner) · progression ·       │
             │ readiness · sensors.RepCounter · programme (validator, changes, │
-            │ generator, templates) · summary · bundle (seed format)        │
+            │ generator, templates) · summary · connect bundle · content     │
+            │ model · nutrition (engine, targets, recommender, week planner, │
+            │ label parser)                                                 │
             └───────────────▲───────────────────────────▲────────────────────┘
                             │                           │
      core/data (Room, repos, backup)      core/designsystem (themes, fonts, demo rig)
                             ▲                           ▲
                      core/sync (Data Layer protocol, WorkoutController)
                       ▲                                  ▲
-   app (phone: Compose M3, AI, Health Connect,   wear (Compose for Wear M3, Health Services HR,
-        reminders, foreground service)                accelerometer rep counting, tile, ongoing activity)
+   app (phone: Compose M3, training, food,       wear (Compose for Wear M3, Health Services HR,
+        recipes, coach, library, AI client,           accelerometer rep counting, food page, tile,
+        Health Connect, reminders, service)           ongoing activity)
+
+   backend/cloudflare (Worker + D1: AI gateway, ledger, shares, contributions, releases)
+   web/site · web/admin · content packs (Cloudflare Pages)   backend/firebase (Auth, Firestore backup)
 ```
 
 ## Key decisions

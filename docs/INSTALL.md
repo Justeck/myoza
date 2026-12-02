@@ -5,16 +5,17 @@ Signed release APKs are in `dist/` (`Myoza-phone-<version>.apk` for phones (arm6
 ## Phone
 1. On the phone: Settings › About phone › Software information › tap *Build number* 7× → Developer options › enable **USB debugging**.
 2. Connect by USB, accept the RSA prompt.
-3. `adb install -r dist/Myoza-phone-0.3.0.apk`
+3. `adb install -r dist/Myoza-phone-<version>.apk`
 4. Open Myoza → **Create account** (or sign in). Builds made on the owner's machine offer **Continue as …** in step 3 of setup (personal seed).
-5. Settings › AI coach → choose ChatGPT → paste your API key → **Save & test**.
-6. Settings › Health Connect → **Choose permissions** (Samsung Health must have “Health Connect” sync enabled in its settings).
-7. Allow notifications when asked.
+5. AI: **Myoza AI** works with your account (no key needed; store purchase required for the allowance). To use your own key instead: Settings › AI coach → choose a provider → paste the key → **Save & test**.
+6. Food: Food tab › Recipes › download the region packs you want (foods and exercises are always included).
+7. Settings › Health Connect → **Choose permissions** (Samsung Health must have “Health Connect” sync enabled in its settings).
+8. Allow notifications when asked.
 
 ## Watch (Galaxy Watch Ultra, Wear OS)
 1. Watch: Settings › About watch › Software › tap *Software version* 5× → Developer options › **ADB debugging** and **Wireless debugging** on.
 2. Wireless debugging › *Pair new device* — on the PC: `adb pair <ip>:<pair-port>` (enter the code), then `adb connect <ip>:<port>`.
-3. `adb -s <ip>:<port> install -r dist/Myoza-watch-0.3.0.apk`
+3. `adb -s <ip>:<port> install -r dist/Myoza-watch-<version>.apk`
 4. Open Myoza on the watch, allow heart rate and notifications. The phone sends today's plan automatically (Sync button if needed).
 
 ## Accounts and cloud backup

@@ -77,6 +77,13 @@ fun RecipeImage(recipe: Recipe, modifier: Modifier, cacheToDisk: Boolean = false
     }
 }
 
+/** "Chicken breast, cooked: 900 g raw" → "Chicken breast, cooked"; "900 g mixed potatoes" → "mixed potatoes" (the scaled grams are shown separately). */
+internal fun ingredientName(text: String): String {
+    val beforeColon = text.substringBefore(':').trim()
+    if (text.contains(':') && beforeColon.isNotEmpty()) return beforeColon
+    return text.replace(Regex("^\\s*[\\d.,/½¼¾]+\\s*(g|kg|ml|l|oz|lb|cups?|tbsp|tsp)?\\b\\.?\\s*(of\\s+)?", RegexOption.IGNORE_CASE), "").ifBlank { text }
+}
+
 private fun mealIcon(r: Recipe) = when {
     "DESSERT" in r.mealTypes -> Icons.Rounded.Cake
     "DRINK" in r.mealTypes -> Icons.Rounded.LocalDrink
@@ -276,10 +283,10 @@ fun RecipeDetailScreen(nav: NavHostController, id: String, suggestedServings: Do
                 }
             }
             item {
-                Overline(stringResource(R.string.ingredients_for_x, fmtAmount(servings)))
+                Overline(if (servings == 1.0) stringResource(R.string.ingredients_for_one) else stringResource(R.string.ingredients_for_x, fmtAmount(servings)))
                 val f = servings / r.servings.coerceAtLeast(0.1)
                 r.ingredients.forEach { ing ->
-                    Text("• " + listOfNotNull(ing.grams?.let { "${(it * f).roundToInt()} g" }, ing.text).joinToString(" "), style = MaterialTheme.typography.bodyMedium, color = rm.textSecondary, modifier = Modifier.padding(top = 4.dp))
+                    Text("• " + listOfNotNull(ing.grams?.let { "${(it * f).roundToInt()} g" }, if (ing.grams != null) ingredientName(ing.text) else ing.text).joinToString(" "), style = MaterialTheme.typography.bodyMedium, color = rm.textSecondary, modifier = Modifier.padding(top = 4.dp))
                 }
             }
             val steps = r.stepsByLang[lang] ?: r.steps

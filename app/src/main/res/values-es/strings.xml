@@ -1164,6 +1164,7 @@
     <string name="save_meal_hint">p. ej., %1$s de siempre</string>
     <string name="log_now">Registrar ahora</string>
     <string name="meal_from_gallery">Foto de la comida desde la galería</string>
+    <string name="ingredients_for_one">Ingredientes para 1 ración</string>
     <plurals name="n_sets">
         <item quantity="one">%d serie</item>
         <item quantity="many">%d series</item>
