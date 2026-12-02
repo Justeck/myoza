@@ -156,7 +156,13 @@ fun LogFoodScreen(nav: NavHostController, mealName: String?, day: String?) {
     }
     picked?.let { f -> PortionSheet(f, meal, onDismiss = { picked = null }, onLogged = { picked = null; nav.popBackStack() }, day = theDay) }
     review?.let { (r, photo) -> MealReviewSheet(r, meal, theDay, photo, onDismiss = { review = null }, onLogged = { review = null; nav.popBackStack() }) }
-    if (describing) DescribeSheet(onDismiss = { describing = false }) { text -> describing = false; busy = true; message = null; scope.launch { handle(c.meals.fromText(text), photo = false) } }
+    if (describing) DescribeSheet(onDismiss = { describing = false }) { text, out -> describing = false; busy = true; message = null
+        scope.launch {
+            // Eating out: restaurant portions and hidden fats are larger than home cooking, so the review starts with them included.
+            val r = c.meals.fromText(if (out) "Restaurant or takeaway portion: $text" else text)
+            handle(if (out && r is app.myoza.phone.nutrition.MealRecognition.Result.Ok) r.copy(hiddenFatsLikely = true) else r, photo = false)
+        }
+    }
     if (quickAdd) QuickAddSheet(meal, theDay, onDismiss = { quickAdd = false }, onDone = { quickAdd = false; nav.popBackStack() })
     labelDraft?.let { d -> LabelFoodSheet(d, onRetake = { labelInput.takePhoto() }, onDismiss = { labelDraft = null }, onSaved = { food -> labelDraft = null; picked = food }) }
 }
@@ -333,14 +339,21 @@ private fun LabelFoodSheet(d: LabelDraft, onRetake: () -> Unit, onDismiss: () ->
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun DescribeSheet(onDismiss: () -> Unit, onSubmit: (String) -> Unit) {
+private fun DescribeSheet(onDismiss: () -> Unit, onSubmit: (String, Boolean) -> Unit) {
+    val c = LocalContainer.current
     var text by remember { mutableStateOf("") }
+    val st by c.settings.settings.collectAsState(initial = null)
+    val outAvailable = st?.foodModules?.contains(app.myoza.phone.nutrition.FoodModules.EATING_OUT) == true
+    var out by remember { mutableStateOf(false) }
     ModalBottomSheet(onDismissRequest = onDismiss, containerColor = rm.surfaceRaised) {
         Column(Modifier.padding(horizontal = 20.dp).padding(bottom = 28.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Text(stringResource(R.string.describe_meal), style = MaterialTheme.typography.titleLarge, color = rm.textPrimary)
             OutlinedTextField(text, { text = it.take(400) }, placeholder = { Text(stringResource(R.string.describe_meal_hint)) }, modifier = Modifier.fillMaxWidth(), minLines = 3)
             Text(stringResource(R.string.describe_meal_note), style = MaterialTheme.typography.bodySmall, color = rm.textTertiary)
-            PrimaryButton(stringResource(R.string.continue_label), { onSubmit(text.trim()) }, Modifier.fillMaxWidth(), enabled = text.trim().length > 2)
+            if (outAvailable) {
+                SettingRow(stringResource(R.string.eating_out_toggle), stringResource(R.string.eating_out_tip), trailing = { RmSwitch(out) { out = it } })
+            }
+            PrimaryButton(stringResource(R.string.continue_label), { onSubmit(text.trim(), out) }, Modifier.fillMaxWidth(), enabled = text.trim().length > 2)
         }
     }
 }

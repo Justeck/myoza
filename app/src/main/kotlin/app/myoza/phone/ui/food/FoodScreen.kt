@@ -114,6 +114,7 @@ fun FoodScreen(nav: NavHostController) {
             }
         }
         item { SupplementsCard(nav, day) }
+        settings?.foodModules?.takeIf { it.isNotEmpty() }?.let { mods -> item { Column(verticalArrangement = Arrangement.spacedBy(12.dp)) { ModuleCards(mods, day, entries, numbers) } } }
         Meal.entries.forEach { meal ->
             item(meal.name) {
                 MealSection(meal, entries.filter { it.meal == meal.name && it.kind != "WATER" }, day, numbers,

@@ -104,6 +104,7 @@ fun NutritionSettingsScreen(nav: NavHostController) {
                 OutlinedTextField(minutes, { minutes = it.take(3); savePrefs(prefs.copy(maxMinutes = minutes.toIntOrNull())) }, label = { Text(stringResource(R.string.max_cooking_minutes)) },
                     singleLine = true, modifier = Modifier.fillMaxWidth(), keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number))
             }
+            item { ModuleSettings() }
             item { Text(stringResource(R.string.nutrition_disclaimer), style = MaterialTheme.typography.bodySmall, color = rm.textTertiary) }
         }
     }

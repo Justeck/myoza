@@ -59,6 +59,7 @@ object CoachContext {
                 val tot = n.totals(l)
                 appendLine("- $d: ${tot.nutrients.kcal?.toInt() ?: 0} kcal, P ${tot.nutrients.protein?.toInt() ?: 0} g, water ${fmt(tot.waterMl / 1000)} L (${l.count { it.kind != "WATER" }} items)")
             }
+            runCatching { c.foodModules.coachLines() }.getOrDefault(emptyList()).forEach { appendLine("- $it") }
             val mine = runCatching { c.supplements.mine() }.getOrDefault(emptyList()).map { it.second }
                 .filter { includeMedications || it.kind != "MEDICATION" }
             if (mine.isNotEmpty()) appendLine("- Takes: " + mine.joinToString("; ") {

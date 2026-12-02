@@ -60,4 +60,6 @@ data class AppSettings(
     val shareCreations: Boolean = true,
     /** false = "no-numbers" food mode: log meals and get guidance without calorie counts. */
     val nutritionNumbers: Boolean = true,
+    /** Optional food modules the user switched on: DRINKS, FASTING, EATING_OUT, CYCLE (all off by default). */
+    val foodModules: Set<String> = emptySet(),
 )
