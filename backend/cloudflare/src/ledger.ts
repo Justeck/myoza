@@ -41,6 +41,27 @@ export async function reserve(env: Env, p: Pricing, uid: string, task: string, p
   return { usageId, bucket };
 }
 
+/**
+ * System (owner-side) work such as contribution triage: no user allowance is involved, but the global daily cap and a
+ * separate admin cap still apply, and every request is recorded in the same ledger (pillar ADMIN).
+ */
+export async function reserveSystem(env: Env, p: Pricing, task: string, model: string, estimateEur: number): Promise<string> {
+  const t = now();
+  const day = utcDay(t);
+  const est = toMicro(estimateEur);
+  const spent = await env.DB.prepare(
+    `SELECT COALESCE(SUM(CASE WHEN status = 'RESERVED' THEN reserved_micro ELSE cost_micro END), 0) AS total,
+            COALESCE(SUM(CASE WHEN pillar = 'ADMIN' THEN (CASE WHEN status = 'RESERVED' THEN reserved_micro ELSE cost_micro END) ELSE 0 END), 0) AS admin
+     FROM usage WHERE day = ?`,
+  ).bind(day).first<{ total: number; admin: number }>();
+  if ((spent?.total ?? 0) + est > toMicro(p.dailyGlobalCapEur)) throw new HttpError(503, "global_cap_reached");
+  if ((spent?.admin ?? 0) + est > toMicro(p.dailyAdminCapEur ?? 1)) throw new HttpError(429, "admin_cap_reached");
+  const usageId = id("us");
+  await env.DB.prepare("INSERT INTO usage (id, uid, at, day, task, pillar, provider, model, reserved_micro, grant_id, status) VALUES (?, 'system', ?, ?, ?, 'ADMIN', 'openai', ?, ?, NULL, 'RESERVED')")
+    .bind(usageId, t, day, task, model, est).run();
+  return usageId;
+}
+
 export async function settle(env: Env, usageId: string, inTok: number, outTok: number, costMicro: number) {
   await env.DB.prepare("UPDATE usage SET status = 'SETTLED', in_tokens = ?, out_tokens = ?, cost_micro = ? WHERE id = ?").bind(inTok, outTok, costMicro, usageId).run();
 }

@@ -20,6 +20,8 @@ export interface Pricing {
   dailyGlobalCapEur: number;
   /** Per-user cap per UTC day (abuse guard, EUR of provider cost). */
   dailyUserCapEur: number;
+  /** Owner-side AI (contribution triage) per UTC day, inside the global cap (EUR). */
+  dailyAdminCapEur: number;
   /** Per-user requests per minute. */
   perMinute: number;
   /** Model prices (USD per 1M input / output tokens). */
@@ -39,6 +41,7 @@ export const DEFAULT_PRICING: Pricing = {
   creditPacks: { "credits_199": 1.99, "credits_499": 4.99, "credits_999": 9.99 },
   dailyGlobalCapEur: 15,
   dailyUserCapEur: 1.5,
+  dailyAdminCapEur: 1,
   perMinute: 20,
   modelPrices: { "gpt-6-luna": [0.10, 0.50], "gpt-6.2-sol": [2.0, 10.0], "gpt-6.2-astra": [5.0, 25.0] },
   slots: { cheap: "gpt-6-luna", mid: "gpt-6.2-sol", top: "gpt-6.2-astra" },

@@ -1,7 +1,7 @@
 import { Env, HttpError, body, id, json, now, sha256 } from "./util";
 import { Caller } from "./auth";
 import { costEur, pricing, toMicro } from "./pricing";
-import { reserve, settle, fail } from "./ledger";
+import { reserveSystem, settle, fail } from "./ledger";
 
 /**
  * Contributions: reusable templates users created (exercises, workouts, recipes, meals, foods/products, supplements).
@@ -80,7 +80,7 @@ export async function triage(env: Env, limit = 8): Promise<number> {
     const input = [{ role: "user", content: [{ type: "input_text", text: JSON.stringify({ kind: s.kind, title: s.title, locale: s.locale, payload: JSON.parse(s.payload), official_similar: similar.results, other_submissions_same_cluster: siblings.results.map((x: any) => x.title) }).slice(0, 24_000) }] }];
     let usageId: string | null = null;
     try {
-      ({ usageId } = await reserve(env, { ...p, dailyUserCapEur: p.dailyGlobalCapEur }, "owner:triage", "triage", "ADMIN", model, costEur(p, model, 8000, 1500)));
+      usageId = await reserveSystem(env, p, "triage", model, costEur(p, model, 8000, 1500));
     } catch { break; }  // global cap or no admin budget: stop for now
     try {
       const r = await fetch("https://api.openai.com/v1/responses", {

@@ -101,6 +101,12 @@ s, r = call("POST", "/v1/promotions/redeem", {"promoId": pid, "deviceHash": "dev
 s, r = call("GET", "/v1/admin/overview", who=OWNER); check("owner overview", s == 200 and "contribution" in r, r)
 print(json.dumps({k: r.get(k) for k in ("revenue", "ai", "contribution", "unitEconomics")}, indent=1) if s == 200 else "")
 s, r = call("GET", "/v1/admin/audit", who=OWNER); check("audit trail records admin actions", s == 200 and any(a["action"] == "release.publish" for a in r["items"]), "")
+# AI triage of pending contributions runs without any user allowance (system budget, ADMIN pillar)
+s, r = call("POST", "/v1/contributions", {"kind": "RECIPE", "title": "overnight oats w/ berries!!", "payload": {"title": "overnight oats", "ingredients": [{"text": "oats 60g"}]}}, U2)
+s, r = call("POST", "/v1/admin/triage", {}, OWNER); check("triage processes pending submissions", s == 200 and r.get("triaged", 0) >= 1, (s, r))
+s, r = call("GET", "/v1/admin/submissions?status=TRIAGED", who=OWNER)
+check("triaged submission carries an AI verdict", s == 200 and any(x.get("ai_verdict") for x in r.get("items", [])), str(r)[:300])
+
 # Content index: published releases listed with their hash; a rolled-back release disappears
 s, idx = call("GET", "/v1/content/index")
 check("content index lists published release", s == 200 and any(r["version"] == ver for r in idx["releases"]), idx)
