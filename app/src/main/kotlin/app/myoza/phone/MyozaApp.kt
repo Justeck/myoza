@@ -62,7 +62,7 @@ class MyozaApp : Application() {
         // Keep the watch's "today" card current when a session starts or ends on either device.
         container.scope.launch {
             container.sessions.newEvents.collect { evs ->
-                if (evs.any { it is SessionEvent.Ended || it is SessionEvent.Started }) runCatching { container.today.publishToday() }
+                if (evs.any { it is SessionEvent.Ended || it is SessionEvent.Started || it is SessionEvent.Discarded }) runCatching { container.today.publishToday() }
                 if (evs.any { it is SessionEvent.Ended || it is SessionEvent.Discarded } && container.accounts.active?.cloud == true) app.myoza.phone.account.CloudSyncWorker.request(this@MyozaApp)
             }
         }

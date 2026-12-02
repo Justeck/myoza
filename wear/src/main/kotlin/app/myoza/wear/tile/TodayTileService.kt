@@ -32,7 +32,7 @@ class TodayTileService : TileService() {
                 active != null -> Triple(getString(R.string.workout_active).uppercase(), active.plan.workoutName, "${active.totalCompletedWorkingSets}/${active.totalPlannedWorkingSets}")
                 today == null -> Triple("MYOZA", "—", getString(R.string.open_phone))
                 today.isRestDay -> Triple("MYOZA", getString(R.string.rest_day), today.nextWorkoutLabel ?: "")
-                else -> Triple(getString(R.string.today), today.workoutName ?: "", getString(R.string.ex_sets_min, today.plan?.exercises?.size ?: 0, today.plan?.exercises?.sumOf { it.sets.size } ?: 0, today.estimatedMinutes ?: 0))
+                else -> Triple(getString(R.string.today), today.workoutName ?: "", getString(R.string.ex_sets_min, today.plan?.exercises?.size ?: 0, today.plan?.exercises?.sumOf { it.sets.size } ?: 0, today.estimatedMinutes ?: today.plan?.let { app.myoza.wear.ui.SessionMinutes.fallback(it) } ?: 0))
             }
             fun text(t: String, size: Float, color: Int, bold: Boolean = false) = LayoutElementBuilders.Text.Builder().setText(t).setMaxLines(2)
                 .setFontStyle(LayoutElementBuilders.FontStyle.Builder().setSize(sp(size)).setColor(argb(color)).setWeight(if (bold) LayoutElementBuilders.FONT_WEIGHT_BOLD else LayoutElementBuilders.FONT_WEIGHT_NORMAL).build()).build()

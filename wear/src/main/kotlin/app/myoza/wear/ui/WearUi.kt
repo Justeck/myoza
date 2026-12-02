@@ -157,7 +157,7 @@ private fun HomeScreen(today: TodayPayload?, onStarted: () -> Unit) {
                     Text(stringResource(R.string.today), style = MaterialTheme.typography.labelSmall, color = pal.accent)
                     Text(today.workoutName ?: "", style = MaterialTheme.typography.titleLarge, color = pal.textPrimary, textAlign = TextAlign.Center, maxLines = 2, overflow = TextOverflow.Ellipsis)
                     val p = today.plan
-                    if (p != null) Text(stringResource(R.string.ex_sets_min, p.exercises.size, p.exercises.sumOf { it.sets.size }, today.estimatedMinutes ?: 0), style = MaterialTheme.typography.bodySmall, color = pal.textSecondary, textAlign = TextAlign.Center)
+                    if (p != null) Text(stringResource(R.string.ex_sets_min, p.exercises.size, p.exercises.sumOf { it.sets.size }, today.estimatedMinutes ?: SessionMinutes.fallback(p)), style = MaterialTheme.typography.bodySmall, color = pal.textSecondary, textAlign = TextAlign.Center)
                 }
             }
         }

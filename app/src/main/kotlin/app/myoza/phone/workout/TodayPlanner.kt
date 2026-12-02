@@ -154,7 +154,10 @@ class TodayPlanner(private val c: AppContainer) {
                     date = date.toString(), isRestDay = info.isRestDay && active == null,
                     workoutName = plan?.workoutName ?: info.workout?.name, focus = info.workout?.focus,
                     plan = plan, nextWorkoutLabel = info.nextWorkout?.let { "${info.nextDate?.dayOfWeek?.getDisplayName(java.time.format.TextStyle.SHORT, java.util.Locale.forLanguageTag(lang))?.uppercase(java.util.Locale.forLanguageTag(lang))} · ${it.name}" },
-                    estimatedMinutes = info.estimatedMinutes, activeSessionId = active?.sessionId, texts = texts,
+                    // Unscheduled sessions ("train anyway", library workouts): estimate from the workout actually running.
+                    estimatedMinutes = info.estimatedMinutes ?: plan?.let { pl ->
+                        c.programmes.current()?.workouts?.firstOrNull { it.id == pl.workoutId }?.let { SessionEstimator.totalMinutes(it, includeWellness = false) }
+                    }, activeSessionId = active?.sessionId, texts = texts,
                     settings = WatchSettings(units = s.units.name, repDetection = s.repDetection, haptics = s.haptics, themeId = s.themeId, language = lang, machineLanguage = s.machineLanguage),
                     generatedAt = System.currentTimeMillis(),
                     nutrition = runCatching { watchNutrition(date.toString()) }.getOrNull(),

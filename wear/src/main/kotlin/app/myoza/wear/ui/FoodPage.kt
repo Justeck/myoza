@@ -66,3 +66,11 @@ fun FoodPage(today: TodayPayload?) {
         sent?.let { item { Text(stringResource(R.string.logged_x, it), style = MaterialTheme.typography.bodySmall, color = pal.accent, textAlign = TextAlign.Center) } }
     }
 }
+
+/** Rough duration when the phone sent no estimate: each set plus its rest, rounded up to 5 minutes. */
+object SessionMinutes {
+    fun fallback(p: app.myoza.domain.session.SessionPlan): Int {
+        val sec = p.exercises.sumOf { e -> e.sets.size * (45 + e.restSec) }
+        return ((sec / 60 + 4) / 5) * 5
+    }
+}
