@@ -22,6 +22,9 @@ Real = exercised on the physical devices or live infrastructure. Mock = simulate
 - **Release size**: phone 67.0 MB (food DB with 9-language names: 37.6 MB raw, 9.2 MB compressed), watch 4.3 MB (limit 128 MB).
 - **Verified on the S24 / Watch Ultra on 2 Dec (real)**: recipe pack download from content.myoza.app (1,861 recipes in 7 packs, photos), week plan + shopping list, meal photo from gallery (salmon/quinoa/asparagus → 550 kcal), saved meals (save + one-tap log), Myoza Connect file import (3 items) and export (52 KB), coach answers using nutrition context (protein, caffeine), phone↔watch start/begin/discard sync (watch returns to rest day), exercise "Make it mine" with illustration kept.
 - **Tests**: 59 unit tests + 4 instrumented (S24) + 51 API checks, all passing.
+- **Firebase project `myoza-app`** (2 Dec): new project under the Myoza name, EU (`eur3`); both accounts imported with their original user ids and password hashes (sign-in with the existing password verified), Firestore copied and checksum-verified, Worker/console/app switched, cloud sync verified on the S24.
+- **Release signing**: new key `CN=Myoza` (release APKs in `dist/Myoza-*-0.5.0.apk`).
+- **Personal seed**: `~/.myoza/personal-assets/seed/personal.myoza` (the file still had the old extension, so new installs skipped the owner's personal setup — fixed).
 - **Fixed today**: watch kept a discarded workout; "~0 min" on watch for unscheduled sessions; coach missing caffeine; production contribution triage never ran (needed a user allowance); exercise edits dropped fork data; deep links on cold start.
 
 
@@ -44,7 +47,6 @@ Real = exercised on the physical devices or live infrastructure. Mock = simulate
 - Samsung Health → Health Connect data over several days on the S24 Ultra.
 - Real store purchases (no developer accounts yet; SANDBOX purchases only).
 - Google sign-in in production (code ready, provider not enabled).
-- Firebase production project `myoza-app` (display name Myoza, EU) is live; the id is permanent and cannot be renamed.
 
 ## Next
 - Human review of machine-translated strings (8 languages).

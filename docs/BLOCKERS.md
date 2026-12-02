@@ -62,7 +62,7 @@ Format: problem · cause · attempts · alternatives · needed from owner · aff
 - **Needed from owner:** the scripted ~20–30 min home session (docs/TESTING.md), then a gym session.
 
 ## Resolved
-- B5 Firebase project — created 1 Dec 2026: `myoza-app` (Spark/free, no Analytics), Android app `app.myoza`, Firestore in `eur3`, Email/Password auth, rules deployed. Config in `~/.myoza/firebase.properties` (not in git).
+- B5 Firebase project — `myoza-app` (recreated 2 Dec 2026 under the Myoza name; accounts and data migrated with the same user ids) (Spark/free, no Analytics), Android app `app.myoza`, Firestore in `eur3`, Email/Password auth, rules deployed. Config in `~/.myoza/firebase.properties` (not in git).
 - Android 17 blocks apps from reaching local-network addresses (the Firebase emulator host) unless `ACCESS_LOCAL_NETWORK` is granted — debug-only permission added.
 - Cloud restore on the same physical device skipped the download (device-id check) and could overwrite the backup with an empty state — pull is now driven by timestamps only, and uploads refuse to replace a real backup with an empty phone.
 - Signing in then restarting immediately could lose the Firebase session / account record — synchronous account save and a short non-blocking pause before restart.

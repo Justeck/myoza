@@ -1,7 +1,7 @@
 // Myoza owner console. Talks only to api.myoza.app with the owner's Firebase ID token (verified server-side).
 const API = "https://api.myoza.app";
 firebase.initializeApp({
-  apiKey: "__FIREBASE_WEB_API_KEY__", authDomain: "myoza-app.firebaseapp.com", projectId: "myoza-app", appId: "1:816035250328:web:7705a1648abc28da29d0ed",
+  apiKey: "__FIREBASE_WEB_API_KEY__", authDomain: "myoza-app.firebaseapp.com", projectId: "myoza-app", appId: "1:553216736728:web:9502d3428a95c00e1b86ad",
 });
 const auth = firebase.auth();
 const $ = (id) => document.getElementById(id);

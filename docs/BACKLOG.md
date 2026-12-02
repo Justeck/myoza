@@ -7,7 +7,7 @@ Status: **implementation paused** (owner's instruction, 2026-12-01) until the nu
 
 | Topic | Decision (date) |
 |---|---|
-| Name / package | Rename Myoza → **Myoza**, applicationId → `app.myoza` now (2026-12-01). Migration must not lose data (cloud backup → new package → restore, watch too; old app removed only after verification). |
+| Name / package | **Myoza**, applicationId `app.myoza` (2026-12-01). Migration must not lose data (cloud backup → new package → restore, watch too; old app removed only after verification). Firebase moved to project `myoza-app` on 2026-12-02 (accounts with original user ids and password hashes, Firestore copied and verified). |
 | Free tier | Everything that runs economically on-device stays free forever: workout tracking, exercise guides, watch, programme creation, local progression, food tracking, recipes, local recommendations, analytics. Cancelling never locks a user out of their own records. |
 | BYOK | Kept for OpenAI / Claude / Gemini, no Myoza fee, Economy + Max tiers. Smaller but clearly accessible section in onboarding and Settings. No Myoza pricing shown on the BYOK path. |
 | Managed AI | Subscription, intended **€3.99/month** on Google Play and App Store, covers fitness + nutrition AI. Includes a monthly AI allowance sized so each regular subscriber leaves **≥ €0.50 contribution profit** after VAT, store commission, AI cost and attributable operating cost. Parameters (VAT per region, store fee, op-cost allocation, FX, provider prices, target profit) are configurable in the owner console. An allowance announced for a paid period is never reduced mid-period. |
@@ -118,7 +118,7 @@ Details, research and defaults: [NUTRITION_PLAN.md](NUTRITION_PLAN.md). Items ma
 - P2 Cost benchmarks: light / typical / heavy / extreme user scenarios across fitness + nutrition AI, admin dashboard integration.
 - P3 Financial console: revenue, store proceeds, AI spend by pillar/provider, contribution profit, free/BYOK/managed cohorts, promotions, refunds, infra, projections, risks; reconciliation of provider usage and verified store transactions.
 - P4 Gateway safeguards: server-side ledger, cost reservation before each request, per-user and global caps, provider-side hard limits (OpenAI project hard limit), idempotent purchase handling.
-- P5 Myoza Connect / structured imports extended to nutrition and personal content (scoped, no admin or raw personal-data exposure). Note: the earlier "remove Myoza Connect" request removed the old MCP server; Connect returns as scoped structured import.
+- P5 Myoza Connect / structured imports extended to nutrition and personal content (scoped, no admin or raw personal-data exposure). Note: the earlier "remove Connect" request removed the old MCP server; Connect returns as scoped structured import.
 - P6 Navigation/design rethink for one coherent product (AMOLED black + orange default, themes, animations, 9 languages, accessibility kept).
 - P7 Store compliance for the expanded scope (health/nutrition claims, UGC rules only if content becomes user-to-user, subscriptions, consumables, account deletion).
 
