@@ -32,9 +32,29 @@ object WearPaths {
     const val FOOD = "/rm/food"
     const val CAP_PHONE = "myoza_phone"
     const val CAP_WATCH = "myoza_watch"
+    /**
+     * Phone↔watch protocol. Messages only ever gain optional fields, so both sides stay compatible; bump only for a
+     * breaking change, and raise [MIN_PEER_PROTOCOL] to the oldest peer protocol this build still works with.
+     */
     const val PROTOCOL_VERSION = 1
+    const val MIN_PEER_PROTOCOL = 1
 
     fun eventPath(sessionId: String, eventId: String) = "$EVENT_PREFIX$sessionId/$eventId"
+}
+
+/** Version of the app on the other device (watch → phone in PING, phone → watch in [TodayPayload]). */
+@Serializable
+data class PeerInfo(
+    val protocol: Int = 1,
+    val minPeerProtocol: Int = 1,
+    val build: Int = 0,
+    val version: String = "",
+    val dataVersion: Int = 1,
+) {
+    /** This device should be updated: the peer no longer works with our protocol. */
+    fun requiresUpdateOfMe(): Boolean = WearPaths.PROTOCOL_VERSION < minPeerProtocol
+    /** The peer should be updated: we no longer work with its protocol. */
+    fun requiresUpdateOfPeer(): Boolean = protocol < WearPaths.MIN_PEER_PROTOCOL
 }
 
 @Serializable
@@ -68,6 +88,8 @@ data class TodayPayload(
     val generatedAt: Long,
     /** Today's food summary for the watch food page (null when nutrition is not used yet). */
     val nutrition: WatchNutrition? = null,
+    /** The phone app's version (null from phones older than 0.5.1). */
+    val phone: PeerInfo? = null,
 )
 
 @Serializable

@@ -1,6 +1,6 @@
 # Myoza — build status
 
-_Last updated 2 Dec 2026, version 0.5.0 (Myoza)._
+_Last updated 2 Dec 2026, version 0.5.1 (Myoza)._
 
 ## 0.5.0 — Myoza: nutrition, personal content, managed AI (verified on the S24 Ultra + Galaxy Watch Ultra)
 Real = exercised on the physical devices or live infrastructure. Mock = simulated; never reported as real.
@@ -13,6 +13,7 @@ Real = exercised on the physical devices or live infrastructure. Mock = simulate
 - **Optional modules** (off by default): alcohol & caffeine, fasting window, eating out, cycle-aware coaching. Real (UI + logging).
 - **Cycle tracking** (optional module, 2 Dec): start/end periods with undo, edit/delete any period, month calendar (logged, expected, fertile/ovulation estimates), day log (flow, 14 symptoms, energy, note), averages and regularity, phase tips, reminder before the expected start (generic text on the lock screen), coach sees the phase only if allowed, delete-all. 11 unit tests; start → remove → undo, day log and settings verified on the S24. Earlier single-button data migrates automatically.
 - **Cycle import from Samsung Health / Health Connect** (2 Dec): read-only, opt-in from the Cycle screen; periods and flow merge with own entries (own entries win, removed imports stay removed), automatic re-import in the background. Real Health Connect read path verified on the emulator with SIMULATED records (instrumented test, emulator-only); permission screen and the decline path verified on the S24. Allowing access on the S24 is left to the owner.
+- **Version compatibility (0.5.1)**: lenient decoding everywhere (unknown fields, enum values and event types never fatal), unknown fields preserved on write, older installs never overwrite a cloud backup from a newer one (`dataVersion`), backups from before the rename restore, phone↔watch version exchange with "update the watch/phone" notices, server `/v1/config` + `426 update_required` (account deletion always allowed), update notice on Today. Fixture suite per release (`compat/0.5.1`), CompatTest (7) + WearCompatTest (4) + 6 API checks. Fixed: signing in with a 0.4.x backup failed with "Couldn't download your data". See docs/COMPATIBILITY.md.
 - **Coach**: sees training, recovery, nutrition, supplements and user-logged medications; reports include nutrition.
 - **Personal content**: My library, Make it mine for recipes/workouts, start a saved workout, use a saved programme, private share links (90 days, revocable). Real end to end (link created, opened, saved).
 - **Contributions**: templates sent to the review queue by default (disclosed, global switch, per-item private); AI triage + owner console. Backend tested (51/51 API checks); production triage verified.

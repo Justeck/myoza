@@ -1357,4 +1357,12 @@
     <string name="cycle_hc_denied">Permission not granted. You can allow it any time in Health Connect.</string>
     <string name="cycle_from_hc">Health Connect</string>
     <string name="cycle_hc_open">Open Health Connect</string>
+    <!-- Version compatibility -->
+    <string name="update_required">This version of Myoza is no longer supported for cloud features. Update to keep backing up and using Myoza AI. Everything on this phone keeps working.</string>
+    <string name="update_cloud_newer">Your data was last saved by a newer version of Myoza (%1$s). Update this phone to keep backing up; nothing has been overwritten.</string>
+    <string name="update_watch">Update Myoza on your watch to keep it in sync with this phone (Play Store on the watch).</string>
+    <string name="update_phone_for_watch">Your watch has a newer Myoza than this phone. Update Myoza here to keep them in sync.</string>
+    <string name="update_available">A new version of Myoza (%1$s) is available.</string>
+    <string name="update_button">Update</string>
+    <string name="update_later">Later</string>
 </resources>

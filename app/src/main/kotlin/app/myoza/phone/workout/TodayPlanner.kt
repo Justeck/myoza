@@ -161,6 +161,8 @@ class TodayPlanner(private val c: AppContainer) {
                     settings = WatchSettings(units = s.units.name, repDetection = s.repDetection, haptics = s.haptics, themeId = s.themeId, language = lang, machineLanguage = s.machineLanguage),
                     generatedAt = System.currentTimeMillis(),
                     nutrition = runCatching { watchNutrition(date.toString()) }.getOrNull(),
+                    phone = app.myoza.sync.PeerInfo(app.myoza.sync.WearPaths.PROTOCOL_VERSION, app.myoza.sync.WearPaths.MIN_PEER_PROTOCOL,
+                        app.myoza.phone.BuildConfig.VERSION_CODE, app.myoza.phone.BuildConfig.VERSION_NAME, app.myoza.domain.compat.Compat.DATA_VERSION),
                 ),
             )
         } catch (t: Throwable) {

@@ -1,5 +1,6 @@
 package app.myoza.phone.ui.coach
 
+import app.myoza.domain.compat.decodeLenient
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -102,8 +103,8 @@ fun ReportScreen(nav: NavHostController, reportId: String) {
             // ---- AI layer
             item {
                 when (report.aiStatus) {
-                    "DONE" -> if (report.type == ReportService.TYPE_WORKOUT) runCatching { MyozaJson.decodeFromString(WorkoutAiReport.serializer(), report.aiText!!) }.getOrNull()?.let { AiWorkout(it, report.aiModel) }
-                    else runCatching { MyozaJson.decodeFromString(WeeklyAiReport.serializer(), report.aiText!!) }.getOrNull()?.let { AiWeekly(it, report.aiModel) }
+                    "DONE" -> if (report.type == ReportService.TYPE_WORKOUT) runCatching { MyozaJson.decodeLenient(WorkoutAiReport.serializer(), report.aiText!!) }.getOrNull()?.let { AiWorkout(it, report.aiModel) }
+                    else runCatching { MyozaJson.decodeLenient(WeeklyAiReport.serializer(), report.aiText!!) }.getOrNull()?.let { AiWeekly(it, report.aiModel) }
                     "PENDING" -> RmCard {
                         var slow by remember { mutableStateOf(false) }
                         LaunchedEffect(report.id) { kotlinx.coroutines.delay(25_000); slow = true }
@@ -122,8 +123,8 @@ fun ReportScreen(nav: NavHostController, reportId: String) {
             }
             // ---- deterministic local layer (always available)
             item {
-                if (report.type == ReportService.TYPE_WORKOUT) runCatching { MyozaJson.decodeFromString(WorkoutSummary.serializer(), report.localJson) }.getOrNull()?.let { LocalWorkout(it, nav) }
-                else runCatching { MyozaJson.decodeFromString(WeeklySummary.serializer(), report.localJson) }.getOrNull()?.let { LocalWeekly(it) }
+                if (report.type == ReportService.TYPE_WORKOUT) runCatching { MyozaJson.decodeLenient(WorkoutSummary.serializer(), report.localJson) }.getOrNull()?.let { LocalWorkout(it, nav) }
+                else runCatching { MyozaJson.decodeLenient(WeeklySummary.serializer(), report.localJson) }.getOrNull()?.let { LocalWeekly(it) }
             }
         }
     }

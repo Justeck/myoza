@@ -1,5 +1,6 @@
 package app.myoza.phone.i18n
 
+import app.myoza.domain.compat.decodeLenient
 import android.content.Context
 import app.myoza.domain.MyozaJson
 import app.myoza.domain.model.ExerciseText
@@ -18,7 +19,7 @@ class ExerciseTexts(private val context: Context) : ExerciseTextProvider {
     private fun load(lang: String): Map<String, ExerciseText> = cache.getOrPut(lang) {
         runCatching {
             context.assets.open("exercises/$lang.json").bufferedReader().use { r ->
-                MyozaJson.decodeFromString(MapSerializer(String.serializer(), ExerciseText.serializer()), r.readText())
+                MyozaJson.decodeLenient(MapSerializer(String.serializer(), ExerciseText.serializer()), r.readText())
             }
         }.getOrDefault(emptyMap())
     }
@@ -29,7 +30,7 @@ class ExerciseTexts(private val context: Context) : ExerciseTextProvider {
     private fun loadRep(lang: String): Map<String, ExerciseText> = repCache.getOrPut(lang) {
         runCatching {
             context.assets.open("repdb/text/$lang.json").bufferedReader().use { r ->
-                MyozaJson.decodeFromString(MapSerializer(String.serializer(), ExerciseText.serializer()), r.readText())
+                MyozaJson.decodeLenient(MapSerializer(String.serializer(), ExerciseText.serializer()), r.readText())
             }
         }.getOrDefault(emptyMap())
     }

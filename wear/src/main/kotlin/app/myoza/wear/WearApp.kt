@@ -37,7 +37,10 @@ class WearContainer(app: Application) {
         runCatching { workout.reconcile() }
     }
 
-    suspend fun pingPhone() = sync.sendMessage(WearPaths.PING, ByteArray(0), WearPaths.CAP_PHONE)
+    /** Pings the phone with this watch app's version so each side can tell when the other needs an update. */
+    suspend fun pingPhone() = sync.sendMessage(WearPaths.PING, app.myoza.domain.MyozaWireJson.encodeToString(app.myoza.sync.PeerInfo.serializer(),
+        app.myoza.sync.PeerInfo(WearPaths.PROTOCOL_VERSION, WearPaths.MIN_PEER_PROTOCOL, BuildConfig.VERSION_CODE, BuildConfig.VERSION_NAME,
+            app.myoza.domain.compat.Compat.DATA_VERSION)).toByteArray(), WearPaths.CAP_PHONE)
 
     companion object { const val KEY_TODAY = "today" }
 }

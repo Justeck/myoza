@@ -7,6 +7,10 @@ routes = [{ pattern = "api.myoza.app", custom_domain = true }]
 [vars]
 FIREBASE_PROJECT_ID = "myoza-app"
 ENVIRONMENT = "development"
+# Version handshake (see docs/COMPATIBILITY.md). MIN only rises for security or billing breaks.
+MIN_APP_BUILD = "1"
+LATEST_APP_BUILD = "9"
+LATEST_APP_VERSION = "0.5.1"
 
 [[d1_databases]]
 binding = "DB"

@@ -1279,6 +1279,13 @@
     <string name="cycle_hc_denied">Autorizzazione non concessa. Puoi concederla in qualsiasi momento in Health Connect.</string>
     <string name="cycle_from_hc">Health Connect</string>
     <string name="cycle_hc_open">Apri Health Connect</string>
+    <string name="update_required">Questa versione di Myoza non supporta più le funzioni cloud. Aggiorna l’app per continuare a fare backup e a usare Myoza AI. Su questo telefono tutto continua a funzionare.</string>
+    <string name="update_cloud_newer">L’ultimo salvataggio dei tuoi dati è stato fatto con una versione più recente di Myoza (%1$s). Aggiorna l’app su questo telefono per continuare a fare backup. Nessun dato è stato sovrascritto.</string>
+    <string name="update_watch">Aggiorna Myoza dal Play Store dell’orologio per mantenerlo sincronizzato con questo telefono.</string>
+    <string name="update_phone_for_watch">Sull’orologio è installata una versione più recente di Myoza. Aggiorna Myoza su questo telefono per mantenere i due dispositivi sincronizzati.</string>
+    <string name="update_available">È disponibile una nuova versione di Myoza (%1$s).</string>
+    <string name="update_button">Aggiorna</string>
+    <string name="update_later">Più tardi</string>
     <plurals name="n_sets">
         <item quantity="one">%d serie</item>
         <item quantity="other">%d serie</item>
@@ -1308,11 +1315,11 @@
         <item quantity="other">Le prossime mestruazioni potrebbero iniziare tra circa %d giorni.</item>
     </plurals>
     <plurals name="cycle_hc_imported">
-        <item quantity="one">Importato %d episodio di mestruazioni</item>
-        <item quantity="other">Importati %d episodi di mestruazioni</item>
+        <item quantity="one">%d periodo mestruale importato</item>
+        <item quantity="other">%d periodi mestruali importati</item>
     </plurals>
     <plurals name="cycle_hc_days">
-        <item quantity="one">Flusso aggiunto a %d giorno</item>
-        <item quantity="other">Flusso aggiunto a %d giorni</item>
+        <item quantity="one">Flusso aggiunto per %d giorno</item>
+        <item quantity="other">Flusso aggiunto per %d giorni</item>
     </plurals>
 </resources>

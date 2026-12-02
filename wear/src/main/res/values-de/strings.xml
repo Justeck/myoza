@@ -63,4 +63,6 @@
     <string name="supplements">Supplements</string>
     <string name="mark_taken">Einnahme bestätigen</string>
     <string name="logged_x">Erfasst: %1$s</string>
+    <string name="update_watch_app">Aktualisiere Myoza auf dieser Uhr, damit sie mit deinem Smartphone synchron bleibt.</string>
+    <string name="update_phone_app">Aktualisiere Myoza auf deinem Smartphone, damit es mit dieser Uhr synchron bleibt.</string>
 </resources>

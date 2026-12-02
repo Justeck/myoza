@@ -1,5 +1,7 @@
 package app.myoza.data.repo
 
+import app.myoza.domain.compat.encodePreserving
+import app.myoza.domain.compat.decodeLenient
 import app.myoza.data.db.*
 import app.myoza.data.settings.AppSettings
 import app.myoza.domain.MyozaJson
@@ -15,9 +17,10 @@ import java.util.UUID
 
 /** Typed JSON documents stored in the kv table. */
 class KvStore(private val dao: KvDao, private val clock: () -> Long = System::currentTimeMillis) {
-    suspend fun <T> get(key: String, ser: KSerializer<T>): T? = dao.get(key)?.let { runCatching { MyozaJson.decodeFromString(ser, it.value) }.getOrNull() }
-    fun <T> observe(key: String, ser: KSerializer<T>): Flow<T?> = dao.observe(key).map { e -> e?.let { runCatching { MyozaJson.decodeFromString(ser, it.value) }.getOrNull() } }
-    suspend fun <T> put(key: String, ser: KSerializer<T>, value: T) = dao.put(KvEntity(key, MyozaJson.encodeToString(ser, value), clock()))
+    suspend fun <T> get(key: String, ser: KSerializer<T>): T? = dao.get(key)?.let { runCatching { MyozaJson.decodeLenient(ser, it.value) }.getOrNull() }
+    fun <T> observe(key: String, ser: KSerializer<T>): Flow<T?> = dao.observe(key).map { e -> e?.let { runCatching { MyozaJson.decodeLenient(ser, it.value) }.getOrNull() } }
+    /** Keeps fields a newer app version stored under [key] that this build does not know (forward compatibility). */
+    suspend fun <T> put(key: String, ser: KSerializer<T>, value: T) = dao.put(KvEntity(key, MyozaJson.encodePreserving(ser, value, dao.get(key)?.value), clock()))
     suspend fun getString(key: String): String? = dao.get(key)?.value
     suspend fun putString(key: String, value: String) = dao.put(KvEntity(key, value, clock()))
 }
@@ -48,7 +51,7 @@ data class ProgrammeVersion(
 )
 
 class ProgrammeRepository(private val dao: ProgrammeDao, private val profiles: ProfileRepository, private val clock: () -> Long = System::currentTimeMillis) {
-    private fun ProgrammeVersionEntity.toModel() = ProgrammeVersion(rowId, MyozaJson.decodeFromString(ProgrammeDefinition.serializer(), json), createdAt, source, summary, rationale, active)
+    private fun ProgrammeVersionEntity.toModel() = ProgrammeVersion(rowId, MyozaJson.decodeLenient(ProgrammeDefinition.serializer(), json), createdAt, source, summary, rationale, active)
 
     val active: Flow<ProgrammeDefinition?> = dao.observeActive().map { it?.toModel()?.programme }
     val versions: Flow<List<ProgrammeVersion>> = dao.observeAll().map { list -> list.map { it.toModel() } }
@@ -93,12 +96,12 @@ class MachineRepository(private val dao: MachineDao, private val clock: () -> Lo
 class BodyRepository(private val dao: BodyDao, private val clock: () -> Long = System::currentTimeMillis) {
     val measurements = dao.observeMeasurements()
     val photos = dao.observePhotos()
-    val scales: Flow<List<ScaleProfile>> = dao.observeScales().map { l -> l.map { MyozaJson.decodeFromString(ScaleProfile.serializer(), it.json) } }
+    val scales: Flow<List<ScaleProfile>> = dao.observeScales().map { l -> l.map { MyozaJson.decodeLenient(ScaleProfile.serializer(), it.json) } }
     fun observeLatest(kind: String) = dao.observeLatest(kind)
     suspend fun latest(kind: String) = dao.latest(kind)
     suspend fun allMeasurements() = dao.measurements()
     suspend fun saveScale(s: ScaleProfile) = dao.upsertScale(ScaleProfileEntity(s.id, MyozaJson.encodeToString(ScaleProfile.serializer(), s), s.archived, clock()))
-    suspend fun scaleList(): List<ScaleProfile> = dao.scales().map { MyozaJson.decodeFromString(ScaleProfile.serializer(), it.json) }
+    suspend fun scaleList(): List<ScaleProfile> = dao.scales().map { MyozaJson.decodeLenient(ScaleProfile.serializer(), it.json) }
     suspend fun record(values: List<MeasurementEntity>) = dao.upsertMeasurements(values)
     suspend fun deleteGroup(groupId: String) = dao.deleteGroup(groupId)
     suspend fun deleteMeasurement(id: String) = dao.deleteMeasurement(id)

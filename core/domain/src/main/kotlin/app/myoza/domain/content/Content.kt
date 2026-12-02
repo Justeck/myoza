@@ -1,5 +1,6 @@
 package app.myoza.domain.content
 
+import app.myoza.domain.compat.decodeLenient
 import app.myoza.domain.MyozaJson
 import app.myoza.domain.model.ExerciseDefinition
 import app.myoza.domain.model.ExerciseSource
@@ -43,14 +44,14 @@ object Payloads {
         ContentKind.SUPPLEMENT, ContentKind.MEDICATION -> Supplement.serializer()
     }
 
-    fun exercise(json: String) = MyozaJson.decodeFromString(CustomExercise.serializer(), json)
-    fun workout(json: String) = MyozaJson.decodeFromString(WorkoutTemplate.serializer(), json)
-    fun programme(json: String) = MyozaJson.decodeFromString(ProgrammeDefinition.serializer(), json)
-    fun food(json: String) = MyozaJson.decodeFromString(Food.serializer(), json)
-    fun recipe(json: String) = MyozaJson.decodeFromString(Recipe.serializer(), json)
-    fun meal(json: String) = MyozaJson.decodeFromString(SavedMeal.serializer(), json)
-    fun mealPlan(json: String) = MyozaJson.decodeFromString(MealPlan.serializer(), json)
-    fun supplement(json: String) = MyozaJson.decodeFromString(Supplement.serializer(), json)
+    fun exercise(json: String) = MyozaJson.decodeLenient(CustomExercise.serializer(), json)
+    fun workout(json: String) = MyozaJson.decodeLenient(WorkoutTemplate.serializer(), json)
+    fun programme(json: String) = MyozaJson.decodeLenient(ProgrammeDefinition.serializer(), json)
+    fun food(json: String) = MyozaJson.decodeLenient(Food.serializer(), json)
+    fun recipe(json: String) = MyozaJson.decodeLenient(Recipe.serializer(), json)
+    fun meal(json: String) = MyozaJson.decodeLenient(SavedMeal.serializer(), json)
+    fun mealPlan(json: String) = MyozaJson.decodeLenient(MealPlan.serializer(), json)
+    fun supplement(json: String) = MyozaJson.decodeLenient(Supplement.serializer(), json)
 
     fun encode(e: CustomExercise) = MyozaJson.encodeToString(CustomExercise.serializer(), e)
     fun encode(w: WorkoutTemplate) = MyozaJson.encodeToString(WorkoutTemplate.serializer(), w)

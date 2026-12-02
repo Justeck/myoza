@@ -22,8 +22,8 @@ android {
         applicationId = "app.myoza"
         minSdk = 30
         targetSdk = 37
-        versionCode = 8
-        versionName = "0.5.0"
+        versionCode = 9
+        versionName = "0.5.1"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         buildConfigField("String", "DEV_OPENAI_KEY", "\"\"")
         buildConfigField("String", "FIREBASE_PROJECT_ID", "\"${fb("projectId")}\"")

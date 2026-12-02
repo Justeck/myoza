@@ -1,0 +1,36 @@
+{
+    "periods": [
+        {
+            "start": "2026-09-06",
+            "end": "2026-09-10"
+        },
+        {
+            "start": "2026-10-05",
+            "end": "2026-10-09"
+        },
+        {
+            "start": "2026-11-03"
+        }
+    ],
+    "days": [
+        {
+            "date": "2026-11-03",
+            "flow": "MEDIUM",
+            "symptoms": [
+                "CRAMPS",
+                "FATIGUE"
+            ],
+            "energy": 2,
+            "note": "note"
+        }
+    ],
+    "settings": {
+        "typicalCycle": 29,
+        "typicalPeriod": 5,
+        "showFertile": true,
+        "reminderDays": 1,
+        "coachSees": true,
+        "phaseTips": true
+    },
+    "ignoredImports": []
+}

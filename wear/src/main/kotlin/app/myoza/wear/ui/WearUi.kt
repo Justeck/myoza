@@ -141,6 +141,15 @@ private fun HomeScreen(today: TodayPayload?, onStarted: () -> Unit) {
         Column(Modifier.fillMaxSize().padding(pad).padding(horizontal = 22.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
             Mark()
             Spacer(Modifier.height(6.dp))
+            // Version check against the phone (docs/COMPATIBILITY.md): say which device needs updating.
+            today?.phone?.let { ph ->
+                val msg = when {
+                    ph.requiresUpdateOfMe() || ph.dataVersion > app.myoza.domain.compat.Compat.DATA_VERSION -> R.string.update_watch_app
+                    ph.requiresUpdateOfPeer() -> R.string.update_phone_app
+                    else -> null
+                }
+                if (msg != null) Text(stringResource(msg), style = MaterialTheme.typography.bodySmall, color = pal.warning, textAlign = TextAlign.Center, modifier = Modifier.padding(bottom = 4.dp))
+            }
             when {
                 today == null -> {
                     Text(stringResource(R.string.open_phone), style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center, color = pal.textSecondary)

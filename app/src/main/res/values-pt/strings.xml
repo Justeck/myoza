@@ -1279,6 +1279,13 @@
     <string name="cycle_hc_denied">Permissão não concedida. Você pode concedê-la a qualquer momento no Health Connect.</string>
     <string name="cycle_from_hc">Health Connect</string>
     <string name="cycle_hc_open">Abrir Health Connect</string>
+    <string name="update_required">Esta versão do Myoza não é mais compatível com os recursos na nuvem. Atualize para continuar fazendo backups e usando a IA do Myoza. Tudo neste celular continua funcionando.</string>
+    <string name="update_cloud_newer">Seus dados foram salvos pela última vez em uma versão mais recente do Myoza (%1$s). Atualize o Myoza neste celular para continuar fazendo backups. Nenhum dado foi sobrescrito.</string>
+    <string name="update_watch">Atualize o Myoza pela Play Store do relógio para mantê-lo sincronizado com este celular.</string>
+    <string name="update_phone_for_watch">O Myoza no relógio está em uma versão mais recente que a deste celular. Atualize o app aqui para manter os dois sincronizados.</string>
+    <string name="update_available">Uma nova versão do Myoza (%1$s) está disponível.</string>
+    <string name="update_button">Atualizar</string>
+    <string name="update_later">Depois</string>
     <plurals name="n_sets">
         <item quantity="one">%d série</item>
         <item quantity="many">%d séries</item>
@@ -1300,9 +1307,9 @@
         <item quantity="other">Próxima menstruação em cerca de %d dias</item>
     </plurals>
     <plurals name="cycle_late">
-        <item quantity="one">Menstruação %d dia depois da sua média</item>
-        <item quantity="many">Menstruação %d dias depois da sua média</item>
-        <item quantity="other">Menstruação %d dias depois da sua média</item>
+        <item quantity="one">Menstruação %d dia além da sua média</item>
+        <item quantity="many">Menstruação %d dias além da sua média</item>
+        <item quantity="other">Menstruação %d dias além da sua média</item>
     </plurals>
     <plurals name="cycle_n_days">
         <item quantity="one">%d dia</item>
@@ -1320,8 +1327,8 @@
         <item quantity="other">%d menstruações importadas</item>
     </plurals>
     <plurals name="cycle_hc_days">
-        <item quantity="one">fluxo registrado em %d dia</item>
-        <item quantity="many">fluxo registrado em %d dias</item>
-        <item quantity="other">fluxo registrado em %d dias</item>
+        <item quantity="one">Fluxo registrado em %d dia</item>
+        <item quantity="many">Fluxo registrado em %d dias</item>
+        <item quantity="other">Fluxo registrado em %d dias</item>
     </plurals>
 </resources>

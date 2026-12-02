@@ -1,5 +1,6 @@
 package app.myoza.phone.content
 
+import app.myoza.domain.compat.decodeLenient
 import android.content.Context
 import android.content.Intent
 import app.myoza.domain.MyozaJson
@@ -74,7 +75,7 @@ object Sharing {
     }
 
     private fun decodeCheck(kind: ContentKind, json: String) {
-        MyozaJson.decodeFromString(Payloads.serializer(kind), json)
+        MyozaJson.decodeLenient(Payloads.serializer(kind), json)
         require(json.length < 60_000)
         MyozaJson.parseToJsonElement(json).jsonObject  // must be an object
     }

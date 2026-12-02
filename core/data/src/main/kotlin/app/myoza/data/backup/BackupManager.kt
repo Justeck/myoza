@@ -1,5 +1,6 @@
 package app.myoza.data.backup
 
+import app.myoza.domain.compat.decodeLenient
 import androidx.room.withTransaction
 import app.myoza.data.db.*
 import app.myoza.domain.MyozaJson
@@ -82,11 +83,9 @@ class BackupManager(private val db: MyozaDatabase, private val appVersion: Strin
      * Session projections are rebuilt afterwards by the caller via SessionRepository.refresh.
      */
     suspend fun import(json: String, preferNewer: Boolean = false): Pair<ImportResult, List<String>> {
-        val b = MyozaJson.decodeFromString(BackupV1.serializer(), json)
-        // Backups made before the product was renamed use the same schema under the former product name
-        // ("<name>-backup", version 1); accept them so older cloud and file backups still restore.
-        require(b.format == "myoza-backup" || (b.formatVersion == 1 && Regex("[a-z]+-backup").matches(b.format))) { "Not a Myoza backup" }
-        require(b.formatVersion <= 1) { "Backup was created by a newer Myoza version" }
+        val b = MyozaJson.decodeLenient(BackupV1.serializer(), json)
+        require(b.formatVersion <= app.myoza.domain.compat.Compat.BACKUP_FORMAT_VERSION) { "Backup was created by a newer Myoza version" }
+        require(app.myoza.domain.compat.Compat.isReadableBackup(b.format, b.formatVersion)) { "Not a Myoza backup" }
         var sessions = emptyList<String>()
         db.withTransaction {
             // preferNewer (cloud merge): keep whichever side changed a setting last.

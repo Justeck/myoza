@@ -31,6 +31,7 @@ shared Kotlin modules, a Cloudflare backend (`backend/cloudflare`) and web proje
 8. AI is optional: every AI feature needs a deterministic local fallback. Nutrition numbers always come from the engine; AI only names foods and estimates portions.
 9. Licences: RepDB data is in-app only (never redistributed, no generative AI on its images, attribution kept); Open Food Facts stays a separate ODbL layer; recipes only from licensed/public-domain sources or Myoza originals.
 10. Spending: every script AI call goes through `scripts/ai_budget.py` (shared ledger, daily cap). Provider keys for Myoza AI live only in Worker secrets, never in the app. Store billing only — no web payments.
+11. Compatibility: every Myoza version must work with every other (old watch + new phone, older install restoring a newer backup, old app on the server). Formats only grow; follow `docs/COMPATIBILITY.md` (DATA_VERSION, lenient decoding, fixtures per release) for any change to stored or synced data, the watch protocol or the API.
 
 ## Build / test
 ```

@@ -1,5 +1,6 @@
 package app.myoza.domain.model
 
+import app.myoza.domain.compat.decodeLenient
 import app.myoza.domain.MyozaJson
 import kotlinx.serialization.Serializable
 
@@ -32,7 +33,7 @@ object CatalogLoader {
 
     /** @return number of catalogue exercises installed. */
     fun install(json: String): Int {
-        val f = MyozaJson.decodeFromString(CatalogFile.serializer(), json)
+        val f = MyozaJson.decodeLenient(CatalogFile.serializer(), json)
         val enrich: Map<String, ExerciseDefinition.() -> ExerciseDefinition> = f.curated.mapValues { (_, m) ->
             {
                 copy(

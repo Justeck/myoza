@@ -1279,6 +1279,13 @@
     <string name="cycle_hc_denied">Kein Zugriff. Du kannst ihn jederzeit in Health Connect erlauben.</string>
     <string name="cycle_from_hc">Health Connect</string>
     <string name="cycle_hc_open">Health Connect öffnen</string>
+    <string name="update_required">Diese Version von Myoza unterstützt keine Cloud-Funktionen mehr. Aktualisiere Myoza, um weiterhin Backups zu erstellen und Myoza AI zu nutzen. Auf diesem Handy funktioniert alles wie gewohnt.</string>
+    <string name="update_cloud_newer">Deine Daten wurden zuletzt mit einer neueren Version von Myoza (%1$s) gespeichert. Aktualisiere Myoza auf diesem Handy, um weiterhin Backups zu erstellen. Es wurde nichts überschrieben.</string>
+    <string name="update_watch">Aktualisiere Myoza im Play Store auf deiner Uhr, damit sie mit diesem Handy synchron bleibt.</string>
+    <string name="update_phone_for_watch">Auf deiner Uhr läuft eine neuere Version von Myoza. Aktualisiere Myoza auf diesem Handy, damit beide Geräte synchron bleiben.</string>
+    <string name="update_available">Eine neue Version von Myoza (%1$s) ist verfügbar.</string>
+    <string name="update_button">Aktualisieren</string>
+    <string name="update_later">Später</string>
     <plurals name="n_sets">
         <item quantity="one">%d Satz</item>
         <item quantity="other">%d Sätze</item>

@@ -1,5 +1,6 @@
 package app.myoza.data.repo
 
+import app.myoza.domain.compat.decodeLenient
 import app.myoza.data.db.SessionDao
 import app.myoza.data.db.SessionEntity
 import app.myoza.data.db.SessionEventEntity
@@ -26,7 +27,9 @@ class SessionRepository(private val dao: SessionDao) {
     val newEvents: SharedFlow<List<SessionEvent>> = _newEvents
 
     fun encode(e: SessionEvent): String = MyozaJson.encodeToString(SessionEvent.serializer(), e)
-    fun decode(json: String): SessionEvent = MyozaJson.decodeFromString(SessionEvent.serializer(), json)
+    fun decode(json: String): SessionEvent = MyozaJson.decodeLenient(SessionEvent.serializer(), json)
+    /** Events of a type this build does not know (written by a newer version) are skipped, never fatal; the raw row is kept. */
+    fun decodeOrNull(json: String): SessionEvent? = runCatching { decode(json) }.getOrNull()
 
     suspend fun append(vararg events: SessionEvent): List<SessionEvent> = append(events.toList())
 
@@ -44,19 +47,19 @@ class SessionRepository(private val dao: SessionDao) {
         inserted
     }
 
-    suspend fun events(sessionId: String): List<SessionEvent> = dao.events(sessionId).map { decode(it.json) }
+    suspend fun events(sessionId: String): List<SessionEvent> = dao.events(sessionId).mapNotNull { decodeOrNull(it.json) }
     suspend fun state(sessionId: String): SessionState? = SessionReducer.replay(events(sessionId))
     suspend fun maxLamport(): Long = dao.maxLamport() ?: 0L
-    suspend fun unsynced(): List<SessionEvent> = dao.unsynced().map { decode(it.json) }
+    suspend fun unsynced(): List<SessionEvent> = dao.unsynced().mapNotNull { decodeOrNull(it.json) }
     suspend fun markSynced(ids: List<String>) { if (ids.isNotEmpty()) dao.markSynced(ids) }
 
     @OptIn(ExperimentalCoroutinesApi::class)
     val activeState: Flow<SessionState?> = dao.observeActive().map { it?.sessionId }.distinctUntilChanged().flatMapLatest { id ->
-        if (id == null) flowOf(null) else dao.observeEvents(id).map { rows -> SessionReducer.replay(rows.map { decode(it.json) }) }
+        if (id == null) flowOf(null) else dao.observeEvents(id).map { rows -> SessionReducer.replay(rows.mapNotNull { decodeOrNull(it.json) }) }
     }
 
     @OptIn(ExperimentalCoroutinesApi::class)
-    fun observeState(sessionId: String): Flow<SessionState?> = dao.observeEvents(sessionId).map { rows -> SessionReducer.replay(rows.map { decode(it.json) }) }
+    fun observeState(sessionId: String): Flow<SessionState?> = dao.observeEvents(sessionId).map { rows -> SessionReducer.replay(rows.mapNotNull { decodeOrNull(it.json) }) }
 
     suspend fun activeSession(): SessionEntity? = dao.active()
     val completedSessions: Flow<List<SessionEntity>> = dao.observeCompleted()

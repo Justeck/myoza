@@ -1,5 +1,6 @@
 package app.myoza.phone.account
 
+import app.myoza.domain.compat.decodeLenient
 import app.myoza.domain.MyozaJson
 import app.myoza.phone.BuildConfig
 import com.google.firebase.auth.FirebaseAuth
@@ -36,11 +37,14 @@ object MyozaApi {
 
     suspend fun call(method: String, path: String, body: String? = null, auth: Boolean = true): JsonObject = withContext(Dispatchers.IO) {
         val b = Request.Builder().url(BASE + path).header("User-Agent", "Myoza/${BuildConfig.VERSION_NAME} Android")
+            // Version handshake (docs/COMPATIBILITY.md): the server answers 426 when this build is no longer supported.
+            .header("X-Myoza-Build", BuildConfig.VERSION_CODE.toString()).header("X-Myoza-Data", app.myoza.domain.compat.Compat.DATA_VERSION.toString())
         if (auth) b.header("Authorization", "Bearer " + (token() ?: throw ApiException(401, "not_signed_in")))
         b.method(method, body?.toRequestBody(JSON))
         http.newCall(b.build()).execute().use { r ->
             val text = r.body.string()
             val json = runCatching { MyozaJson.parseToJsonElement(text).jsonObject }.getOrNull() ?: JsonObject(emptyMap())
+            if (r.code == 426) app.myoza.phone.compat.AppUpdate.required.value = true
             if (!r.isSuccessful) throw ApiException(r.code, json["error"]?.jsonPrimitive?.content ?: "http_${r.code}")
             json
         }
@@ -50,10 +54,10 @@ object MyozaApi {
     @Serializable data class Offer(val subscriptionPriceEur: Double, val monthlyAllowanceEur: Double, val creditPacks: Map<String, Double> = emptyMap())
     @Serializable data class Me(val plan: String = "FREE", val remainingEur: Double = 0.0, val buckets: List<Bucket> = emptyList(), val offer: Offer? = null)
 
-    suspend fun me(): Me = MyozaJson.decodeFromString(Me.serializer(), call("GET", "/v1/me").toString())
+    suspend fun me(): Me = MyozaJson.decodeLenient(Me.serializer(), call("GET", "/v1/me").toString())
 
     suspend fun verifyPurchase(platform: String, productId: String, token: String, country: String?): Me =
-        MyozaJson.decodeFromString(Me.serializer(), call("POST", "/v1/billing/verify", MyozaJson.encodeToString(JsonObject.serializer(),
+        MyozaJson.decodeLenient(Me.serializer(), call("POST", "/v1/billing/verify", MyozaJson.encodeToString(JsonObject.serializer(),
             JsonObject(mapOf("platform" to j(platform), "productId" to j(productId), "purchaseToken" to j(token), "country" to j(country ?: ""))))).toString())
 
     suspend fun contribute(kind: String, title: String, payload: JsonElement, originId: String?, barcode: String?, locale: String) =

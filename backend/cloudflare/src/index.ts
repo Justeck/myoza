@@ -17,6 +17,16 @@ export default {
     const m = req.method;
     try {
       if (path === "/v1/health") return json({ ok: true, env: env.ENVIRONMENT });
+      // Version handshake (public). Apps send X-Myoza-Build; old apps without it are always served (backward compatible).
+      const minBuild = Number(env.MIN_APP_BUILD ?? "0") || 0;
+      if (path === "/v1/config" && m === "GET") {
+        return json({ minBuild, latestBuild: Number(env.LATEST_APP_BUILD ?? "0") || 0, latestVersion: env.LATEST_APP_VERSION ?? null },
+          200, { "cache-control": "public, max-age=600" });
+      }
+      const build = Number(req.headers.get("x-myoza-build") ?? "");
+      // Below the minimum: ask for an update, but never block deleting an account or reading public content.
+      if (build && build < minBuild && !(path === "/v1/me" && m === "DELETE") && !path.startsWith("/v1/content/"))
+        return json({ error: "update_required", minBuild }, 426);
       if (path === "/v1/content/manifest" && m === "GET") {
         const r = await env.DB.prepare("SELECT version, sha256, min_app_version AS minAppVersion, published_at AS publishedAt FROM releases WHERE status = 'PUBLISHED' ORDER BY version DESC LIMIT 1").first();
         return json({ latest: r ?? null }, 200, { "cache-control": "public, max-age=300" });

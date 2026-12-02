@@ -134,5 +134,19 @@ s, r = call("DELETE", "/v1/me", who=D); check("account deletion succeeds", s == 
 s, r = call("GET", f"/v1/shares/{tok_d}", who=U2); check("deleted account's share links are gone", s == 404, s)
 s, r = call("GET", "/v1/shares", who=D); check("deleted account lists no links", s == 200 and r["shares"] == [], r)
 
+# Version handshake (docs/COMPATIBILITY.md). Run wrangler dev with --var MIN_APP_BUILD:5 to exercise the refusal.
+s, cfg = call("GET", "/v1/config"); check("config lists min and latest build", s == 200 and "minBuild" in cfg and "latestBuild" in cfg, cfg)
+mb = cfg.get("minBuild", 0) if isinstance(cfg, dict) else 0
+V = user(f"u-ver-{random.randint(1, 10**9)}")
+s, r = call("GET", "/v1/me", who=V); check("client without a version header is still served", s == 200, (s, r))
+s, r = call("GET", "/v1/me", who={**V, "x-myoza-build": str(max(mb, 1))}); check("current build is served", s == 200, (s, r))
+if mb > 1:
+    old = {**V, "x-myoza-build": str(mb - 1)}
+    s, r = call("GET", "/v1/me", who=old); check("build below minimum gets 426 update_required", s == 426 and r.get("error") == "update_required" and r.get("minBuild") == mb, (s, r))
+    s, r = call("GET", "/v1/content/index", who=old); check("old build can still read public content", s == 200, s)
+    s, r = call("DELETE", "/v1/me", who=old); check("old build can always delete its account", s == 200, (s, r))
+else:
+    print("SKIP minimum-build refusal (MIN_APP_BUILD <= 1)")
+
 print(f"\n{'ALL PASSED' if fails == 0 else str(fails) + ' FAILED'}")
 sys.exit(1 if fails else 0)

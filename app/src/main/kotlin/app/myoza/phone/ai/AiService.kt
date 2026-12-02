@@ -1,5 +1,6 @@
 package app.myoza.phone.ai
 
+import app.myoza.domain.compat.decodeLenient
 import android.util.Log
 import app.myoza.data.db.AiUsageEntity
 import app.myoza.data.settings.AiProvider
@@ -77,7 +78,7 @@ class AiService(private val c: AppContainer) {
                     @Suppress("UNCHECKED_CAST")
                     return AiOutcome.Ok(r.text as T, r.model, cost)
                 }
-                val decoded = runCatching { MyozaJson.decodeFromString(serializer, app.myoza.domain.connect.MyozaConnect.extractJson(r.text) ?: r.text) }
+                val decoded = runCatching { MyozaJson.decodeLenient(serializer, app.myoza.domain.connect.MyozaConnect.extractJson(r.text) ?: r.text) }
                 decoded.getOrNull()?.let { return AiOutcome.Ok(it, r.model, cost) }
                 Log.w(TAG, "Invalid structured output from $model for $task: ${decoded.exceptionOrNull()?.message}")
                 lastError = decoded.exceptionOrNull()

@@ -1279,6 +1279,13 @@
     <string name="cycle_hc_denied">Доступ не предоставлен. Его можно разрешить в Health Connect в любое время.</string>
     <string name="cycle_from_hc">Health Connect</string>
     <string name="cycle_hc_open">Открыть Health Connect</string>
+    <string name="update_required">Облачные функции больше не поддерживаются в этой версии Myoza. Обновите приложение, чтобы и дальше создавать резервные копии и пользоваться Myoza AI. Все функции на телефоне по-прежнему работают.</string>
+    <string name="update_cloud_newer">Ваши данные были сохранены в более новой версии Myoza (%1$s). Обновите приложение на этом телефоне, чтобы продолжить резервное копирование. Данные не были перезаписаны.</string>
+    <string name="update_watch">Чтобы часы и телефон продолжали синхронизироваться, обновите Myoza через Play Маркет на часах.</string>
+    <string name="update_phone_for_watch">На часах установлена более новая версия Myoza. Обновите приложение на телефоне, чтобы сохранить синхронизацию.</string>
+    <string name="update_available">Доступна новая версия Myoza (%1$s).</string>
+    <string name="update_button">Обновить</string>
+    <string name="update_later">Позже</string>
     <plurals name="n_sets">
         <item quantity="one">%d подход</item>
         <item quantity="few">%d подхода</item>
@@ -1316,10 +1323,10 @@
         <item quantity="other">%d дня</item>
     </plurals>
     <plurals name="notif_cycle_body">
-        <item quantity="one">Следующие месячные могут начаться примерно через %d день.</item>
-        <item quantity="few">Следующие месячные могут начаться примерно через %d дня.</item>
-        <item quantity="many">Следующие месячные могут начаться примерно через %d дней.</item>
-        <item quantity="other">Следующие месячные могут начаться примерно через %d дня.</item>
+        <item quantity="one">Месячные могут начаться примерно через %d день.</item>
+        <item quantity="few">Месячные могут начаться примерно через %d дня.</item>
+        <item quantity="many">Месячные могут начаться примерно через %d дней.</item>
+        <item quantity="other">Месячные могут начаться примерно через %d дня.</item>
     </plurals>
     <plurals name="cycle_hc_imported">
         <item quantity="one">Импортирован %d период менструации</item>

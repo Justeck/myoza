@@ -12,7 +12,7 @@ Guided workouts with honest progression, food tracking that respects your time, 
 <br/>
 
 [![CI](https://github.com/Justeck/myoza/actions/workflows/ci.yml/badge.svg)](https://github.com/Justeck/myoza/actions/workflows/ci.yml)
-![Version](https://img.shields.io/badge/version-0.5.0-FF6B1F)
+![Version](https://img.shields.io/badge/version-0.5.1-FF6B1F)
 ![Android](https://img.shields.io/badge/Android-11%2B-3DDC84?logo=android&logoColor=white)
 ![Wear OS](https://img.shields.io/badge/Wear%20OS-4%2B-4285F4?logo=wearos&logoColor=white)
 ![Kotlin](https://img.shields.io/badge/Kotlin-2.4-7F52FF?logo=kotlin&logoColor=white)
@@ -243,6 +243,7 @@ Release signing and installation on phone and watch: [docs/INSTALL.md](docs/INST
 | [Architecture](docs/ARCHITECTURE.md) | Modules, data flow and design decisions |
 | [Sync](docs/SYNC.md) | Phone ⇄ watch protocol and conflict handling |
 | [AI](docs/AI.md) · [AI costs](docs/AI_COSTS.md) | Providers, routing, managed AI, benchmarks |
+| [Compatibility](docs/COMPATIBILITY.md) | How phone, watch, cloud and server stay compatible across versions |
 | [Nutrition plan](docs/NUTRITION_PLAN.md) | Food data, engine, targets, recipes, decisions |
 | [Backend](docs/BACKEND.md) | Worker, ledger, accounts, console, security |
 | [Data & migrations](docs/DATA_AND_MIGRATIONS.md) | Schema rules and how to evolve them safely |

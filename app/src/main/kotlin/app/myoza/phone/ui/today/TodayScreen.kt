@@ -82,6 +82,7 @@ fun TodayScreen(nav: NavHostController) {
         contentPadding = PaddingValues(start = 18.dp, end = 18.dp, top = 8.dp, bottom = 96.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
+        item("update") { app.myoza.phone.ui.components.UpdateBanner() }
         item {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {

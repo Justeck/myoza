@@ -63,4 +63,6 @@
     <string name="supplements">补剂</string>
     <string name="mark_taken">服用后点一下</string>
     <string name="logged_x">已记录：%1$s</string>
+    <string name="update_watch_app">请更新此手表上的 Myoza，以保持与手机同步。</string>
+    <string name="update_phone_app">请更新手机上的 Myoza，以保持与此手表同步。</string>
 </resources>

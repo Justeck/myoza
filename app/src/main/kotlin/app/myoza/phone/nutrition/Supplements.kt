@@ -1,5 +1,6 @@
 package app.myoza.phone.nutrition
 
+import app.myoza.domain.compat.decodeLenient
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
@@ -38,7 +39,7 @@ class Supplements(private val c: AppContainer) {
     @Serializable data class Catalogue(val version: Int, val note: String = "", val items: List<Item>)
 
     val catalogue: Catalogue by lazy {
-        runCatching { c.appContext.assets.open("supplements/catalogue.json").bufferedReader().use { MyozaJson.decodeFromString(Catalogue.serializer(), it.readText()) } }
+        runCatching { c.appContext.assets.open("supplements/catalogue.json").bufferedReader().use { MyozaJson.decodeLenient(Catalogue.serializer(), it.readText()) } }
             .getOrDefault(Catalogue(0, items = emptyList()))
     }
 

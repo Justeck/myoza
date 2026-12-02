@@ -1,5 +1,6 @@
 package app.myoza.data.repo
 
+import app.myoza.domain.compat.decodeLenient
 import app.myoza.data.db.FoodCacheEntity
 import app.myoza.data.db.FoodDao
 import app.myoza.data.db.FoodLogEntity
@@ -74,7 +75,7 @@ class FoodRepository(private val dao: FoodDao, private val clock: () -> Long = S
     suspend fun get(id: String) = dao.get(id)
     suspend fun recent(days: Int = 30) = dao.recent(clock() - days * 86_400_000L)
 
-    fun nutrientsOf(e: FoodLogEntity): Nutrients = runCatching { MyozaJson.decodeFromString(Nutrients.serializer(), e.nutrients) }.getOrDefault(Nutrients.EMPTY)
+    fun nutrientsOf(e: FoodLogEntity): Nutrients = runCatching { MyozaJson.decodeLenient(Nutrients.serializer(), e.nutrients) }.getOrDefault(Nutrients.EMPTY)
 
     suspend fun cache(food: Food, source: String) = dao.cache(FoodCacheEntity(food.id, food.barcode, food.name, food.brand, Payloads.encode(food), source, clock()))
     suspend fun byBarcode(code: String): Food? = dao.byBarcode(code)?.let { runCatching { Payloads.food(it.payload) }.getOrNull() }

@@ -1279,6 +1279,13 @@
     <string name="cycle_hc_denied">未授予权限。你可以随时在 Health Connect 中授权。</string>
     <string name="cycle_from_hc">Health Connect</string>
     <string name="cycle_hc_open">打开健康连接</string>
+    <string name="update_required">此版本的 Myoza 已不再支持云端功能。请更新以继续备份和使用 Myoza AI。本机功能不受影响。</string>
+    <string name="update_cloud_newer">你的数据上次由较新版本的 Myoza（%1$s）保存。请在这部手机上更新 Myoza 以继续备份。现有数据未被覆盖。</string>
+    <string name="update_watch">请在手表上的 Play 商店更新 Myoza，以保持与手机同步。</string>
+    <string name="update_phone_for_watch">手表上的 Myoza 版本比手机上的新。请更新手机版 Myoza，以保持同步。</string>
+    <string name="update_available">Myoza 有新版本（%1$s）可用。</string>
+    <string name="update_button">更新</string>
+    <string name="update_later">稍后</string>
     <plurals name="n_sets">
         <item quantity="other">%d 组</item>
     </plurals>
@@ -1292,7 +1299,7 @@
         <item quantity="other">预计约 %d 天后来月经</item>
     </plurals>
     <plurals name="cycle_late">
-        <item quantity="other">月经比平时晚了 %d 天</item>
+        <item quantity="other">月经比你的平均周期晚了 %d 天</item>
     </plurals>
     <plurals name="cycle_n_days">
         <item quantity="other">%d 天</item>
@@ -1304,6 +1311,6 @@
         <item quantity="other">已导入 %d 次月经记录</item>
     </plurals>
     <plurals name="cycle_hc_days">
-        <item quantity="other">已补充 %d 天的经量记录</item>
+        <item quantity="other">已添加 %d 天的经量记录</item>
     </plurals>
 </resources>

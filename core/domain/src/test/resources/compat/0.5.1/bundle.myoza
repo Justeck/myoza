@@ -1,0 +1,281 @@
+{
+    "$schema": "https://myoza.app/schema/bundle.v1.json",
+    "format": "myoza.bundle",
+    "version": 1,
+    "title": "Fixture",
+    "createdBy": "",
+    "programme": {
+        "$schema": "https://myoza.app/schema/programme.v1.json",
+        "id": "upper_lower_aesthetic",
+        "name": "Upper / Lower Aesthetic",
+        "description": "Four machine-based sessions a week prioritising chest, back, shoulders and arms, with legs maintained, steady cycling and an optional sauna.",
+        "version": 1,
+        "workouts": [
+            {
+                "id": "A",
+                "name": "Upper",
+                "focus": "Chest · Back · Shoulders · Arms",
+                "exercises": [
+                    {
+                        "key": "a1",
+                        "exerciseId": "incline_chest_press_machine",
+                        "sets": 3,
+                        "repMin": 8,
+                        "repMax": 12,
+                        "restSec": 120,
+                        "targetRir": 2,
+                        "warmupSets": 0
+                    },
+                    {
+                        "key": "a2",
+                        "exerciseId": "lat_pulldown",
+                        "sets": 3,
+                        "repMin": 8,
+                        "repMax": 12,
+                        "restSec": 120,
+                        "targetRir": 2,
+                        "warmupSets": 0
+                    },
+                    {
+                        "key": "a3",
+                        "exerciseId": "seated_cable_row",
+                        "sets": 3,
+                        "repMin": 8,
+                        "repMax": 12,
+                        "restSec": 120,
+                        "targetRir": 2,
+                        "warmupSets": 0
+                    },
+                    {
+                        "key": "a4",
+                        "exerciseId": "chest_press_machine",
+                        "sets": 3,
+                        "repMin": 8,
+                        "repMax": 12,
+                        "restSec": 120,
+                        "targetRir": 2,
+                        "warmupSets": 0
+                    },
+                    {
+                        "key": "a5",
+                        "exerciseId": "lateral_raise_machine",
+                        "sets": 3,
+                        "repMin": 12,
+                        "repMax": 15,
+                        "restSec": 90,
+                        "targetRir": 2,
+                        "warmupSets": 0
+                    },
+                    {
+                        "key": "a6",
+                        "exerciseId": "preacher_curl_machine",
+                        "sets": 2,
+                        "repMin": 10,
+                        "repMax": 15,
+                        "restSec": 90,
+                        "targetRir": 2,
+                        "warmupSets": 0
+                    },
+                    {
+                        "key": "a7",
+                        "exerciseId": "cable_triceps_pushdown",
+                        "sets": 2,
+                        "repMin": 10,
+                        "repMax": 15,
+                        "restSec": 90,
+                        "targetRir": 2,
+                        "warmupSets": 0
+                    }
+                ],
+                "cardio": {
+                    "exerciseId": "upright_bike",
+                    "segments": [
+                        {
+                            "label": "warmup",
+                            "minutes": 5,
+                            "intensity": "EASY",
+                            "rpmMin": 75,
+                            "rpmMax": 90
+                        },
+                        {
+                            "label": "steady",
+                            "minutes": 20,
+                            "intensity": "MODERATE",
+                            "rpmMin": 75,
+                            "rpmMax": 90
+                        },
+                        {
+                            "label": "cooldown",
+                            "minutes": 5,
+                            "intensity": "EASY",
+                            "rpmMin": 70,
+                            "rpmMax": 85
+                        }
+                    ]
+                },
+                "cooldownMinutes": 10,
+                "wellness": {
+                    "kind": "SAUNA",
+                    "minutes": 15,
+                    "optional": true
+                }
+            },
+            {
+                "id": "B",
+                "name": "Lower + Core + Shoulders",
+                "focus": "Legs · Abs · Delts",
+                "exercises": [
+                    {
+                        "key": "b1",
+                        "exerciseId": "leg_press",
+                        "sets": 2,
+                        "repMin": 10,
+                        "repMax": 12,
+                        "restSec": 120,
+                        "targetRir": 2,
+                        "warmupSets": 0
+                    },
+                    {
+                        "key": "b2",
+                        "exerciseId": "seated_leg_curl",
+                        "sets": 3,
+                        "repMin": 10,
+                        "repMax": 15,
+                        "restSec": 120,
+                        "targetRir": 2,
+                        "warmupSets": 0
+                    },
+                    {
+                        "key": "b3",
+                        "exerciseId": "hip_thrust_machine",
+                        "sets": 2,
+                        "repMin": 10,
+                        "repMax": 12,
+                        "restSec": 120,
+                        "targetRir": 2,
+                        "warmupSets": 0
+                    },
+                    {
+                        "key": "b4",
+                        "exerciseId": "calf_raise_machine",
+                        "sets": 2,
+                        "repMin": 12,
+                        "repMax": 15,
+                        "restSec": 90,
+                        "targetRir": 2,
+                        "warmupSets": 0
+                    },
+                    {
+                        "key": "b5",
+                        "exerciseId": "ab_crunch_machine",
+                        "sets": 3,
+                        "repMin": 10,
+                        "repMax": 15,
+                        "restSec": 90,
+                        "targetRir": 2,
+                        "warmupSets": 0
+                    },
+                    {
+                        "key": "b6",
+                        "exerciseId": "reverse_crunch",
+                        "sets": 2,
+                        "repMin": 12,
+                        "repMax": 15,
+                        "restSec": 60,
+                        "targetRir": 2,
+                        "warmupSets": 0
+                    },
+                    {
+                        "key": "b7",
+                        "exerciseId": "reverse_pec_deck",
+                        "sets": 2,
+                        "repMin": 12,
+                        "repMax": 15,
+                        "restSec": 90,
+                        "targetRir": 2,
+                        "warmupSets": 0
+                    },
+                    {
+                        "key": "b8",
+                        "exerciseId": "lateral_raise_machine",
+                        "sets": 2,
+                        "repMin": 12,
+                        "repMax": 15,
+                        "restSec": 90,
+                        "targetRir": 2,
+                        "warmupSets": 0
+                    }
+                ],
+                "cardio": {
+                    "exerciseId": "upright_bike",
+                    "segments": [
+                        {
+                            "label": "warmup",
+                            "minutes": 5,
+                            "intensity": "EASY",
+                            "rpmMin": 75,
+                            "rpmMax": 90
+                        },
+                        {
+                            "label": "steady",
+                            "minutes": 20,
+                            "intensity": "MODERATE",
+                            "rpmMin": 75,
+                            "rpmMax": 90
+                        },
+                        {
+                            "label": "cooldown",
+                            "minutes": 5,
+                            "intensity": "EASY",
+                            "rpmMin": 70,
+                            "rpmMax": 85
+                        }
+                    ]
+                },
+                "cooldownMinutes": 10,
+                "wellness": {
+                    "kind": "SAUNA",
+                    "minutes": 15,
+                    "optional": true
+                }
+            }
+        ],
+        "schedule": {
+            "1": "A",
+            "2": "B",
+            "4": "A",
+            "5": "B"
+        },
+        "adaptation": {
+            "sessions": 8,
+            "maxSetsPerExercise": 2,
+            "startRir": 3,
+            "endRir": 2
+        },
+        "constraints": [
+            {
+                "kind": "MAX_LIFTING_MINUTES",
+                "value": "60",
+                "description": "About 60 minutes of weights",
+                "strict": true
+            },
+            {
+                "kind": "KEEP_CARDIO",
+                "value": "",
+                "description": "Cycling after every gym session",
+                "strict": true
+            }
+        ],
+        "author": "Myoza",
+        "createdAt": 0
+    },
+    "scaleProfiles": [],
+    "notes": "",
+    "workouts": [],
+    "exercises": [],
+    "recipes": [],
+    "foods": [],
+    "meals": [],
+    "mealPlans": [],
+    "supplements": []
+}

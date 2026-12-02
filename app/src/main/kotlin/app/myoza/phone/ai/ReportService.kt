@@ -1,5 +1,6 @@
 package app.myoza.phone.ai
 
+import app.myoza.domain.compat.decodeLenient
 import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.Intent
@@ -136,7 +137,7 @@ class ReportService(private val c: AppContainer) {
         val prev = c.sessions.completedBetween(reviewStart.minusWeeks(1), reviewStart.minusDays(1))
         val sets = sessions.flatMap { c.sessions.setsForSession(it.sessionId) }.filter { it.kind != SetKind.WARMUP.name }
         val byRegion = sets.groupBy { ExerciseCatalog[it.exerciseId]?.primary?.firstOrNull()?.region()?.name ?: "OTHER" }.mapValues { it.value.size }
-        val prs = sessions.mapNotNull { s -> s.summaryJson?.let { runCatching { MyozaJson.decodeFromString(WorkoutSummary.serializer(), it) }.getOrNull() } }.flatMap { it.personalRecords }.distinct()
+        val prs = sessions.mapNotNull { s -> s.summaryJson?.let { runCatching { MyozaJson.decodeLenient(WorkoutSummary.serializer(), it) }.getOrNull() } }.flatMap { it.personalRecords }.distinct()
         val weights = c.body.allMeasurements().filter { it.kind == "WEIGHT" }.sortedBy { it.takenAt }
         val zone = java.time.ZoneId.systemDefault()
         fun dayOf(ms: Long) = java.time.Instant.ofEpochMilli(ms).atZone(zone).toLocalDate()

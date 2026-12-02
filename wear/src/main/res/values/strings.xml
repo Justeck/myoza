@@ -63,4 +63,6 @@
     <string name="supplements">Supplements</string>
     <string name="mark_taken">Tap when taken</string>
     <string name="logged_x">Logged: %1$s</string>
+    <string name="update_watch_app">Update Myoza on this watch to keep it in sync with your phone.</string>
+    <string name="update_phone_app">Update Myoza on your phone to keep it in sync with this watch.</string>
 </resources>

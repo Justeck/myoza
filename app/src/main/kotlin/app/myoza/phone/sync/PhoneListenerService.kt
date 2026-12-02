@@ -1,5 +1,6 @@
 package app.myoza.phone.sync
 
+import app.myoza.domain.compat.decodeLenient
 import android.content.Intent
 import androidx.core.content.ContextCompat
 import app.myoza.domain.MyozaWireJson
@@ -37,14 +38,19 @@ class PhoneListenerService : WearableListenerService() {
                 if (e is SessionEvent.Started) runCatching { ContextCompat.startForegroundService(this, Intent(this, WorkoutService::class.java)) }
             }
             WearPaths.HEART_RATE -> runCatching {
-                LiveHeartRate.update(MyozaWireJson.decodeFromString(HeartRateSample.serializer(), String(event.data)))
+                LiveHeartRate.update(MyozaWireJson.decodeLenient(HeartRateSample.serializer(), String(event.data)))
             }
             WearPaths.PING -> {
                 val c = (application as MyozaApp).container
-                runBlocking { c.wearSync.sendMessage(WearPaths.PONG, ByteArray(0), WearPaths.CAP_WATCH); c.today.publishToday() }
+                // Watches from 0.5.1 send their version; older ones send nothing (treated as protocol 1, build unknown).
+                val info = runCatching { MyozaWireJson.decodeLenient(app.myoza.sync.PeerInfo.serializer(), String(event.data)) }.getOrDefault(app.myoza.sync.PeerInfo())
+                runBlocking {
+                    c.kv.put(app.myoza.phone.compat.AppUpdate.K_WATCH, app.myoza.sync.PeerInfo.serializer(), info)
+                    c.wearSync.sendMessage(WearPaths.PONG, ByteArray(0), WearPaths.CAP_WATCH); c.today.publishToday()
+                }
             }
             WearPaths.FOOD -> runCatching {
-                val a = MyozaWireJson.decodeFromString(app.myoza.sync.WatchFoodAction.serializer(), String(event.data))
+                val a = MyozaWireJson.decodeLenient(app.myoza.sync.WatchFoodAction.serializer(), String(event.data))
                 val c = (application as MyozaApp).container
                 runBlocking {
                     when (a.action) {

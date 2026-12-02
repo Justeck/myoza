@@ -1,5 +1,6 @@
 package app.myoza.phone.ui.progress
 
+import app.myoza.domain.compat.decodeLenient
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -76,7 +77,7 @@ private fun Overview(nav: NavHostController) {
     val week = working.filter { it.epochDay >= weekAgo }
     val byRegion = BodyRegion.entries.filter { it != BodyRegion.CARDIO }.map { r -> r to week.count { s -> ExerciseCatalog[s.exerciseId]?.primary?.firstOrNull()?.region() == r } }
     val weights = measurements.filter { it.kind == MetricKind.WEIGHT.name }.sortedBy { it.takenAt }.takeLast(30)
-    val prs = remember(sessions) { sessions.mapNotNull { s -> s.summaryJson?.let { runCatching { MyozaJson.decodeFromString(WorkoutSummary.serializer(), it) }.getOrNull() } }.flatMap { s -> s.personalRecords.map { it to s.date } }.take(6) }
+    val prs = remember(sessions) { sessions.mapNotNull { s -> s.summaryJson?.let { runCatching { MyozaJson.decodeLenient(WorkoutSummary.serializer(), it) }.getOrNull() } }.flatMap { s -> s.personalRecords.map { it to s.date } }.take(6) }
 
     LazyColumn(contentPadding = PaddingValues(start = 18.dp, end = 18.dp, top = 8.dp, bottom = 96.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
         if (sessions.isEmpty()) item { RmCard { EmptyState(stringResource(R.string.no_history_title), stringResource(R.string.no_history_body), icon = Icons.Rounded.Insights) } }

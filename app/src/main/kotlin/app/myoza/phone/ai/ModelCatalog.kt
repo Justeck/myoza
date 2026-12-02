@@ -1,5 +1,6 @@
 package app.myoza.phone.ai
 
+import app.myoza.domain.compat.decodeLenient
 import android.util.Log
 import app.myoza.data.db.AiUsageEntity
 import app.myoza.data.settings.AiProvider
@@ -98,7 +99,7 @@ class ModelCatalog(private val c: AppContainer) {
         return runCatching {
             val r = client.complete(apiKey, cheap, AiRequest("You classify AI model families. Answer in JSON.", listOf(AiMessage("user", prompt)), schema, "families", AiTask.MODEL_CLASSIFY.maxOutputTokens, "low"))
             c.reports.recordUsage(AiUsageEntity(at = System.currentTimeMillis(), provider = p.name, model = r.model, purpose = AiTask.MODEL_CLASSIFY.name, inputTokens = r.inputTokens, outputTokens = r.outputTokens, cachedTokens = r.cachedTokens, costUsd = AiModels.cost(r.model, r.inputTokens, r.outputTokens, r.cachedTokens), success = true))
-            val v = MyozaJson.decodeFromString(Verdicts.serializer(), app.myoza.domain.connect.MyozaConnect.extractJson(r.text) ?: r.text)
+            val v = MyozaJson.decodeLenient(Verdicts.serializer(), app.myoza.domain.connect.MyozaConnect.extractJson(r.text) ?: r.text)
             v.families.filter { it.family in unknown.keys }.associate { it.family to it.slot.lowercase() }
         }.onFailure { Log.w(AiService.TAG, "Family classification failed: ${it.message}") }.getOrNull()
     }

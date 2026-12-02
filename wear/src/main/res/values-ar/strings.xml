@@ -63,4 +63,6 @@
     <string name="supplements">المكمّلات</string>
     <string name="mark_taken">اضغط بعد التناول</string>
     <string name="logged_x">تم التسجيل: %1$s</string>
+    <string name="update_watch_app">حدّث Myoza على هذه الساعة لتظل متزامنة مع هاتفك.</string>
+    <string name="update_phone_app">حدّث Myoza على هاتفك ليظل متزامنًا مع هذه الساعة.</string>
 </resources>

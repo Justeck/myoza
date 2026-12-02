@@ -63,4 +63,6 @@
     <string name="supplements">Добавки</string>
     <string name="mark_taken">Отметьте приём</string>
     <string name="logged_x">Записано: %1$s</string>
+    <string name="update_watch_app">Обновите Myoza на этих часах, чтобы сохранить синхронизацию с телефоном.</string>
+    <string name="update_phone_app">Обновите Myoza на телефоне, чтобы сохранить синхронизацию с этими часами.</string>
 </resources>

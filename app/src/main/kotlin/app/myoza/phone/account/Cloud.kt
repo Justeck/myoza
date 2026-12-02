@@ -1,5 +1,7 @@
 package app.myoza.phone.account
 
+import app.myoza.domain.compat.Compat
+import app.myoza.domain.compat.decodeLenient
 import android.content.Context
 import android.provider.Settings
 import android.util.Base64
@@ -165,7 +167,16 @@ object Cloud {
             sessions.forEach { c.sessions.refresh(it) }
             pulled = true
         }
-        val local = MyozaJson.decodeFromString(BackupV1.serializer(), c.backup.export())
+        // A newer Myoza version wrote this backup: take what this build understands, but never overwrite it (that would
+        // drop whatever the newer version added). Backing up resumes once this install is updated.
+        val remoteData = (meta.getLong("dataVersion") ?: 1L).toInt()
+        if (meta.exists() && !Compat.canOverwrite(remoteData)) {
+            c.kv.putString(K_CLOUD_NEWER, meta.getString("appVersion") ?: "?")
+            Log.w(TAG, "Cloud backup written by data version $remoteData (> ${Compat.DATA_VERSION}); read-only until updated")
+            return SyncResult(0, pulled)
+        }
+        if (c.kv.getString(K_CLOUD_NEWER).orEmpty().isNotEmpty()) c.kv.putString(K_CLOUD_NEWER, "")
+        val local = MyozaJson.decodeLenient(BackupV1.serializer(), c.backup.export())
         // Safety net: never replace a real cloud backup with an (almost) empty phone.
         val remoteBytes = meta.getLong("bytes") ?: 0L
         if (!pulled && meta.exists() && remoteAt > lastSync && local.events.isEmpty() && local.programmeVersions.isEmpty() && remoteBytes > 1000) error("Refusing to overwrite cloud backup with empty data")
@@ -178,7 +189,7 @@ object Cloud {
         chunks.forEachIndexed { i, ch -> batch.set(ref.document("p$i"), mapOf("d" to ch)) }
         val oldParts = (meta.getLong("parts") ?: 0L).toInt()
         for (i in chunks.size until oldParts) batch.delete(ref.document("p$i"))
-        batch.set(ref.document("meta"), mapOf("updatedAt" to now, "deviceId" to deviceId(ctx), "parts" to chunks.size, "bytes" to bytes.size, "appVersion" to BuildConfig.VERSION_NAME))
+        batch.set(ref.document("meta"), mapOf("updatedAt" to now, "deviceId" to deviceId(ctx), "parts" to chunks.size, "bytes" to bytes.size, "appVersion" to BuildConfig.VERSION_NAME, "appBuild" to BuildConfig.VERSION_CODE, "dataVersion" to Compat.DATA_VERSION))
         batch.set(db(ctx).collection("users").document(uid), mapOf("updatedAt" to now, "email" to c.accounts.active?.email, "name" to c.accounts.active?.displayName), com.google.firebase.firestore.SetOptions.merge())
         withTimeout(60_000) { batch.commit().await() }
         c.kv.put(K_LAST_SYNC, Long.serializer(), now)
@@ -200,5 +211,7 @@ object Cloud {
     private fun gunzip(b: ByteArray): String = GZIPInputStream(ByteArrayInputStream(b)).use { it.readBytes().decodeToString() }
 
     private const val K_LAST_SYNC = "cloud.lastSync"
+    /** Non-empty (the newer app version) while the cloud copy was written by a newer Myoza and this install may not overwrite it. */
+    const val K_CLOUD_NEWER = "compat.cloudNewer"
     const val TAG = "MyozaCloud"
 }

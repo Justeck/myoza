@@ -1,5 +1,6 @@
 package app.myoza.phone.content
 
+import app.myoza.domain.compat.decodeLenient
 import android.content.Context
 import androidx.work.*
 import app.myoza.domain.MyozaJson
@@ -46,7 +47,7 @@ class OfficialContent(private val c: AppContainer) {
         val index = runCatching {
             http.newCall(Request.Builder().url(MyozaApi.BASE + "/v1/content/index").build()).execute().use { r ->
                 if (!r.isSuccessful) return@withContext 0
-                MyozaJson.decodeFromString(Index.serializer(), r.body.string())
+                MyozaJson.decodeLenient(Index.serializer(), r.body.string())
             }
         }.getOrElse { return@withContext 0 }
         val wanted = index.releases.filter { it.minAppVersion <= BuildConfig.VERSION_CODE }.associateBy { it.version }
@@ -60,7 +61,7 @@ class OfficialContent(private val c: AppContainer) {
                 http.newCall(Request.Builder().url(MyozaApi.BASE + "/v1/content/releases/$v").build()).execute().use { r -> if (r.isSuccessful) r.body.string() else null }
             }.getOrNull() ?: continue
             if (sha256(body) != e.sha256) continue  // corrupted or tampered: skip, retry next time
-            val pkg = runCatching { MyozaJson.decodeFromString(Package.serializer(), body) }.getOrNull() ?: continue
+            val pkg = runCatching { MyozaJson.decodeLenient(Package.serializer(), body) }.getOrNull() ?: continue
             if (pkg.format != "myoza-content" || pkg.version != v) continue
             File(dir, "$v.json.tmp").apply { writeText(body); renameTo(f) }
             changed++
@@ -72,7 +73,7 @@ class OfficialContent(private val c: AppContainer) {
     /** Loads all installed releases into the runtime catalogues (later releases win for the same id). */
     suspend fun load() = withContext(Dispatchers.IO) {
         val items = (dir.listFiles() ?: emptyArray()).filter { it.extension == "json" }.sortedBy { it.nameWithoutExtension.toIntOrNull() ?: 0 }
-            .flatMap { f -> runCatching { MyozaJson.decodeFromString(Package.serializer(), f.readText()).items }.getOrDefault(emptyList()) }
+            .flatMap { f -> runCatching { MyozaJson.decodeLenient(Package.serializer(), f.readText()).items }.getOrDefault(emptyList()) }
             .associateBy { it.id }.values
         fun <T> decode(kind: String, ser: kotlinx.serialization.KSerializer<T>, fix: (T, String) -> T) =
             items.filter { it.kind == kind }.mapNotNull { i -> runCatching { fix(MyozaJson.decodeFromJsonElement(ser, i.payload), i.id) }.getOrNull() }

@@ -1279,6 +1279,13 @@
     <string name="cycle_hc_denied">No se ha concedido el permiso. Puedes concederlo en cualquier momento en Health Connect.</string>
     <string name="cycle_from_hc">Health Connect</string>
     <string name="cycle_hc_open">Abrir Health Connect</string>
+    <string name="update_required">Esta versión de Myoza ya no es compatible con las funciones en la nube. Actualiza la app para seguir haciendo copias de seguridad y usando Myoza AI. Todo sigue funcionando en este teléfono.</string>
+    <string name="update_cloud_newer">Tus datos se guardaron por última vez con una versión más reciente de Myoza (%1$s). Actualiza Myoza en este teléfono para seguir haciendo copias de seguridad. No se ha sobrescrito nada.</string>
+    <string name="update_watch">Actualiza Myoza desde Play Store en tu reloj para mantenerlo sincronizado con este teléfono.</string>
+    <string name="update_phone_for_watch">Tu reloj tiene una versión de Myoza más reciente que la de este teléfono. Actualiza Myoza aquí para mantenerlos sincronizados.</string>
+    <string name="update_available">Hay una nueva versión de Myoza disponible (%1$s).</string>
+    <string name="update_button">Actualizar</string>
+    <string name="update_later">Más tarde</string>
     <plurals name="n_sets">
         <item quantity="one">%d serie</item>
         <item quantity="many">%d series</item>
@@ -1295,14 +1302,14 @@
         <item quantity="other">%d comidas registradas</item>
     </plurals>
     <plurals name="cycle_next_in">
-        <item quantity="one">Próxima regla en aproximadamente %d día</item>
-        <item quantity="many">Próxima regla en aproximadamente %d días</item>
-        <item quantity="other">Próxima regla en aproximadamente %d días</item>
+        <item quantity="one">Próximo periodo en aproximadamente %d día</item>
+        <item quantity="many">Próximo periodo en aproximadamente %d días</item>
+        <item quantity="other">Próximo periodo en aproximadamente %d días</item>
     </plurals>
     <plurals name="cycle_late">
-        <item quantity="one">Tu regla lleva %d día de retraso respecto a tu media</item>
-        <item quantity="many">Tu regla lleva %d días de retraso respecto a tu media</item>
-        <item quantity="other">Tu regla lleva %d días de retraso respecto a tu media</item>
+        <item quantity="one">Tu periodo lleva %d día de retraso respecto a tu media</item>
+        <item quantity="many">Tu periodo lleva %d días de retraso respecto a tu media</item>
+        <item quantity="other">Tu periodo lleva %d días de retraso respecto a tu media</item>
     </plurals>
     <plurals name="cycle_n_days">
         <item quantity="one">%d día</item>
@@ -1310,18 +1317,18 @@
         <item quantity="other">%d días</item>
     </plurals>
     <plurals name="notif_cycle_body">
-        <item quantity="one">Tu próxima regla podría empezar en aproximadamente %d día.</item>
-        <item quantity="many">Tu próxima regla podría empezar en aproximadamente %d días.</item>
-        <item quantity="other">Tu próxima regla podría empezar en aproximadamente %d días.</item>
+        <item quantity="one">Tu próximo periodo podría empezar en aproximadamente %d día.</item>
+        <item quantity="many">Tu próximo periodo podría empezar en aproximadamente %d días.</item>
+        <item quantity="other">Tu próximo periodo podría empezar en aproximadamente %d días.</item>
     </plurals>
     <plurals name="cycle_hc_imported">
-        <item quantity="one">Se ha importado %d regla</item>
-        <item quantity="many">Se han importado %d reglas</item>
-        <item quantity="other">Se han importado %d reglas</item>
+        <item quantity="one">Se importó %d periodo</item>
+        <item quantity="many">Se importaron %d periodos</item>
+        <item quantity="other">Se importaron %d periodos</item>
     </plurals>
     <plurals name="cycle_hc_days">
-        <item quantity="one">Sangrado añadido a %d día</item>
-        <item quantity="many">Sangrado añadido a %d días</item>
-        <item quantity="other">Sangrado añadido a %d días</item>
+        <item quantity="one">Se añadió flujo menstrual a %d día</item>
+        <item quantity="many">Se añadió flujo menstrual a %d días</item>
+        <item quantity="other">Se añadió flujo menstrual a %d días</item>
     </plurals>
 </resources>

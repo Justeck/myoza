@@ -5,6 +5,9 @@ export interface Env {
   OPENAI_API_KEY?: string;       // secret (server-side only)
   DEV_AUTH?: string;             // "1" only in .dev.vars for local tests — never set in production
   ENVIRONMENT: string;           // "development" | "production"
+  MIN_APP_BUILD?: string;        // oldest app build allowed to use the API (raise only for security/billing breaks)
+  LATEST_APP_BUILD?: string;     // newest released build (apps below it see a gentle "update available")
+  LATEST_APP_VERSION?: string;   // e.g. "0.5.1"
 }
 
 export class HttpError extends Error {
@@ -13,7 +16,7 @@ export class HttpError extends Error {
 
 const CORS = {
   "access-control-allow-origin": "*",
-  "access-control-allow-headers": "authorization, content-type, x-dev-uid, x-dev-email",
+  "access-control-allow-headers": "authorization, content-type, x-dev-uid, x-dev-email, x-myoza-build, x-myoza-data",
   "access-control-allow-methods": "GET, POST, PUT, DELETE, OPTIONS",
 };
 

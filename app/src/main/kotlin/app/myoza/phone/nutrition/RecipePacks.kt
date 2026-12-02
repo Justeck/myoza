@@ -1,5 +1,6 @@
 package app.myoza.phone.nutrition
 
+import app.myoza.domain.compat.decodeLenient
 import android.content.Context
 import app.myoza.domain.MyozaJson
 import app.myoza.domain.nutrition.Recipe
@@ -51,7 +52,7 @@ class RecipePacks(private val ctx: Context) {
 
     suspend fun reload() = withContext(Dispatchers.IO) {
         _recipes.value = installed().flatMap { id ->
-            runCatching { MyozaJson.decodeFromString(Pack.serializer(), File(dir, "$id/pack.json").readText()).recipes }.getOrDefault(emptyList())
+            runCatching { MyozaJson.decodeLenient(Pack.serializer(), File(dir, "$id/pack.json").readText()).recipes }.getOrDefault(emptyList())
         }.plus(official).distinctBy { it.id }
         loaded = true
     }
@@ -59,9 +60,9 @@ class RecipePacks(private val ctx: Context) {
     suspend fun index(): Index? = withContext(Dispatchers.IO) {
         runCatching {
             http.newCall(Request.Builder().url(BASE + "index.json").build()).execute().use { r ->
-                if (!r.isSuccessful) null else MyozaJson.decodeFromString(Index.serializer(), r.body.string()).also { File(dir, "index.json").writeText(MyozaJson.encodeToString(Index.serializer(), it)) }
+                if (!r.isSuccessful) null else MyozaJson.decodeLenient(Index.serializer(), r.body.string()).also { File(dir, "index.json").writeText(MyozaJson.encodeToString(Index.serializer(), it)) }
             }
-        }.getOrNull() ?: runCatching { MyozaJson.decodeFromString(Index.serializer(), File(dir, "index.json").readText()) }.getOrNull()
+        }.getOrNull() ?: runCatching { MyozaJson.decodeLenient(Index.serializer(), File(dir, "index.json").readText()) }.getOrNull()
     }
 
     suspend fun download(id: String): Boolean = withContext(Dispatchers.IO) {
@@ -69,7 +70,7 @@ class RecipePacks(private val ctx: Context) {
             http.newCall(Request.Builder().url("$BASE$id/pack.json").build()).execute().use { r ->
                 if (!r.isSuccessful) return@use false
                 val text = r.body.string()
-                MyozaJson.decodeFromString(Pack.serializer(), text)   // validate before replacing
+                MyozaJson.decodeLenient(Pack.serializer(), text)   // validate before replacing
                 File(dir, id).mkdirs()
                 File(dir, "$id/pack.json.tmp").writeText(text)
                 File(dir, "$id/pack.json.tmp").renameTo(File(dir, "$id/pack.json").also { it.delete() })

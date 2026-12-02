@@ -1279,6 +1279,13 @@
     <string name="cycle_hc_denied">Accès non autorisé. Vous pouvez l’autoriser à tout moment dans Health Connect.</string>
     <string name="cycle_from_hc">Health Connect</string>
     <string name="cycle_hc_open">Ouvrir Health Connect</string>
+    <string name="update_required">Cette version de Myoza ne prend plus en charge les fonctions cloud. Mettez l’app à jour pour continuer à sauvegarder vos données et à utiliser Myoza AI. Tout le reste fonctionne toujours sur ce téléphone.</string>
+    <string name="update_cloud_newer">Vos données ont été sauvegardées avec une version plus récente de Myoza (%1$s). Mettez Myoza à jour sur ce téléphone pour continuer les sauvegardes. Aucune donnée n’a été écrasée.</string>
+    <string name="update_watch">Mettez Myoza à jour depuis le Play Store de votre montre pour qu’elle reste synchronisée avec ce téléphone.</string>
+    <string name="update_phone_for_watch">Votre montre utilise une version plus récente de Myoza. Mettez Myoza à jour sur ce téléphone pour garder les deux appareils synchronisés.</string>
+    <string name="update_available">Une nouvelle version de Myoza (%1$s) est disponible.</string>
+    <string name="update_button">Mettre à jour</string>
+    <string name="update_later">Plus tard</string>
     <plurals name="n_sets">
         <item quantity="one">%d série</item>
         <item quantity="many">%d séries</item>
@@ -1315,13 +1322,13 @@
         <item quantity="other">Vos prochaines règles pourraient commencer dans environ %d jours.</item>
     </plurals>
     <plurals name="cycle_hc_imported">
-        <item quantity="one">%d épisode de règles importé</item>
-        <item quantity="many">%d épisodes de règles importés</item>
-        <item quantity="other">%d épisodes de règles importés</item>
+        <item quantity="one">%d période de règles importée</item>
+        <item quantity="many">%d périodes de règles importées</item>
+        <item quantity="other">%d périodes de règles importées</item>
     </plurals>
     <plurals name="cycle_hc_days">
-        <item quantity="one">Flux ajouté pour %d jour</item>
-        <item quantity="many">Flux ajouté pour %d jours</item>
-        <item quantity="other">Flux ajouté pour %d jours</item>
+        <item quantity="one">Flux menstruel ajouté pour %d jour</item>
+        <item quantity="many">Flux menstruel ajouté pour %d jours</item>
+        <item quantity="other">Flux menstruel ajouté pour %d jours</item>
     </plurals>
 </resources>

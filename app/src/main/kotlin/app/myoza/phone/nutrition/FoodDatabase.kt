@@ -1,5 +1,6 @@
 package app.myoza.phone.nutrition
 
+import app.myoza.domain.compat.decodeLenient
 import android.content.Context
 import android.database.sqlite.SQLiteDatabase
 import app.myoza.domain.MyozaJson
@@ -46,8 +47,8 @@ class FoodDatabase(private val ctx: Context) {
 
     private fun row(c: android.database.Cursor, lang: String): Food {
         val id = c.getString(0)
-        val n = MyozaJson.decodeFromString(MapSerializer(String.serializer(), Double.serializer()), c.getString(6))
-        val servings = runCatching { MyozaJson.decodeFromString(ListSerializer(S.serializer()), c.getString(7) ?: "[]") }.getOrDefault(emptyList())
+        val n = MyozaJson.decodeLenient(MapSerializer(String.serializer(), Double.serializer()), c.getString(6))
+        val servings = runCatching { MyozaJson.decodeLenient(ListSerializer(S.serializer()), c.getString(7) ?: "[]") }.getOrDefault(emptyList())
         val local = c.getString(11)
         val en = c.getString(12)
         return Food(

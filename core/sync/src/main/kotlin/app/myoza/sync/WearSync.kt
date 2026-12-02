@@ -1,5 +1,6 @@
 package app.myoza.sync
 
+import app.myoza.domain.compat.decodeLenient
 import android.content.Context
 import android.net.Uri
 import android.util.Log
@@ -62,7 +63,7 @@ class WearSync(context: Context) {
         val items = data.getDataItems(Uri.parse("wear://*${WearPaths.TODAY}")).await()
         try {
             items.mapNotNull { item -> DataMapItem.fromDataItem(item).dataMap.getString(KEY_JSON) }
-                .mapNotNull { runCatching { MyozaWireJson.decodeFromString(TodayPayload.serializer(), it) }.getOrNull() }
+                .mapNotNull { runCatching { MyozaWireJson.decodeLenient(TodayPayload.serializer(), it) }.getOrNull() }
                 .maxByOrNull { it.generatedAt }
         } finally { items.release() }
     } catch (t: Throwable) { Log.w(TAG, "readToday failed: ${t.message}"); null }
@@ -101,7 +102,7 @@ class WearSync(context: Context) {
         const val KEY_JSON = "json"
         const val KEY_LAMPORT = "l"
 
-        fun decodeEvent(json: String): SessionEvent? = runCatching { MyozaWireJson.decodeFromString(SessionEvent.serializer(), json) }.getOrNull()
+        fun decodeEvent(json: String): SessionEvent? = runCatching { MyozaWireJson.decodeLenient(SessionEvent.serializer(), json) }.getOrNull()
 
         /** Extracts events and today payloads from a DataEventBuffer (listener callbacks). */
         fun parse(buffer: DataEventBuffer): Pair<List<SessionEvent>, TodayPayload?> {
@@ -113,7 +114,7 @@ class WearSync(context: Context) {
                 val json = DataMapItem.fromDataItem(ev.dataItem).dataMap.getString(KEY_JSON) ?: return@forEach
                 when {
                     path.startsWith(WearPaths.EVENT_PREFIX) -> decodeEvent(json)?.let(events::add)
-                    path == WearPaths.TODAY -> today = runCatching { MyozaWireJson.decodeFromString(TodayPayload.serializer(), json) }.getOrNull()
+                    path == WearPaths.TODAY -> today = runCatching { MyozaWireJson.decodeLenient(TodayPayload.serializer(), json) }.getOrNull()
                 }
             }
             return events to today
