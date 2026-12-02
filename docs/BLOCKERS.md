@@ -30,6 +30,29 @@ Format: problem · cause · attempts · alternatives · needed from owner · aff
 - **Alternative:** Trigger it once at home (start any set with Discreet mode on) so it never appears in the gym.
 - **Affected:** First discreet set only.
 
+## B6 — Store billing cannot be verified for real
+- **Problem:** Google Play / App Store purchase verification returns 501; only SANDBOX purchases (dev environment) grant allowance.
+- **Cause:** No Play Console / App Store Connect accounts yet (registration is the owner's decision).
+- **Needed from owner:** Create the developer accounts when ready; then products (subscription €3.99, credit packs) and service credentials for server-side verification.
+- **Affected:** Real purchases. Everything else in Managed AI works against the dev gateway.
+
+## B7 — Google / Apple sign-in not enabled
+- **Problem:** Only email sign-in exists.
+- **Cause:** Google sign-in needs the Google provider enabled in the Firebase console plus the app's SHA-1 (debug and release) registered; Apple needs an Apple developer account.
+- **Needed from owner:** OK to enable the Google provider in Firebase project `myoza-app` (free) — the agent can do the console steps.
+- **Affected:** Sign-in convenience only.
+
+## B8 — Share links open via chooser, not verified App Links
+- **Problem:** `https://myoza.app/s/…` opens the app after the user picks it (or via the web page's Open button).
+- **Cause:** Verified App Links need the **release** signing certificate fingerprint in `https://myoza.app/.well-known/assetlinks.json`.
+- **Needed:** Nothing now; add the release fingerprint when the store signing key exists (Play App Signing key).
+
+## B9 — Ciqual (French food table) unavailable
+- **Problem:** data.gouv / Ciqual server returned 503 during import. **Alternatives:** USDA + CoFID cover generic foods; retry later.
+
+## B10 — @myoza.app email addresses
+- **Problem:** Cloudflare Email Routing needs a verified destination inbox. **Needed from owner:** which inbox should receive privacy@/support@ (verification email must be clicked by the owner).
+
 ## Resolved
 - B5 Firebase project — created 1 Dec 2026: `myoza-app` (Spark/free, no Analytics), Android app `app.myoza`, Firestore in `eur3`, Email/Password auth, rules deployed. Config in `~/.myoza/firebase.properties` (not in git).
 - Android 17 blocks apps from reaching local-network addresses (the Firebase emulator host) unless `ACCESS_LOCAL_NETWORK` is granted — debug-only permission added.

@@ -38,7 +38,7 @@ Status: **implementation paused** (owner's instruction, 2026-12-01) until the nu
 
 ## Open (to consult)
 
-- **Nutrition & ecosystem expansion** (owner brief "MYOZA — EXPANDED NUTRITION, PERSONAL CONTENT AND PRODUCT ECOSYSTEM", 2026-12-01) — received; research in [NUTRITION_PLAN.md](NUTRITION_PLAN.md); consultation answered 2026-12-01 (decisions above); **waiting for the owner's explicit go.**
+- **Nutrition & ecosystem expansion** (owner brief "MYOZA — EXPANDED NUTRITION, PERSONAL CONTENT AND PRODUCT ECOSYSTEM", 2026-12-01) — received; research in [NUTRITION_PLAN.md](NUTRITION_PLAN.md); consultation answered 2026-12-01 (decisions above); owner said "Yes, start" — in progress.
 
 ## Progress log (keep updated)
 
@@ -51,6 +51,11 @@ Status: **implementation paused** (owner's instruction, 2026-12-01) until the nu
 - Pending data: Ciqual (server 503, retry), AI common names for foods in 9 languages (scheduled after cap reset).
 - Test devices: emulator too RAM-starved on this PC (16 GB, ~0 free) → testing on the S24 with a temporary QA account
   (`~/.myoza/qa-accounts.properties`), to be deleted after testing.
+
+- 2026-12-02 · Watch Food page; Health Connect nutrition/hydration write; coach nutrition context; weekly check-in
+  notification; no-numbers mode; private share links (Worker + app + web page); recipe import from a link; optional
+  modules (drinks, fasting, eating out, cycle); Make it mine for workouts; food names in 9 languages complete;
+  recipe packs rebuilding with 888 Myoza originals (source macros used where our estimate deviates >35%).
 
 ## Outstanding work (all preserved)
 
