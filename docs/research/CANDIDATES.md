@@ -33,3 +33,9 @@ Approved items move to `docs/BACKLOG.md` with an `R-` id.
 | R-BLE1 | Bluetooth heart-rate straps during workouts (standard HR profile) | Hevy "Wearable Sensor" (O); strategy B | Pending gate | — |
 | R-SHR1 | Lightweight post-workout share card (image + copy text), private by default | Hevy completion screen (O) | Pending gate | — |
 | R-LOG2 | Ghost-fill repeat sets + custom numeric keypad with ± increments | Hevy logger (O) | Pending gate: compare with Myoza guided flow | — |
+| R-SRC1 | "Sources & References" screen for every formula and dataset | OpenNutriTracker (D) | Pending gate: cheap, trust | — |
+| R-ED1 | Eating-disorder-aware content note on fasting / big deficits, "Not for me" option | OpenNutriTracker (D) | Pending gate: safety | — |
+| R-DATA1 | German BLS food table (CC BY 4.0) alongside USDA/CoFID | OpenNutriTracker (D) | Pending gate: verify licence/version | — |
+| R-MEAL1 | Per-meal target presets (OMAD, two-meal, five-small, custom) | OpenNutriTracker (D) | Pending gate | — |
+| R-ENC1 | Encrypt local health database at rest (SQLCipher + Keystore) | OpenNutriTracker (D) | Pending gate: size/perf check | — |
+| R-NB1 | Non-binary calorie estimation option; R-KJ1 kJ display | OpenNutriTracker (D) | Pending gate | — |
