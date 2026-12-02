@@ -40,3 +40,8 @@ Approved items move to `docs/BACKLOG.md` with an `R-` id.
 | R-ENC1 | Encrypt local health database at rest (SQLCipher + Keystore) | OpenNutriTracker (D) | Pending gate: size/perf check | — |
 | R-NB1 | Non-binary calorie estimation option; R-KJ1 kJ display | OpenNutriTracker (D) | Pending gate | — |
 | R-ING1 | ingredient-parser (MIT) in the recipe-pack pipeline for deterministic ingredient parsing | Test 7/7 correct (O) | Pending gate: measure vs current | — |
+| R-LOG3 | Next on last field completes the set and starts rest; keypad/watch becomes rest controls | Strong (O) | Pending gate | — |
+| R-TPL1 | "Save as template" after ad-hoc workouts; "update template?" when a session deviated | Strong (O) | Pending gate | — |
+| R-PLT1 | Available bars/plates + plate calculator (merge with R-EQP1) | Strong (O), Liftosaur (D) | Pending gate | — |
+| R-1RM1 | Selectable e1RM formula | Strong (O) | Pending gate: low | — |
+| R-ONB4 | "Just log a workout" zero-question start; profile questions later, in context | Strong (O) vs Hevy (O) | Pending gate | — |

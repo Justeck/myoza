@@ -9,5 +9,6 @@ Card: owner's card ending **3903** on the burner Google account. Each purchase i
 | App | Plan | Price after trial | Trial | Started | Cancel by | Cancelled | Paid so far | Notes |
 |---|---|---|---|---|---|---|---|---|
 | Hevy | Pro monthly | €3.49/mo (also €26.49/yr, €79.99 lifetime) | **none offered** | — | — | — | €0 | Needs owner OK for one paid month. Play also asks to **verify the card ending 3903** (owner action). |
+| Strong | PRO monthly | €5.49/mo after trial (yearly €32.99 has no trial; forever €99.99) | **1 month free (monthly plan only)** | — | — | — | €0 | Needs owner OK; cancel before the month ends |
 
 **Total spent:** €0
