@@ -41,6 +41,8 @@ class HealthManager(private val c: AppContainer) {
     val writePermissions: Set<String> = setOf(
         HealthPermission.getWritePermission(ExerciseSessionRecord::class),
         HealthPermission.getWritePermission(WeightRecord::class),
+        HealthPermission.getWritePermission(NutritionRecord::class),
+        HealthPermission.getWritePermission(HydrationRecord::class),
     )
     /** Debug-only permissions used to insert SIMULATED test data (declared in src/debug manifest). */
     val debugWritePermissions: Set<String> = setOf(
@@ -147,6 +149,47 @@ class HealthManager(private val c: AppContainer) {
                 endTime = Instant.ofEpochMilli(endMs), endZoneOffset = ZoneOffset.systemDefault().rules.getOffset(Instant.ofEpochMilli(endMs)),
                 exerciseType = ExerciseSessionRecord.EXERCISE_TYPE_STRENGTH_TRAINING, title = title,
                 metadata = Metadata.manualEntry(),
+            )))
+        }
+    }
+
+    /**
+     * Mirrors a diary line to Health Connect (Samsung Health reads it from there). clientRecordId = diary id, so edits
+     * replace the record and deletions remove it. Unknown nutrients are left out, never written as zero.
+     */
+    suspend fun writeFood(e: app.myoza.data.db.FoodLogEntity) {
+        val hc = client() ?: return
+        if (!c.settings.current().healthConnect) return
+        val g = granted()
+        val at = Instant.ofEpochMilli(e.loggedAt)
+        val off = ZoneOffset.systemDefault().rules.getOffset(at)
+        runCatching {
+            if (e.deletedAt != null) {
+                hc.deleteRecords(if (e.kind == "WATER") HydrationRecord::class else NutritionRecord::class, emptyList(), listOf(e.id)); return
+            }
+            if (e.kind == "WATER") {
+                if (HealthPermission.getWritePermission(HydrationRecord::class) !in g) return
+                hc.insertRecords(listOf(HydrationRecord(startTime = at, startZoneOffset = off, endTime = at.plusSeconds(60), endZoneOffset = off,
+                    volume = androidx.health.connect.client.units.Volume.milliliters(e.grams ?: e.amount), metadata = Metadata.manualEntry(clientRecordId = e.id, clientRecordVersion = e.updatedAt))))
+                return
+            }
+            if (HealthPermission.getWritePermission(NutritionRecord::class) !in g) return
+            val n = c.food.nutrientsOf(e)
+            val grams = androidx.health.connect.client.units.Mass::grams
+            val milli = androidx.health.connect.client.units.Mass::milligrams
+            val micro = androidx.health.connect.client.units.Mass::micrograms
+            hc.insertRecords(listOf(NutritionRecord(
+                startTime = at, startZoneOffset = off, endTime = at.plusSeconds(60), endZoneOffset = off, name = e.name,
+                mealType = when (e.meal) { "BREAKFAST" -> MealType.MEAL_TYPE_BREAKFAST; "LUNCH" -> MealType.MEAL_TYPE_LUNCH; "DINNER" -> MealType.MEAL_TYPE_DINNER; else -> MealType.MEAL_TYPE_SNACK },
+                energy = n.kcal?.let { androidx.health.connect.client.units.Energy.kilocalories(it) },
+                protein = n.protein?.let(grams), totalCarbohydrate = n.carbs?.let(grams), totalFat = n.fat?.let(grams),
+                dietaryFiber = n[app.myoza.domain.nutrition.N.FIBER]?.let(grams), sugar = n[app.myoza.domain.nutrition.N.SUGAR]?.let(grams),
+                saturatedFat = n[app.myoza.domain.nutrition.N.SAT_FAT]?.let(grams), sodium = n[app.myoza.domain.nutrition.N.SODIUM]?.let(milli),
+                potassium = n[app.myoza.domain.nutrition.N.POTASSIUM]?.let(milli), calcium = n[app.myoza.domain.nutrition.N.CALCIUM]?.let(milli),
+                iron = n[app.myoza.domain.nutrition.N.IRON]?.let(milli), magnesium = n[app.myoza.domain.nutrition.N.MAGNESIUM]?.let(milli),
+                vitaminC = n[app.myoza.domain.nutrition.N.VIT_C]?.let(milli), vitaminD = n[app.myoza.domain.nutrition.N.VIT_D]?.let(micro),
+                vitaminB12 = n[app.myoza.domain.nutrition.N.VIT_B12]?.let(micro), caffeine = n[app.myoza.domain.nutrition.N.CAFFEINE]?.let(milli),
+                metadata = Metadata.manualEntry(clientRecordId = e.id, clientRecordVersion = e.updatedAt),
             )))
         }
     }

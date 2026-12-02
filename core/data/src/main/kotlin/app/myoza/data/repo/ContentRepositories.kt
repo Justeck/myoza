@@ -47,6 +47,9 @@ class LibraryRepository(private val dao: LibraryDao, private val clock: () -> Lo
 
 /** Food diary + product cache. */
 class FoodRepository(private val dao: FoodDao, private val clock: () -> Long = System::currentTimeMillis) {
+    /** Called after every diary change (Health Connect mirroring, watch refresh). */
+    @Volatile var onChange: (suspend (FoodLogEntity) -> Unit)? = null
+
     fun observeDay(day: String) = dao.observeDay(day)
     suspend fun day(day: String) = dao.day(day)
     suspend fun range(from: String, to: String) = dao.range(from, to)
@@ -62,11 +65,12 @@ class FoodRepository(private val dao: FoodDao, private val clock: () -> Long = S
             photoPath = photoPath, note = note, loggedAt = at, createdAt = clock(), updatedAt = clock(),
         )
         dao.upsertLog(e)
+        onChange?.invoke(e)
         return e
     }
 
-    suspend fun update(e: FoodLogEntity) = dao.upsertLog(e.copy(updatedAt = clock()))
-    suspend fun delete(id: String) { dao.get(id)?.let { dao.upsertLog(it.copy(deletedAt = clock(), updatedAt = clock())) } }
+    suspend fun update(e: FoodLogEntity) { val u = e.copy(updatedAt = clock()); dao.upsertLog(u); onChange?.invoke(u) }
+    suspend fun delete(id: String) { dao.get(id)?.let { val d = it.copy(deletedAt = clock(), updatedAt = clock()); dao.upsertLog(d); onChange?.invoke(d) } }
     suspend fun get(id: String) = dao.get(id)
     suspend fun recent(days: Int = 30) = dao.recent(clock() - days * 86_400_000L)
 

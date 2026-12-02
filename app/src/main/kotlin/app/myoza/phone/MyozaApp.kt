@@ -8,6 +8,7 @@ import app.myoza.phone.reminders.ReminderScheduler
 import kotlinx.coroutines.launch
 
 class MyozaApp : Application() {
+    private var publishJob: kotlinx.coroutines.Job? = null
     lateinit var container: AppContainer
         private set
 
@@ -17,6 +18,11 @@ class MyozaApp : Application() {
         // Parsed off the main thread (a few hundred ms on slow devices); screens observe ExerciseCatalog.revision.
         Thread { val t0 = System.nanoTime(); runCatching { assets.open("repdb/catalog.json").bufferedReader().use { app.myoza.domain.model.CatalogLoader.install(it.readText()) } }.onSuccess { android.util.Log.i("MyozaCatalog", "installed $it exercises in ${(System.nanoTime() - t0) / 1_000_000} ms") } }.apply { name = "catalog"; start() }
         container = AppContainer(this)
+        container.food.onChange = { e ->
+            runCatching { container.healthManager.writeFood(e) }
+            // Keep the watch's food page current (debounced: several lines are often logged at once).
+            publishJob?.cancel(); publishJob = container.scope.launch { kotlinx.coroutines.delay(1500); container.today.publishToday() }
+        }
         app.myoza.phone.account.Cloud.init(this)
         Notifications.createChannels(this)
         if (container.accounts.active?.cloud == true) app.myoza.phone.account.CloudSyncWorker.request(this, delaySec = 5)

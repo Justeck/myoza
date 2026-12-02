@@ -28,6 +28,8 @@ object WearPaths {
     const val PING = "/rm/ping"
     const val PONG = "/rm/pong"
     const val OPEN_PHONE = "/rm/open"
+    /** Watch → phone food actions (water, repeat a usual item, take a supplement). */
+    const val FOOD = "/rm/food"
     const val CAP_PHONE = "myoza_phone"
     const val CAP_WATCH = "myoza_watch"
     const val PROTOCOL_VERSION = 1
@@ -64,7 +66,22 @@ data class TodayPayload(
     val texts: Map<String, WatchExerciseText> = emptyMap(),
     val settings: WatchSettings = WatchSettings(),
     val generatedAt: Long,
+    /** Today's food summary for the watch food page (null when nutrition is not used yet). */
+    val nutrition: WatchNutrition? = null,
 )
+
+@Serializable
+data class WatchUsual(val entryId: String, val name: String, val kcal: Int)
+
+@Serializable
+data class WatchNutrition(
+    val kcal: Int, val kcalTarget: Int, val protein: Int, val proteinTarget: Int, val waterMl: Int, val waterTargetMl: Int,
+    val showNumbers: Boolean = true, val usual: List<WatchUsual> = emptyList(), val supplementsDue: List<WatchUsual> = emptyList(),
+)
+
+/** action = WATER (ml), REPEAT (entryId), SUPPLEMENT (entryId = library id). */
+@Serializable
+data class WatchFoodAction(val action: String, val ml: Int = 0, val entryId: String = "")
 
 @Serializable
 data class HeartRateSample(val bpm: Int, val at: Long)

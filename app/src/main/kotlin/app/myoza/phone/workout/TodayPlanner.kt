@@ -103,6 +103,22 @@ class TodayPlanner(private val c: AppContainer) {
     }
 
     /** Sends today's plan and settings to the watch. Safe to call often. */
+    private suspend fun watchNutrition(day: String): app.myoza.sync.WatchNutrition? {
+        val entries = c.food.day(day)
+        val usualMeal = c.nutrition.usual(c.nutrition.mealForNow(), 3)
+        val supps = c.supplements.mine()
+        if (entries.isEmpty() && usualMeal.isEmpty() && supps.isEmpty()) return null
+        val t = c.nutrition.targetsFor(day)
+        val tot = c.nutrition.totals(entries)
+        val taken = c.supplements.takenToday(day)
+        return app.myoza.sync.WatchNutrition(
+            kcal = (tot.nutrients.kcal ?: 0.0).toInt(), kcalTarget = t.kcal.toInt(), protein = (tot.nutrients.protein ?: 0.0).toInt(), proteinTarget = t.protein.toInt(),
+            waterMl = tot.waterMl.toInt(), waterTargetMl = t.waterMl.toInt(), showNumbers = c.settings.current().nutritionNumbers,
+            usual = usualMeal.map { app.myoza.sync.WatchUsual(it.id, it.name.take(28), (c.food.nutrientsOf(it).kcal ?: 0.0).toInt()) },
+            supplementsDue = supps.filter { it.first !in taken && it.second.schedule != "AS_NEEDED" }.take(3).map { app.myoza.sync.WatchUsual(it.first, it.second.name.take(24), 0) },
+        )
+    }
+
     suspend fun publishToday() {
         try {
             val s = c.settings.current()
@@ -130,6 +146,7 @@ class TodayPlanner(private val c: AppContainer) {
                     estimatedMinutes = info.estimatedMinutes, activeSessionId = active?.sessionId, texts = texts,
                     settings = WatchSettings(units = s.units.name, repDetection = s.repDetection, haptics = s.haptics, themeId = s.themeId, language = lang, machineLanguage = s.machineLanguage),
                     generatedAt = System.currentTimeMillis(),
+                    nutrition = runCatching { watchNutrition(date.toString()) }.getOrNull(),
                 ),
             )
         } catch (t: Throwable) {

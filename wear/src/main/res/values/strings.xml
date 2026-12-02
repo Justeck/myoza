@@ -55,4 +55,12 @@
     <string name="set_weight">Set weight</string>
     <string name="tile_label">Today\'s workout</string>
     <string name="done_today">Done for today</string>
+    <string name="food">FOOD</string>
+    <string name="food_on_phone">Log food on your phone to see it here.</string>
+    <string name="protein_short">protein</string>
+    <string name="water">water</string>
+    <string name="your_usual">Your usual</string>
+    <string name="supplements">Supplements</string>
+    <string name="mark_taken">Tap when taken</string>
+    <string name="logged_x">Logged: %1$s</string>
 </resources>

@@ -43,6 +43,18 @@ class PhoneListenerService : WearableListenerService() {
                 val c = (application as MyozaApp).container
                 runBlocking { c.wearSync.sendMessage(WearPaths.PONG, ByteArray(0), WearPaths.CAP_WATCH); c.today.publishToday() }
             }
+            WearPaths.FOOD -> runCatching {
+                val a = MyozaWireJson.decodeFromString(app.myoza.sync.WatchFoodAction.serializer(), String(event.data))
+                val c = (application as MyozaApp).container
+                runBlocking {
+                    when (a.action) {
+                        "WATER" -> c.nutrition.logWater(a.ml.toDouble().coerceIn(50.0, 2000.0))
+                        "REPEAT" -> c.food.get(a.entryId)?.let { c.nutrition.repeat(it, c.nutrition.mealForNow()) }
+                        "SUPPLEMENT" -> c.supplements.mine().firstOrNull { it.first == a.entryId }?.let { (id, s) -> c.supplements.take(id, s) }
+                    }
+                    c.today.publishToday()
+                }
+            }
             WearPaths.OPEN_PHONE -> startActivity(Intent(this, app.myoza.phone.MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
         }
     }

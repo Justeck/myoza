@@ -60,7 +60,7 @@ fun WearTheme(p: MyozaPalette, content: @Composable () -> Unit) {
     CompositionLocalProvider(LocalMyozaPalette provides p) { MaterialTheme(colorScheme = scheme, content = content) }
 }
 
-private val pal: MyozaPalette @Composable get() = LocalMyozaPalette.current
+internal val pal: MyozaPalette @Composable get() = LocalMyozaPalette.current
 private val bigNum = TextStyle(fontFamily = MyozaFonts.Display, fontWeight = FontWeight.Bold, fontSize = 46.sp, lineHeight = 46.sp)
 private val midNum = TextStyle(fontFamily = MyozaFonts.Display, fontWeight = FontWeight.SemiBold, fontSize = 30.sp, lineHeight = 30.sp)
 
@@ -99,7 +99,14 @@ fun WearRoot(onStartService: () -> Unit) {
     AppScaffold {
         when {
             !loaded.first -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { Mark() }
-            active == null -> HomeScreen(today, onStarted = onStartService)
+            active == null -> {
+                // Swipe left for food (only once the phone has food data).
+                val pages = if (today?.nutrition != null) 2 else 1
+                val pager = androidx.compose.foundation.pager.rememberPagerState { pages }
+                androidx.compose.foundation.pager.HorizontalPager(pager) { page ->
+                    if (page == 0) HomeScreen(today, onStarted = onStartService) else FoodPage(today)
+                }
+            }
             else -> ActiveWorkout(active, today)
         }
     }
@@ -159,14 +166,14 @@ private fun HomeScreen(today: TodayPayload?, onStarted: () -> Unit) {
 
 @Composable
 private fun Mark() {
-    val accent = pal.accent
+    // Myoza mark: two-tone M (training + nutrition), same geometry as the launcher icon (108-unit viewport).
     Canvas(Modifier.size(26.dp)) {
-        val w = size.width
-        fun chevron(y: Float, a: Float) {
-            drawLine(accent.copy(alpha = a), Offset(w * 0.12f, y + w * 0.28f), Offset(w * 0.5f, y), strokeWidth = w * 0.16f, cap = StrokeCap.Round)
-            drawLine(accent.copy(alpha = a), Offset(w * 0.5f, y), Offset(w * 0.88f, y + w * 0.28f), strokeWidth = w * 0.16f, cap = StrokeCap.Round)
+        val k = size.width / 108f
+        fun path(vararg pts: Float) = androidx.compose.ui.graphics.Path().apply {
+            moveTo(pts[0] * k, pts[1] * k); var i = 2; while (i < pts.size) { lineTo(pts[i] * k, pts[i + 1] * k); i += 2 }; close()
         }
-        chevron(w * 0.18f, 1f); chevron(w * 0.5f, 0.5f)
+        drawPath(path(20f, 82f, 20f, 26f, 36.25f, 26f, 54f, 48.4f, 54f, 67.25f, 33f, 50.7f, 33f, 82f), Color(0xFFFF6B1F))
+        drawPath(path(54f, 48.4f, 71.75f, 26f, 88f, 26f, 88f, 82f, 75f, 82f, 75f, 50.7f, 54f, 67.25f), Color(0xFFFFB15C))
     }
 }
 
