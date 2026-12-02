@@ -52,4 +52,19 @@ class ConnectTest {
             }
         }
     }
+
+    @Test fun bundleCarriesPersonalNutritionContentAndBareRecipesParse() {
+        val recipe = app.myoza.domain.nutrition.Recipe("r1", "Overnight oats", servings = 1.0,
+            ingredients = listOf(app.myoza.domain.nutrition.Ingredient(null, "Oats: 60 g", 60.0, "g")))
+        val bundle = MyozaBundle(title = "Food", recipes = listOf(recipe),
+            supplements = listOf(app.myoza.domain.nutrition.Supplement("s1", "Creatine", dose = 5.0, doseUnit = "g")))
+        val back = (MyozaConnect.parse(MyozaConnect.encode(bundle)) as ParsedImport.Bundle).bundle
+        assertThat(back.recipes.single().title).isEqualTo("Overnight oats")
+        assertThat(back.supplements.single().dose).isEqualTo(5.0)
+        assertThat(back.contentCount).isEqualTo(2)
+        // A chat reply with just a recipe object inside a code fence.
+        val reply = "Here you go:\n```json\n{\"title\": \"Protein pancakes\", \"servings\": 2, \"ingredients\": [{\"text\": \"Egg: 2\"}]}\n```"
+        val parsed = MyozaConnect.parse(reply) as ParsedImport.Bundle
+        assertThat(parsed.bundle.recipes.single().servings).isEqualTo(2.0)
+    }
 }

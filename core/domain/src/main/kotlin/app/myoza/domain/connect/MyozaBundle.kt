@@ -32,7 +32,18 @@ data class MyozaBundle(
     val scaleProfiles: List<ScaleProfile> = emptyList(),
     val preferences: BundlePreferences? = null,
     val notes: String = "",
+    // Personal content (version 1, additive): imported into My library, never into official content.
+    val workouts: List<WorkoutTemplate> = emptyList(),
+    val exercises: List<app.myoza.domain.content.CustomExercise> = emptyList(),
+    val recipes: List<app.myoza.domain.nutrition.Recipe> = emptyList(),
+    val foods: List<app.myoza.domain.nutrition.Food> = emptyList(),
+    val meals: List<app.myoza.domain.nutrition.SavedMeal> = emptyList(),
+    val mealPlans: List<app.myoza.domain.nutrition.MealPlan> = emptyList(),
+    val supplements: List<app.myoza.domain.nutrition.Supplement> = emptyList(),
 ) {
+    /** Number of personal-content items (shown in the import preview). */
+    val contentCount get() = workouts.size + exercises.size + recipes.size + foods.size + meals.size + mealPlans.size + supplements.size
+
     companion object {
         const val FORMAT = "myoza.bundle"
         const val SCHEMA_ID = "https://myoza.app/schema/bundle.v1.json"
@@ -69,6 +80,11 @@ object MyozaConnect {
                 obj.containsKey("workouts") && obj.containsKey("schedule") ->
                     MyozaBundle(programme = MyozaJson.decodeFromJsonElement(ProgrammeDefinition.serializer(), obj), title = obj["name"]?.jsonPrimitive?.content ?: "")
                 obj.containsKey("ops") -> MyozaBundle(proposal = MyozaJson.decodeFromJsonElement(ProgrammeChangeProposal.serializer(), obj))
+                // A bare recipe, as assistants often return it.
+                obj.containsKey("ingredients") && obj.containsKey("title") ->
+                    MyozaBundle(recipes = listOf(MyozaJson.decodeFromJsonElement(app.myoza.domain.nutrition.Recipe.serializer(),
+                        if (obj.containsKey("id")) obj else JsonObject(obj + ("id" to kotlinx.serialization.json.JsonPrimitive("import-" + obj.hashCode().toUInt().toString(16)))))),
+                        title = obj["title"]?.jsonPrimitive?.content ?: "")
                 else -> return ParsedImport.Failure("JSON is not a Myoza bundle or programme")
             }
         }.getOrElse { return ParsedImport.Failure("Could not read Myoza data: ${it.message?.take(300)}") }
@@ -79,7 +95,8 @@ object MyozaConnect {
         return ParsedImport.Bundle(bundle, merged)
     }
 
-    private fun JsonObject.isBundle() = this["format"]?.jsonPrimitive?.content == MyozaBundle.FORMAT || containsKey("programme") || containsKey("profile")
+    private fun JsonObject.isBundle() = this["format"]?.jsonPrimitive?.content == MyozaBundle.FORMAT || containsKey("programme") || containsKey("profile") ||
+        (!containsKey("schedule") && listOf("recipes", "foods", "workouts", "mealPlans", "supplements", "exercises", "meals").any { containsKey(it) })
 
     private fun validateProfile(p: UserProfile): List<ValidationIssue> {
         val out = mutableListOf<ValidationIssue>()

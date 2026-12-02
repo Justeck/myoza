@@ -375,6 +375,7 @@ fun DataScreen(nav: NavHostController) {
             item { SettingRow(stringResource(R.string.create_backup), stringResource(R.string.create_backup_sub), icon = Icons.Rounded.Backup, onClick = { export.launch("myoza-${java.time.LocalDate.now()}.myoza-backup") }) }
             item { SettingRow(stringResource(R.string.restore_backup), stringResource(R.string.restore_backup_sub), icon = Icons.Rounded.Restore, onClick = { import.launch(arrayOf("*/*")) }) }
             item { SettingRow(stringResource(R.string.export_csv), stringResource(R.string.export_csv_sub), icon = Icons.Rounded.TableChart, onClick = { csv.launch("myoza-sets.csv") }) }
+            item { SettingRow(stringResource(R.string.connect_title), stringResource(R.string.connect_row_sub), icon = Icons.Rounded.SyncAlt, onClick = { nav.navigate(Routes.CONNECT) }) }
             msg?.let { item { Text(it, color = rm.accent) } }
         }
     }

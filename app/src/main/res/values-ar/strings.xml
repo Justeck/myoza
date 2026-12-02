@@ -505,7 +505,7 @@
     <string name="alarm_time">وقت المنبّه</string>
     <string name="set_alarm_clock">ضبط المنبّه في الساعة</string>
     <string name="add_item">إضافة عنصر</string>
-    <string name="data_intro">بياناتك محفوظة على هذا الهاتف. انسخها احتياطياً بانتظام. تشمل النسخ تمارينك وقياساتك وإعداداتك وسجل برامجك، لكنها لا تشمل مفاتيح API أبداً.</string>
+    <string name="data_intro">بياناتك محفوظة على هذا الهاتف. انسخها احتياطيًا بانتظام: تشمل النسخ الاحتياطية التمارين، وسجل الطعام، ومكتبتك، والقياسات، والإعدادات، وسجل البرامج، ولا تشمل مفاتيح API أبدًا.</string>
     <string name="create_backup">إنشاء نسخة احتياطية</string>
     <string name="create_backup_sub">حفظ ملف بامتداد .myoza-backup</string>
     <string name="backup_saved">تم حفظ النسخة الاحتياطية</string>
@@ -1145,6 +1145,20 @@
     <string name="new_week_plan">خطة جديدة من اليوم</string>
     <string name="plan_needs_recipes">نزّل حزمة وصفات أو أضف وصفاتك أولًا.</string>
     <string name="week_plan_note">الوجبات في الخطة مجرد اقتراحات. سجّل ما تأكله فعليًا. لا تتكرر أي وصفة خلال 3 أيام.</string>
+    <string name="connect_title">ربط Myoza</string>
+    <string name="connect_row_sub">استيراد وتصدير التمارين والوصفات والأطعمة والخطط عبر الملفات أو مساعدي الذكاء الاصطناعي</string>
+    <string name="connect_body">استورد ملف ‎.myoza من مدرّب أو هاتف آخر أو مساعد ذكاء اصطناعي (يمكنك أيضًا لصق ردّ المساعد). تُضاف العناصر إلى «مكتبتي»، ولا يُفعّل البرنامج إلا إذا اخترت ذلك.</string>
+    <string name="connect_open_file">فتح ملف ‎.myoza</string>
+    <string name="connect_paste">أو الصق نصًا يحتوي على بيانات Myoza بصيغة JSON</string>
+    <string name="connect_check">تحقّق</string>
+    <string name="connect_not_myoza">لا توجد بيانات Myoza في الملف أو النص.</string>
+    <string name="connect_preview">جاهز للاستيراد</string>
+    <string name="connect_use_programme">تفعيل البرنامج الآن أيضًا</string>
+    <string name="connect_import">استيراد</string>
+    <string name="connect_imported">تم استيراد %1$d من العناصر إلى «مكتبتي».</string>
+    <string name="connect_export">تصدير مكتبتي</string>
+    <string name="connect_export_sub">التمارين والبرنامج والوصفات والأطعمة والخطط والمكمّلات في ملف ‎.myoza واحد</string>
+    <string name="connect_exported">تم تصدير المكتبة.</string>
     <plurals name="n_sets">
         <item quantity="zero">%d مجموعة</item>
         <item quantity="one">%d مجموعة</item>
@@ -1158,7 +1172,7 @@
         <item quantity="one">%d تمرين</item>
         <item quantity="two">%d تمرينان</item>
         <item quantity="few">%d تمارين</item>
-        <item quantity="many">%d تمرينًا</item>
+        <item quantity="many">%d تمرين</item>
         <item quantity="other">%d تمرين</item>
     </plurals>
     <plurals name="nn_meals_logged">

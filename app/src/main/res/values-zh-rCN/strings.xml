@@ -505,7 +505,7 @@
     <string name="alarm_time">闹钟时间</string>
     <string name="set_alarm_clock">去时钟设闹钟</string>
     <string name="add_item">添加项目</string>
-    <string name="data_intro">你的数据保存在这部手机上，请定期备份。备份包含训练记录、身体测量数据、设置和训练计划历史，不包含 API 密钥。</string>
+    <string name="data_intro">你的数据存储在这部手机上，请定期备份。备份包含训练记录、饮食日志、个人资料库、身体测量记录、设置和训练计划历史，但不包含 API 密钥。</string>
     <string name="create_backup">创建备份</string>
     <string name="create_backup_sub">保存 .myoza-backup 文件</string>
     <string name="backup_saved">备份已保存</string>
@@ -1145,6 +1145,20 @@
     <string name="new_week_plan">从今天起制定新计划</string>
     <string name="plan_needs_recipes">请先下载食谱包或创建食谱。</string>
     <string name="week_plan_note">计划餐食仅供参考，请记录实际吃的食物。同一食谱 3 天内不会重复安排。</string>
+    <string name="connect_title">Myoza 连接</string>
+    <string name="connect_row_sub">通过文件或 AI 助手导入和导出训练、食谱、食物和计划</string>
+    <string name="connect_body">可导入教练、另一部手机或 AI 助手提供的 .myoza 文件，也可直接粘贴 AI 助手的回复。导入内容会保存到「我的资料库」，训练方案仅在你选择后启用。</string>
+    <string name="connect_open_file">打开 .myoza 文件</string>
+    <string name="connect_paste">或粘贴包含 Myoza JSON 的文本</string>
+    <string name="connect_check">检查</string>
+    <string name="connect_not_myoza">未在文件或文本中找到 Myoza 数据。</string>
+    <string name="connect_preview">可以导入</string>
+    <string name="connect_use_programme">同时启用训练方案</string>
+    <string name="connect_import">导入</string>
+    <string name="connect_imported">已将 %1$d 项内容导入「我的资料库」。</string>
+    <string name="connect_export">导出我的资料库</string>
+    <string name="connect_export_sub">将训练、训练方案、食谱、食物、计划和补剂导出为一个 .myoza 文件</string>
+    <string name="connect_exported">资料库已导出。</string>
     <plurals name="n_sets">
         <item quantity="other">%d 组</item>
     </plurals>

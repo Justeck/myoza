@@ -531,7 +531,7 @@
     <string name="alarm_time">Alarm time</string>
     <string name="set_alarm_clock">Set alarm in Clock</string>
     <string name="add_item">Add item</string>
-    <string name="data_intro">Your data lives on this phone. Back it up regularly — backups include workouts, measurements, settings and programme history, but never API keys.</string>
+    <string name="data_intro">Your data lives on this phone. Back it up regularly: backups include workouts, food diary, your library, measurements, settings and programme history, but never API keys.</string>
     <string name="create_backup">Create backup</string>
     <string name="create_backup_sub">Save a .myoza-backup file</string>
     <string name="backup_saved">Backup saved</string>
@@ -1195,4 +1195,19 @@
     <string name="new_week_plan">New plan from today</string>
     <string name="plan_needs_recipes">Download a recipe pack (or create recipes) first.</string>
     <string name="week_plan_note">Planned meals are suggestions: log what you actually eat. A recipe is not repeated within 3 days.</string>
+    <!-- Myoza 0.5: Connect import/export -->
+    <string name="connect_title">Myoza Connect</string>
+    <string name="connect_row_sub">Import and export workouts, recipes, foods and plans (files or AI assistants)</string>
+    <string name="connect_body">Import a .myoza file from a coach, another phone or an AI assistant (you can also paste its reply). Items go into My library; a programme is only used if you choose.</string>
+    <string name="connect_open_file">Open a .myoza file</string>
+    <string name="connect_paste">Or paste text containing Myoza JSON</string>
+    <string name="connect_check">Check</string>
+    <string name="connect_not_myoza">No Myoza data found in that file or text.</string>
+    <string name="connect_preview">Ready to import</string>
+    <string name="connect_use_programme">Also use the programme now</string>
+    <string name="connect_import">Import</string>
+    <string name="connect_imported">Imported %1$d items into My library.</string>
+    <string name="connect_export">Export my library</string>
+    <string name="connect_export_sub">Workouts, programme, recipes, foods, plans and supplements as one .myoza file</string>
+    <string name="connect_exported">Library exported.</string>
 </resources>

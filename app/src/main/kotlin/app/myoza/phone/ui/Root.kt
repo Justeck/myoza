@@ -59,10 +59,11 @@ object Routes {
     fun logFood(meal: String = "", day: String = "") = "food/log?meal=$meal&day=$day"
     const val RECIPES = "recipes"; const val SUPPLEMENTS = "supplements"
     /** Routes a notification may open (never taken from outside input). */
-    val DEEP_LINKABLE = setOf(NUTRITION_SETTINGS, FOOD, SUPPLEMENTS, RECIPES, MEAL_PLAN)
+    val DEEP_LINKABLE = setOf(NUTRITION_SETTINGS, FOOD, SUPPLEMENTS, RECIPES, MEAL_PLAN, CONNECT)
     const val SHARED = "shared/{token}"
     const val LIBRARY_ITEM = "mine/{id}"
     const val MEAL_PLAN = "plan"
+    const val CONNECT = "settings/connect"
     fun libraryItem(id: String) = "mine/$id"
     fun shared(token: String) = "shared/$token"
     fun isDeepLinkable(route: String) = route in DEEP_LINKABLE || Regex("shared/[A-Za-z0-9_-]{22}").matches(route)
@@ -166,6 +167,7 @@ private fun AppNav(nav: NavHostController, start: String) {
         }
         composable(Routes.NUTRITION_SETTINGS) { app.myoza.phone.ui.food.NutritionSettingsScreen(nav) }
         composable(Routes.MY_LIBRARY) { app.myoza.phone.ui.library.MyLibraryScreen(nav) }
+        composable(Routes.CONNECT) { app.myoza.phone.ui.settings.ConnectScreen(nav) }
         composable(Routes.MEAL_PLAN) { app.myoza.phone.ui.food.MealPlanScreen(nav) }
         composable(Routes.LIBRARY_ITEM) { b -> app.myoza.phone.ui.library.LibraryItemScreen(nav, b.arguments?.getString("id").orEmpty()) }
         composable(Routes.SHARED) { b -> app.myoza.phone.ui.library.SharedItemScreen(nav, b.arguments?.getString("token").orEmpty()) }
