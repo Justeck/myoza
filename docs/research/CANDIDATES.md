@@ -16,3 +16,8 @@ Approved items move to `docs/BACKLOG.md` with an `R-` id.
 |---|---|---|---|---|
 | R-HC1 | Derive resting HR / nightly HR trend from raw heart-rate samples when Samsung Health doesn't write RestingHeartRate/HRV | Real S24 check, 2 Dec (O) | Pass: improves readiness for all Samsung users, local, no cost | Queued in backlog |
 | R-AUTH1 | Help text when Google sign-in replaces an unverified password account | Firebase docs (D) | Pass: small | Queued in backlog |
+| R-IMP1 | Import workout history from Strong / Hevy / FitNotes / Liftosaur exports with local name matching | Liftosaur comparison of 12 loggers (D), Reddit asks it cites | Pending gate: high value (switching barrier), local | — |
+| R-PRG1 | Extra progression types: linear with failure decrease, sum of reps, AMRAP top set | Liftosaur docs (D) | Pending gate | — |
+| R-EQP1 | Per-gym equipment profile + load solver (plates, dumbbells, stacks) | Liftosaur equipmentLoadSolver (D) | Pending gate | — |
+| R-TXT1 | Optional plain-text programme format (local parser) | Liftoscript (D) | Pending gate: low priority | — |
+| R-LOG1 | Measure taps per set vs Strong (7); show last time's actual sets inline | Liftosaur comparison (D) | Pending: measure first | — |
