@@ -68,10 +68,22 @@ fun RecipeImage(recipe: Recipe, modifier: Modifier, cacheToDisk: Boolean = false
             }.getOrNull()?.also { imageCache.put(recipe.id, it) }
         }
     }
-    Box(modifier.background(Brush.linearGradient(listOf(rm.accent.copy(alpha = 0.35f), rm.surfaceHigh)))) {
+    // No photo (Myoza originals): a calm, cuisine-tinted gradient with a meal-type icon instead of an empty box.
+    val hue = remember(recipe.cuisine) { ((recipe.cuisine ?: recipe.title).hashCode().toUInt().toLong() % 360).toFloat() }
+    val tint = androidx.compose.ui.graphics.Color.hsv(hue, 0.45f, 0.42f)
+    Box(modifier.background(Brush.linearGradient(listOf(if (img == null) tint else rm.surfaceHigh, rm.accent.copy(alpha = 0.30f), rm.surfaceHigh)))) {
         img?.let { Image(it, null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize()) }
-            ?: Icon(Icons.Rounded.RestaurantMenu, null, tint = rm.textTertiary, modifier = Modifier.align(Alignment.Center).size(36.dp))
+            ?: Icon(mealIcon(recipe), null, tint = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.78f), modifier = Modifier.align(Alignment.Center).fillMaxSize(0.34f))
     }
+}
+
+private fun mealIcon(r: Recipe) = when {
+    "DESSERT" in r.mealTypes -> Icons.Rounded.Cake
+    "DRINK" in r.mealTypes -> Icons.Rounded.LocalDrink
+    "BREAKFAST" in r.mealTypes -> Icons.Rounded.BakeryDining
+    "SNACK" in r.mealTypes -> Icons.Rounded.Cookie
+    "vegan" in r.diets || "vegetarian" in r.diets -> Icons.Rounded.Eco
+    else -> Icons.Rounded.RestaurantMenu
 }
 
 /** Browse downloaded recipes; manage region packs. */
