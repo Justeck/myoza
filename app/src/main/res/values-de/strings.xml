@@ -865,7 +865,8 @@
     <string name="nothing_logged_yet">Noch keine Einträge</string>
     <string name="amount">Menge</string>
     <string name="amount_x">Menge (%1$s)</string>
-    <string name="n_servings">%1$s Portion(en)</string>
+    <string name="n_servings">%1$s Portionen</string>
+    <string name="one_serving">1 Portion</string>
     <string name="goals_and_targets">Ziele und Zielwerte</string>
     <string name="my_library">Meine Sammlung</string>
     <string name="search_food">Lebensmittel und Produkte suchen</string>
@@ -994,7 +995,7 @@
     <string name="make_it_mine">Als eigene Version speichern</string>
     <string name="servings">Portionen</string>
     <string name="logged">Eingetragen</string>
-    <string name="ingredients_for_x">Zutaten für %1$s Portion(en)</string>
+    <string name="ingredients_for_x">Zutaten für %1$s Portionen</string>
     <string name="method">Zubereitung</string>
     <string name="recipe_nutrition_note">Die Nährwerte werden anhand geprüfter Nährwertdaten der Zutaten berechnet. Je nach Marke, Zubereitung und Portionsgröße können die tatsächlichen Werte abweichen.</string>
     <string name="new_recipe">Neues Rezept</string>
@@ -1099,7 +1100,7 @@
     <string name="module_eating_out_body">Aktiviere beim Beschreiben einer Mahlzeit die Restaurant-Option. Größere Portionen und versteckte Fette werden berücksichtigt.</string>
     <string name="module_cycle">Zyklusbasiertes Coaching</string>
     <string name="module_cycle_body">Logge den Beginn deiner Periode. Der Coach erklärt dir, wie Gewicht und Appetit im Zyklus ganz normal schwanken.</string>
-    <string name="caffeine_x_mg">Koffein heute: %1$d mg</string>
+    <string name="caffeine_x_mg">Koffein: %1$d mg</string>
     <string name="caffeine_none">Heute noch kein Koffein geloggt.</string>
     <string name="caffeine_ok">Koffein: bisher im moderaten Bereich.</string>
     <string name="caffeine_high">Über dem häufig genannten Richtwert von 400 mg pro Tag für Erwachsene.</string>
@@ -1159,6 +1160,9 @@
     <string name="connect_export">Meine Bibliothek exportieren</string>
     <string name="connect_export_sub">Workouts, Trainingsprogramm, Rezepte, Lebensmittel, Pläne und Supplements in einer .myoza-Datei</string>
     <string name="connect_exported">Bibliothek exportiert.</string>
+    <string name="save_meal">Als Mahlzeit speichern</string>
+    <string name="save_meal_hint">z. B. mein Standard-%1$s</string>
+    <string name="log_now">Jetzt eintragen</string>
     <plurals name="n_sets">
         <item quantity="one">%d Satz</item>
         <item quantity="other">%d Sätze</item>

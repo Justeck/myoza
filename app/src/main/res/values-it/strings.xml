@@ -865,7 +865,8 @@
     <string name="nothing_logged_yet">Ancora nessuna voce</string>
     <string name="amount">Quantità</string>
     <string name="amount_x">Quantità (%1$s)</string>
-    <string name="n_servings">%1$s porzione/i</string>
+    <string name="n_servings">%1$s porzioni</string>
+    <string name="one_serving">1 porzione</string>
     <string name="goals_and_targets">Obiettivi e valori di riferimento</string>
     <string name="my_library">La mia raccolta</string>
     <string name="search_food">Cerca alimenti e prodotti</string>
@@ -994,7 +995,7 @@
     <string name="make_it_mine">Personalizza</string>
     <string name="servings">Porzioni</string>
     <string name="logged">Registrato</string>
-    <string name="ingredients_for_x">Ingredienti per %1$s porz.</string>
+    <string name="ingredients_for_x">Ingredienti per %1$s porzioni</string>
     <string name="method">Preparazione</string>
     <string name="recipe_nutrition_note">I valori nutrizionali sono calcolati a partire dagli ingredienti con dati verificati. I valori effettivi variano in base alla marca, alla cottura e alla quantità della porzione.</string>
     <string name="new_recipe">Nuova ricetta</string>
@@ -1099,7 +1100,7 @@
     <string name="module_eating_out_body">Quando descrivi un pasto, indica se hai mangiato fuori: la stima tiene conto di porzioni più abbondanti e grassi non visibili.</string>
     <string name="module_cycle">Coaching e ciclo mestruale</string>
     <string name="module_cycle_body">Registra l’inizio delle mestruazioni: il coach ti spiega come peso e appetito variano normalmente durante il ciclo.</string>
-    <string name="caffeine_x_mg">Caffeina oggi: %1$d mg</string>
+    <string name="caffeine_x_mg">Caffeina: %1$d mg</string>
     <string name="caffeine_none">Nessuna caffeina registrata oggi.</string>
     <string name="caffeine_ok">Caffeina: consumo moderato finora.</string>
     <string name="caffeine_high">Hai superato i 400 mg al giorno, il riferimento più citato per gli adulti.</string>
@@ -1159,6 +1160,9 @@
     <string name="connect_export">Esporta la mia libreria</string>
     <string name="connect_export_sub">Allenamenti, programma, ricette, alimenti, piani e integratori in un unico file .myoza</string>
     <string name="connect_exported">Libreria esportata.</string>
+    <string name="save_meal">Salva come pasto</string>
+    <string name="save_meal_hint">es. %1$s di sempre</string>
+    <string name="log_now">Registra ora</string>
     <plurals name="n_sets">
         <item quantity="one">%d serie</item>
         <item quantity="other">%d serie</item>

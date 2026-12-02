@@ -866,6 +866,7 @@
     <string name="amount">Количество</string>
     <string name="amount_x">Количество (%1$s)</string>
     <string name="n_servings">Порций: %1$s</string>
+    <string name="one_serving">1 порция</string>
     <string name="goals_and_targets">Цели и нормы</string>
     <string name="my_library">Моя библиотека</string>
     <string name="search_food">Поиск продуктов и блюд</string>
@@ -1099,7 +1100,7 @@
     <string name="module_eating_out_body">Отметьте, что блюдо из ресторана или навынос, — расчёт учтёт большие порции и жиры, добавленные при готовке.</string>
     <string name="module_cycle">Рекомендации с учётом цикла</string>
     <string name="module_cycle_body">Отмечайте начало менструации, а тренер объяснит, как и почему меняются вес и аппетит в течение цикла.</string>
-    <string name="caffeine_x_mg">Кофеин сегодня: %1$d мг</string>
+    <string name="caffeine_x_mg">Кофеин: %1$d мг</string>
     <string name="caffeine_none">Сегодня кофеин не записан.</string>
     <string name="caffeine_ok">Пока кофеина в меру.</string>
     <string name="caffeine_high">Выше распространённого ориентира для взрослых — 400 мг в день.</string>
@@ -1159,6 +1160,9 @@
     <string name="connect_export">Экспортировать библиотеку</string>
     <string name="connect_export_sub">Тренировки, программа, рецепты, продукты, планы и добавки в одном файле .myoza</string>
     <string name="connect_exported">Библиотека экспортирована.</string>
+    <string name="save_meal">Сохранить как приём пищи</string>
+    <string name="save_meal_hint">Напр., мой обычный %1$s</string>
+    <string name="log_now">Записать сейчас</string>
     <plurals name="n_sets">
         <item quantity="one">%d подход</item>
         <item quantity="few">%d подхода</item>

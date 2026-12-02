@@ -49,6 +49,15 @@ fun LibraryItemScreen(nav: NavHostController, id: String) {
                         }
                     }, Modifier.fillMaxWidth())
                 }
+                ContentKind.MEAL -> item {
+                    PrimaryButton(stringResource(R.string.log_now), {
+                        scope.launch {
+                            val sm = Payloads.meal(it.payload)
+                            val meal = sm.mealType?.let { m -> runCatching { app.myoza.phone.nutrition.NutritionService.Meal.valueOf(m) }.getOrNull() } ?: c.nutrition.mealForNow()
+                            c.nutrition.logSavedMeal(sm, meal); nav.navigate(Routes.FOOD)
+                        }
+                    }, Modifier.fillMaxWidth())
+                }
                 ContentKind.MEAL_PLAN -> item { PrimaryButton(stringResource(R.string.week_plan), { nav.navigate(Routes.MEAL_PLAN) }, Modifier.fillMaxWidth()) }
                 ContentKind.PROGRAMME -> item {
                     PrimaryButton(stringResource(R.string.use_as_my_programme), {

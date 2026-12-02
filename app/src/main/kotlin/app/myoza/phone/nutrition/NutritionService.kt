@@ -156,6 +156,28 @@ class NutritionService(private val c: AppContainer) {
         }
     }
 
+    // ---------------------------------------------------------------- saved meals ("my usual breakfast")
+
+    /** Saves a logged meal as a reusable combination; every item stays editable when logged again. */
+    suspend fun saveMeal(title: String, meal: Meal, entries: List<FoodLogEntity>): SavedMeal? {
+        val items = entries.filter { it.kind != "WATER" && it.kind != "SUPPLEMENT" && it.kind != "MEDICATION" }
+            .map { MealItem(it.kind, it.refId, it.name, it.amount, it.unit, it.grams, c.food.nutrientsOf(it)) }
+        if (items.isEmpty()) return null
+        val sm = SavedMeal(app.myoza.domain.content.Forks.newId(ContentKind.MEAL), title.trim().take(60), items, meal.name)
+        c.library.save(sm.id, ContentKind.MEAL, sm.title, Payloads.encode(sm), originKind = app.myoza.domain.content.OriginKind.SCRATCH)
+        return sm
+    }
+
+    suspend fun savedMeals(): List<SavedMeal> =
+        c.library.byKind(ContentKind.MEAL).filter { it.deletedAt == null }.mapNotNull { runCatching { Payloads.meal(it.payload) }.getOrNull() }
+
+    /** Logs every item of a saved meal in one tap. */
+    suspend fun logSavedMeal(sm: SavedMeal, meal: Meal, day: String = today()): Int {
+        sm.items.forEach { i -> c.food.log(day, meal.name, i.kind, i.name, i.amount, i.unit, i.grams, i.nutrients ?: Nutrients.EMPTY, refId = i.refId, confidence = "EXACT") }
+        c.library.markUsed(sm.id)
+        return sm.items.size
+    }
+
     // ---------------------------------------------------------------- optional week plan + shopping list
 
     /** Builds (and saves) a 7-day plan from downloaded/personal recipes, starting today. Null when no recipes are available. */

@@ -866,6 +866,7 @@
     <string name="amount">الكمية</string>
     <string name="amount_x">الكمية (%1$s)</string>
     <string name="n_servings">عدد الحصص: %1$s</string>
+    <string name="one_serving">حصة واحدة</string>
     <string name="goals_and_targets">الأهداف والقيم المستهدفة</string>
     <string name="my_library">مكتبتي</string>
     <string name="search_food">ابحث عن أطعمة ومنتجات</string>
@@ -994,7 +995,7 @@
     <string name="make_it_mine">إنشاء نسختي</string>
     <string name="servings">الحصص</string>
     <string name="logged">تم التسجيل</string>
-    <string name="ingredients_for_x">المكوّنات (عدد الحصص: %1$s)</string>
+    <string name="ingredients_for_x">المكونات لـ %1$s حصة</string>
     <string name="method">طريقة التحضير</string>
     <string name="recipe_nutrition_note">تُحسب القيم الغذائية باستخدام بيانات موثّقة للمكوّنات. وقد تختلف القيم الفعلية بحسب العلامة التجارية وطريقة الطهي وحجم الحصة.</string>
     <string name="new_recipe">وصفة جديدة</string>
@@ -1099,7 +1100,7 @@
     <string name="module_eating_out_body">فعّل خيار المطعم عند وصف وجبتك ليأخذ التقدير في الحسبان الحصص الأكبر والدهون غير الظاهرة.</string>
     <string name="module_cycle">توجيه يراعي الدورة الشهرية</string>
     <string name="module_cycle_body">سجّلي بداية الحيض لتتعرفي على التغيّرات الطبيعية في الوزن والشهية خلال الدورة.</string>
-    <string name="caffeine_x_mg">الكافيين اليوم: %1$d ملغ</string>
+    <string name="caffeine_x_mg">الكافيين: %1$d ملغ</string>
     <string name="caffeine_none">لم يُسجّل أي كافيين اليوم.</string>
     <string name="caffeine_ok">كمية الكافيين معتدلة حتى الآن.</string>
     <string name="caffeine_high">تجاوزت 400 ملغ يوميًا، وهو الحد الشائع للبالغين.</string>
@@ -1159,6 +1160,9 @@
     <string name="connect_export">تصدير مكتبتي</string>
     <string name="connect_export_sub">التمارين والبرنامج والوصفات والأطعمة والخطط والمكمّلات في ملف ‎.myoza واحد</string>
     <string name="connect_exported">تم تصدير المكتبة.</string>
+    <string name="save_meal">حفظ كوجبة</string>
+    <string name="save_meal_hint">مثلاً: %1$s المعتاد</string>
+    <string name="log_now">سجّل الآن</string>
     <plurals name="n_sets">
         <item quantity="zero">%d مجموعة</item>
         <item quantity="one">%d مجموعة</item>

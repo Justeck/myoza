@@ -142,11 +142,29 @@ private fun MealSection(meal: Meal, items: List<FoodLogEntity>, day: String, num
     var usual by remember(meal, day) { mutableStateOf<List<FoodLogEntity>>(emptyList()) }
     LaunchedEffect(meal, day, items.size) { usual = c.nutrition.usual(meal).filter { u -> items.none { (it.refId ?: it.name) == (u.refId ?: u.name) } } }
     val kcal = items.sumOf { c.food.nutrientsOf(it).kcal ?: 0.0 }
+    var saved by remember(meal) { mutableStateOf<List<app.myoza.domain.nutrition.SavedMeal>>(emptyList()) }
+    var naming by remember { mutableStateOf(false) }
+    LaunchedEffect(meal, items.size) { saved = c.nutrition.savedMeals().filter { it.mealType == null || it.mealType == meal.name } }
+    val mealName = mealLabel(meal)
     RmCard {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(mealLabel(meal), style = MaterialTheme.typography.titleMedium, color = rm.textPrimary, modifier = Modifier.weight(1f))
+            Text(mealName, style = MaterialTheme.typography.titleMedium, color = rm.textPrimary, modifier = Modifier.weight(1f))
             if (numbers && items.isNotEmpty()) Text("${kcal.roundToInt()} kcal", style = MaterialTheme.typography.labelLarge, color = rm.textSecondary)
+            if (items.size >= 2) IconButton(onClick = { naming = true }) { Icon(Icons.Rounded.BookmarkAdd, stringResource(R.string.save_meal), tint = rm.textSecondary) }
             IconButton(onClick = onAdd) { Icon(Icons.Rounded.AddCircle, stringResource(R.string.add_food), tint = rm.accent) }
+        }
+        if (saved.isNotEmpty() && items.isEmpty()) {
+            Row(Modifier.horizontalScroll(rememberScrollState()).padding(top = 4.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                saved.forEach { sm -> AssistChip(onClick = { scope.launch { c.nutrition.logSavedMeal(sm, meal, day) } }, label = { Text(sm.title, maxLines = 1) }, leadingIcon = { Icon(Icons.Rounded.Bookmark, null) }) }
+            }
+        }
+        if (naming) {
+            var title by remember { mutableStateOf("") }
+            AlertDialog(onDismissRequest = { naming = false }, containerColor = rm.surfaceRaised,
+                title = { Text(stringResource(R.string.save_meal)) },
+                text = { OutlinedTextField(title, { title = it.take(60) }, singleLine = true, placeholder = { Text(stringResource(R.string.save_meal_hint, mealName.lowercase())) }) },
+                confirmButton = { TextButton(onClick = { val t = title.ifBlank { mealName }; naming = false; scope.launch { c.nutrition.saveMeal(t, meal, items); saved = c.nutrition.savedMeals().filter { it.mealType == null || it.mealType == meal.name } } }) { Text(stringResource(R.string.save), color = rm.accent) } },
+                dismissButton = { TextButton(onClick = { naming = false }) { Text(stringResource(R.string.cancel)) } })
         }
         items.forEach { e ->
             val n = c.food.nutrientsOf(e)
@@ -255,7 +273,7 @@ fun fmtAmount(a: Double) = if (a % 1.0 == 0.0) a.toInt().toString() else "%.1f".
 @Composable
 fun amountLabel(e: FoodLogEntity): String = when (e.unit) {
     "g", "ml" -> "${fmtAmount(e.amount)} ${e.unit}"
-    "serving" -> stringResource(R.string.n_servings, fmtAmount(e.amount))
+    "serving" -> if (e.amount == 1.0) stringResource(R.string.one_serving) else stringResource(R.string.n_servings, fmtAmount(e.amount))
     else -> "${fmtAmount(e.amount)} ${e.unit}" + (e.grams?.let { " (${it.roundToInt()} g)" } ?: "")
 }
 

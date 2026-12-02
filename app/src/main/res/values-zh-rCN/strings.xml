@@ -866,6 +866,7 @@
     <string name="amount">用量</string>
     <string name="amount_x">用量（%1$s）</string>
     <string name="n_servings">%1$s 份</string>
+    <string name="one_serving">1 份</string>
     <string name="goals_and_targets">目标与摄入指标</string>
     <string name="my_library">我的食物库</string>
     <string name="search_food">搜索食物和商品</string>
@@ -1099,7 +1100,7 @@
     <string name="module_eating_out_body">描述一餐时可开启外食选项，将较大的分量和不易察觉的油脂计入估算。</string>
     <string name="module_cycle">经期训练指导</string>
     <string name="module_cycle_body">记录月经开始日期，教练会解释周期中体重和食欲的正常变化。</string>
-    <string name="caffeine_x_mg">今日咖啡因：%1$d 毫克</string>
+    <string name="caffeine_x_mg">咖啡因：%1$d 毫克</string>
     <string name="caffeine_none">今天还未记录咖啡因摄入。</string>
     <string name="caffeine_ok">目前咖啡因摄入适中。</string>
     <string name="caffeine_high">已超过成人常用的每日 400 毫克参考值。</string>
@@ -1159,6 +1160,9 @@
     <string name="connect_export">导出我的资料库</string>
     <string name="connect_export_sub">将训练、训练方案、食谱、食物、计划和补剂导出为一个 .myoza 文件</string>
     <string name="connect_exported">资料库已导出。</string>
+    <string name="save_meal">保存为餐食</string>
+    <string name="save_meal_hint">例如：我的常用%1$s</string>
+    <string name="log_now">立即记录</string>
     <plurals name="n_sets">
         <item quantity="other">%d 组</item>
     </plurals>

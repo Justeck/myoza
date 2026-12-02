@@ -865,7 +865,8 @@
     <string name="nothing_logged_yet">Sem registros por enquanto</string>
     <string name="amount">Quantidade</string>
     <string name="amount_x">Quantidade (%1$s)</string>
-    <string name="n_servings">%1$s porção(ões)</string>
+    <string name="n_servings">%1$s porções</string>
+    <string name="one_serving">1 porção</string>
     <string name="goals_and_targets">Objetivos e metas</string>
     <string name="my_library">Minha biblioteca</string>
     <string name="search_food">Buscar alimentos e produtos</string>
@@ -994,7 +995,7 @@
     <string name="make_it_mine">Criar minha versão</string>
     <string name="servings">Porções</string>
     <string name="logged">Registrado</string>
-    <string name="ingredients_for_x">Ingredientes para %1$s porção(ões)</string>
+    <string name="ingredients_for_x">Ingredientes para %1$s porções</string>
     <string name="method">Modo de preparo</string>
     <string name="recipe_nutrition_note">Os valores nutricionais são calculados com base nos dados verificados dos ingredientes. Os valores reais variam conforme a marca, o preparo e o tamanho da porção.</string>
     <string name="new_recipe">Nova receita</string>
@@ -1099,7 +1100,7 @@
     <string name="module_eating_out_body">Ao descrever uma refeição, marque a opção de restaurante para considerar porções maiores e gorduras que passam despercebidas.</string>
     <string name="module_cycle">Orientações sobre o ciclo</string>
     <string name="module_cycle_body">Registre o início da menstruação. O coach explica as variações normais de peso e apetite ao longo do ciclo.</string>
-    <string name="caffeine_x_mg">Cafeína hoje: %1$d mg</string>
+    <string name="caffeine_x_mg">Cafeína: %1$d mg</string>
     <string name="caffeine_none">Nenhuma cafeína registrada hoje.</string>
     <string name="caffeine_ok">Consumo de cafeína moderado até agora.</string>
     <string name="caffeine_high">Acima dos 400 mg por dia, referência comum para adultos.</string>
@@ -1159,6 +1160,9 @@
     <string name="connect_export">Exportar a minha biblioteca</string>
     <string name="connect_export_sub">Treinos, programa, receitas, alimentos, planos e suplementos num só ficheiro .myoza</string>
     <string name="connect_exported">Biblioteca exportada.</string>
+    <string name="save_meal">Salvar como refeição</string>
+    <string name="save_meal_hint">Ex.: %1$s de sempre</string>
+    <string name="log_now">Registrar agora</string>
     <plurals name="n_sets">
         <item quantity="one">%d série</item>
         <item quantity="many">%d séries</item>

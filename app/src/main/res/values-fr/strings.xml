@@ -865,7 +865,8 @@
     <string name="nothing_logged_yet">Rien d’enregistré pour l’instant</string>
     <string name="amount">Quantité</string>
     <string name="amount_x">Quantité (%1$s)</string>
-    <string name="n_servings">%1$s portion(s)</string>
+    <string name="n_servings">%1$s portions</string>
+    <string name="one_serving">1 portion</string>
     <string name="goals_and_targets">Objectifs et cibles</string>
     <string name="my_library">Ma bibliothèque</string>
     <string name="search_food">Rechercher des aliments et produits</string>
@@ -994,7 +995,7 @@
     <string name="make_it_mine">Créer ma version</string>
     <string name="servings">Portions</string>
     <string name="logged">Ajouté au journal</string>
-    <string name="ingredients_for_x">Ingrédients pour %1$s portion(s)</string>
+    <string name="ingredients_for_x">Ingrédients pour %1$s portions</string>
     <string name="method">Préparation</string>
     <string name="recipe_nutrition_note">Les valeurs nutritionnelles sont calculées à partir des données vérifiées sur les ingrédients. Elles varient selon les marques, la cuisson et la taille des portions.</string>
     <string name="new_recipe">Nouvelle recette</string>
@@ -1099,7 +1100,7 @@
     <string name="module_eating_out_body">Activez le mode restaurant quand vous décrivez un repas pour tenir compte des portions plus généreuses et des matières grasses cachées.</string>
     <string name="module_cycle">Coaching adapté au cycle</string>
     <string name="module_cycle_body">Notez le début de vos règles. Le coach vous explique les variations normales de poids et d’appétit au fil du cycle.</string>
-    <string name="caffeine_x_mg">Caféine aujourd’hui : %1$d mg</string>
+    <string name="caffeine_x_mg">Caféine : %1$d mg</string>
     <string name="caffeine_none">Aucune caféine enregistrée aujourd’hui.</string>
     <string name="caffeine_ok">Consommation de caféine modérée pour l’instant.</string>
     <string name="caffeine_high">Au-dessus du repère de 400 mg par jour souvent cité pour les adultes.</string>
@@ -1159,6 +1160,9 @@
     <string name="connect_export">Exporter ma bibliothèque</string>
     <string name="connect_export_sub">Séances, programme, recettes, aliments, plans et compléments dans un seul fichier .myoza</string>
     <string name="connect_exported">Bibliothèque exportée.</string>
+    <string name="save_meal">Enregistrer comme repas</string>
+    <string name="save_meal_hint">ex. : %1$s comme d’habitude</string>
+    <string name="log_now">Ajouter maintenant</string>
     <plurals name="n_sets">
         <item quantity="one">%d série</item>
         <item quantity="many">%d séries</item>

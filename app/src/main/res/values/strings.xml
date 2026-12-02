@@ -899,7 +899,8 @@
     <string name="nothing_logged_yet">Nothing logged yet</string>
     <string name="amount">Amount</string>
     <string name="amount_x">Amount (%1$s)</string>
-    <string name="n_servings">%1$s serving(s)</string>
+    <string name="n_servings">%1$s servings</string>
+    <string name="one_serving">1 serving</string>
     <string name="goals_and_targets">Goals and targets</string>
     <string name="my_library">My library</string>
     <string name="search_food">Search foods and products</string>
@@ -1030,7 +1031,7 @@
     <string name="make_it_mine">Make it mine</string>
     <string name="servings">Servings</string>
     <string name="logged">Logged</string>
-    <string name="ingredients_for_x">Ingredients for %1$s serving(s)</string>
+    <string name="ingredients_for_x">Ingredients for %1$s servings</string>
     <string name="method">Method</string>
     <string name="recipe_nutrition_note">Nutrition is calculated from the ingredients with verified food data. Actual values vary with brands, cooking and portion size.</string>
     <string name="new_recipe">New recipe</string>
@@ -1147,7 +1148,7 @@
     <string name="module_eating_out_body">A restaurant switch when describing a meal: bigger portions and hidden fats are included.</string>
     <string name="module_cycle">Cycle-aware coaching</string>
     <string name="module_cycle_body">Log period starts; the coach explains normal weight and appetite changes across the cycle.</string>
-    <string name="caffeine_x_mg">Caffeine today: %1$d mg</string>
+    <string name="caffeine_x_mg">Caffeine: %1$d mg</string>
     <string name="caffeine_none">No caffeine logged today.</string>
     <string name="caffeine_ok">Caffeine: moderate so far.</string>
     <string name="caffeine_high">Above the commonly cited 400 mg a day for adults.</string>
@@ -1210,4 +1211,8 @@
     <string name="connect_export">Export my library</string>
     <string name="connect_export_sub">Workouts, programme, recipes, foods, plans and supplements as one .myoza file</string>
     <string name="connect_exported">Library exported.</string>
+    <!-- Myoza 0.5: saved meals -->
+    <string name="save_meal">Save as a meal</string>
+    <string name="save_meal_hint">e.g. my usual %1$s</string>
+    <string name="log_now">Log now</string>
 </resources>
