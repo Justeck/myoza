@@ -143,7 +143,9 @@ fun RecipesScreen(nav: NavHostController) {
 
 @Composable
 private fun RecipeRow(r: Recipe, lang: String, servings: Double? = null, reasons: List<String> = emptyList(), onClick: () -> Unit) {
-    val n = r.perServing?.let { if (servings != null) it * servings else it }
+    val st by LocalContainer.current.settings.settings.collectAsState(initial = null)
+    // No-numbers mode: recipes still show time and servings, never calories or grams.
+    val n = r.perServing?.let { if (servings != null) it * servings else it }?.takeIf { st?.nutritionNumbers != false }
     val servingsLabel = servings?.let { stringResource(R.string.x_servings, fmtAmount(it)) }
     Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(rm.surfaceRaised).clickable(onClick = onClick), verticalAlignment = Alignment.CenterVertically) {
         RecipeImage(r, Modifier.size(86.dp))
