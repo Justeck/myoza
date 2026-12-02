@@ -20,6 +20,11 @@ export default {
         const r = await env.DB.prepare("SELECT version, sha256, min_app_version AS minAppVersion, published_at AS publishedAt FROM releases WHERE status = 'PUBLISHED' ORDER BY version DESC LIMIT 1").first();
         return json({ latest: r ?? null }, 200, { "cache-control": "public, max-age=300" });
       }
+      if (path === "/v1/content/index" && m === "GET") {
+        // All published (not rolled back) releases: the app installs missing ones and removes withdrawn ones.
+        const r = await env.DB.prepare("SELECT version, sha256, min_app_version AS minAppVersion FROM releases WHERE status = 'PUBLISHED' ORDER BY version").all();
+        return json({ releases: r.results }, 200, { "cache-control": "public, max-age=300" });
+      }
       const pkg = path.match(/^\/v1\/content\/releases\/(\d+)$/);
       if (pkg && m === "GET") {
         const r = await env.DB.prepare("SELECT package, sha256 FROM releases WHERE version = ? AND status = 'PUBLISHED'").bind(Number(pkg[1])).first<{ package: string; sha256: string }>();

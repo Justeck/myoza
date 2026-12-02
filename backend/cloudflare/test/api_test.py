@@ -101,6 +101,13 @@ s, r = call("POST", "/v1/promotions/redeem", {"promoId": pid, "deviceHash": "dev
 s, r = call("GET", "/v1/admin/overview", who=OWNER); check("owner overview", s == 200 and "contribution" in r, r)
 print(json.dumps({k: r.get(k) for k in ("revenue", "ai", "contribution", "unitEconomics")}, indent=1) if s == 200 else "")
 s, r = call("GET", "/v1/admin/audit", who=OWNER); check("audit trail records admin actions", s == 200 and any(a["action"] == "release.publish" for a in r["items"]), "")
+# Content index: published releases listed with their hash; a rolled-back release disappears
+s, idx = call("GET", "/v1/content/index")
+check("content index lists published release", s == 200 and any(r["version"] == ver for r in idx["releases"]), idx)
+s, r = call("POST", f"/v1/admin/releases/{rid}/rollback", {}, OWNER); check("rollback release", s == 200, r)
+s, idx = call("GET", "/v1/content/index")
+check("rolled-back release leaves the index", s == 200 and all(r["version"] != ver for r in idx["releases"]), idx)
+
 # Private share links
 s, r = call("POST", "/v1/shares", {"kind": "RECIPE", "title": "Protein pancakes", "payload": {"id": "r1", "title": "Protein pancakes"}}, U)
 check("create share link", s == 200 and r["url"].startswith("https://myoza.app/s/") and len(r["token"]) == 22, (s, r))

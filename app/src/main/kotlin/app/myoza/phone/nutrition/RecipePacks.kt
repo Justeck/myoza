@@ -42,6 +42,8 @@ class RecipePacks(private val ctx: Context) {
     /** All recipes from installed packs (loaded lazily, refreshed after downloads/removals). */
     val recipes: StateFlow<List<Recipe>> = _recipes
     @Volatile private var loaded = false
+    /** Recipes from official content releases (console-approved); shown alongside pack recipes. */
+    @Volatile var official: List<Recipe> = emptyList()
 
     fun installed(): List<String> = dir.listFiles()?.filter { File(it, "pack.json").exists() }?.map { it.name } ?: emptyList()
 
@@ -50,7 +52,7 @@ class RecipePacks(private val ctx: Context) {
     suspend fun reload() = withContext(Dispatchers.IO) {
         _recipes.value = installed().flatMap { id ->
             runCatching { MyozaJson.decodeFromString(Pack.serializer(), File(dir, "$id/pack.json").readText()).recipes }.getOrDefault(emptyList())
-        }.distinctBy { it.id }
+        }.plus(official).distinctBy { it.id }
         loaded = true
     }
 

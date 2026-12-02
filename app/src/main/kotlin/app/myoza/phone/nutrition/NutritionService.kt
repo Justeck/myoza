@@ -194,13 +194,15 @@ class NutritionService(private val c: AppContainer) {
             .filter { FoodDatabase.fold(it.displayName(lang) + " " + (it.brand ?: "")).contains(FoodDatabase.fold(query)) }
             .map { Hit(it, "MINE") }
         val cached = c.food.searchCache(query, 20).map { Hit(it, "CACHE") }
+        val official = c.official.foods.filter { FoodDatabase.fold(it.displayName(lang) + " " + (it.brand ?: "")).contains(FoodDatabase.fold(query)) }.map { Hit(it, "OFFICIAL") }
         val generic = db.search(query, lang).map { Hit(it, "GENERIC") }
-        (mine + cached + generic).distinctBy { it.food.id }
+        (mine + official + cached + generic).distinctBy { it.food.id }
     }
 
     suspend fun food(id: String): Food? = withContext(Dispatchers.IO) {
         when {
             id.startsWith("usda:") || id.startsWith("cofid:") || id.startsWith("ciqual:") -> db.get(id, lang())
+            id.startsWith("official:") -> c.official.foods.firstOrNull { it.id == id }
             else -> c.food.cached(id) ?: c.library.get(id)?.let { runCatching { Payloads.food(it.payload) }.getOrNull() }
         }
     }

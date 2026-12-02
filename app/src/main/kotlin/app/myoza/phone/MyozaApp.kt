@@ -47,8 +47,11 @@ class MyozaApp : Application() {
                     marker.delete()
                 }
             }
-            runCatching { app.myoza.phone.content.PersonalContent.reloadExercises(container) }
+            // Official releases already on the phone load first (offline-safe), then a background check for new ones.
+            runCatching { container.official.load() }
             app.myoza.phone.content.ContributionWorker.schedule(this@MyozaApp)
+            app.myoza.phone.content.OfficialContent.schedule(this@MyozaApp)
+            launch { runCatching { container.official.sync() } }
             // Recover anything the watch recorded while we were not running, then refresh the watch.
             runCatching { container.workout.reconcile() }
             container.today.publishToday()
