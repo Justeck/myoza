@@ -9,7 +9,7 @@ Every repository or dataset gets a verdict before any reuse. Verdicts:
 
 | Resource | Licence / terms | Verdict | Verified | Notes |
 |---|---|---|---|---|
-| Nutrition5k (Google Research) | CC BY 4.0 (to verify on download) | Use (test data only) | | Meal-photo answer key |
+| Nutrition5k (Google Research) | CC BY 4.0 | Use (test data) | 2026-12-02 | Meal-photo answer key; cite CVPR 2021 paper |
 | USDA FoodData Central | Public domain | Use | 2026-12-01 | In app |
 | CoFID | UK OGL | Use | 2026-12-01 | In app |
 | Open Food Facts | ODbL (separate layer) | Use | 2026-12-01 | In app |
