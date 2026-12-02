@@ -160,7 +160,7 @@ private fun ExerciseTile(e: ExerciseDefinition, lang: String, machineLang: Strin
     Column(Modifier.clip(RoundedCornerShape(20.dp)).background(rm.surfaceRaised).border(1.dp, rm.outline, RoundedCornerShape(20.dp)).clickable(onClick = onClick)) {
         Box(Modifier.fillMaxWidth().height(120.dp).background(rm.surface)) {
             ExerciseMedia(e.id, Modifier.fillMaxSize(), staticProgress = 0.55f, thumbnail = true)
-            if (e.source == ExerciseSource.CUSTOM) Pill(stringResource(R.string.unverified), Modifier.align(Alignment.TopStart).padding(6.dp), color = rm.warning)
+            if (e.source == ExerciseSource.CUSTOM) Pill(stringResource(R.string.unverified), Modifier.align(Alignment.TopStart).padding(6.dp), color = rm.warning) else if (e.custom) Pill(stringResource(R.string.my_version), Modifier.align(Alignment.TopStart).padding(6.dp), color = rm.accent)
         }
         Column(Modifier.padding(12.dp)) {
             Text(c.texts.text(e.id, lang)?.shortName ?: c.texts.name(e.id, lang), style = MaterialTheme.typography.titleSmall, color = rm.textPrimary, maxLines = 2, overflow = TextOverflow.Ellipsis)
@@ -260,6 +260,24 @@ fun ExerciseDetailScreen(nav: NavHostController, exerciseId: String) {
     Scaffold(containerColor = rm.background, topBar = {
         RmTopBar(t?.shortName ?: exerciseId, onBack = { nav.popBackStack() }, actions = {
             IconButton(onClick = { nav.navigate(Routes.history(exerciseId)) }) { Icon(Icons.Rounded.Insights, stringResource(R.string.history)) }
+            val scope = rememberCoroutineScope()
+            if (def?.custom == true) {
+                // The user's own exercise: edit or share it.
+                IconButton(onClick = { nav.navigate(Routes.customExercise(edit = exerciseId)) }) { Icon(Icons.Rounded.Edit, stringResource(R.string.edit_exercise)) }
+                ShareAction(app.myoza.domain.content.ContentKind.EXERCISE, t?.name ?: exerciseId) { c.library.get(exerciseId)?.payload }
+            } else if (def != null && t != null) {
+                // "Make it mine": an independent copy (own cues, equipment, muscles); the original stays untouched.
+                IconButton(onClick = {
+                    scope.launch {
+                        val id = app.myoza.domain.content.Forks.newId(app.myoza.domain.content.ContentKind.EXERCISE)
+                        val copy = app.myoza.domain.content.Forks.exercise(def, t, id)
+                        c.library.save(id, app.myoza.domain.content.ContentKind.EXERCISE, t.name, app.myoza.domain.content.Payloads.encode(copy), originId = exerciseId,
+                            originKind = if (def.source == app.myoza.domain.model.ExerciseSource.REPDB) app.myoza.domain.content.OriginKind.REPDB else app.myoza.domain.content.OriginKind.OFFICIAL)
+                        app.myoza.phone.content.PersonalContent.reloadExercises(c)
+                        nav.navigate(Routes.customExercise(edit = id))
+                    }
+                }) { Icon(Icons.Rounded.EditNote, stringResource(R.string.make_it_mine)) }
+            }
         })
     }) { pad ->
         LazyColumn(Modifier.padding(pad), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
@@ -295,7 +313,7 @@ fun ExerciseDetailScreen(nav: NavHostController, exerciseId: String) {
                         d.difficulty?.let { Pill(difficultyLabel(it), icon = Icons.Rounded.SignalCellularAlt) }
                         d.category?.takeIf { it != "strength" }?.let { Pill(categoryLabel(it)) }
                         if (d.unilateral) Pill(stringResource(R.string.one_side_at_a_time))
-                        if (d.source == ExerciseSource.CUSTOM) Pill(stringResource(R.string.unverified), color = rm.warning)
+                        if (d.source == ExerciseSource.CUSTOM) Pill(stringResource(R.string.unverified), color = rm.warning) else if (d.custom) Pill(stringResource(R.string.my_version), color = rm.accent)
                     }
                 }
             }

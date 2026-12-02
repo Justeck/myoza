@@ -51,9 +51,11 @@ fun CustomExerciseScreen(nav: NavHostController, initialName: String, editId: St
     var mistake by remember { mutableStateOf("") }
     var notes by remember { mutableStateOf("") }
     var keepPrivate by remember { mutableStateOf(false) }
+    var original by remember { mutableStateOf<app.myoza.domain.content.CustomExercise?>(null) }
     LaunchedEffect(editId) {
         val item = editId?.let { c.library.get(it) } ?: return@LaunchedEffect
         val ex = runCatching { Payloads.exercise(item.payload) }.getOrNull() ?: return@LaunchedEffect
+        original = ex
         name = ex.text.name; equipment = ex.def.equipment; primary = ex.def.primary.toSet(); secondary = ex.def.secondary.toSet()
         loadType = ex.def.loadType; unilateral = ex.def.unilateral; steps = ex.text.execution.joinToString("\n"); mistake = ex.text.commonMistake
         notes = ex.text.tutorial; keepPrivate = item.keepPrivate
@@ -61,7 +63,7 @@ fun CustomExerciseScreen(nav: NavHostController, initialName: String, editId: St
     // Duplicate check: words of the name against the library search text (accent-insensitive).
     val similar = remember(name) {
         val words = foldSearch(name).split(' ').filter { it.length >= 3 }
-        if (words.isEmpty()) emptyList() else ExerciseCatalog.library.filter { it.source != ExerciseSource.CUSTOM }
+        if (words.isEmpty()) emptyList() else ExerciseCatalog.library.filter { !it.custom }
             .map { e -> e to words.count { w -> foldSearch(c.texts.searchText(e.id, lang)).contains(w) } }
             .filter { it.second >= maxOf(1, words.size - 1) }.sortedByDescending { it.second }.take(4).map { it.first }
     }
@@ -79,7 +81,12 @@ fun CustomExerciseScreen(nav: NavHostController, initialName: String, editId: St
                             defaultIncrementKg = when (equipment) { EquipmentType.DUMBBELL -> 2.0; EquipmentType.PLATE_LOADED_MACHINE -> 5.0; EquipmentType.BODYWEIGHT, EquipmentType.BAND -> 0.0; else -> 2.5 },
                         )
                         val text = ExerciseText(name = name.trim(), execution = steps.lines().map { it.trim() }.filter { it.isNotEmpty() }, commonMistake = mistake.trim(), tutorial = notes.trim())
-                        val payload = Payloads.encode(Forks.newExercise(id, def, text))
+                        // Editing keeps everything the form does not show (a fork's illustration, MET, alternatives, cues, aliases).
+                        val payload = original?.let { o ->
+                            Payloads.encode(app.myoza.domain.content.CustomExercise(
+                                o.def.copy(equipment = def.equipment, pattern = def.pattern, primary = def.primary, secondary = def.secondary, loadType = def.loadType, unilateral = def.unilateral),
+                                o.text.copy(name = text.name, execution = text.execution, commonMistake = text.commonMistake, tutorial = text.tutorial)))
+                        } ?: Payloads.encode(Forks.newExercise(id, def, text))
                         c.library.save(id, ContentKind.EXERCISE, name.trim(), payload, originKind = OriginKind.SCRATCH)
                         c.library.setPrivate(id, keepPrivate)
                         PersonalContent.reloadExercises(c)

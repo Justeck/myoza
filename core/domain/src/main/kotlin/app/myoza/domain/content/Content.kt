@@ -76,7 +76,7 @@ object Forks {
         original.copy(id = newId, title = original.title + nameSuffix, titles = emptyMap(), stepsByLang = emptyMap(), pack = null, perServing = null)
 
     fun exercise(original: ExerciseDefinition, text: ExerciseText, newId: String): CustomExercise =
-        CustomExercise(original.copy(id = newId, source = ExerciseSource.CUSTOM, custom = true, alternatives = original.alternatives + original.id), text)
+        CustomExercise(original.copy(id = newId, custom = true, alternatives = original.alternatives + original.id), text)
 
     /** A new user-made exercise (marked unverified; no illustration so nothing misleading is shown). */
     fun newExercise(id: String, def: ExerciseDefinition, text: ExerciseText) = CustomExercise(def.copy(id = id, source = ExerciseSource.CUSTOM, custom = true, mediaId = null, mediaFrames = 0), text)
