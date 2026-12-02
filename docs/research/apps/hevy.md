@@ -38,6 +38,25 @@
   sit inline with each set; also a rest timer chip and Add Set / Add Exercise. **O** (marketing screenshot; to verify
   in the app)
 
+- **Profile questions**, each on its own screen with "Your data is private and secure" (O):
+  - gender;
+  - birthday wheel (defaults to exactly 18 years ago);
+  - weight on a horizontal ruler with a big readout (default 72.0 kg; a nice pattern);
+  - height wheel (defaults to **120 cm**, about 60 scroll steps for most adults; the wheel drew empty until
+    touched);
+  - top goal (Build Muscle / Gain Strength / Fat Loss);
+  - experience (Beginner 0–1 y / Intermediate 1–3 y / Advanced 3+ y);
+  - "build my own workouts" or "be guided".
+- **Guided programme setup**, with a 6-step progress bar (O):
+  - frequency 1–6/week ("Recommended" badge on 5 for advanced + build muscle);
+  - cardio (no / at the beginning / at the end);
+  - duration (40 min / 1 h "Recommended" / 1 h 20);
+  - muscle focus with anatomy thumbnails (Balanced + optional emphasis);
+  - location presets with equipment descriptions (Large / Commercial / Garage gym / Home);
+  - optional equipment checklist with search (dumbbell, barbell, plate, kettlebell, EZ bar, landmine, trap bar,
+    benches and racks…).
+  - Stopped here (session 1 ended by the usage limit).
+
 ## Ideas for Myoza so far
 
 - **R-HC2** When saving a workout to Health Connect, also write the heart-rate samples from the watch and an
@@ -46,6 +65,8 @@
 - **R-ONB1** Ask for notification permission only when it's first needed, with a one-line reason (Hevy asks
   immediately, with no context).
 - **R-ONB2** Default units from the device locale (Hevy defaults to imperial).
+- **R-ONB3** Height and weight pickers that start near population medians (Hevy's height starts at 120 cm); the ruler-style weight picker is worth adopting in Myoza's own style.
+- **R-EQP1** (supported) Hevy asks for gym type + equipment during onboarding to shape generated programmes.
 
 ## Still to study
 
