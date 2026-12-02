@@ -39,3 +39,4 @@ Approved items move to `docs/BACKLOG.md` with an `R-` id.
 | R-MEAL1 | Per-meal target presets (OMAD, two-meal, five-small, custom) | OpenNutriTracker (D) | Pending gate | — |
 | R-ENC1 | Encrypt local health database at rest (SQLCipher + Keystore) | OpenNutriTracker (D) | Pending gate: size/perf check | — |
 | R-NB1 | Non-binary calorie estimation option; R-KJ1 kJ display | OpenNutriTracker (D) | Pending gate | — |
+| R-ING1 | ingredient-parser (MIT) in the recipe-pack pipeline for deterministic ingredient parsing | Test 7/7 correct (O) | Pending gate: measure vs current | — |
