@@ -1135,6 +1135,16 @@
     <string name="delete_from_library">Supprimer de ma bibliothèque</string>
     <string name="continue_with_google">Continuer avec Google</string>
     <string name="google_sign_in_failed">La connexion avec Google n’a pas abouti. Réessayez ou utilisez votre adresse e-mail.</string>
+    <string name="week_plan">Menu de la semaine</string>
+    <string name="week_plan_body">Un menu facultatif sur 7 jours, composé de vos recettes téléchargées et personnelles, avec des portions adaptées à vos objectifs et une liste de courses.</string>
+    <string name="plan_tab">Menu</string>
+    <string name="shopping_list">Liste de courses</string>
+    <string name="shopping_empty">Rien à acheter pour ce menu.</string>
+    <string name="plan_include_snack">Inclure une collation</string>
+    <string name="create_week_plan">Créer un menu</string>
+    <string name="new_week_plan">Nouveau menu dès aujourd’hui</string>
+    <string name="plan_needs_recipes">Téléchargez un pack de recettes ou créez vos propres recettes.</string>
+    <string name="week_plan_note">Les repas du menu sont des suggestions : notez ce que vous mangez réellement. Une même recette n’est pas proposée deux fois sur une période de 3 jours.</string>
     <plurals name="n_sets">
         <item quantity="one">%d série</item>
         <item quantity="many">%d séries</item>

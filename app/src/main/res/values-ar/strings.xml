@@ -1135,6 +1135,16 @@
     <string name="delete_from_library">حذف من مكتبتي</string>
     <string name="continue_with_google">المتابعة باستخدام Google</string>
     <string name="google_sign_in_failed">لم يكتمل تسجيل الدخول باستخدام Google. حاول مجددًا أو استخدم بريدك الإلكتروني.</string>
+    <string name="week_plan">خطة الأسبوع</string>
+    <string name="week_plan_body">خطة اختيارية لـ7 أيام تجمع بين وصفاتك الشخصية والوصفات التي نزّلتها، بحصص تناسب أهدافك، مع قائمة تسوّق.</string>
+    <string name="plan_tab">الخطة</string>
+    <string name="shopping_list">قائمة التسوّق</string>
+    <string name="shopping_empty">لا تحتاج إلى شراء أي شيء لهذه الخطة.</string>
+    <string name="plan_include_snack">أضف وجبة خفيفة</string>
+    <string name="create_week_plan">أنشئ خطة أسبوعية</string>
+    <string name="new_week_plan">خطة جديدة من اليوم</string>
+    <string name="plan_needs_recipes">نزّل حزمة وصفات أو أضف وصفاتك أولًا.</string>
+    <string name="week_plan_note">الوجبات في الخطة مجرد اقتراحات. سجّل ما تأكله فعليًا. لا تتكرر أي وصفة خلال 3 أيام.</string>
     <plurals name="n_sets">
         <item quantity="zero">%d مجموعة</item>
         <item quantity="one">%d مجموعة</item>

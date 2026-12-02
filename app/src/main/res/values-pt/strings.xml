@@ -1135,6 +1135,16 @@
     <string name="delete_from_library">Excluir da minha biblioteca</string>
     <string name="continue_with_google">Continuar com o Google</string>
     <string name="google_sign_in_failed">Não foi possível entrar com o Google. Tente novamente ou use seu e-mail.</string>
+    <string name="week_plan">Plano semanal</string>
+    <string name="week_plan_body">Um plano opcional de 7 dias com receitas baixadas e próprias, porções ajustadas às suas metas e uma lista de compras.</string>
+    <string name="plan_tab">Plano</string>
+    <string name="shopping_list">Lista de compras</string>
+    <string name="shopping_empty">Nada para comprar neste plano.</string>
+    <string name="plan_include_snack">Incluir um lanche</string>
+    <string name="create_week_plan">Criar plano semanal</string>
+    <string name="new_week_plan">Novo plano a partir de hoje</string>
+    <string name="plan_needs_recipes">Primeiro, baixe um pacote de receitas ou crie suas próprias receitas.</string>
+    <string name="week_plan_note">As refeições do plano são sugestões: registre o que você realmente comer. A mesma receita não se repete em um intervalo de 3 dias.</string>
     <plurals name="n_sets">
         <item quantity="one">%d série</item>
         <item quantity="many">%d séries</item>

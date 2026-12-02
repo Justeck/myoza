@@ -1135,6 +1135,16 @@
     <string name="delete_from_library">Aus meiner Bibliothek löschen</string>
     <string name="continue_with_google">Mit Google fortfahren</string>
     <string name="google_sign_in_failed">Die Anmeldung mit Google wurde nicht abgeschlossen. Versuch es erneut oder melde dich per E-Mail an.</string>
+    <string name="week_plan">Wochenplan</string>
+    <string name="week_plan_body">Optionaler 7-Tage-Plan mit deinen heruntergeladenen und eigenen Rezepten. Die Portionsgrößen passen zu deinen Zielen. Eine Einkaufsliste ist dabei.</string>
+    <string name="plan_tab">Plan</string>
+    <string name="shopping_list">Einkaufsliste</string>
+    <string name="shopping_empty">Für diesen Plan musst du nichts einkaufen.</string>
+    <string name="plan_include_snack">Snack einplanen</string>
+    <string name="create_week_plan">Wochenplan erstellen</string>
+    <string name="new_week_plan">Neuer Plan ab heute</string>
+    <string name="plan_needs_recipes">Lade zuerst ein Rezeptpaket herunter oder erstelle eigene Rezepte.</string>
+    <string name="week_plan_note">Die geplanten Mahlzeiten sind Vorschläge. Trag ein, was du tatsächlich isst. Kein Rezept kommt innerhalb von 3 Tagen zweimal vor.</string>
     <plurals name="n_sets">
         <item quantity="one">%d Satz</item>
         <item quantity="other">%d Sätze</item>

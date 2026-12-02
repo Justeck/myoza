@@ -156,6 +156,46 @@ class NutritionService(private val c: AppContainer) {
         }
     }
 
+    // ---------------------------------------------------------------- optional week plan + shopping list
+
+    /** Builds (and saves) a 7-day plan from downloaded/personal recipes, starting today. Null when no recipes are available. */
+    suspend fun createWeekPlan(packRecipes: List<Recipe>, meals: List<String>): MealPlan? = withContext(Dispatchers.IO) {
+        val all = (myRecipes() + packRecipes).filter { it.perServing?.kcal != null }.distinctBy { it.id }
+        if (all.isEmpty()) return@withContext null
+        val start = LocalDate.now()
+        val days = (0L until 7L).map { start.plusDays(it) }
+        val targets = days.map { d -> targetsFor(d.toString()).let { t -> Nutrients.of(N.KCAL to t.kcal, N.PROTEIN to t.protein) } }
+        val schedule = runCatching { c.programmes.current()?.schedule?.keys }.getOrNull().orEmpty()
+        val training = days.indices.filter { days[it].dayOfWeek.value in schedule }.toSet()
+        val favs = c.library.byKind(ContentKind.RECIPE).filter { it.favorite }.map { it.id }.toSet()
+        val plan = WeekPlanner.plan("mealplan-current", "Week of $start", all.map { Candidate(it, it.perServing!!) }, targets, prefs(), meals, favs, training)
+        c.library.save(plan.id, ContentKind.MEAL_PLAN, plan.title, Payloads.encode(plan), originKind = app.myoza.domain.content.OriginKind.SCRATCH)
+        c.library.setPrivate(plan.id, true)   // a personal plan, not a template for the review queue
+        c.kv.putString(K_PLAN_START, start.toString())
+        c.kv.putString(K_PLAN_CHECKED, "")
+        plan
+    }
+
+    suspend fun currentPlan(): Pair<MealPlan, LocalDate>? {
+        val e = c.library.get("mealplan-current")?.takeIf { it.deletedAt == null } ?: return null
+        val plan = runCatching { Payloads.mealPlan(e.payload) }.getOrNull() ?: return null
+        val start = c.kv.getString(K_PLAN_START)?.let { runCatching { LocalDate.parse(it) }.getOrNull() } ?: return null
+        return plan to start
+    }
+
+    suspend fun shoppingList(plan: MealPlan, packRecipes: List<Recipe>): List<WeekPlanner.ShoppingItem> {
+        val byId = (myRecipes() + packRecipes).associateBy { it.id }
+        val ids = plan.meals.mapNotNull { it.recipeId }.flatMap { id -> byId[id]?.ingredients?.mapNotNull { it.foodId } ?: emptyList() }.distinct()
+        val names = ids.associateWith { id -> food(id)?.displayName(lang()) }
+        return WeekPlanner.shoppingList(plan, { byId[it] }, { names[it] })
+    }
+
+    suspend fun checkedItems(): Set<String> = c.kv.getString(K_PLAN_CHECKED)?.split('\n')?.filter { it.isNotBlank() }?.toSet() ?: emptySet()
+    suspend fun setChecked(key: String, on: Boolean) {
+        val s = checkedItems().let { if (on) it + key else it - key }
+        c.kv.putString(K_PLAN_CHECKED, s.joinToString("\n"))
+    }
+
     suspend fun recipeNutrition(r: Recipe): NutritionEngine.RecipeNutrition {
         val foods = r.ingredients.mapNotNull { it.foodId }.distinct().associateWith { food(it) }
         return NutritionEngine.recipe(r, { foods[it] })
@@ -223,5 +263,7 @@ class NutritionService(private val c: AppContainer) {
         const val K_LAST_CHECKIN = "nutrition.checkin"
         const val K_COMPLETE = "nutrition.complete."
         const val K_PREFS = "nutrition.prefs"
+        const val K_PLAN_START = "nutrition.plan.start"
+        const val K_PLAN_CHECKED = "nutrition.plan.checked"
     }
 }

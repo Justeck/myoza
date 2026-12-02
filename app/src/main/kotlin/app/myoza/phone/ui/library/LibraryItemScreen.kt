@@ -49,6 +49,7 @@ fun LibraryItemScreen(nav: NavHostController, id: String) {
                         }
                     }, Modifier.fillMaxWidth())
                 }
+                ContentKind.MEAL_PLAN -> item { PrimaryButton(stringResource(R.string.week_plan), { nav.navigate(Routes.MEAL_PLAN) }, Modifier.fillMaxWidth()) }
                 ContentKind.PROGRAMME -> item {
                     PrimaryButton(stringResource(R.string.use_as_my_programme), {
                         scope.launch {

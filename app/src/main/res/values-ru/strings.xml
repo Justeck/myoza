@@ -1135,6 +1135,16 @@
     <string name="delete_from_library">Удалить из библиотеки</string>
     <string name="continue_with_google">Войти через Google</string>
     <string name="google_sign_in_failed">Не удалось войти через Google. Попробуйте ещё раз или войдите по почте.</string>
+    <string name="week_plan">План на неделю</string>
+    <string name="week_plan_body">По желанию: меню на 7 дней из скачанных и ваших рецептов, с порциями под ваши цели и списком покупок.</string>
+    <string name="plan_tab">План</string>
+    <string name="shopping_list">Список покупок</string>
+    <string name="shopping_empty">Для этого плана ничего покупать не нужно.</string>
+    <string name="plan_include_snack">Добавить перекус</string>
+    <string name="create_week_plan">Составить план на неделю</string>
+    <string name="new_week_plan">Новый план с сегодня</string>
+    <string name="plan_needs_recipes">Сначала скачайте сборник рецептов или добавьте свои.</string>
+    <string name="week_plan_note">Блюда в плане — рекомендации. Записывайте то, что вы действительно съели. Рецепты не повторяются в течение трёх дней.</string>
     <plurals name="n_sets">
         <item quantity="one">%d подход</item>
         <item quantity="few">%d подхода</item>

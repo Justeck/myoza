@@ -1135,6 +1135,16 @@
     <string name="delete_from_library">从我的训练库删除</string>
     <string name="continue_with_google">使用 Google 继续</string>
     <string name="google_sign_in_failed">Google 登录未完成，请重试或使用邮箱登录。</string>
+    <string name="week_plan">一周饮食计划</string>
+    <string name="week_plan_body">可选的 7 天饮食计划，使用你下载和自建的食谱，按目标调整份量，并附上购物清单。</string>
+    <string name="plan_tab">计划</string>
+    <string name="shopping_list">购物清单</string>
+    <string name="shopping_empty">此计划无需采购。</string>
+    <string name="plan_include_snack">包含加餐</string>
+    <string name="create_week_plan">创建一周计划</string>
+    <string name="new_week_plan">从今天起制定新计划</string>
+    <string name="plan_needs_recipes">请先下载食谱包或创建食谱。</string>
+    <string name="week_plan_note">计划餐食仅供参考，请记录实际吃的食物。同一食谱 3 天内不会重复安排。</string>
     <plurals name="n_sets">
         <item quantity="other">%d 组</item>
     </plurals>
