@@ -1133,6 +1133,8 @@
     <string name="start_this_workout">ابدأ التمرين</string>
     <string name="workout_needs_programme">اضبط برنامجًا تدريبيًا أولًا؛ فتمارين المكتبة تعتمد على خطة التدرّج والأجهزة المحددة فيه.</string>
     <string name="delete_from_library">حذف من مكتبتي</string>
+    <string name="continue_with_google">المتابعة باستخدام Google</string>
+    <string name="google_sign_in_failed">لم يكتمل تسجيل الدخول باستخدام Google. حاول مجددًا أو استخدم بريدك الإلكتروني.</string>
     <plurals name="n_sets">
         <item quantity="zero">%d مجموعة</item>
         <item quantity="one">%d مجموعة</item>

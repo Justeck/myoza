@@ -1133,6 +1133,8 @@
     <string name="start_this_workout">Начать тренировку</string>
     <string name="workout_needs_programme">Сначала настройте программу: тренировки из библиотеки используют её схему прогрессии и тренажёры.</string>
     <string name="delete_from_library">Удалить из библиотеки</string>
+    <string name="continue_with_google">Войти через Google</string>
+    <string name="google_sign_in_failed">Не удалось войти через Google. Попробуйте ещё раз или войдите по почте.</string>
     <plurals name="n_sets">
         <item quantity="one">%d подход</item>
         <item quantity="few">%d подхода</item>

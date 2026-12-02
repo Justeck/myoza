@@ -1133,6 +1133,8 @@
     <string name="start_this_workout">Workout starten</string>
     <string name="workout_needs_programme">Erstelle zuerst einen Trainingsplan. Workouts aus der Bibliothek übernehmen die Steigerungen und Geräte aus deinem Plan.</string>
     <string name="delete_from_library">Aus meiner Bibliothek löschen</string>
+    <string name="continue_with_google">Mit Google fortfahren</string>
+    <string name="google_sign_in_failed">Die Anmeldung mit Google wurde nicht abgeschlossen. Versuch es erneut oder melde dich per E-Mail an.</string>
     <plurals name="n_sets">
         <item quantity="one">%d Satz</item>
         <item quantity="other">%d Sätze</item>

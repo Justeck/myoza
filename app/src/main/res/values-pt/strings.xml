@@ -1133,6 +1133,8 @@
     <string name="start_this_workout">Iniciar treino</string>
     <string name="workout_needs_programme">Configure primeiro um programa de treino. Os treinos da biblioteca usam a progressão e as máquinas desse programa.</string>
     <string name="delete_from_library">Excluir da minha biblioteca</string>
+    <string name="continue_with_google">Continuar com o Google</string>
+    <string name="google_sign_in_failed">Não foi possível entrar com o Google. Tente novamente ou use seu e-mail.</string>
     <plurals name="n_sets">
         <item quantity="one">%d série</item>
         <item quantity="many">%d séries</item>
