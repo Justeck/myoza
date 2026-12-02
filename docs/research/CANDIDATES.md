@@ -21,3 +21,5 @@ Approved items move to `docs/BACKLOG.md` with an `R-` id.
 | R-EQP1 | Per-gym equipment profile + load solver (plates, dumbbells, stacks) | Liftosaur equipmentLoadSolver (D) | Pending gate | — |
 | R-TXT1 | Optional plain-text programme format (local parser) | Liftoscript (D) | Pending gate: low priority | — |
 | R-LOG1 | Measure taps per set vs Strong (7); show last time's actual sets inline | Liftosaur comparison (D) | Pending: measure first | — |
+| R-PRG2 | Per-parameter weekly progression rules (weight/reps/RIR/rest/sets, repeat, "only if targets met") | wger config models (D) | Pending gate: merge with R-PRG1 | — |
+| R-ACH1 | Light achievements | wger trophies (D) | Pending gate: low priority | — |
