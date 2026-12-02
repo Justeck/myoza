@@ -122,6 +122,7 @@ fun LogFoodScreen(nav: NavHostController, mealName: String?, day: String?) {
             item {
                 Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     ActionTile(Icons.Rounded.PhotoCamera, stringResource(R.string.photo_of_meal)) { mealPhoto.takePhoto() }
+                    ActionTile(Icons.Rounded.PhotoLibrary, stringResource(R.string.meal_from_gallery)) { mealPhoto.pickPhotos() }
                     ActionTile(Icons.Rounded.EditNote, stringResource(R.string.describe_meal)) { describing = true }
                     ActionTile(Icons.Rounded.QrCodeScanner, stringResource(R.string.scan_barcode)) { scan() }
                     ActionTile(Icons.Rounded.DocumentScanner, stringResource(R.string.photo_of_label)) { labelInput.takePhoto() }

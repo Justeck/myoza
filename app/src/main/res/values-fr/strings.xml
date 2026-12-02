@@ -1163,6 +1163,7 @@
     <string name="save_meal">Enregistrer comme repas</string>
     <string name="save_meal_hint">ex. : %1$s comme d’habitude</string>
     <string name="log_now">Ajouter maintenant</string>
+    <string name="meal_from_gallery">Photo du repas depuis la galerie</string>
     <plurals name="n_sets">
         <item quantity="one">%d série</item>
         <item quantity="many">%d séries</item>

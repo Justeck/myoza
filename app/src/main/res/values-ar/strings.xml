@@ -1163,6 +1163,7 @@
     <string name="save_meal">حفظ كوجبة</string>
     <string name="save_meal_hint">مثلاً: %1$s المعتاد</string>
     <string name="log_now">سجّل الآن</string>
+    <string name="meal_from_gallery">صورة الوجبة من المعرض</string>
     <plurals name="n_sets">
         <item quantity="zero">%d مجموعة</item>
         <item quantity="one">%d مجموعة</item>

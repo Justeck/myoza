@@ -1163,6 +1163,7 @@
     <string name="save_meal">Als Mahlzeit speichern</string>
     <string name="save_meal_hint">z. B. mein Standard-%1$s</string>
     <string name="log_now">Jetzt eintragen</string>
+    <string name="meal_from_gallery">Mahlzeitenfoto aus der Galerie</string>
     <plurals name="n_sets">
         <item quantity="one">%d Satz</item>
         <item quantity="other">%d Sätze</item>

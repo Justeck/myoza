@@ -1163,6 +1163,7 @@
     <string name="save_meal">保存为餐食</string>
     <string name="save_meal_hint">例如：我的常用%1$s</string>
     <string name="log_now">立即记录</string>
+    <string name="meal_from_gallery">从相册选择餐食照片</string>
     <plurals name="n_sets">
         <item quantity="other">%d 组</item>
     </plurals>
