@@ -19,6 +19,10 @@ enum class AiTask(val maxOutputTokens: Int, val hourlyLimit: Int, val complexity
     /** Reading machine/scale photos (+ a quick web lookup of the model's specs). */
     PHOTO_SCAN(3000, 20, Complexity.SIMPLE),
     MODEL_CLASSIFY(1500, 6, Complexity.SIMPLE),
+    /** "Two eggs and toast with butter" → food items + amounts (only when the local parser is unsure). */
+    MEAL_TEXT(1200, 60, Complexity.SIMPLE),
+    /** Recognising foods and portions in a meal photo (vision needs the balanced model for useful accuracy). */
+    MEAL_PHOTO(1600, 40, Complexity.NUANCED),
 
     /** Interpretation with nuance: Economy → balanced model, Max → top model. */
     COACH_CHAT_DEEP(2500, 30, Complexity.NUANCED),

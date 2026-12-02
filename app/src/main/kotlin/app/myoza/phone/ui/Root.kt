@@ -56,6 +56,9 @@ object Routes {
     const val CREDITS = "settings/credits"
     const val FOOD = "food"; const val NUTRITION_SETTINGS = "food/settings"; const val MY_LIBRARY = "mine"
     fun logFood(meal: String = "", day: String = "") = "food/log?meal=$meal&day=$day"
+    const val RECIPES = "recipes"; const val SUPPLEMENTS = "supplements"
+    fun recipe(id: String, servings: Double? = null) = "recipe/$id?servings=${servings ?: ""}"
+    fun editRecipe(id: String = "") = "recipe-edit?id=$id"
     fun machine(id: String?, exerciseId: String) = "machine?id=${id ?: ""}&exercise=$exerciseId"
     fun session(id: String) = "session/$id"
     fun history(exerciseId: String) = "history/$exerciseId"
@@ -141,6 +144,14 @@ private fun AppNav(nav: NavHostController, start: String) {
         }
         composable(Routes.CREDITS) { app.myoza.phone.ui.settings.CreditsScreen(nav) }
         composable(Routes.FOOD) { app.myoza.phone.ui.food.FoodScreen(nav) }
+        composable(Routes.RECIPES) { app.myoza.phone.ui.food.RecipesScreen(nav) }
+        composable(Routes.SUPPLEMENTS) { app.myoza.phone.ui.food.SupplementsScreen(nav) }
+        composable("recipe/{id}?servings={servings}", arguments = listOf(navArgument("servings") { type = NavType.StringType; defaultValue = "" })) { e ->
+            app.myoza.phone.ui.food.RecipeDetailScreen(nav, e.arguments?.getString("id")!!, e.arguments?.getString("servings")?.toDoubleOrNull())
+        }
+        composable("recipe-edit?id={id}", arguments = listOf(navArgument("id") { type = NavType.StringType; defaultValue = "" })) { e ->
+            app.myoza.phone.ui.food.RecipeEditScreen(nav, e.arguments?.getString("id")?.ifBlank { null })
+        }
         composable(Routes.NUTRITION_SETTINGS) { app.myoza.phone.ui.food.NutritionSettingsScreen(nav) }
         composable(Routes.MY_LIBRARY) { app.myoza.phone.ui.library.MyLibraryScreen(nav) }
         composable("food/log?meal={meal}&day={day}", arguments = listOf(navArgument("meal") { type = NavType.StringType; defaultValue = "" }, navArgument("day") { type = NavType.StringType; defaultValue = "" })) { e ->

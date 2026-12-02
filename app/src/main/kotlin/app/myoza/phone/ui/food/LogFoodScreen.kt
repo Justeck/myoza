@@ -55,6 +55,27 @@ fun LogFoodScreen(nav: NavHostController, mealName: String?, day: String?) {
     var busy by remember { mutableStateOf(false) }
     var quickAdd by remember { mutableStateOf(false) }
     var labelDraft by remember { mutableStateOf<LabelDraft?>(null) }
+    var review by remember { mutableStateOf<Pair<app.myoza.phone.nutrition.MealRecognition.Result.Ok, Boolean>?>(null) }
+    var describing by remember { mutableStateOf(false) }
+    fun handle(r: app.myoza.phone.nutrition.MealRecognition.Result, photo: Boolean) {
+        busy = false
+        when (r) {
+            is app.myoza.phone.nutrition.MealRecognition.Result.Ok -> if (r.lines.isEmpty()) message = ctx.getString(R.string.nothing_recognised) else review = r to photo
+            is app.myoza.phone.nutrition.MealRecognition.Result.NeedsAi -> message = ctx.getString(when (r.reason) {
+                null -> R.string.needs_ai_for_this; app.myoza.phone.ai.AiOutcome.Reason.OFFLINE -> R.string.queued_offline_meal
+                app.myoza.phone.ai.AiOutcome.Reason.BUDGET -> R.string.allowance_used_up; else -> R.string.ai_try_again })
+        }
+    }
+    val mealPhoto = app.myoza.phone.photos.rememberPhotoInput(maxPick = 1) { uris ->
+        busy = true; message = null
+        scope.launch {
+            val jpeg = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                runCatching { app.myoza.phone.photos.Images.jpegForAi(app.myoza.phone.photos.Images.load(ctx, uris.first(), 1280)) }.getOrNull()
+            }
+            if (jpeg == null) { busy = false; message = ctx.getString(R.string.photo_failed); return@launch }
+            handle(c.meals.fromPhoto(jpeg), photo = true)
+        }
+    }
     LaunchedEffect(meal) { recent = c.nutrition.usual(meal, 12) + c.food.recent(14).filter { it.kind != "WATER" }.distinctBy { it.refId ?: it.name }.take(12) }
     LaunchedEffect(query) {
         if (query.trim().length < 2) { hits = emptyList(); return@LaunchedEffect }
@@ -100,6 +121,8 @@ fun LogFoodScreen(nav: NavHostController, mealName: String?, day: String?) {
             }
             item {
                 Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    ActionTile(Icons.Rounded.PhotoCamera, stringResource(R.string.photo_of_meal)) { mealPhoto.takePhoto() }
+                    ActionTile(Icons.Rounded.EditNote, stringResource(R.string.describe_meal)) { describing = true }
                     ActionTile(Icons.Rounded.QrCodeScanner, stringResource(R.string.scan_barcode)) { scan() }
                     ActionTile(Icons.Rounded.DocumentScanner, stringResource(R.string.photo_of_label)) { labelInput.takePhoto() }
                     ActionTile(Icons.Rounded.Bolt, stringResource(R.string.quick_add)) { quickAdd = true }
@@ -132,6 +155,8 @@ fun LogFoodScreen(nav: NavHostController, mealName: String?, day: String?) {
         }
     }
     picked?.let { f -> PortionSheet(f, meal, onDismiss = { picked = null }, onLogged = { picked = null; nav.popBackStack() }, day = theDay) }
+    review?.let { (r, photo) -> MealReviewSheet(r, meal, theDay, photo, onDismiss = { review = null }, onLogged = { review = null; nav.popBackStack() }) }
+    if (describing) DescribeSheet(onDismiss = { describing = false }) { text -> describing = false; busy = true; message = null; scope.launch { handle(c.meals.fromText(text), photo = false) } }
     if (quickAdd) QuickAddSheet(meal, theDay, onDismiss = { quickAdd = false }, onDone = { quickAdd = false; nav.popBackStack() })
     labelDraft?.let { d -> LabelFoodSheet(d, onRetake = { labelInput.takePhoto() }, onDismiss = { labelDraft = null }, onSaved = { food -> labelDraft = null; picked = food }) }
 }
@@ -302,6 +327,20 @@ private fun LabelFoodSheet(d: LabelDraft, onRetake: () -> Unit, onDismiss: () ->
                     }
                 }, Modifier.fillMaxWidth(), enabled = kcalOk && (name.isNotBlank() || brand.isNotBlank()))
             }
+        }
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun DescribeSheet(onDismiss: () -> Unit, onSubmit: (String) -> Unit) {
+    var text by remember { mutableStateOf("") }
+    ModalBottomSheet(onDismissRequest = onDismiss, containerColor = rm.surfaceRaised) {
+        Column(Modifier.padding(horizontal = 20.dp).padding(bottom = 28.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Text(stringResource(R.string.describe_meal), style = MaterialTheme.typography.titleLarge, color = rm.textPrimary)
+            OutlinedTextField(text, { text = it.take(400) }, placeholder = { Text(stringResource(R.string.describe_meal_hint)) }, modifier = Modifier.fillMaxWidth(), minLines = 3)
+            Text(stringResource(R.string.describe_meal_note), style = MaterialTheme.typography.bodySmall, color = rm.textTertiary)
+            PrimaryButton(stringResource(R.string.continue_label), { onSubmit(text.trim()) }, Modifier.fillMaxWidth(), enabled = text.trim().length > 2)
         }
     }
 }

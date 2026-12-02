@@ -145,6 +145,43 @@ class NutritionService(private val c: AppContainer) {
             .map { it.value.maxBy { e -> e.loggedAt } }.distinctBy { it.refId ?: it.name }.take(limit)
     }
 
+    // ---------------------------------------------------------------- recipes & suggestions
+
+    suspend fun prefs(): FoodPreferences = c.kv.get(K_PREFS, FoodPreferences.serializer()) ?: FoodPreferences()
+
+    /** Personal recipes (forks and originals) with per-serving nutrition recomputed by the engine. */
+    suspend fun myRecipes(): List<Recipe> = withContext(Dispatchers.IO) {
+        c.library.byKind(ContentKind.RECIPE).mapNotNull { runCatching { Payloads.recipe(it.payload) }.getOrNull() }.map { r ->
+            if (r.perServing != null) r else r.copy(perServing = recipeNutrition(r).perServing)
+        }
+    }
+
+    suspend fun recipeNutrition(r: Recipe): NutritionEngine.RecipeNutrition {
+        val foods = r.ingredients.mapNotNull { it.foodId }.distinct().associateWith { food(it) }
+        return NutritionEngine.recipe(r, { foods[it] })
+    }
+
+    /** Local, deterministic suggestions for what is left today (no AI). */
+    suspend fun suggest(packRecipes: List<Recipe>, remaining: Nutrients, meal: Meal, day: String = today()): List<Suggestion> {
+        val all = (myRecipes() + packRecipes).filter { it.perServing?.kcal != null }
+        val recent = c.food.recent(10).filter { it.kind == "RECIPE" && it.refId != null }
+            .associate { it.refId!! to ((System.currentTimeMillis() - it.loggedAt) / 86_400_000L).toInt() }
+        val favs = c.library.byKind(ContentKind.RECIPE).filter { it.favorite }.map { it.id }.toSet()
+        val plan = runCatching { c.programmes.current() }.getOrNull()
+        val trainingToday = plan?.schedule?.containsKey(LocalDate.parse(day).dayOfWeek.value) == true
+        val mealType = when (meal) { Meal.BREAKFAST -> "BREAKFAST"; Meal.LUNCH -> "LUNCH"; Meal.DINNER -> "DINNER"; Meal.SNACK -> "SNACK" }
+        // What is left, shared fairly over the meals still to come today.
+        val mealsLeft = when (meal) { Meal.BREAKFAST -> 3.2; Meal.LUNCH -> 2.2; Meal.DINNER -> 1.2; Meal.SNACK -> 4.0 }
+        val share = Nutrients(remaining.values.mapValues { (k, v) -> if (k == N.KCAL || k == N.PROTEIN) v / mealsLeft * if (meal == Meal.SNACK) 1.0 else 1.0 else v })
+        return MealRecommender.suggest(all.map { Candidate(it, it.perServing!!) }, share, prefs(), mealType, recent, favs, trainingToday, limit = 8)
+    }
+
+    suspend fun logRecipe(r: Recipe, servings: Double, meal: Meal, day: String = today()) {
+        val n = (r.perServing ?: recipeNutrition(r).perServing) * servings
+        c.food.log(day, meal.name, "RECIPE", r.titles[lang()] ?: r.title, servings, "serving", r.cookedGrams?.let { it / r.servings * servings }, n.rounded(), refId = r.id)
+        c.library.get(r.id)?.let { c.library.markUsed(it.id) }
+    }
+
     // ---------------------------------------------------------------- search
 
     data class Hit(val food: Food, val origin: String)

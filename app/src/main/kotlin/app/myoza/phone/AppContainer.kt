@@ -51,4 +51,7 @@ class AppContainer(context: Context) {
     val healthManager = HealthManager(this)
     val today = TodayPlanner(this)
     val nutrition = app.myoza.phone.nutrition.NutritionService(this)
+    val recipePacks = app.myoza.phone.nutrition.RecipePacks(appContext)
+    val supplements = app.myoza.phone.nutrition.Supplements(this)
+    val meals = app.myoza.phone.nutrition.MealRecognition(this)
 }

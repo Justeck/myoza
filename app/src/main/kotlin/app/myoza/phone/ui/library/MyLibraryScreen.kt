@@ -58,6 +58,7 @@ fun MyLibraryScreen(nav: NavHostController) {
 private fun open(nav: NavHostController, item: LibraryItemEntity) {
     when (item.kind) {
         ContentKind.EXERCISE.name -> nav.navigate(Routes.exercise(item.id))
+        ContentKind.RECIPE.name -> nav.navigate(Routes.recipe(item.id))
         else -> {}
     }
 }

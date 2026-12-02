@@ -102,6 +102,14 @@ fun FoodScreen(nav: NavHostController) {
             }
         }
         item { WaterRow(totals.waterMl, targets?.waterMl) { ml -> scope.launch { c.nutrition.logWater(ml, day) } } }
+        targets?.let { t ->
+            if (day == LocalDate.now().toString()) item {
+                val left = app.myoza.domain.nutrition.Nutrients.of(
+                    N.KCAL to (t.kcal - (totals.nutrients.kcal ?: 0.0)).coerceAtLeast(0.0), N.PROTEIN to (t.protein - (totals.nutrients.protein ?: 0.0)).coerceAtLeast(0.0))
+                SuggestionsCard(nav, day, left, c.nutrition.mealForNow())
+            }
+        }
+        item { SupplementsCard(nav, day) }
         Meal.entries.forEach { meal ->
             item(meal.name) {
                 MealSection(meal, entries.filter { it.meal == meal.name && it.kind != "WATER" }, day,
@@ -111,6 +119,9 @@ fun FoodScreen(nav: NavHostController) {
         item {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.horizontalScroll(rememberScrollState())) {
                 AssistChip(onClick = { nav.navigate(Routes.NUTRITION_SETTINGS) }, label = { Text(stringResource(R.string.goals_and_targets)) }, leadingIcon = { Icon(Icons.Rounded.Flag, null) })
+                AssistChip(onClick = { nav.navigate(Routes.RECIPES) }, label = { Text(stringResource(R.string.recipes)) }, leadingIcon = { Icon(Icons.Rounded.MenuBook, null) })
+                AssistChip(onClick = { nav.navigate(Routes.editRecipe()) }, label = { Text(stringResource(R.string.new_recipe)) }, leadingIcon = { Icon(Icons.Rounded.Add, null) })
+                AssistChip(onClick = { nav.navigate(Routes.SUPPLEMENTS) }, label = { Text(stringResource(R.string.supplements)) }, leadingIcon = { Icon(Icons.Rounded.Medication, null) })
                 AssistChip(onClick = { nav.navigate(Routes.MY_LIBRARY) }, label = { Text(stringResource(R.string.my_library)) }, leadingIcon = { Icon(Icons.Rounded.Bookmarks, null) })
             }
         }
