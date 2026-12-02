@@ -1,7 +1,7 @@
 # Myoza — master backlog
 
 Single source of truth for everything agreed and still outstanding. Nothing here is dropped when new scope arrives; new scope is appended.
-Status: **implementation paused** (owner's instruction, 2026-12-01) until the nutrition-scope consultation is answered and the owner explicitly says go.
+Status (2026-12-02): building and verifying; competitor research + cross-platform plan proposed in docs/strategy/ (owner approved research with premium trials on a burner Google account; all optional items authorised).
 
 ## Decisions on record
 
