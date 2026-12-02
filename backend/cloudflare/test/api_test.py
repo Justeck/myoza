@@ -127,5 +127,12 @@ s, r = call("DELETE", f"/v1/shares/{tok_s}", who=U); check("owner revokes", s ==
 s, r = call("GET", f"/v1/shares/{tok_s}", who=U2); check("revoked link is gone", s == 404, s)
 s, r = call("GET", "/v1/shares/AAAAAAAAAAAAAAAAAAAAAA", who=U2); check("unknown token 404", s == 404, s)
 
+# Account deletion: share links removed, records unlinked
+D = user(f"u-del-{random.randint(1, 10**9)}")
+s, r = call("POST", "/v1/shares", {"kind": "RECIPE", "title": "Temp", "payload": {"id": "t"}}, D); tok_d = r.get("token", "")
+s, r = call("DELETE", "/v1/me", who=D); check("account deletion succeeds", s == 200, (s, r))
+s, r = call("GET", f"/v1/shares/{tok_d}", who=U2); check("deleted account's share links are gone", s == 404, s)
+s, r = call("GET", "/v1/shares", who=D); check("deleted account lists no links", s == 200 and r["shares"] == [], r)
+
 print(f"\n{'ALL PASSED' if fails == 0 else str(fails) + ' FAILED'}")
 sys.exit(1 if fails else 0)

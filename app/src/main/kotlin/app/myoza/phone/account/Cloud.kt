@@ -123,6 +123,8 @@ object Cloud {
     /** Deletes cloud data and the login (needs a recent sign-in; Firebase may ask to sign in again). */
     suspend fun deleteAccount(ctx: Context) {
         val u = auth(ctx).currentUser ?: return
+        // Myoza servers first (needs the still-valid ID token): share links deleted, usage/purchase records unlinked.
+        runCatching { MyozaApi.call("DELETE", "/v1/me") }
         val d = db(ctx)
         val backup = d.collection("users").document(u.uid).collection("backup").get().await()
         backup.documents.forEach { it.reference.delete().await() }

@@ -6,6 +6,7 @@ import { feedback, submit, triage } from "./contrib";
 import * as admin from "./admin";
 import { sweep } from "./ledger";
 import * as share from "./share";
+import { deleteMe } from "./account";
 
 /** Myoza API (Cloudflare Worker). Every route is authenticated with the user's Firebase ID token unless noted. */
 export default {
@@ -35,6 +36,7 @@ export default {
 
       const c = (await caller(req, env))!;
       if (path === "/v1/me" && m === "GET") return await me(req, env, c);
+      if (path === "/v1/me" && m === "DELETE") return await deleteMe(env, c);
       if (path === "/v1/ai/respond" && m === "POST") return await respond(req, env, c);
       if (path === "/v1/billing/verify" && m === "POST") return await verify(req, env, c);
       if (path === "/v1/promotions/redeem" && m === "POST") return await redeem(req, env, c);
