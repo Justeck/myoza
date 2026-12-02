@@ -124,6 +124,7 @@ class MaintenanceWorker(ctx: Context, params: WorkerParameters) : CoroutineWorke
         runCatching { c.workout.reconcile() }
         runCatching { c.models.refreshIfStale() }
         runCatching { NutritionCheckIn.run(applicationContext) }
+        runCatching { CycleReminder.run(applicationContext) }
         runCatching { if (c.accounts.active?.cloud == true) app.myoza.phone.account.CloudSyncWorker.request(applicationContext, 0) }
         return Result.success()
     }
@@ -150,6 +151,35 @@ object NutritionCheckIn {
             .setSmallIcon(R.drawable.ic_stat_myoza).setContentTitle(title).setContentText(body)
             .setStyle(NotificationCompat.BigTextStyle().bigText(body)).setAutoCancel(true).setContentIntent(pi).build()
         runCatching { ctx.getSystemService(NotificationManager::class.java).notify(Notifications.TARGETS_ID, n) }
+        return true
+    }
+}
+
+/**
+ * Optional heads-up a few days before the expected period (cycle tracking on, reminder set). Sent once per expected
+ * start; the lock-screen version is generic so nothing personal shows on a locked phone.
+ */
+object CycleReminder {
+    suspend fun run(ctx: Context, today: LocalDate = LocalDate.now()): Boolean {
+        val c = (ctx.applicationContext as MyozaApp).container
+        if (app.myoza.phone.nutrition.FoodModules.CYCLE !in c.settings.current().foodModules) return false
+        val data = c.foodModules.cycleData()
+        val days = data.settings.reminderDays
+        if (days <= 0) return false
+        val s = app.myoza.domain.cycle.CycleTracker.status(data, today) ?: return false
+        if (s.inPeriod || s.daysUntilNext !in 0..days || data.remindedFor == s.nextStart.toString()) return false
+        val body = if (s.daysUntilNext == 0) ctx.getString(R.string.notif_cycle_today)
+            else ctx.resources.getQuantityString(R.plurals.notif_cycle_body, s.daysUntilNext, s.daysUntilNext)
+        val pi = PendingIntent.getActivity(ctx, 51, Intent(ctx, MainActivity::class.java).putExtra(MainActivity.EXTRA_ROUTE, app.myoza.phone.ui.Routes.CYCLE)
+            .addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
+        val public = NotificationCompat.Builder(ctx, Notifications.CHANNEL_DAILY).setSmallIcon(R.drawable.ic_stat_myoza)
+            .setContentTitle(ctx.getString(R.string.notif_cycle_public)).build()
+        val n = NotificationCompat.Builder(ctx, Notifications.CHANNEL_DAILY)
+            .setSmallIcon(R.drawable.ic_stat_myoza).setContentTitle(ctx.getString(R.string.notif_cycle_title)).setContentText(body)
+            .setVisibility(NotificationCompat.VISIBILITY_PRIVATE).setPublicVersion(public)
+            .setAutoCancel(true).setContentIntent(pi).build()
+        runCatching { ctx.getSystemService(NotificationManager::class.java).notify(Notifications.CYCLE_ID, n) }
+        c.foodModules.saveCycle(data.copy(remindedFor = s.nextStart.toString()))
         return true
     }
 }

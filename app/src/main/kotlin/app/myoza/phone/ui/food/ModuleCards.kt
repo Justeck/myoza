@@ -26,11 +26,11 @@ import kotlin.math.roundToInt
 
 /** Cards for the optional food modules; each appears only when its module is switched on. */
 @Composable
-fun ModuleCards(modules: Set<String>, day: String, entries: List<FoodLogEntity>, numbers: Boolean) {
+fun ModuleCards(modules: Set<String>, day: String, entries: List<FoodLogEntity>, numbers: Boolean, nav: androidx.navigation.NavHostController) {
     val today = day == LocalDate.now().toString()
     if (FoodModules.DRINKS in modules) DrinksCard(day, entries, numbers)
     if (FoodModules.FASTING in modules && today) FastingCard()
-    if (FoodModules.CYCLE in modules && today) CycleCard()
+    if (FoodModules.CYCLE in modules && today) CycleCard(nav)
 }
 
 @Composable
@@ -91,29 +91,6 @@ private fun FastingCard() {
             }
         }
         Text(stringResource(R.string.fasting_note), style = MaterialTheme.typography.bodySmall, color = rm.textTertiary, modifier = Modifier.padding(top = 6.dp))
-    }
-}
-
-@Composable
-private fun CycleCard() {
-    val c = LocalContainer.current
-    val scope = rememberCoroutineScope()
-    var cy by remember { mutableStateOf<FoodModules.Cycle?>(null) }
-    var loaded by remember { mutableStateOf(false) }
-    LaunchedEffect(Unit) { cy = c.foodModules.cycle(); loaded = true }
-    if (!loaded) return
-    RmCard {
-        Overline(stringResource(R.string.module_cycle))
-        val k = cy
-        if (k == null) Text(stringResource(R.string.cycle_setup), style = MaterialTheme.typography.bodyMedium, color = rm.textSecondary)
-        else {
-            Text(stringResource(R.string.cycle_day_x, k.day, k.length), style = MaterialTheme.typography.titleMedium, color = rm.textPrimary)
-            Text(stringResource(when (k.phase) {
-                FoodModules.Phase.MENSTRUAL -> R.string.phase_menstrual; FoodModules.Phase.FOLLICULAR -> R.string.phase_follicular
-                FoodModules.Phase.OVULATION -> R.string.phase_ovulation; FoodModules.Phase.LUTEAL -> R.string.phase_luteal
-            }), style = MaterialTheme.typography.bodyMedium, color = rm.textSecondary)
-        }
-        SecondaryButton(stringResource(R.string.period_started_today), { scope.launch { c.foodModules.logPeriodStart(); cy = c.foodModules.cycle() } }, Modifier.fillMaxWidth().padding(top = 8.dp))
     }
 }
 

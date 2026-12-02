@@ -11,6 +11,7 @@ Real = exercised on the physical devices or live infrastructure. Mock = simulate
 - **Recipes**: downloadable region packs (Focus Recipes CC BY 4.0 + Myoza originals), local suggestions without AI, recipe editor, Make it mine, import from a link (schema.org). Import, editor and pack download real (1,861 recipes in 7 packs live on content.myoza.app; a daily pipeline adds more).
 - **Supplements & medications**: evidence-graded catalogue, personal schedule with user-set reminders; medications private, never shared.
 - **Optional modules** (off by default): alcohol & caffeine, fasting window, eating out, cycle-aware coaching. Real (UI + logging).
+- **Cycle tracking** (optional module, 2 Dec): start/end periods with undo, edit/delete any period, month calendar (logged, expected, fertile/ovulation estimates), day log (flow, 14 symptoms, energy, note), averages and regularity, phase tips, reminder before the expected start (generic text on the lock screen), coach sees the phase only if allowed, delete-all. 11 unit tests; start → remove → undo, day log and settings verified on the S24. Earlier single-button data migrates automatically.
 - **Coach**: sees training, recovery, nutrition, supplements and user-logged medications; reports include nutrition.
 - **Personal content**: My library, Make it mine for recipes/workouts, start a saved workout, use a saved programme, private share links (90 days, revocable). Real end to end (link created, opened, saved).
 - **Contributions**: templates sent to the review queue by default (disclosed, global switch, per-item private); AI triage + owner console. Backend tested (51/51 API checks); production triage verified.
@@ -21,7 +22,7 @@ Real = exercised on the physical devices or live infrastructure. Mock = simulate
 - **Google sign-in**: implemented (Credential Manager → Firebase); hidden until the Google provider is enabled in Firebase (B7).
 - **Release size**: phone 67.0 MB (food DB with 9-language names: 37.6 MB raw, 9.2 MB compressed), watch 4.3 MB (limit 128 MB).
 - **Verified on the S24 / Watch Ultra on 2 Dec (real)**: recipe pack download from content.myoza.app (1,861 recipes in 7 packs, photos), week plan + shopping list, meal photo from gallery (salmon/quinoa/asparagus → 550 kcal), saved meals (save + one-tap log), Myoza Connect file import (3 items) and export (52 KB), coach answers using nutrition context (protein, caffeine), phone↔watch start/begin/discard sync (watch returns to rest day), exercise "Make it mine" with illustration kept.
-- **Tests**: 59 unit tests + 4 instrumented (S24) + 51 API checks, all passing.
+- **Tests**: 71 unit tests + 4 instrumented (S24) + 51 API checks, all passing.
 - **Firebase project `myoza-app`** (2 Dec): new project under the Myoza name, EU (`eur3`); both accounts imported with their original user ids and password hashes (sign-in with the existing password verified), Firestore copied and checksum-verified, Worker/console/app switched, cloud sync verified on the S24.
 - **Release signing**: new key `CN=Myoza` (release APKs in `dist/Myoza-*-0.5.0.apk`).
 - **Personal seed**: `~/.myoza/personal-assets/seed/personal.myoza` (the file still had the old extension, so new installs skipped the owner's personal setup — fixed).

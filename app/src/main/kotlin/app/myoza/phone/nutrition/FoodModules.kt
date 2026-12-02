@@ -1,16 +1,19 @@
 package app.myoza.phone.nutrition
 
 import app.myoza.data.db.FoodLogEntity
+import app.myoza.domain.cycle.CycleData
+import app.myoza.domain.cycle.CycleStatus
+import app.myoza.domain.cycle.CycleTracker
 import app.myoza.domain.nutrition.N
 import app.myoza.domain.nutrition.Nutrients
 import app.myoza.phone.AppContainer
+import kotlinx.coroutines.flow.Flow
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.builtins.serializer
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
-import java.time.temporal.ChronoUnit
 
 /**
  * Optional food modules (all off by default, switched on in Goals & targets). Each one adds a single card to the Food
@@ -27,6 +30,7 @@ class FoodModules(private val c: AppContainer) {
         private const val K_FAST_START = "fast.start"
         private const val K_FAST_HOURS = "fast.hours"
         private const val K_CYCLE_STARTS = "cycle.starts"
+        private const val K_CYCLE = "cycle.data"
 
         /** Caffeine after this hour is flagged as possibly affecting sleep (common guidance: ~8 h before bed). */
         const val CAFFEINE_CUTOFF_HOUR = 14
@@ -87,41 +91,44 @@ class FoodModules(private val c: AppContainer) {
     suspend fun endFast() = c.kv.putString(K_FAST_START, "")
     suspend fun setFastHours(h: Int) = c.kv.putString(K_FAST_HOURS, h.coerceIn(12, 24).toString())
 
-    // ------------------------------------------------------------------ cycle-aware coaching
+    // ------------------------------------------------------------------ cycle tracking
 
-    data class Cycle(val day: Int, val length: Int, val phase: Phase, val nextStart: LocalDate)
-    enum class Phase { MENSTRUAL, FOLLICULAR, OVULATION, LUTEAL }
-
-    suspend fun cycleStarts(): List<LocalDate> =
-        c.kv.get(K_CYCLE_STARTS, ListSerializer(String.serializer()))?.mapNotNull { runCatching { LocalDate.parse(it) }.getOrNull() }?.sorted() ?: emptyList()
-
-    suspend fun logPeriodStart(day: LocalDate = LocalDate.now()) {
-        val all = (cycleStarts().filter { kotlin.math.abs(ChronoUnit.DAYS.between(it, day)) > 10 } + day).sorted().takeLast(12)
-        c.kv.put(K_CYCLE_STARTS, ListSerializer(String.serializer()), all.map { it.toString() })
+    /** All cycle data (periods, day logs, settings). Migrates the earlier start-date list on first read. */
+    suspend fun cycleData(): CycleData {
+        c.kv.get(K_CYCLE, CycleData.serializer())?.let { return it }
+        val legacy = c.kv.get(K_CYCLE_STARTS, ListSerializer(String.serializer()))?.mapNotNull { runCatching { LocalDate.parse(it) }.getOrNull() }.orEmpty()
+        val data = if (legacy.isEmpty()) CycleData() else CycleTracker.fromStarts(legacy)
+        if (legacy.isNotEmpty()) saveCycle(data)
+        return data
     }
 
-    /** Average of recent plausible cycle lengths (21–40 days), else 28. */
-    suspend fun cycle(today: LocalDate = LocalDate.now()): Cycle? {
-        val starts = cycleStarts()
-        val last = starts.lastOrNull { !it.isAfter(today) } ?: return null
-        val lengths = starts.zipWithNext { a, b -> ChronoUnit.DAYS.between(a, b).toInt() }.filter { it in 21..40 }.takeLast(6)
-        val length = if (lengths.isEmpty()) 28 else lengths.average().toInt()
-        val day = (ChronoUnit.DAYS.between(last, today).toInt() % length) + 1
-        val ovulation = length - 14
-        val phase = when {
-            day <= 5 -> Phase.MENSTRUAL
-            day < ovulation - 1 -> Phase.FOLLICULAR
-            day <= ovulation + 1 -> Phase.OVULATION
-            else -> Phase.LUTEAL
-        }
-        return Cycle(day, length, phase, last.plusDays(((ChronoUnit.DAYS.between(last, today) / length) + 1) * length))
+    fun observeCycle(): Flow<CycleData?> = c.kv.observe(K_CYCLE, CycleData.serializer())
+
+    suspend fun saveCycle(data: CycleData) {
+        c.kv.put(K_CYCLE, CycleData.serializer(), data)
+        c.kv.put(K_CYCLE_STARTS, ListSerializer(String.serializer()), emptyList())
     }
+
+    suspend fun cycle(today: LocalDate = LocalDate.now()): CycleStatus? = CycleTracker.status(cycleData(), today)
+
+    /** Removes every cycle entry and resets cycle settings (the module switch is left as it is). */
+    suspend fun deleteCycleData() = saveCycle(CycleData())
 
     /** One line for the coach (only when the module is on). */
     suspend fun coachLines(): List<String> {
         val on = enabled()
         val out = mutableListOf<String>()
-        if (CYCLE in on) cycle()?.let { out += "Menstrual cycle: day ${it.day} of ~${it.length}, ${it.phase.name.lowercase()} phase (weight and appetite fluctuations are expected; do not overreact to short-term scale changes)." }
+        if (CYCLE in on) {
+            val data = cycleData()
+            if (data.settings.coachSees) CycleTracker.status(data, LocalDate.now())?.let {
+                val today = CycleTracker.day(data, LocalDate.now())
+                out += "Menstrual cycle: day ${it.day} of ~${it.avgCycle}, ${it.phase.name.lowercase()} phase" +
+                    (if (it.inPeriod) ", on their period" else if (it.daysUntilNext < 0) ", period ${-it.daysUntilNext} days later than their average" else ", next period expected in ~${it.daysUntilNext} days") +
+                    (if (today.symptoms.isNotEmpty()) "; logged today: " + today.symptoms.joinToString { s -> s.name.lowercase().replace('_', ' ') } else "") +
+                    (today.energy?.let { e -> "; energy $e/5" } ?: "") +
+                    " (weight and appetite fluctuations are expected; do not overreact to short-term scale changes; never comment on fertility or contraception)."
+            }
+        }
         if (FASTING in on) fast().let { f -> out += "Uses a fasting window of ${f.targetHours} h" + (f.startedAt?.let { s -> ", currently fasting for ${(System.currentTimeMillis() - s) / 3_600_000} h" } ?: "") + "." }
         return out
     }
