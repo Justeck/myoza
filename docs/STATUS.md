@@ -16,6 +16,10 @@ Real = exercised on the physical devices or live infrastructure. Mock = simulate
 - **Contributions**: templates sent to the review queue by default (disclosed, global switch, per-item private); AI triage + owner console. Backend tested (43/43 API checks).
 - **Managed AI**: €3.99 plan + allowance via store billing — **sandbox purchases only** (Play/App Store verification returns 501 until store accounts exist). Gateway calls are real (dev OpenAI project, capped).
 - **Watch**: Food page (kcal/protein, +250 ml water, usual items, due supplements). Real round trip.
+- **Week plan + shopping list** (optional, local): 7 days sized to targets, no repeats within 3 days, shopping list with checkboxes/share. Unit-tested; device test pending recipe packs.
+- **Official content releases**: console-published packages reach the app (sha256-verified, rollback-aware); backend tested, app sync not yet exercised with a real published release.
+- **Google sign-in**: implemented (Credential Manager → Firebase); hidden until the Google provider is enabled in Firebase (B7).
+- **Release size**: phone 60.4 MB, watch 4.3 MB (limit 128 MB).
 
 
 ## Complete and verified on emulators (Medium Phone API 37 + Wear OS XL Round API 37, paired)
