@@ -54,3 +54,8 @@ Approved items move to `docs/BACKLOG.md` with an `R-` id.
 | R-PRO1 | Protein default from goal and body weight (g/kg), not a fixed % split, with the reason shown | MyFitnessPal defaults 99 g for a muscle goal (O) | Pending gate: check current Myoza targets | — |
 | R-INT1 | Partner integrations (Garmin, Withings, Strava) through Health Connect first | MyFitnessPal Apps & Devices (O) | Pending gate | — |
 | R-VOX1 | Voice food logging (dictation input only; no voice prompts) | MyFitnessPal Premium (O) | Needs owner decision (rule 6 scope) | — |
+| R-BANK1 | Optional weekly calorie budget re-spreading over/under eating across remaining days, with a safe floor | Waistline code (D) | Pending gate | — |
+| R-GOAL2 | Training/rest-day targets + floor-type targets (protein, fibre) | Waistline code (D) | Pending gate: check existing day-type logic | — |
+| R-ARC1 | Diary entries stay correct after food edits/deletes (snapshot or version) | Waistline FAQ (D) | Verify Myoza first | — |
+| R-HAB1 | Forgiving consistency score (EMA, frequency-aware) instead of resetting streaks | Loop Habit Tracker (D) vs MFP streak (O) | Pending gate | — |
+| R-HAB2 | Done / snooze / skip actions on reminder notifications | Loop Habit Tracker (D) | Verify Myoza first | — |

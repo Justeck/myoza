@@ -26,3 +26,4 @@ The remaining resources from strategy A §9 are added here as each one is verifi
 | MedTimer | MIT | Use (with attribution) | 2026-12-02 | Check dependency licences |
 | recipe-scrapers | MIT | Use (personal imports only) | 2026-12-02 | |
 | ingredient-parser | MIT (check model/training data) | Use in build pipeline | 2026-12-02 | NLTK tagger downloaded at runtime |
+| Loop Habit Tracker (uhabits) | GPL-3.0 | Study | 2026-12-02 | Score formula studied as a concept only |
