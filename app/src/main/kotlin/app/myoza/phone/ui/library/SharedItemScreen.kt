@@ -93,7 +93,7 @@ fun SharedItemScreen(nav: NavHostController, token: String) {
     }
 }
 
-private fun preview(s: Sharing.Shared, lang: String, c: app.myoza.phone.AppContainer): List<String> = runCatching {
+internal fun preview(s: Sharing.Shared, lang: String, c: app.myoza.phone.AppContainer): List<String> = runCatching {
     when (s.kind) {
         ContentKind.RECIPE -> Payloads.recipe(s.payload).let { r ->
             listOfNotNull(

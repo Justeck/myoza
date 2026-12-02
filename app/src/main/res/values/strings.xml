@@ -1178,4 +1178,8 @@
     <string name="period_started_today">Period started today</string>
     <string name="eating_out_toggle">Restaurant or takeaway</string>
     <string name="eating_out_tip">Includes larger portions and cooking fats.</string>
+    <!-- Myoza 0.5: library items -->
+    <string name="start_this_workout">Start this workout</string>
+    <string name="workout_needs_programme">Set up a programme first; library workouts use its progression and machines.</string>
+    <string name="delete_from_library">Delete from my library</string>
 </resources>

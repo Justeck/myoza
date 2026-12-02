@@ -1130,6 +1130,9 @@
     <string name="period_started_today">Me ha venido la regla hoy</string>
     <string name="eating_out_toggle">Restaurante o comida para llevar</string>
     <string name="eating_out_tip">Tiene en cuenta las raciones más grandes y las grasas usadas al cocinar.</string>
+    <string name="start_this_workout">Iniciar entrenamiento</string>
+    <string name="workout_needs_programme">Configura primero un programa. Los entrenamientos de la biblioteca usan su progresión y sus máquinas.</string>
+    <string name="delete_from_library">Eliminar de mi biblioteca</string>
     <plurals name="n_sets">
         <item quantity="one">%d serie</item>
         <item quantity="many">%d series</item>

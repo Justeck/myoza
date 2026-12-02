@@ -1130,6 +1130,9 @@
     <string name="period_started_today">Début des règles aujourd’hui</string>
     <string name="eating_out_toggle">Restaurant ou plat à emporter</string>
     <string name="eating_out_tip">Tient compte des portions plus généreuses et des matières grasses de cuisson.</string>
+    <string name="start_this_workout">Lancer cette séance</string>
+    <string name="workout_needs_programme">Configurez d’abord un programme : les séances de la bibliothèque utilisent sa progression et ses machines.</string>
+    <string name="delete_from_library">Supprimer de ma bibliothèque</string>
     <plurals name="n_sets">
         <item quantity="one">%d série</item>
         <item quantity="many">%d séries</item>

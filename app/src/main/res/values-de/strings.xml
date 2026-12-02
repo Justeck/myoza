@@ -1130,6 +1130,9 @@
     <string name="period_started_today">Periode heute begonnen</string>
     <string name="eating_out_toggle">Restaurant oder Essen zum Mitnehmen</string>
     <string name="eating_out_tip">Größere Portionen und Fett bei der Zubereitung werden eingerechnet.</string>
+    <string name="start_this_workout">Workout starten</string>
+    <string name="workout_needs_programme">Erstelle zuerst einen Trainingsplan. Workouts aus der Bibliothek übernehmen die Steigerungen und Geräte aus deinem Plan.</string>
+    <string name="delete_from_library">Aus meiner Bibliothek löschen</string>
     <plurals name="n_sets">
         <item quantity="one">%d Satz</item>
         <item quantity="other">%d Sätze</item>

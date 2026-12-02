@@ -72,7 +72,16 @@ fun ProgrammeScreen(nav: NavHostController) {
             prog.workouts.forEach { w ->
                 item(w.id) {
                     RmCard(padding = 14.dp) {
-                        Text("${w.id} · ${w.name}", style = MaterialTheme.typography.titleMedium, color = rm.textPrimary)
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Text("${w.id} · ${w.name}", style = MaterialTheme.typography.titleMedium, color = rm.textPrimary, modifier = Modifier.weight(1f))
+                            // "Make it mine": an independent copy in My library (start it any day, edit, share); the programme is unchanged.
+                            IconButton(onClick = { scope.launch {
+                                val id = app.myoza.domain.content.Forks.newId(app.myoza.domain.content.ContentKind.WORKOUT)
+                                val copy = app.myoza.domain.content.Forks.workout(w, id, "")
+                                c.library.save(id, app.myoza.domain.content.ContentKind.WORKOUT, "${prog.name} · ${w.name}", app.myoza.domain.content.Payloads.encode(copy), originId = prog.id, originVersion = prog.version.toString())
+                                nav.navigate(Routes.libraryItem(id))
+                            } }) { Icon(Icons.Rounded.EditNote, stringResource(R.string.make_it_mine), tint = rm.textSecondary) }
+                        }
                         Text(stringResource(R.string.est_minutes_x, SessionEstimator.liftingMinutes(w)), style = MaterialTheme.typography.bodySmall, color = rm.textTertiary)
                         w.exercises.forEach { e ->
                             Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).clickable { edit = w.id to e }.padding(vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {

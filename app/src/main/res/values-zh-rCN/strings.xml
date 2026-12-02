@@ -1130,6 +1130,9 @@
     <string name="period_started_today">今天来月经</string>
     <string name="eating_out_toggle">堂食或外卖</string>
     <string name="eating_out_tip">估算时会考虑较大的分量和烹调用油。</string>
+    <string name="start_this_workout">开始训练</string>
+    <string name="workout_needs_programme">请先设置训练计划；训练库中的训练会沿用该计划的进阶规则和器械设置。</string>
+    <string name="delete_from_library">从我的训练库删除</string>
     <plurals name="n_sets">
         <item quantity="other">%d 组</item>
     </plurals>

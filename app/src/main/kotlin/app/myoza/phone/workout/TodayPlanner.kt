@@ -71,8 +71,19 @@ class TodayPlanner(private val c: AppContainer) {
         publishToday()
     }
 
-    suspend fun plan(date: LocalDate, workoutId: String, sessionId: String = UUID.randomUUID().toString()): SessionPlan? {
-        val p = c.programmes.current() ?: return null
+    /** Starts a workout from My library as a one-off session (progression, machines and readiness still apply). */
+    suspend fun startLibraryWorkout(template: app.myoza.domain.model.WorkoutTemplate): String? {
+        c.sessions.activeSession()?.let { return it.sessionId }
+        val base = c.programmes.current() ?: return null
+        val plan = plan(LocalDate.now(), template.id, programmeOverride = base.copy(workouts = base.workouts.filter { it.id != template.id } + template)) ?: return null
+        c.workout.start(plan)
+        ContextCompat.startForegroundService(c.appContext, Intent(c.appContext, WorkoutService::class.java))
+        publishToday()
+        return plan.sessionId
+    }
+
+    suspend fun plan(date: LocalDate, workoutId: String, sessionId: String = UUID.randomUUID().toString(), programmeOverride: app.myoza.domain.model.ProgrammeDefinition? = null): SessionPlan? {
+        val p = programmeOverride ?: c.programmes.current() ?: return null
         if (p.workout(workoutId) == null) return null
         val completed = c.sessions.completedCount(p.id)
         val machineCache = mutableMapOf<String, MachineInfo?>()
